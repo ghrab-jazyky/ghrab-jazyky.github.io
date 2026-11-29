@@ -1,7 +1,7 @@
 name: CQ AU6 targeted integration certification (NO DEPLOY)
 on:
   push:
-    branches: ['cq/australia-au6-qa']
+    branches: ['cq/australia-au6-qa', 'cq/australia-au6-gameplay-retest']
   pull_request:
     branches: [main]
     paths:
@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   contracts:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/cq/australia-au6-gameplay-retest'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -72,6 +73,7 @@ jobs:
           path: cq-au6-evidence/
           if-no-files-found: warn
   lock:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/cq/australia-au6-gameplay-retest'
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.56.1-noble

@@ -118,8 +118,10 @@ async function run(){
   record('isolated iframe, parent-owned configuration and no parent storage access');
   const shots=[6,8,10];
   for(let r=0;r<3;r++){
-   a.equal(await f.evaluate(()=>round),r);
+   // Between rounds the overlay still displays the completed round until Next round is clicked.
+   a.deepEqual(await f.evaluate(()=>({round,phase})),r===0?{round:0,phase:'ready'}:{round:r-1,phase:'round'});
    await start(f);
+   a.equal(await f.evaluate(()=>round),r,'Next round advances exactly once');
    if(r===0){
     await frameLoc().locator('#pause').click();a.equal(await f.evaluate(()=>phase),'pause');
     const before=await f.evaluate(()=>turn);await f.locator('#game').press('Space');a.equal(await f.evaluate(()=>turn),before);await frameLoc().locator('#action').click();
