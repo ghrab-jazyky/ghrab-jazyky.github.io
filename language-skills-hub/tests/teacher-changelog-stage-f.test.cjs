@@ -5,6 +5,8 @@ const root=path.resolve(__dirname,'..');
 const load=(f)=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 // Preserve every historical Stage F assertion on the exact sequence-10 prefix.
 const published=load('data/teacher-changelog.json');
+// Sequence 13 may append Australia; validate the immutable F6 prefix independently.
+const f6={...published,latestAnnouncementSequence:12,contentRevision:8,releases:published.releases.filter(r=>r.sequence<=12)};
 const data={...published,latestAnnouncementSequence:10,contentRevision:6,releases:published.releases.filter(r=>r.sequence<=10)};
 const version=load('version.json');
 const cards=load('data/cards.json');
@@ -12,12 +14,15 @@ const validate=require('../assets/whats-new-data.js').valid;
 const crypto=require('node:crypto');
 test('F6: exact new practice note and all eleven previous announcements preserved',()=>{
  assert.equal(validate(published),true);
- assert.equal(published.latestAnnouncementSequence,12);
- assert.equal(published.contentRevision,8);
- assert.deepEqual(published.releases.map(r=>r.sequence),[12,11,10,9,8,7,6,5,4,3,2,1]);
- assert.equal(published.releases.reduce((n,r)=>n+r.changes.length,0),16);
- assert.deepEqual(published.releases[0],{"id":"lsh-2026-11-29-asteroids-smart-feedback-practice","sequence":12,"publishedAt":"2026-11-29","title":"Reading Lab: Smart Feedback také při procvičování Asteroids","changes":[{"id":"reading-asteroids-smart-feedback-practice","area":"reading","category":"methodology","title":"Učení z chyb a další pokus při práci s textem","description":"Na kartě Asteroids je podrobná zpětná vazba nově dostupná také při procvičování v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2. Po kontrole dovednosti student uvidí vysvětlení své konkrétní chyby nebo radu k nezodpovězené otázce. Může se vrátit k možnostem, odpověď upravit a znovu ji zkontrolovat. Rozbalovací rozbor nabízí zdůvodnění řešení i oporu v textu. Výsledek prvního pokusu zůstává zachován. Testový režim se nemění.","teacherBenefit":"Při samostatném procvičování mohou studenti cíleně zlepšovat čtenářské strategie a porovnat svůj první pokus s dalším řešením; učitel se může soustředit na skutečné obtíže."}]});
- const prior={...published,latestAnnouncementSequence:11,contentRevision:7,releases:published.releases.slice(1)};
+ assert.ok([12,13].includes(published.latestAnnouncementSequence));
+ assert.equal(published.contentRevision,published.latestAnnouncementSequence-4);
+ assert.equal(validate(f6),true);
+ assert.deepEqual(f6.releases.map(r=>r.sequence),[12,11,10,9,8,7,6,5,4,3,2,1]);
+ assert.equal(f6.releases.reduce((n,r)=>n+r.changes.length,0),16);
+ const prefixBytes=Buffer.from(JSON.stringify(f6,null,2)+'\n');
+ assert.equal(crypto.createHash('sha1').update('blob '+prefixBytes.length+'\0').update(prefixBytes).digest('hex'),'f393ae6adeca27e83bad66316f4e1c7f31b38574','exact twelve approved announcements');
+ assert.deepEqual(f6.releases[0],{"id":"lsh-2026-11-29-asteroids-smart-feedback-practice","sequence":12,"publishedAt":"2026-11-29","title":"Reading Lab: Smart Feedback také při procvičování Asteroids","changes":[{"id":"reading-asteroids-smart-feedback-practice","area":"reading","category":"methodology","title":"Učení z chyb a další pokus při práci s textem","description":"Na kartě Asteroids je podrobná zpětná vazba nově dostupná také při procvičování v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2. Po kontrole dovednosti student uvidí vysvětlení své konkrétní chyby nebo radu k nezodpovězené otázce. Může se vrátit k možnostem, odpověď upravit a znovu ji zkontrolovat. Rozbalovací rozbor nabízí zdůvodnění řešení i oporu v textu. Výsledek prvního pokusu zůstává zachován. Testový režim se nemění.","teacherBenefit":"Při samostatném procvičování mohou studenti cíleně zlepšovat čtenářské strategie a porovnat svůj první pokus s dalším řešením; učitel se může soustředit na skutečné obtíže."}]});
+ const prior={...f6,latestAnnouncementSequence:11,contentRevision:7,releases:f6.releases.slice(1)};
  const raw=Buffer.from(JSON.stringify(prior,null,2)+'\n');
  assert.equal(crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'8d74bf8e87dd1cf7aef0d8c365c52b997a75dbdd','exact Japan release and ten earlier notes');
 });
