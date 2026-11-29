@@ -1,7 +1,7 @@
 name: CQ AU6 compatibility retest (NO DEPLOY)
 on:
   push:
-    branches: ['cq/australia-au6-compat', 'cq/australia-au6-gameplay-retest']
+    branches: ['cq/australia-au6-compat', 'cq/australia-au6-gameplay-retest', 'cq/australia-au6-static-retest']
     paths:
       - '.github/workflows/cq-au6-compat.yml'
       - 'language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs'
