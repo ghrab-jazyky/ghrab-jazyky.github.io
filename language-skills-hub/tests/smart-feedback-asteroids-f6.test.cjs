@@ -6,6 +6,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const old=p=>execFileSync('git',['show',base+':language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8');
 const core=require('../self-check/reading/reading-core.js');
 const {buildBridge}=require('../scripts/smart-feedback-practice-bundle.cjs');
+const ra03a=require('../scripts/ra03a-asteroids-ui-edits.cjs');
 test('F6: exact original bridge prefix, exact bundled validator and no runtime network API',()=>{
  const runtime=read('scripts/smart-feedback-practice-runtime.js');
  assert.equal(read('self-check/reading/reading-practice-annotations.js'),buildBridge(old('self-check/reading/reading-practice-annotations.js'),read('self-check/reading/reading-core.js'),runtime));
@@ -17,7 +18,7 @@ test('F6: historical TEST runtime and live unaffected bank, scoring, annotations
   const superseded=['self-check/reading/reading.js','self-check/reading/index.html','self-check/session/session-ui.js','self-check/session/attempt-core.js'];
   // RA-02 replacement is covered by the R30 deadline regressions. Unaffected
   // paths still compare byte-for-byte; historical claims keep their original proof.
-  const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):read(p);
+  const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):p==='cteni/asteroids/index.html'?ra03a.revertSource(read(p)):read(p);
   assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
  }
 });
@@ -28,7 +29,9 @@ test('F6: exact concurrent Christmas Quest release and production manifest uncha
   // piping the multi-megabyte historical game through execFileSync stdout.
   const expected=execFileSync('git',['rev-parse','--verify',release+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8'}).trim();
   assert.match(expected,/^[0-9a-f]{40}$/);
-  const actual=execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
+  const historicalVersion=p==='version.json'?Buffer.from(ra03a.revertVersion(read(p))):null;
+  const actual=historicalVersion?createHash('sha1').update('blob '+historicalVersion.length+'\0').update(historicalVersion).digest('hex'):
+   execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
   assert.equal(actual,expected,p);
  }
  // Independent SHA-256 pin from the approved JP5b release contract.

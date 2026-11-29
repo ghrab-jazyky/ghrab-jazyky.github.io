@@ -9,6 +9,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {execFileSync}=require('node:child_process');
 const {pdfContentSha256}=require('./pdf-content-sha256.cjs');
+const ra03a=require('./ra03a-asteroids-ui-edits.cjs');
 const root=path.resolve(__dirname,'..');
 const pdfRoot=path.join(root,'printouts','rl-asteroids');
 const manifest=JSON.parse(fs.readFileSync(path.join(pdfRoot,'manifest-all.json'),'utf8'));
@@ -27,6 +28,10 @@ const INPUTS=[
 // the exact approved catalog bytes by removing only the named additive cards.
 function auditedPdfSource(filename){
  const bytes=fs.readFileSync(path.join(root,filename));
+ // RA-03A changed only presentation/preferences, not the printable DATA.
+ // Exact reversible UI edits reproduce the original PDF input; full PDF
+ // rebuild comparison still checks all actual current output bytes.
+ if(filename==='cteni/asteroids/index.html')return Buffer.from(ra03a.revertSource(bytes.toString('utf8')),'utf8');
  if(filename!=='data/cards.json')return bytes;
  const content=bytes.toString('utf8');
  const standaloneGames=[

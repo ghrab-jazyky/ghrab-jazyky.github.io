@@ -9,6 +9,7 @@ const core=require('../self-check/reading/reading-core.js');
 const sourceEdits=require('../scripts/smart-feedback-f42-source-edits.cjs');
 const original=execFileSync('git',['show',BASE+':'+file],{cwd:repo,maxBuffer:6000000}).toString('utf8');
 const candidate=fs.readFileSync(path.join(repo,file),'utf8');
+const historicalCandidate=require('../scripts/ra03a-asteroids-ui-edits.cjs').revertSource(candidate);
 const data=core.parseReadingData(candidate),v=core.variantFromData(data,'en','B2');
 const marker='<script type="application/json" id="lsh-smart-feedback-asteroids-v1">';
 const originalBank={schemaVersion:1,topicId:'rl-asteroids',feedbackLanguage:'cs',variants:{}};
@@ -23,8 +24,8 @@ const embed=b=>marker+JSON.stringify(b).replace(/</g,'\\u003c')+'</script>';
 const validate=s=>core.validateSmartFeedback(s,'rl-asteroids','en','B2',v);
 const sha=s=>createHash('sha256').update(s).digest('hex');
 test('F4.2 exact byte preservation except six owner-approved source edits and one inert bank',()=>{
- assert.equal(candidate.replace(embed(originalBank)+'\n',''),sourceEdits.applySource(original));
- assert.equal(sourceEdits.revertSource(candidate.replace(embed(originalBank)+'\n','')),original);
+ assert.equal(historicalCandidate.replace(embed(originalBank)+'\n',''),sourceEdits.applySource(original));
+ assert.equal(sourceEdits.revertSource(historicalCandidate.replace(embed(originalBank)+'\n','')),original);
  assert.equal(sha(original),'59167c05eb80b492300b368fc0a1f45f19c1af6631d4a19c560dae98e0d45bac');
  assert.notEqual(sha(candidate),sha(original));
  assert.ok(candidate.length<=2500000);
