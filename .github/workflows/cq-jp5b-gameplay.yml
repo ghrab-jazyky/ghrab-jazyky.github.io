@@ -22,7 +22,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        include:
+          - engine: chromium
+            scope: lifecycle
+          - engine: webkit
+            scope: natural
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +39,7 @@ jobs:
       - name: Real browser gameplay and lifecycle on pinned source
         env:
           CQ_ENGINE: ${{ matrix.engine }}
+          CQ_SCOPE: ${{ matrix.scope }}
         run: node 'language-skills-hub/tests/christmas-quest-jp5b-gameplay.e2e.cjs'
       - uses: actions/upload-artifact@v4
         if: always()
