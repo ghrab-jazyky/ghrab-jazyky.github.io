@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.4.0",
+  "language": "fr",
+  "level": "A2",
+  "mode": "solo",
+  "settings": {
+    "quality": "balanced",
+    "reducedMotion": "on",
+    "music": false,
+    "effects": false
+  },
+  "visitedIntro": true,
+  "currentCountry": "JP",
+  "completed": [
+    "IS",
+    "MX",
+    "ES",
+    "PH",
+    "CO"
+  ],
+  "artifacts": [
+    {
+      "countryId": "IS",
+      "artifactId": "SHOE"
+    },
+    {
+      "countryId": "MX",
+      "artifactId": "PINATA"
+    },
+    {
+      "countryId": "ES",
+      "artifactId": "CROWN"
+    },
+    {
+      "countryId": "PH",
+      "artifactId": "PAROL",
+      "data": {
+        "design": [
+          "dots",
+          "dots",
+          "dots",
+          "dots",
+          "stripes"
+        ],
+        "center": "plain",
+        "ribbon": "none"
+      }
+    },
+    {
+      "countryId": "CO",
+      "artifactId": "co-farol"
+    }
+  ],
+  "eggs": [],
+  "checkpoints": {
+    "IS": {
+      "missionVersion": 3,
+      "seed": 123,
+      "stage": "frost",
+      "round": 0,
+      "payload": {
+        "frost": 0,
+        "trail": 0,
+        "ribbon": 0,
+        "dial": 3,
+        "aligned": false,
+        "window": false,
+        "sled": false,
+        "selection": null,
+        "claim": false,
+        "bell": 0
+      }
+    },
+    "MX": {
+      "missionVersion": 3,
+      "seed": 124,
+      "stage": "arrival",
+      "round": 0,
+      "payload": {
+        "band": null,
+        "found": [],
+        "seconds": 90,
+        "untimed": false,
+        "prepared": 0,
+        "hits": 0,
+        "claimed": false,
+        "paper": false,
+        "assist": false,
+        "misses": 0
+      }
+    },
+    "ES": {
+      "missionVersion": 4,
+      "seed": 125,
+      "stage": "arrival",
+      "round": 0,
+      "payload": {
+        "letterOpen": false,
+        "band": null,
+        "legacyDoors": false,
+        "order": [],
+        "route": [
+          "D"
+        ],
+        "planned": false,
+        "detourChoice": null,
+        "index": 0,
+        "delivered": [],
+        "claimed": false,
+        "fountain": false,
+        "celebrated": false
+      }
+    },
+    "PH": {
+      "missionVersion": 2,
+      "seed": 126,
+      "stage": "arrival",
+      "round": 0,
+      "payload": {
+        "band": null,
+        "orderLevel": null,
+        "orderSchema": 2,
+        "migrated": false,
+        "frame": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "design": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "center": "plain",
+        "ribbon": "none",
+        "lit": false,
+        "hung": false,
+        "lights": [
+          false,
+          false,
+          false
+        ],
+        "claimed": false,
+        "centerTaps": 0,
+        "neighbor": false
+      }
+    },
+    "CO": {
+      "seed": 127,
+      "round": 0,
+      "lit": 0,
+      "started": false,
+      "pace": "normal",
+      "discoveries": 1
+    },
+    "JP": {
+      "missionVersion": 1,
+      "seed": 3841214380,
+      "started": true,
+      "rounds": [
+        {
+          "round": 0,
+          "counts": [
+            5,
+            5
+          ],
+          "stats": {
+            "score": 1890,
+            "correct": 10,
+            "wrong": 0,
+            "bombHits": 0,
+            "best": 10,
+            "slowUses": 0,
+            "energy": 100
+          },
+          "lang": "fr",
+          "level": "A2",
+          "mode": "solo"
+        },
+        {
+          "round": 1,
+          "counts": [
+            6,
+            6
+          ],
+          "stats": {
+            "score": 4195,
+            "correct": 22,
+            "wrong": 0,
+            "bombHits": 0,
+            "best": 12,
+            "slowUses": 0,
+            "energy": 100
+          },
+          "lang": "fr",
+          "level": "A2",
+          "mode": "solo"
+        },
+        {
+          "round": 2,
+          "counts": [
+            7,
+            7
+          ],
+          "stats": {
+            "score": 6905,
+            "correct": 36,
+            "wrong": 0,
+            "bombHits": 0,
+            "best": 14,
+            "slowUses": 0,
+            "energy": 100
+          },
+          "lang": "fr",
+          "level": "A2",
+          "mode": "solo"
+        }
+      ]
+    }
+  },
+  "finalesSeen": []
+}

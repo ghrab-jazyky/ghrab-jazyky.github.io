@@ -1,12 +1,12 @@
 {
   "kind": "LSH_TEACHER_CHANGELOG_V1",
   "schemaVersion": 1,
-  "latestAnnouncementSequence": 11,
-  "contentRevision": 7,
+  "latestAnnouncementSequence": 12,
+  "contentRevision": 8,
   "releases": [
     {
       "id": "lsh-2026-11-29-asteroids-smart-feedback-practice",
-      "sequence": 11,
+      "sequence": 12,
       "publishedAt": "2026-11-29",
       "title": "Reading Lab: Smart Feedback také při procvičování Asteroids",
       "changes": [
@@ -17,6 +17,22 @@
           "title": "Učení z chyb a další pokus při práci s textem",
           "description": "Na kartě Asteroids je podrobná zpětná vazba nově dostupná také při procvičování v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2. Po kontrole dovednosti student uvidí vysvětlení své konkrétní chyby nebo radu k nezodpovězené otázce. Může se vrátit k možnostem, odpověď upravit a znovu ji zkontrolovat. Rozbalovací rozbor nabízí zdůvodnění řešení i oporu v textu. Výsledek prvního pokusu zůstává zachován. Testový režim se nemění.",
           "teacherBenefit": "Při samostatném procvičování mohou studenti cíleně zlepšovat čtenářské strategie a porovnat svůj první pokus s dalším řešením; učitel se může soustředit na skutečné obtíže."
+        }
+      ]
+    },
+    {
+      "id": "lsh-2026-11-29-christmas-quest-japan-preview",
+      "sequence": 11,
+      "publishedAt": "2026-11-29",
+      "title": "Christmas Quest: Japonsko",
+      "changes": [
+        {
+          "id": "conversation-christmas-quest-japan-preview",
+          "area": "conversation",
+          "category": "content",
+          "title": "Japonsko ve vývojářské verzi Christmas Questu",
+          "description": "Do připravované hry Christmas Quest přibyla šestá destinace – Japonsko. Hra má tři kola zaměřená na vánoční jídlo a zimní tradice, samostatnou hru i spolupráci ve dvojicích. Postup se ukládá po dokončeném kole. Karta zatím zůstává uzamčena pro běžné použití a nelze ji sdílet se studenty.",
+          "teacherBenefit": "Po budoucím zpřístupnění nabídne hra propojení slovní zásoby, porozumění pokynům, spolupráce a kulturních reálií."
         }
       ]
     },

@@ -24,7 +24,7 @@ jobs:
           expected={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in files}
           notes=json.loads((root/files[1]).read_text(encoding='utf-8'))
           if b'F6 Smart Feedback practice bundle' in (root/files[0]).read_bytes():
-              assert any(r['id']=='lsh-2026-11-29-asteroids-smart-feedback-practice' and r['sequence']==11 for r in notes['releases'])
+              assert any(r['id']=='lsh-2026-11-29-asteroids-smart-feedback-practice' and r['sequence']==12 for r in notes['releases'])
           base='https://ghrab-jazyky.github.io/language-skills-hub/'
           for attempt in range(1,21):
               try:

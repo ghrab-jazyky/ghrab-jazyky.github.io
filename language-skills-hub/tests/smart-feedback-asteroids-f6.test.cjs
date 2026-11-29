@@ -13,8 +13,15 @@ test('F6: exact original bridge prefix, exact bundled validator and no runtime n
  assert.doesNotMatch(runtime,/\.innerHTML\s*=|\.outerHTML\s*=|\.checked\s*=|\.value\s*=/);
 });
 test('F6: certified TEST runtime, bank, scoring, annotations, exports and lock bytes unchanged',()=>{
- for(const p of ['cteni/asteroids/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading.css','self-check/reading/index.html','self-check/reading/reading-annotations.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js','self-check/session/session-ui.js','self-check/session/attempt-core.js','self-check/session/tab-guard.js','self-check/session/unlock-gestures.js','printouts/rl-asteroids/manifest-all.json','version.json']){
+ for(const p of ['cteni/asteroids/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading.css','self-check/reading/index.html','self-check/reading/reading-annotations.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js','self-check/session/session-ui.js','self-check/session/attempt-core.js','self-check/session/tab-guard.js','self-check/session/unlock-gestures.js','printouts/rl-asteroids/manifest-all.json']){
   assert.equal(createHash('sha256').update(read(p)).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
+ }
+});
+test('F6: exact concurrent Christmas Quest release and production manifest unchanged',()=>{
+ const release='74f9ce793a2146a13d079ee77f2c2a89b7e20b8c';
+ for(const p of ['version.json','konverzace/christmas-quest/index.html','data/cards.json','assets/temporary-test-lock.js','assets/hub.js']){
+  const expected=execFileSync('git',['show',release+':language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8');
+  assert.equal(createHash('sha256').update(read(p)).digest('hex'),createHash('sha256').update(expected).digest('hex'),p);
  }
 });
 test('F6: reuses all 24 validated source variants and every correct, wrong and blank state',async()=>{
