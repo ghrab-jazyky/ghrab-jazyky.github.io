@@ -1,0 +1,75 @@
+name: CQ AU5 exact candidate transfer (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/australia-au5-transfer']
+permissions:
+  contents: read
+concurrency:
+  group: cq-au5-exact-transfer
+  cancel-in-progress: false
+jobs:
+  transfer:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/australia-au5-transfer' && github.event.created == true
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Materialize exact isolated candidate, certify local static contracts and transfer only to a new branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=4d8cc333e02c65bcd83d6a5304d6d389eeccf608
+          TARGET=refs/heads/cq/australia-v0.10.0-candidate
+          SOURCE="$GITHUB_WORKSPACE/docs/christmas-quest/australia-au5-transfer"
+          WT="$RUNNER_TEMP/cq-au5-candidate"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$BASE"
+          test -z "$(git ls-remote --heads origin "$TARGET")"
+          git worktree add --detach "$WT" "$BASE"
+          export SOURCE WT
+          node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),a=require('node:assert/strict'),crypto=require('node:crypto');
+          const source=process.env.SOURCE,wt=process.env.WT;
+          const file=path.join(wt,'language-skills-hub/konverzace/christmas-quest/index.html');
+          const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+          const patch=JSON.parse(fs.readFileSync(path.join(source,'AU5_PATCH.json'),'utf8'));
+          let s=fs.readFileSync(file,'utf8');
+          a.equal(sha(s),'7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96');
+          a.equal(patch.operations.length,7);
+          for(const [x,y] of patch.operations){a.ok(s.indexOf(x)>=0&&s.indexOf(x)===s.lastIndexOf(x));s=s.replace(x,()=>y);}
+          a.equal(sha(s),'2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848');
+          fs.writeFileSync(file,s);
+          NODE
+          cd "$WT"
+          test "$(git hash-object language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f
+          cp "$SOURCE/version.json" language-skills-hub/version.json
+          cp "$SOURCE/catalog.test.cjs" language-skills-hub/tests/christmas-quest-catalog-release.test.cjs
+          cp "$SOURCE/DEVELOPER_PREVIEW.md" language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md
+          cp "$SOURCE/changelog-draft.json" language-skills-hub/docs/christmas-quest-au5-changelog-draft.json
+          cp "$SOURCE/AU5_STATIC.test.cjs" language-skills-hub/tests/christmas-quest-au5-release.test.cjs
+          mkdir -p docs/christmas-quest/australia-au5
+          cp "$SOURCE/AU5_PATCH.json" "$SOURCE/AU5_QA_RESULTS.json" "$SOURCE/AU5_REPORT.md" docs/christmas-quest/australia-au5/
+          test "$(git hash-object language-skills-hub/data/teacher-changelog.json)" = f393ae6adeca27e83bad66316f4e1c7f31b38574
+          git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md language-skills-hub/docs/christmas-quest-au5-changelog-draft.json docs/christmas-quest/australia-au5/AU5_PATCH.json docs/christmas-quest/australia-au5/AU5_QA_RESULTS.json docs/christmas-quest/australia-au5/AU5_REPORT.md
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          git diff --cached --name-only
+          node --test language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'feat(cq): integrate audited Australia AU5 candidate (NO DEPLOY)'
+          node tools/build-lsh-pages-preview.cjs
+          test "$(git hash-object release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f
+          test ! -e release-preview/site/language-skills-hub/docs/christmas-quest-au5-changelog-draft.json
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE"
+          test -z "$(git ls-remote --heads origin "$TARGET")"
+          git push origin "HEAD:$TARGET"
+          echo "AU5 candidate SHA $(git rev-parse HEAD)"
+          echo "AU5 tree $(git rev-parse HEAD^{tree})"
+          echo "No merge, no deployment; candidate is based on exact approved main."

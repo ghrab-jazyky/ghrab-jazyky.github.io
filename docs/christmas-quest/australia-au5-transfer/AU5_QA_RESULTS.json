@@ -1,0 +1,220 @@
+{
+  "candidate_sha256": "2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848",
+  "scope": "exact parent HTML in-memory Chromium; test storage only, real pointer shots; prior six completion fixture",
+  "results": [
+    {
+      "name": "Opaque test origin without flag locked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No progress storage without access",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Original published runtime has six playable missions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Existing JP completion fixture valid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "New runtime AU seventh, ET not playable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Six earned rewards survive actual version upgrade",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "AU locked for fresh profile and ET still unavailable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "AU available after Japan",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Sandbox without same-origin privilege",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Shell controls FR/B2 PAIR and child config hidden",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Child cannot access parent/localStorage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No passport award before playing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Start checkpoint persisted",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Spoofed shell message ignored",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Spoof did not award progress",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 1 starts with approved rows",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "FR bonus awards +50 and charges",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Pause blocks input",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 1 finished with real pointer shots",
+      "pass": true,
+      "detail": {
+        "shots": 6,
+        "hits": 6,
+        "score": 820
+      }
+    },
+    {
+      "name": "Round 1 exact persisted record",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No premature reward; award once at final round",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reload preserves round checkpoint and prior rewards",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Resumes round two, not replay of completed round",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 2 starts with approved rows",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 2 finished with real pointer shots",
+      "pass": true,
+      "detail": {
+        "shots": 8,
+        "hits": 8,
+        "score": 1940
+      }
+    },
+    {
+      "name": "Round 2 exact persisted record",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No premature reward; award once at final round",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 3 starts with approved rows",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 3 finished with real pointer shots",
+      "pass": true,
+      "detail": {
+        "shots": 10,
+        "hits": 10,
+        "score": 3465
+      }
+    },
+    {
+      "name": "Round 3 exact persisted record",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No premature reward; award once at final round",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "7th artifact earned only once",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "ET upcoming after AU, not playable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Localized earned passport renders all three culture sections",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Previous six passport entries unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No exceptions or CSP failures",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "csp": []
+      }
+    },
+    {
+      "name": "No external network requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Removing developer flag locks entire integrated app",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Locked access did not delete earned progress",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "passed": 39,
+  "total": 39,
+  "errors": [],
+  "csp": []
+}
