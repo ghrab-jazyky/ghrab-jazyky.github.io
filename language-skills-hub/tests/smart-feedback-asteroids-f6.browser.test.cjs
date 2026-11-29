@@ -9,6 +9,8 @@ const artifact=process.env.F6_EVIDENCE||'sf-f6-evidence';fs.mkdirSync(artifact,{
 const practice=(l,v)=>base+'cteni/asteroids/index.html?lang='+l+'&level='+v+'&practice=1';
 async function mobileChoiceLayout(page,tag){
  const choices=page.locator('#questions .qcard .choice');
+ const layouts=await page.locator('#questions .qcard .choices').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).display));
+ assert.ok(layouts.length&&layouts.every(x=>x==='block'),tag+' mobile answer list uses normal block flow');
  assert.ok(await choices.count()>0,tag+' expected visible answer choices');
  const issues=await choices.evaluateAll(nodes=>nodes.flatMap(label=>{
   const span=label.querySelector('span');if(!span)return ['missing answer span'];
@@ -17,7 +19,7 @@ async function mobileChoiceLayout(page,tag){
   return b.bottom>a.bottom+2||b.top<a.top-2||b.right>a.right+2||b.left<a.left-2?
    [{answer:span.textContent,label:{top:a.top,bottom:a.bottom,left:a.left,right:a.right},
     text:{top:b.top,bottom:b.bottom,left:b.left,right:b.right},
-    css:[label,span].map(el=>{const s=getComputedStyle(el);return {display:s.display,fontSize:s.fontSize,lineHeight:s.lineHeight,textSizeAdjust:s.getPropertyValue('-webkit-text-size-adjust'),height:s.height,padding:s.padding,clientHeight:el.clientHeight,scrollHeight:el.scrollHeight};})}]:[];
+    css:[label.parentElement,label,span].map(el=>{const s=getComputedStyle(el);return {display:s.display,fontSize:s.fontSize,lineHeight:s.lineHeight,textSizeAdjust:s.getPropertyValue('-webkit-text-size-adjust'),height:s.height,padding:s.padding,clientHeight:el.clientHeight,scrollHeight:el.scrollHeight};})}]:[];
  }));
  assert.deepEqual(issues,[],tag+' wrapped answer containment');
  const panels=await page.locator('#questions .sf-practice').evaluateAll(nodes=>nodes.map(el=>el.scrollWidth-el.clientWidth));
