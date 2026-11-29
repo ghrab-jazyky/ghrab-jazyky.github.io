@@ -118,15 +118,21 @@ test('Teacher announcement describes the PWA and the already-listed City Quest w
  const news=JSON.parse(read('data/teacher-changelog.json'));
  const cards=JSON.parse(read('data/cards.json'));
  assert.equal(api.valid(news),true,'changelog must satisfy the reader-side contract');
- assert.equal(news.latestAnnouncementSequence,10);
- assert.deepEqual(news.releases.slice(0,4).map(r=>r.id),[
+ // Later announcements may be prepended; all ten baseline releases must remain.
+ assert.ok(news.latestAnnouncementSequence>=10,'announcement sequence must not regress');
+ const history=news.releases.filter(r=>r.sequence<=10);
+ assert.deepEqual(history.map(r=>r.sequence),[10,9,8,7,6,5,4,3,2,1]);
+ assert.deepEqual(history.slice(0,4).map(r=>r.id),[
   'lsh-2026-11-28-asteroids-smart-feedback','lsh-2026-11-27-christmas-quest-preview','lsh-2026-11-23-pwa-installation','lsh-2026-11-23-city-quest'
  ]);
- assert.deepEqual(news.releases.slice(4).map(r=>r.sequence),[6,5,4,3,2,1]);
- const pwa=news.releases[2].changes[0];
+ const pwaRelease=history.find(r=>r.id==='lsh-2026-11-23-pwa-installation');
+ assert.ok(pwaRelease,'PWA announcement must remain in history');
+ const pwa=pwaRelease.changes[0];
  assert.match(pwa.description,/sedm dní/);
  assert.match(pwa.description,/iPhonu/);
- const city=news.releases[3].changes[0];
+ const cityRelease=history.find(r=>r.id==='lsh-2026-11-23-city-quest');
+ assert.ok(cityRelease,'City Quest announcement must remain in history');
+ const city=cityRelease.changes[0];
  assert.match(city.title,/City Quest/);
  const entry=cards.entries.find(x=>x.id==='cl-city-quest-f2');
  assert.ok(entry,'City Quest must exist in the public catalog');
