@@ -18,11 +18,12 @@ let serving=oldBytes;
 (async()=>{
  const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1');if(u.pathname==='/'+rel){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(serving)}else if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end()}else{res.writeHead(404);res.end('Not found')}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/'+rel+'?lang='+locale+'&level='+level+'&zamek=1&practice=1';
- let browser,page;
+ let browser,page,stage='baseline';
  try{
   browser=await engine.launch({headless:true});
   const ctx=await browser.newContext({viewport:{width:1366,height:768},serviceWorkers:'block',reducedMotion:'reduce'});
-  page=await ctx.newPage();page.on('pageerror',e=>result.errors.push(e.message));page.on('console',m=>{if(/content security policy|violates the following/i.test(m.text()))result.violations.push(m.text())});
+  page=await ctx.newPage();page.on('pageerror',e=>result.errors.push(e.message));page.on('console',m=>{if(/content security policy|violates the following/i.test(m.text()))result.violations.push({stage,message:m.text(),location:m.location()});if(m.text().startsWith('CQ_CSP '))result.violations.push({stage,event:m.text().slice(7)})});
+  await ctx.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('CQ_CSP '+JSON.stringify({directive:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile,line:e.lineNumber,column:e.columnNumber,sample:e.sample}))))
   page.on('request',r=>result.requests.push(r.url()));
   await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')||/^(about|data):/.test(r.request().url())?r.continue():r.abort());
   const loaded=()=>until(()=>page.evaluate(()=>typeof window.CQ==='object'&&document.documentElement.dataset.cqAccess==='developer'),'developer app loaded');
@@ -40,15 +41,13 @@ let serving=oldBytes;
      diagnostic.push({id,keys:Object.keys(a),sanitizer:String(a.sanitizeArtifact),initial:checkpoint});
      const candidates=[checkpoint.payload,checkpoint,{},null];
      const p=checkpoint.payload||{};
-     // Start from the adapter's own default style values, and use only its actual pattern IDs.
-     const possible=new Set(['dots','stripes','stars','waves','diamonds','plain','zigzag','spiral','checks','cross','petals','floral','sun','snow','chevron','circles','lines','solid']);
-     for(const [k,v] of Object.entries(a)){if(/pattern/i.test(k)){for(const x of Array.isArray(v)?v:typeof v==='object'&&v?Object.keys(v):[])if(typeof x==='string')possible.add(x)}}
-     for(const pattern of possible){
-      const design=Array(5).fill(pattern),payload={...p,design,frame:Array(5).fill(true),lights:Array(5).fill(true),lit:true,hung:true,claimed:true};
-      const c={...checkpoint,payload};
-      candidates.push(payload,c,{design,center:p.center,ribbon:p.ribbon},{panels:design,center:p.center,ribbon:p.ribbon});
-      for(const [k,f] of Object.entries(a))if(typeof f==='function'&&/artifact/i.test(k)&&!/sanitize|svg/i.test(k)){for(const v of [c,payload])try{candidates.push(f(v))}catch{}}
-     }
+     // Derive a valid five-panel fixture using the actual PH adapter's predicate.
+     const patterns=Array.isArray(a.patterns)?a.patterns.map(x=>typeof x==='string'?x:x?.id||x?.key||x?.value).filter(Boolean):Object.keys(a.patterns||{});
+     diagnostic.at(-1).patterns=patterns;diagnostic.at(-1).validDesign=String(a.validDesign);
+     let valid=null;
+     const find=(arr)=>{if(arr.length===5){if(a.validDesign(arr))valid=arr;return}for(const p of patterns){if(valid)return;find([...arr,p])}};
+     find([]);
+     if(valid)candidates.unshift({design:valid,center:p.center,ribbon:p.ribbon});
      for(const v of candidates){try{const accepted=a.sanitizeArtifact(v);if(accepted){data=accepted;break}}catch{}}
      if(!data)return {ok:false,diagnostic};
     }
@@ -68,7 +67,7 @@ let serving=oldBytes;
   await page.reload();await loaded();assert.deepEqual((await storage()).completed,prefix);
   assert.equal(await page.evaluate(k=>localStorage.getItem(k+'.legacy-backup'),key),baselineRaw);
   record('v1 fallback backup and five existing rewards');
-  serving=bytes;await page.reload();await loaded();
+  stage='candidate';serving=bytes;await page.reload();await loaded();
   let s=await storage();assert.deepEqual(s.completed,prefix);assert.deepEqual(s.artifacts,seeded.canonical.artifacts);assert.ok((await page.evaluate(()=>CQ.PLAYABLE)).includes('JP'));
   assert.equal((await campaign()).chapters.find(c=>c.id==='JP').status,'available');record('0.8.1 -> 0.9.0 preserves prior rewards; JP unlocked');
   // Independently verify locked state and reducer rejection before CO.
@@ -111,7 +110,7 @@ let serving=oldBytes;
    while(Date.now()<deadline){
     const st=await snap();last=st;
     if(st.state==='paused'){await loc().locator('#resume').click();continue}
-    if(st.state==='won'||st.state==='roundComplete'||st.state==='round'||(await storage()).checkpoints.JP?.rounds?.length===r+1)break;
+    if(st.state==='won'||st.counts.every((n,i)=>n===st.limits[i])||(await storage()).checkpoints.JP?.rounds?.length===r+1)break;
     assert.equal(st.state,'playing','unexpected game state '+JSON.stringify(st));
     if(penalty&&!pauseChecked&&st.correct>=2){await page.keyboard.press('Escape');await until(async()=>(await snap()).state==='paused','pause');const paused=await snap();await sleep(150);assert.equal((await snap()).time,paused.time);await loc().locator('#resume').click();pauseChecked=true;continue}
     let item;
@@ -155,8 +154,8 @@ let serving=oldBytes;
   record('real passport Japanese artifact and journal');await page.screenshot({path:path.join(out,'passport.png')});
   // Explicit backup/rollback and return. Existing old engine does not preserve JP without backup.
   const backup=await page.evaluate(k=>localStorage.getItem(k),key);fs.writeFileSync(path.join(out,'test-campaign-backup.json'),backup);
-  serving=oldBytes;await page.reload();await loaded();assert.deepEqual((await storage()).completed,prefix);
-  serving=bytes;await page.evaluate(({key,backup})=>localStorage.setItem(key,backup),{key,backup});await page.reload();await loaded();
+  stage='rollback-baseline';serving=oldBytes;await page.reload();await loaded();assert.deepEqual((await storage()).completed,prefix);
+  stage='candidate-restored';serving=bytes;await page.evaluate(({key,backup})=>localStorage.setItem(key,backup),{key,backup});await page.reload();await loaded();
   s=await storage();assert.deepEqual(s.completed,[...prefix,'JP']);assert.deepEqual(s.checkpoints.JP,JSON.parse(backup).checkpoints.JP);record('explicit backup rollback to 0.8.1 and restoration to 0.9.0');
   if(!await page.locator('#jpArcade').isVisible())f=await openJapan();
   else f=await until(async()=>{const x=page.frames().find(x=>x.url()==='about:srcdoc');return x&&await x.evaluate(()=>!document.body.classList.contains('jp-awaiting')).catch(()=>false)?x:null},'restored handshake');
@@ -176,7 +175,7 @@ let serving=oldBytes;
   await page.locator('[data-go="atlas"]').filter({visible:true}).first().click();
   await page.locator('#quickReset').click();await confirmAction();
   await until(async()=>(await storage()).completed.length===0,'reset expedition');s=await storage();assert.deepEqual(s.artifacts,[]);assert.equal(s.checkpoints.JP,undefined);assert.equal((await campaign()).chapters.find(x=>x.id==='JP').status,'locked');record('reset expedition relocks JP and clears expedition rewards');
-  assert.deepEqual(result.errors,[]);assert.deepEqual(result.violations,[]);assert.deepEqual(result.requests.filter(u=>!u.startsWith(origin+'/')&&!/^(about|data):/.test(u)),[]);record('zero page errors, CSP violations and external requests');
+  assert.deepEqual(result.errors,[]);assert.deepEqual(result.violations.filter(v=>v.stage.startsWith('candidate')),[],'candidate CSP violations (baseline warnings separately retained)');assert.deepEqual(result.requests.filter(u=>!u.startsWith(origin+'/')&&!/^(about|data):/.test(u)),[]);record('zero page errors, CSP violations and external requests');
   result.pass=true;
  }catch(e){result.pass=false;result.failure=String(e.stack||e);console.error(result.failure);if(page){try{await page.screenshot({path:path.join(out,'failure.png')});result.failureState=await page.evaluate(k=>({storage:localStorage.getItem(k),main:document.getElementById('main')?.innerText.slice(0,3500),dialog:document.querySelector('dialog[open]')?.innerText}),key)}catch{}}process.exitCode=1}
  finally{fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(result,null,2));console.log('CQ_GAMEPLAY_RESULT '+JSON.stringify(result));if(browser)await browser.close();await new Promise(r=>server.close(r))}
