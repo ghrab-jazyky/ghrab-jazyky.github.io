@@ -1,0 +1,14 @@
+# RA-04C — historical C2 content revision preflight (no deployment)
+
+Base review: f4c94eaf1f4b1acb69846bea14528a087a5ab6ef; production main untouched. RA04B exact-head CI succeeded (46309856352). This new isolated branch implements a pure revision resolver, not the live migration.
+
+- Version identifiers: asteroids-c2-v1 (historical), asteroids-c2-v2 (reviewed C2).
+- Existing unversioned readable registrations/snapshots select v1, even if a test was registered but not started. New attempts with confirmed missing records select v2. Explicit revision pins are immutable; disagreement, unknown versions and unreadable/unavailable storage fail closed. No revision enters the attempt or registry key. The caller must prove both records belong to the same canonical attempt; orphaned snapshots must not create another attempt.
+- The eight old questions and old feedback are reconstructed from the compact reviewed archive, verified against the old variant fingerprint and validated as a complete bank. The revised source must match the reviewed new variant fingerprint. No new request, no storage mutation, no new timer or scoring behavior.
+- Tests use actual R30 saved snapshots and the SHA-bound RA04B source preview across EN/ES/DE/FR C2, including running/interrupted/submitted and wrong/blank/correct. Exact answer labels, old bank, score and deadline are checked; actual PDF/CSV browser export is a separate integration gate.
+
+## Remaining integration gates (not implemented here)
+1. Resolve the canonical R64 registry/session identity before rendering, without duplicating registry creation or changing one-attempt policy. Validate read errors and old snapshot identity, then pin revision at registration/start and persist with the same snapshot. Test concurrent tabs, mismatched and consumed registrations, expired and submitted attempts, storage denial, stale PWA cache and a previously registered-but-not-started link. Keep all non-Asteroids-C2 paths unchanged.
+2. Embed the compact archive into the existing card HTML and validate before READY, without any extra post-READY request. Use the resolved variant and bank as the single source for rendering, scoring, feedback, export and annotation anchors. Preserve unchanged practice items and source paragraphs; archive changed item annotations and first-attempt records rather than silently reassigning them.
+3. Implement RA04B F14 practice-only gap reveal for 16 B1-C2 variants; cover both practice engines, fallback, evidence, reload, Check all, annotation and explicit disclosure; TEST unchanged.
+4. Only after runtime migration certification apply reviewed C2 changes, rebuild eight changed worksheet PDFs; confirm 88 unchanged assets and all 96 assets, visual A4, page counts, changelog, cache and exact-head integration with current main. No authorization to deploy.
