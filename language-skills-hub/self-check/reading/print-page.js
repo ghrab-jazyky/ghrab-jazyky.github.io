@@ -15,10 +15,10 @@
  };
  const names={en:'English',es:'Español',de:'Deutsch',fr:'Français'};
  const copy={
-  en:{practice:'PRACTICE',test:'TEST · without answers',text:'Text only',all:'Text + exercises',reading:'Reading text',exercises:'Exercises',reflection:'Further reflection · not graded',warmup:'Before reading',name:'Name',studentClass:'Class',date:'Date',instructions:'For each question, circle the correct answer or write its letter on the line.',gap:'One sentence is missing. Complete it in the accompanying test.'},
-  es:{practice:'PRÁCTICA',test:'PRUEBA · sin soluciones',text:'Solo texto',all:'Texto + ejercicios',reading:'Texto de lectura',exercises:'Ejercicios',reflection:'Reflexión adicional · sin calificación',warmup:'Antes de leer',name:'Nombre',studentClass:'Clase',date:'Fecha',instructions:'En cada pregunta, rodea la respuesta correcta o escribe su letra en la línea.',gap:'Falta una frase. Complétala en la prueba correspondiente.'},
-  de:{practice:'ÜBUNG',test:'TEST · ohne Lösungen',text:'Nur Text',all:'Text + Aufgaben',reading:'Lesetext',exercises:'Aufgaben',reflection:'Zusätzliche Reflexion · unbewertet',warmup:'Vor dem Lesen',name:'Name',studentClass:'Klasse',date:'Datum',instructions:'Kreise bei jeder Aufgabe die richtige Antwort ein oder schreibe ihren Buchstaben auf die Linie.',gap:'Ein Satz fehlt. Ergänze ihn im zugehörigen Test.'},
-  fr:{practice:'ENTRAÎNEMENT',test:'TEST · sans corrigé',text:'Texte seul',all:'Texte + exercices',reading:'Texte à lire',exercises:'Exercices',reflection:'Réflexion complémentaire · non notée',warmup:'Avant de lire',name:'Nom',studentClass:'Classe',date:'Date',instructions:'Pour chaque question, entoure la bonne réponse ou écris sa lettre sur la ligne.',gap:'Une phrase manque. Complète-la dans le test associé.'}
+  en:{practice:'PRACTICE',test:'TEST · without answers',text:'Text only',all:'Text + exercises',reading:'Reading text',exercises:'Exercises',reflection:'Further reflection · not graded',warmup:'Before reading',name:'Name',studentClass:'Class',date:'Date',instructions:'For each question, circle the correct answer or write its letter on the line.',gap:'One sentence is missing. Complete it in the accompanying test.',practiceGap:'One sentence is missing. Complete it in the accompanying practice activity.'},
+  es:{practice:'PRÁCTICA',test:'PRUEBA · sin soluciones',text:'Solo texto',all:'Texto + ejercicios',reading:'Texto de lectura',exercises:'Ejercicios',reflection:'Reflexión adicional · sin calificación',warmup:'Antes de leer',name:'Nombre',studentClass:'Clase',date:'Fecha',instructions:'En cada pregunta, rodea la respuesta correcta o escribe su letra en la línea.',gap:'Falta una frase. Complétala en la prueba correspondiente.',practiceGap:'Falta una frase. Complétala en la actividad de práctica correspondiente.'},
+  de:{practice:'ÜBUNG',test:'TEST · ohne Lösungen',text:'Nur Text',all:'Text + Aufgaben',reading:'Lesetext',exercises:'Aufgaben',reflection:'Zusätzliche Reflexion · unbewertet',warmup:'Vor dem Lesen',name:'Name',studentClass:'Klasse',date:'Datum',instructions:'Kreise bei jeder Aufgabe die richtige Antwort ein oder schreibe ihren Buchstaben auf die Linie.',gap:'Ein Satz fehlt. Ergänze ihn im zugehörigen Test.',practiceGap:'Ein Satz fehlt. Ergänze ihn in der zugehörigen Übung.'},
+  fr:{practice:'ENTRAÎNEMENT',test:'TEST · sans corrigé',text:'Texte seul',all:'Texte + exercices',reading:'Texte à lire',exercises:'Exercices',reflection:'Réflexion complémentaire · non notée',warmup:'Avant de lire',name:'Nom',studentClass:'Classe',date:'Date',instructions:'Pour chaque question, entoure la bonne réponse ou écris sa lettre sur la ligne.',gap:'Une phrase manque. Complète-la dans le test associé.',practiceGap:'Une phrase manque. Complète-la dans l’activité d’entraînement associée.'}
  };
 
  async function fetchText(url){
@@ -60,8 +60,8 @@
    t.studentClass+colon+'________   '+t.date+colon+'____________';
   $('worksheetInstructions').hidden=!all;
   $('worksheetInstructions').textContent=t.instructions;
-  $('gapNote').hidden=!(model.hasGap&&mode==='test'&&format==='text');
-  $('gapNote').textContent=t.gap;
+  $('gapNote').hidden=!(model.hasGap&&format==='text');
+  $('gapNote').textContent=mode==='practice'?t.practiceGap:t.gap;
   const paragraphs=$('readingParagraphs');
   paragraphs.replaceChildren();
   for(const [index,part] of model.paragraphs.entries()){

@@ -15,8 +15,9 @@
    'Invalid reading variant');
   const paragraphs=variant.paragraphs.map((original,index)=>{
    requireValid(typeof original==='string','Invalid reading paragraph');
-   // Preserve the full practice-only text; a worksheet with the gap exercise must hide it.
-    if((mode!=='test'&&format!=='all')||!variant.gap||variant.gap.p!==index)return original;
+   // RA03B/F02: every student-facing print projection accompanies the same
+   // gap exercise; the missing sentence must never appear in the reading body.
+   if(!variant.gap||variant.gap.p!==index)return original;
    const sentence=variant.gap.sentence;
    requireValid(typeof sentence==='string'&&sentence.length>0,'Invalid missing sentence');
    const at=original.indexOf(sentence);

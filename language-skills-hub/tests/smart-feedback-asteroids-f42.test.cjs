@@ -4,7 +4,8 @@ const {execFileSync}=require('node:child_process'),{webcrypto}=require('node:cry
 if(!globalThis.crypto)globalThis.crypto=webcrypto;
 const root=path.resolve(__dirname,'..'),repo=path.dirname(root),core=require('../self-check/reading/reading-core.js'),a=require('../scripts/smart-feedback-f42-source-edits.cjs');
 const p='language-skills-hub/cteni/asteroids/index.html',old=execFileSync('git',['show',a.BASE+':'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'),current=fs.readFileSync(path.join(repo,p),'utf8');
-const historicalCurrent=require('../scripts/ra03a-asteroids-ui-edits.cjs').revertSource(current);
+const ra03b=require('../scripts/ra03b-feedback-edits.cjs');
+const historicalCurrent=require('../scripts/ra03a-asteroids-ui-edits.cjs').revertSource(ra03b.revertSource(current));
 test('F4.2 all six and only six authorized source changes, exact ledger and no bank drift',async()=>{
  const audit=JSON.parse(fs.readFileSync(path.join(root,'docs/smart-feedback-asteroids-f42/REVIEW_CHANGES.json'),'utf8'));
  assert.equal(audit.baseline,a.BASE);assert.equal(audit.production,a.PRODUCTION);
@@ -23,7 +24,7 @@ test('F4.2 all six and only six authorized source changes, exact ledger and no b
   assert.deepEqual(Object.keys(e.newFeedback.distractors),Object.keys(e.oldFeedback.distractors));
   v.questions[e.id]=e.newFeedback;v.sourceFingerprint=e.newFingerprint;
  }
- assert.deepEqual(core.parseSmartFeedback(current),b);
+ assert.deepEqual(core.parseSmartFeedback(current),ra03b.changeBank(b));
  for(const l of core.LANGUAGES)for(const level of core.LEVELS){
   const v=core.variantFromData(next,l,level),prior=core.variantFromData(data,l,level);
   await core.validateSmartFeedback(current,'rl-asteroids',l,level,v);

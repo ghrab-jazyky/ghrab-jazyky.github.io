@@ -7,6 +7,7 @@ const old=p=>execFileSync('git',['show',base+':language-skills-hub/'+p],{cwd:rep
 const core=require('../self-check/reading/reading-core.js');
 const {buildBridge}=require('../scripts/smart-feedback-practice-bundle.cjs');
 const ra03a=require('../scripts/ra03a-asteroids-ui-edits.cjs');
+const ra03b=require('../scripts/ra03b-feedback-edits.cjs');
 test('F6: exact original bridge prefix, exact bundled validator and no runtime network API',()=>{
  const runtime=read('scripts/smart-feedback-practice-runtime.js');
  assert.equal(read('self-check/reading/reading-practice-annotations.js'),buildBridge(old('self-check/reading/reading-practice-annotations.js'),read('self-check/reading/reading-core.js'),runtime));
@@ -15,10 +16,12 @@ test('F6: exact original bridge prefix, exact bundled validator and no runtime n
 });
 test('F6: historical TEST runtime and live unaffected bank, scoring, annotations, exports and lock bytes unchanged',()=>{
  for(const p of ['cteni/asteroids/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading.css','self-check/reading/index.html','self-check/reading/reading-annotations.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js','self-check/session/session-ui.js','self-check/session/attempt-core.js','self-check/session/tab-guard.js','self-check/session/unlock-gestures.js','printouts/rl-asteroids/manifest-all.json']){
-  const superseded=['self-check/reading/reading.js','self-check/reading/index.html','self-check/session/session-ui.js','self-check/session/attempt-core.js'];
+  // RA03B replaces the print corpus; its current exact input hashes,
+  // full PDF bytes and reproducibility are checked by the PDF release gate.
+  const superseded=['self-check/reading/reading.js','self-check/reading/index.html','self-check/session/session-ui.js','self-check/session/attempt-core.js','printouts/rl-asteroids/manifest-all.json'];
   // RA-02 replacement is covered by the R30 deadline regressions. Unaffected
   // paths still compare byte-for-byte; historical claims keep their original proof.
-  const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):p==='cteni/asteroids/index.html'?ra03a.revertSource(read(p)):read(p);
+  const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):p==='cteni/asteroids/index.html'?ra03a.revertSource(ra03b.revertSource(read(p))):read(p);
   assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
  }
 });
@@ -29,7 +32,7 @@ test('F6: exact concurrent Christmas Quest release and production manifest uncha
   // piping the multi-megabyte historical game through execFileSync stdout.
   const expected=execFileSync('git',['rev-parse','--verify',release+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8'}).trim();
   assert.match(expected,/^[0-9a-f]{40}$/);
-  const historicalVersion=p==='version.json'?Buffer.from(ra03a.revertVersion(read(p))):null;
+  const historicalVersion=p==='version.json'?Buffer.from(ra03a.revertVersion(ra03b.revertVersion(read(p)))):null;
   const actual=historicalVersion?createHash('sha1').update('blob '+historicalVersion.length+'\0').update(historicalVersion).digest('hex'):
    execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
   assert.equal(actual,expected,p);

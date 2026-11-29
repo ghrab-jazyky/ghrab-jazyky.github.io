@@ -2,14 +2,16 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'..'),ra=require('../scripts/ra03a-asteroids-ui-edits.cjs'),core=require('../self-check/reading/reading-core.js');
-const read=p=>fs.readFileSync(path.join(root,p),'utf8'),source=read('cteni/asteroids/index.html');
+const ra03b=require('../scripts/ra03b-feedback-edits.cjs');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8'),source=ra03b.revertSource(read('cteni/asteroids/index.html'));
+const ra03aVersion=ra03b.revertVersion(read('version.json'));
 const previous=ra.revertSource(source);
 const languages=['en','es','de','fr'],levels=['A1','A2','B1','B2','C1','C2'];
 test('RA03A exact source changes, live manifest hash and unchanged data/bank',()=>{
  assert.equal(ra.applySource(previous),source);
  assert.throws(()=>ra.revertSource(source+'\n'));
- assert.equal(JSON.parse(read('version.json')).contentHashes['rl-asteroids'],ra.AFTER);
- assert.equal(JSON.parse(ra.revertVersion(read('version.json'))).contentHashes['rl-asteroids'],ra.BEFORE);
+ assert.equal(JSON.parse(ra03aVersion).contentHashes['rl-asteroids'],ra.AFTER);
+ assert.equal(JSON.parse(ra.revertVersion(ra03aVersion)).contentHashes['rl-asteroids'],ra.BEFORE);
  assert.equal(createHash('sha256').update(source).digest('hex'),ra.AFTER);
  assert.deepEqual(core.parseReadingData(source),core.parseReadingData(previous));
  assert.deepEqual(core.parseSmartFeedback(source),core.parseSmartFeedback(previous));

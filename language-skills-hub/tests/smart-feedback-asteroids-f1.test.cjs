@@ -9,7 +9,8 @@ const core=require('../self-check/reading/reading-core.js');
 const sourceEdits=require('../scripts/smart-feedback-f42-source-edits.cjs');
 const original=execFileSync('git',['show',BASE+':'+file],{cwd:repo,maxBuffer:6000000}).toString('utf8');
 const candidate=fs.readFileSync(path.join(repo,file),'utf8');
-const historicalCandidate=require('../scripts/ra03a-asteroids-ui-edits.cjs').revertSource(candidate);
+const ra03b=require('../scripts/ra03b-feedback-edits.cjs');
+const historicalCandidate=require('../scripts/ra03a-asteroids-ui-edits.cjs').revertSource(ra03b.revertSource(candidate));
 const data=core.parseReadingData(candidate),v=core.variantFromData(data,'en','B2');
 const marker='<script type="application/json" id="lsh-smart-feedback-asteroids-v1">';
 const originalBank={schemaVersion:1,topicId:'rl-asteroids',feedbackLanguage:'cs',variants:{}};
@@ -31,7 +32,7 @@ test('F4.2 exact byte preservation except six owner-approved source edits and on
  assert.ok(candidate.length<=2500000);
  assert.deepEqual(core.parseReadingData(candidate),sourceEdits.expectedData(core,core.parseReadingData(original)));
 
- assert.deepEqual(core.parseSmartFeedback(candidate),originalBank);
+ assert.deepEqual(core.parseSmartFeedback(candidate),ra03b.changeBank(originalBank));
 });
 test('F2 native Web Crypto and every answer state across all 24 variants (1689 cases)',async()=>{
  const count={correct:0,wrong:0,unanswered:0};
