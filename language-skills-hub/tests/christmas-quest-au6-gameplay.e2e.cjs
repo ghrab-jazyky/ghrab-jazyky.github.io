@@ -15,23 +15,38 @@ const engine=name==='webkit'?webkit:chromium,lang=name==='webkit'?'fr':'en',leve
 const prefix=['IS','MX','ES','PH','CO','JP'];
 const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/cq-jp5b-completed-pair.json'),'utf8'));
 const out=path.join(root,'cq-au6-evidence',name+(tls?'-https':'-http'));fs.mkdirSync(out,{recursive:true});
-const result={schema:1,scope:'Exact AU5 campaign, real local origin, six-country fixture, actual pointer and touch controls; not physical-device or live Pages certification',engine:name,tls,pin,oldPin,mode,lang,level,checks:[],rounds:[],requests:[],errors:[],csp:[]};
+const result={schema:1,scope:'Exact AU5 campaign, real local origin, six-country fixture, actual pointer and touch controls; not physical-device or live Pages certification',engine:name,tls,pin,oldPin,mode,lang,level,checks:[],rounds:[],requests:[],serverRequests:[],workers:[],errors:[],errorStacks:[],csp:[],sandboxProbe:[]};
 function record(label,detail={}){result.checks.push({label,pass:true,...detail});console.log('PASS '+label+' '+JSON.stringify(detail));}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,label,ms=18000){const stop=Date.now()+ms;while(Date.now()<stop){const x=await fn();if(x)return x;await sleep(75)}throw Error('Timed out: '+label)}
 let serving=oldBytes;
 async function run(){
- const handler=(req,res)=>{const u=new URL(req.url,'http://127.0.0.1');if(u.pathname==='/'+rel){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(serving)}else if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end()}else{res.writeHead(404);res.end('Not found')}};
+ const handler=(req,res)=>{const u=new URL(req.url,'http://127.0.0.1');result.serverRequests.push(u.pathname);if(u.pathname==='/__cq_au6_probe'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end('<!doctype html><meta charset="utf-8"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><p>Sandbox control: no application JavaScript</p>"></iframe>');}else if(u.pathname==='/'+rel){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(serving)}else if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end()}else{res.writeHead(404);res.end('Not found')}};
  const server=tls?https.createServer({key:fs.readFileSync(process.env.CQ_TLS_KEY),cert:fs.readFileSync(process.env.CQ_TLS_CERT)},handler):http.createServer(handler);
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin=(tls?'https':'http')+'://127.0.0.1:'+server.address().port,url=origin+'/'+rel+'?lang='+lang+'&level='+level+'&zamek=1&practice=1';
  let browser,page,context;
  try{
   browser=await engine.launch({headless:true});
+  // Compare a script-free sandbox under the two Playwright context options.
+  // No application code runs in this probe; do not filter page errors in the game.
+  for(const serviceWorkers of ['block','allow']){
+   const probe=await browser.newContext({ignoreHTTPSErrors:tls,serviceWorkers});
+   try{
+    const p=await probe.newPage(),errors=[];p.on('pageerror',e=>errors.push({message:e.message,stack:e.stack||''}));
+    await probe.route('**/*',r=>r.request().url().startsWith(origin+'/')||/^(about|data):/.test(r.request().url())?r.continue():r.abort());
+    await p.goto(origin+'/__cq_au6_probe');await p.frameLocator('iframe').locator('p').waitFor();await sleep(600);
+    result.sandboxProbe.push({serviceWorkers,errors});console.log('SANDBOX_PROBE '+JSON.stringify({serviceWorkers,errors}));
+    if(serviceWorkers==='allow')a.deepEqual(errors,[],'script-free sandbox must not throw with standard browser behavior');
+   }finally{await probe.close()}
+  }
+  // Use native sandbox behavior, not Playwright's serviceWorkers:block shim.
+  // The server exposes no worker script; registration, requests and all uncaught errors remain strict gates.
   // Self-signed loopback TLS certificate is trusted only for this test context.
-  context=await browser.newContext({viewport:{width:1366,height:820},hasTouch:true,ignoreHTTPSErrors:tls,serviceWorkers:'block',reducedMotion:'reduce'});
+  context=await browser.newContext({viewport:{width:1366,height:820},hasTouch:true,ignoreHTTPSErrors:tls,serviceWorkers:'allow',reducedMotion:'reduce'});
+  context.on('serviceworker',worker=>result.workers.push(worker.url()));
   page=await context.newPage();
-  page.on('pageerror',e=>result.errors.push(e.message));
+  page.on('pageerror',e=>{result.errors.push(e.message);result.errorStacks.push(e.stack||'')});
   page.on('console',m=>{if(/content security policy|violates the following|CQ_AU6_CSP/i.test(m.text()))result.csp.push(m.text())});
   await context.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('CQ_AU6_CSP '+e.effectiveDirective+' '+e.blockedURI)));
   page.on('request',r=>result.requests.push(r.url()));
@@ -170,8 +185,10 @@ async function run(){
   }
   record('responsive mobile/tablet viewport smoke checks');
   const outside=result.requests.filter(u=>!u.startsWith(origin+'/')&&!/^(about|data):/.test(u));
-  a.deepEqual(outside,[]);a.deepEqual(result.errors,[]);a.deepEqual(result.csp,[]);
-  record('no external requests, uncaught JS errors or CSP violations');
+  const registrations=await page.evaluate(async()=>('serviceWorker' in navigator)?(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope):[]);
+  a.deepEqual(outside,[]);a.deepEqual(result.errors,[]);a.deepEqual(result.csp,[]);a.deepEqual(result.workers,[]);a.deepEqual(registrations,[]);
+  a.ok(result.serverRequests.every(p=>['/'+rel,'/favicon.ico','/__cq_au6_probe'].includes(p)),JSON.stringify(result.serverRequests));
+  record('no external requests, uncaught JS errors, CSP violations or worker registrations',{registrations});
  }catch(e){result.failure=String(e.stack||e);if(page)await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e}
  finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();await new Promise(r=>server.close(r))}
 }
