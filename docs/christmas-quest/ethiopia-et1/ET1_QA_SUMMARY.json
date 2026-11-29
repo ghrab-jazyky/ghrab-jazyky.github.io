@@ -1,0 +1,55 @@
+{
+  "stage": "ET1",
+  "scope": "Chromium in-memory only; actual controls; fixed EN/B1 one map",
+  "sourceSha256": "8b36e8e4ffcceaff002655762ae096c2ebfd47c41898ab22c7d9a26ac805e918",
+  "gitBlob": "6cadbe2979c0fd76489756eaab66716fd3482a44",
+  "step": {
+    "pass": 45,
+    "total": 45
+  },
+  "realtime": {
+    "pass": 18,
+    "total": 18
+  },
+  "total": {
+    "pass": 63,
+    "total": 63
+  },
+  "externalRequests": 0,
+  "uncaughtJsErrors": 0,
+  "cspViolations": 0,
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "limitations": [
+    "HTTP and file navigation blocked by managed browser policy",
+    "No WebKit or physical devices",
+    "EN/B1 fixed map only",
+    "No campaign integration/persistence",
+    "No human pilot or full localisation"
+  ],
+  "decision": "Owner prototype review only; NO DEPLOY"
+}
