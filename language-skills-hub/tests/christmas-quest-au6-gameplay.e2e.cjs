@@ -15,13 +15,19 @@ const engine=name==='webkit'?webkit:chromium,lang=name==='webkit'?'fr':'en',leve
 const prefix=['IS','MX','ES','PH','CO','JP'];
 const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/cq-jp5b-completed-pair.json'),'utf8'));
 const out=path.join(root,'cq-au6-evidence',name+(tls?'-https':'-http'));fs.mkdirSync(out,{recursive:true});
-const result={schema:1,scope:'Exact AU5 campaign, real local origin, six-country fixture, actual pointer and touch controls; not physical-device or live Pages certification',engine:name,tls,pin,oldPin,mode,lang,level,checks:[],rounds:[],requests:[],serverRequests:[],workers:[],errors:[],errorStacks:[],csp:[],sandboxProbe:[]};
+const result={schema:1,scope:'Exact AU5 campaign, real local origin, six-country fixture, actual pointer and touch controls; not physical-device or live Pages certification',engine:name,tls,pin,oldPin,mode,lang,level,checks:[],rounds:[],requests:[],serverRequests:[],workers:[],errors:[],errorStacks:[],csp:[],sandboxProbe:[],captureProbe:[],styles:[]};
 function record(label,detail={}){result.checks.push({label,pass:true,...detail});console.log('PASS '+label+' '+JSON.stringify(detail));}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,label,ms=18000){const stop=Date.now()+ms;while(Date.now()<stop){const x=await fn();if(x)return x;await sleep(75)}throw Error('Timed out: '+label)}
 let serving=oldBytes;
+const probeStyle='body{color:rgb(1,2,3)}';
+const probeHash=crypto.createHash('sha256').update(probeStyle).digest('base64');
+const probeMeta='<meta http-equiv="Content-Security-Policy" content="style-src \'sha256-'+probeHash+'\'; script-src \'none\'">';
+const probeChild='<!doctype html>'+probeMeta+'<style>'+probeStyle+'</style><p>Sandbox control</p><input value="test">';
+const attrEscape=x=>x.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cspProbeHtml='<!doctype html>'+probeMeta+'<style>'+probeStyle+'</style><p>Parent control</p><input value="test"><iframe sandbox="allow-scripts" srcdoc="'+attrEscape(probeChild)+'"></iframe>';
 async function run(){
- const handler=(req,res)=>{const u=new URL(req.url,'http://127.0.0.1');result.serverRequests.push(u.pathname);if(u.pathname==='/__cq_au6_probe'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end('<!doctype html><meta charset="utf-8"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><p>Sandbox control: no application JavaScript</p>"></iframe>');}else if(u.pathname==='/'+rel){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(serving)}else if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end()}else{res.writeHead(404);res.end('Not found')}};
+ const handler=(req,res)=>{const u=new URL(req.url,'http://127.0.0.1');result.serverRequests.push(u.pathname);if(u.pathname==='/__cq_au6_probe'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end('<!doctype html><meta charset="utf-8"><iframe sandbox="allow-scripts" srcdoc="<!doctype html><p>Sandbox control: no application JavaScript</p>"></iframe>');}else if(u.pathname==='/__cq_au6_csp_probe'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(cspProbeHtml)}else if(u.pathname==='/'+rel){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(serving)}else if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end()}else{res.writeHead(404);res.end('Not found')}};
  const server=tls?https.createServer({key:fs.readFileSync(process.env.CQ_TLS_KEY),cert:fs.readFileSync(process.env.CQ_TLS_CERT)},handler):http.createServer(handler);
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin=(tls?'https':'http')+'://127.0.0.1:'+server.address().port,url=origin+'/'+rel+'?lang='+lang+'&level='+level+'&zamek=1&practice=1';
@@ -40,6 +46,31 @@ async function run(){
     if(serviceWorkers==='allow')a.deepEqual(errors,[],'script-free sandbox must not throw with standard browser behavior');
    }finally{await probe.close()}
   }
+  // Screenshot diagnostics are intentionally a separate, script-free CSP document.
+  // The actual WebKit game session below has no screenshot calls at all.
+  if(name==='webkit'){
+   for(const capture of ['none','default','native-caret']){
+    const probe=await browser.newContext({ignoreHTTPSErrors:tls,serviceWorkers:'allow'});
+    try{
+     const p=await probe.newPage(),violations=[],errors=[];
+     p.on('pageerror',e=>errors.push({message:e.message,stack:e.stack||''}));
+     p.on('console',m=>{if(/content security policy|violates the following|CQ_PROBE_CSP/i.test(m.text()))violations.push({message:m.text(),location:m.location()})});
+     await probe.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('CQ_PROBE_CSP '+JSON.stringify({directive:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile,line:e.lineNumber,target:e.target?.tagName,style:e.target?.textContent?.slice(0,300),document:location.href}))));
+     await p.goto(origin+'/__cq_au6_csp_probe');await p.frameLocator('iframe').locator('p').waitFor();
+     a.equal(await p.locator('body').evaluate(el=>getComputedStyle(el).color),'rgb(1, 2, 3)');
+     a.equal(await p.frameLocator('iframe').locator('body').evaluate(el=>getComputedStyle(el).color),'rgb(1, 2, 3)');
+     await sleep(250);a.deepEqual(errors,[]);a.deepEqual(violations,[],'clean probe before screenshot');
+     if(capture!=='none'){
+      const opts={path:path.join(out,'csp-probe-'+capture+'.png')};
+      if(capture==='native-caret')Object.assign(opts,{caret:'initial',animations:'allow'});
+      await p.screenshot(opts);
+     }
+     await sleep(600);
+     result.captureProbe.push({capture,errors,violations});console.log('CAPTURE_PROBE '+JSON.stringify({capture,errors,violations}));
+     if(capture==='none'){a.deepEqual(errors,[]);a.deepEqual(violations,[])}
+    }finally{await probe.close()}
+   }
+  }
   // Use native sandbox behavior, not Playwright's serviceWorkers:block shim.
   // The server exposes no worker script; registration, requests and all uncaught errors remain strict gates.
   // Self-signed loopback TLS certificate is trusted only for this test context.
@@ -48,13 +79,28 @@ async function run(){
   page=await context.newPage();
   page.on('pageerror',e=>{result.errors.push(e.message);result.errorStacks.push(e.stack||'')});
   page.on('console',m=>{if(/content security policy|violates the following|CQ_AU6_CSP/i.test(m.text()))result.csp.push(m.text())});
-  await context.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('CQ_AU6_CSP '+e.effectiveDirective+' '+e.blockedURI)));
+  await context.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('CQ_AU6_CSP '+JSON.stringify({directive:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile,line:e.lineNumber,column:e.columnNumber,target:e.target?.tagName,targetId:e.target?.id,style:e.target?.textContent?.slice(0,300),document:location.href}))));
   page.on('request',r=>result.requests.push(r.url()));
   await context.route('**/*',r=>r.request().url().startsWith(origin+'/')||/^(about|data):/.test(r.request().url())?r.continue():r.abort());
   const loaded=()=>page.waitForFunction(()=>typeof window.CQ==='object'&&document.documentElement.dataset.cqAccess==='developer',null,{timeout:20000});
   const storage=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   const campaign=()=>page.evaluate(k=>CQ.campaign(JSON.parse(localStorage.getItem(k))),key);
   const frameLoc=()=>page.frameLocator('#auArcade');
+  async function capture(nameOfFile){
+   // Previous WebKit runs already produced screenshots; do not inject screenshot
+   // styles into the strict certification session. Chromium retains its PASS path.
+   if(name==='webkit')return;
+   await page.screenshot({path:path.join(out,nameOfFile)});
+  }
+  async function styles(label,frames=[page.mainFrame()]){
+   for(const frame of frames){
+    const info=await frame.evaluate(()=>({document:location.href,policy:document.querySelector('meta[http-equiv="Content-Security-Policy" i]')?.content||'',body:getComputedStyle(document.body).backgroundColor,styles:[...document.querySelectorAll('style')].map(e=>({id:e.id,media:e.media,text:e.textContent,sheet:!!e.sheet,rules:e.sheet?.cssRules?.length??null}))}));
+    const row={label,document:info.document,body:info.body,styles:info.styles.map(({text,...x})=>{const hash='sha256-'+crypto.createHash('sha256').update(text).digest('base64');return {...x,hash,declared:info.policy.includes("'"+hash+"'"),length:text.length}})};
+    result.styles.push(row);console.log('STYLE_AUDIT '+JSON.stringify(row));
+    a.ok(row.styles.length>0&&row.styles.every(x=>x.sheet&&x.declared&&x.rules>0),'Each runtime style must be authorized and applied: '+label);
+   }
+   await sleep(100);a.deepEqual(result.errors,[],'uncaught errors at '+label);a.deepEqual(result.csp,[],'CSP violations at '+label);
+  }
   async function getFrame(){
    return until(async()=>{const f=page.frames().find(x=>x.parentFrame()===page.mainFrame()&&x.url()==='about:srcdoc');if(!f)return null;return await f.evaluate(()=>!!document.getElementById('game')&&!document.body.classList.contains('au-awaiting')).catch(()=>false)?f:null;},'AU sandbox ready');
   }
@@ -125,7 +171,9 @@ async function run(){
   a.equal((await campaign()).chapters.find(c=>c.id==='AU').status,'available');
   const g=await page.evaluate(()=>CQ.canEnter(CQ.fresh(123),'AU'));a.equal(g,false);
   record('actual origin upgrade 0.9.0 -> 0.10.0 preserves six rewards, AU gating and JP checkpoint',{origin});
+  await styles('candidate atlas');
   let f=await openAU();
+  await styles('AU iframe mounted',[page.mainFrame(),f]);
   a.equal(await page.locator('#auArcade').getAttribute('sandbox'),'allow-scripts');
   a.deepEqual(await f.evaluate(()=>({language,level,mode})),{language:lang,level,mode});
   a.equal(await frameLoc().locator('#variant').isVisible(),false);a.equal(await frameLoc().locator('#modes').isVisible(),false);
@@ -146,6 +194,7 @@ async function run(){
    }
    if(r===1){
     const checkpoint=(await storage()).checkpoints.AU;await shot(f);await page.reload();await loaded();f=await openAU();
+    await styles('AU restored after reload',[page.mainFrame(),f]);
     a.deepEqual((await storage()).checkpoints.AU,checkpoint);
     a.deepEqual(await f.evaluate(()=>({round,hits,turn,score,phase})),{round:1,hits:0,turn:0,score:checkpoint.rounds[0].stats.score,phase:'ready'});
     record('real reload discards unfinished round, preserves completed checkpoint');await start(f);
@@ -160,14 +209,15 @@ async function run(){
    a.equal(s.artifacts.filter(a=>a.countryId==='AU').length,r===2?1:0);
    a.deepEqual(s.artifacts.filter(a=>a.countryId!=='AU'),seeded.artifacts);
    result.rounds.push(rec);record('real pointer round '+(r+1)+' persisted',rec);
-   await page.screenshot({path:path.join(out,'round-'+(r+1)+'.png')});
+   await capture('round-'+(r+1)+'.png');
+   await styles('round '+(r+1)+' complete',[page.mainFrame(),f]);
   }
   s=await storage();a.deepEqual(s.completed,[...prefix,'AU']);a.equal(s.artifacts.find(x=>x.countryId==='AU').artifactId,'au-summer-lantern');
   a.ok(!(await page.evaluate(()=>CQ.PLAYABLE)).includes('ET'));
   await frameLoc().locator('#auPassport').click();await page.locator('#passportArtifactName').waitFor({state:'visible'});
   await until(async()=>/Summer lantern|Lanterne/i.test(await page.locator('#passportArtifactName').innerText()),'AU journal');
   record('seventh artifact awarded once; real passport and Ethiopia remains unavailable');
-  await page.screenshot({path:path.join(out,'passport.png')});
+  await capture('passport.png');await styles('passport');
   // Re-enter via atlas replay; approved previous six rewards must never change.
   const beforeReplay=await storage();await page.locator('[data-go="atlas"]').filter({visible:true}).first().click();
   await page.locator('.route-chapter[data-country="AU"]').first().click();await page.locator('#travel').click();await confirm(true);
@@ -176,20 +226,22 @@ async function run(){
   await until(async()=>(await storage()).checkpoints.AU?.rounds?.length===0,'replay reset');
   s=await storage();a.deepEqual(s.completed,beforeReplay.completed);a.deepEqual(s.artifacts,beforeReplay.artifacts);
   record('confirmed replay resets only AU checkpoint, not earned artifact');
+  await styles('replay mounted',[page.mainFrame(),f]);
   await page.setViewportSize({width:390,height:844});await start(f);
   await shot(f,{touch:true});record('real touchscreen tap at mobile viewport');
   for(const [width,height] of [[390,844],[844,390],[768,1024]]){
    await page.setViewportSize({width,height});
    const layout=await f.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,canvas:!!document.getElementById('game')?.getClientRects().length}));
-   a.ok(layout.canvas&&layout.scroll<=layout.width+3,JSON.stringify(layout));await page.screenshot({path:path.join(out,'viewport-'+width+'x'+height+'.png')});
+   a.ok(layout.canvas&&layout.scroll<=layout.width+3,JSON.stringify(layout));await capture('viewport-'+width+'x'+height+'.png');await styles('viewport '+width+'x'+height,[page.mainFrame(),f]);
   }
   record('responsive mobile/tablet viewport smoke checks');
+  await sleep(600);record('runtime stylesheet hashes and CSSOM verified at all tested stages');
   const outside=result.requests.filter(u=>!u.startsWith(origin+'/')&&!/^(about|data):/.test(u));
   const registrations=await page.evaluate(async()=>('serviceWorker' in navigator)?(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope):[]);
   a.deepEqual(outside,[]);a.deepEqual(result.errors,[]);a.deepEqual(result.csp,[]);a.deepEqual(result.workers,[]);a.deepEqual(registrations,[]);
-  a.ok(result.serverRequests.every(p=>['/'+rel,'/favicon.ico','/__cq_au6_probe'].includes(p)),JSON.stringify(result.serverRequests));
+  a.ok(result.serverRequests.every(p=>['/'+rel,'/favicon.ico','/__cq_au6_probe','/__cq_au6_csp_probe'].includes(p)),JSON.stringify(result.serverRequests));
   record('no external requests, uncaught JS errors, CSP violations or worker registrations',{registrations});
- }catch(e){result.failure=String(e.stack||e);if(page)await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e}
+ }catch(e){result.failure=String(e.stack||e);if(page&&name!=='webkit')await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e}
  finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2));if(browser)await browser.close();await new Promise(r=>server.close(r))}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

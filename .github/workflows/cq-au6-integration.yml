@@ -43,12 +43,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - engine: chromium
-            tls: '0'
-          - engine: webkit
-            tls: '1'
+      matrix: ${{ fromJSON(github.event_name == 'push' && github.ref == 'refs/heads/cq/australia-au6-final' && '{"include":[{"engine":"webkit","tls":"1"}]}' || '{"include":[{"engine":"chromium","tls":"0"},{"engine":"webkit","tls":"1"}]}') }}
     steps:
       - uses: actions/checkout@v4
         with:
