@@ -19,7 +19,11 @@ function installPracticeSmartFeedback(core){
  const style=element('style');
  style.id='sf-practice-style';
  style.textContent=[
-  '@media(max-width:850px){#questions .qcard .choices .choice{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;min-height:44px;height:auto;line-height:1.45}#questions .qcard .choices .choice>span{display:block;min-width:0;overflow-wrap:anywhere;white-space:normal}}',
+  // F6 mobile: ordinary block flow lets the text determine the label height.
+  // Use one explicit, readable font scale so WebKit automatic text inflation
+  // cannot make the painted lines taller than the measured choice box.
+  // This is scoped to practice choices; pinch zoom and user font scaling remain available.
+  '@media(max-width:850px){#questions .qcard .choices{-webkit-text-size-adjust:100%;text-size-adjust:100%}#questions .qcard .choices .choice{display:block;position:relative;min-width:0;min-height:44px;height:auto;max-height:none;padding:10px 11px;padding-inline-start:38px;font-size:1rem;line-height:1.5;-webkit-text-size-adjust:100%;text-size-adjust:100%}#questions .qcard .choices .choice>input{position:absolute;inset-inline-start:11px;top:calc(10px + .25em);margin:0;width:16px;height:16px}#questions .qcard .choices .choice>span{display:block;min-width:0;max-width:100%;height:auto;max-height:none;font:inherit;white-space:normal;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%}}',
   '#questions .sf-practice{margin:12px 0 7px;padding:12px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;background:var(--field);color:var(--text);min-width:0;overflow-wrap:anywhere;line-height:1.55}',
   '#questions .sf-practice[data-state="correct"]{border-left-color:var(--good)}',
   '#questions .sf-practice[data-state="wrong"]{border-left-color:var(--bad)}',

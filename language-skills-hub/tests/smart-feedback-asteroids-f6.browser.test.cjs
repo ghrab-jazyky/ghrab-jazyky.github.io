@@ -8,12 +8,16 @@ const base='http://127.0.0.1:8765/language-skills-hub/';
 const artifact=process.env.F6_EVIDENCE||'sf-f6-evidence';fs.mkdirSync(artifact,{recursive:true});
 const practice=(l,v)=>base+'cteni/asteroids/index.html?lang='+l+'&level='+v+'&practice=1';
 async function mobileChoiceLayout(page,tag){
- const issues=await page.locator('#questions .qcard .choice').evaluateAll(nodes=>nodes.flatMap(label=>{
+ const choices=page.locator('#questions .qcard .choice');
+ assert.ok(await choices.count()>0,tag+' expected visible answer choices');
+ const issues=await choices.evaluateAll(nodes=>nodes.flatMap(label=>{
   const span=label.querySelector('span');if(!span)return ['missing answer span'];
   const range=document.createRange();range.selectNodeContents(span);
   const a=label.getBoundingClientRect(),b=range.getBoundingClientRect();
   return b.bottom>a.bottom+2||b.top<a.top-2||b.right>a.right+2||b.left<a.left-2?
-   [{answer:span.textContent,label:{top:a.top,bottom:a.bottom,left:a.left,right:a.right},text:{top:b.top,bottom:b.bottom,left:b.left,right:b.right}}]:[];
+   [{answer:span.textContent,label:{top:a.top,bottom:a.bottom,left:a.left,right:a.right},
+    text:{top:b.top,bottom:b.bottom,left:b.left,right:b.right},
+    css:[label,span].map(el=>{const s=getComputedStyle(el);return {display:s.display,fontSize:s.fontSize,lineHeight:s.lineHeight,textSizeAdjust:s.getPropertyValue('-webkit-text-size-adjust'),height:s.height,padding:s.padding,clientHeight:el.clientHeight,scrollHeight:el.scrollHeight};})}]:[];
  }));
  assert.deepEqual(issues,[],tag+' wrapped answer containment');
  const panels=await page.locator('#questions .sf-practice').evaluateAll(nodes=>nodes.map(el=>el.scrollWidth-el.clientWidth));
@@ -69,11 +73,15 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
      }
      await page.setViewportSize({width:390,height:844});
      await mobileChoiceLayout(page,tag+' 390px dark');
-     if((lang==='en'&&level==='B2')||(lang==='de'&&level==='C2')){
-      await page.setViewportSize({width:320,height:844});
-      await mobileChoiceLayout(page,tag+' 320px dark');
-      await page.setViewportSize({width:390,height:844});
+     await page.setViewportSize({width:320,height:844});
+     await mobileChoiceLayout(page,tag+' 320px dark');
+     if(lang==='en'&&level==='B2'){
+      await card(qs[0]).scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(artifact,tag+'-320-dark.png')});
+      await card(qs[0]).screenshot({path:path.join(artifact,tag+'-320-question-dark.png')});
      }
+     await page.setViewportSize({width:390,height:844});
+     await mobileChoiceLayout(page,tag+' restored 390px');
      if(lang==='en'&&level==='B2'){
       await page.locator('#theme').click();
       await mobileChoiceLayout(page,tag+' 390px light');
@@ -93,13 +101,20 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
      assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' unchecked other skill');
      await page.locator('#checkAll').click();
      await page.locator('#questions .sf-practice').first().waitFor();
+     await page.setViewportSize({width:320,height:844});
+     for(let i=0;i<v.tabs.length;i++){
+      await page.locator('#skillTabs button').nth(i).click();
+      await page.locator('#questions .sf-practice').first().waitFor();
+      await mobileChoiceLayout(page,tag+' 320px checked '+v.tabs[i].id);
+     }
+     await page.setViewportSize({width:390,height:844});
      await page.locator('#skillTabs button').first().click();
      await card(qs[0]).locator('.sf-practice[data-state="correct"]').waitFor();
      await page.locator('#clear').click();
      assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' cleared');
      assert.deepEqual(traffic,[],tag+' post-ready traffic');
      assert.deepEqual(errors,[],tag+' page errors');assert.deepEqual(workers,[],tag+' workers');assert.deepEqual(sockets,[],tag+' sockets');
-     evidence.push({tag,result:'PASS',traffic,errors,workers,sockets});
+     evidence.push({tag,result:'PASS',widths:[320,390],checkedSkillLayouts:v.tabs.length,traffic,errors,workers,sockets});
     }finally{await context.close();}
    }
    assert.equal(evidence.length,24);
@@ -108,10 +123,13 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
  test('F6 '+name+' variant switching, invalid bank fallback and TEST isolation',{timeout:150000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
-   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
+   const context=await browser.newContext({viewport:{width:320,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
    await page.goto(practice('en','B2'),{waitUntil:'load'});await ready(page,'en','B2');
+   await mobileChoiceLayout(page,name+' direct 320px initial');
    await page.locator('#check').click();await page.locator('.sf-practice').first().waitFor();
+   await mobileChoiceLayout(page,name+' direct 320px checked');
+   await page.setViewportSize({width:390,height:844});
    await page.locator('#language').selectOption('es');await ready(page,'es','B2');
    assert.equal(await page.locator('.sf-practice').count(),0);
    await page.locator('#check').click();await page.locator('.sf-practice').first().waitFor();
