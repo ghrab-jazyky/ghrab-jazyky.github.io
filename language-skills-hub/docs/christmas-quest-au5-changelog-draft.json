@@ -1,0 +1,17 @@
+{
+  "idSuffix": "christmas-quest-australia-preview",
+  "sequence": 13,
+  "contentRevision": 9,
+  "publishedAt": "2026-11-29",
+  "title": "Christmas Quest: Austrálie",
+  "changes": [
+    {
+      "id": "conversation-christmas-quest-australia-preview",
+      "area": "conversation",
+      "category": "content",
+      "title": "Austrálie ve vývojářské verzi Christmas Questu",
+      "description": "Do připravované hry Christmas Quest přibyla sedmá destinace – Austrálie. Tři kola spojují barevné světelné koule s volitelnými jazykovými úkoly a kulturními reáliemi. Hra nabízí samostatnou hru i spolupráci ve dvojicích v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2. Dokončená kola se ukládají. Karta zatím zůstává uzamčena pro běžné použití a nelze ji sdílet se studenty.",
+      "teacherBenefit": "Po budoucím zpřístupnění nabídne hra propojení porozumění slovní zásobě, kontextu, spolupráce a kulturních reálií. Herní skóre není známka z jazyka."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# AU6 compatibility checkpoint
+
+Baseline PR #188 at 33ffc221ad1e1d3b662ec322ab43440d538af415: F6 contracts fail in multiple workflows because the old protection test pins the JP5b manifest and runtime. AU5 changes exactly one manifest field: contentHashes.cl-christmas-quest. The fix accepts only two exact version/runtime blob pairs (JP5b and AU5), retains the prior exact hub, catalog and lock pins, and verifies all other manifest fields. No production runtime modified. AU6 exact-static PASS and real-origin browser jobs were not restarted. Human Rights R35-HR2 browser failure also showed a WebKit timeout at R39 #shareFixed; root cause remains undetermined, so reproduce unchanged test instead of weakening it. NO DEPLOY.
+
+## Follow-up evidence (compat run 46302956408)
+Targeted static tests 10/10 PASS, including exact F6 JP5b/AU5 pair. Broad enumeration 462/463 PASS; only failure was the legacy filename r25-result-browser.test.cjs accidentally included despite lacking Playwright. Exclude both browser filename conventions in static selection, preserving R25 browser coverage in existing browser workflows. Original AU6 WebKit also passed real TLS upgrade, isolation, pause/spoof and round 1, then hit the same premature round-index assertion as Chromium. This checkpoint does not alter runtime. QR reproduction remains on the preceding compatibility run.

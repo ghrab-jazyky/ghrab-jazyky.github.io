@@ -17,19 +17,28 @@ test('F6: certified TEST runtime, bank, scoring, annotations, exports and lock b
   assert.equal(createHash('sha256').update(read(p)).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
  }
 });
-test('F6: exact concurrent Christmas Quest release and production manifest unchanged',()=>{
+test('F6: exact Christmas Quest JP5b or AU5 release and corresponding production manifest; other runtime bytes unchanged',()=>{
  const release='74f9ce793a2146a13d079ee77f2c2a89b7e20b8c';
- for(const p of ['version.json','konverzace/christmas-quest/index.html','data/cards.json','assets/temporary-test-lock.js','assets/hub.js']){
-  // Compare exact raw working-tree bytes with the pinned Git object without
-  // piping the multi-megabyte historical game through execFileSync stdout.
-  const expected=execFileSync('git',['rev-parse','--verify',release+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8'}).trim();
+ const candidate='33ffc221ad1e1d3b662ec322ab43440d538af415';
+ const game='konverzace/christmas-quest/index.html';
+ const pinJP='7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96';
+ const pinAU='2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848';
+ const actualPin=createHash('sha256').update(fs.readFileSync(path.join(root,game))).digest('hex');
+ assert.ok([pinJP,pinAU].includes(actualPin),'Unknown Christmas Quest runtime');
+ // Two exact historical pairs; no arbitrary manifest or runtime changes are permitted.
+ const selected=actualPin===pinJP?release:candidate;
+ const expectedBlob=(ref,p)=>execFileSync('git',['rev-parse','--verify',ref+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8'}).trim();
+ for(const p of ['version.json',game,'data/cards.json','assets/temporary-test-lock.js','assets/hub.js']){
+  const expected=expectedBlob(p==='version.json'||p===game?selected:release,p);
   assert.match(expected,/^[0-9a-f]{40}$/);
   const actual=execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
   assert.equal(actual,expected,p);
  }
- // Independent SHA-256 pin from the approved JP5b release contract.
- assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,'konverzace/christmas-quest/index.html'))).digest('hex'),
-  '7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96');
+ const manifest=JSON.parse(read('version.json'));
+ assert.equal(manifest.contentHashes['cl-christmas-quest'],actualPin,'runtime/manifest pair');
+ // The AU5 manifest is permitted only as the one-hash extension of JP5b.
+ const original=JSON.parse(execFileSync('git',['show',release+':language-skills-hub/version.json'],{cwd:repo,encoding:'utf8'}));
+ assert.deepEqual({...manifest,contentHashes:{...manifest.contentHashes,'cl-christmas-quest':pinJP}},original,'all other manifest fields unchanged');
 });
 test('F6: reuses all 24 validated source variants and every correct, wrong and blank state',async()=>{
  const html=read('cteni/asteroids/index.html'),data=core.parseReadingData(html);let n=0,questions=0;
