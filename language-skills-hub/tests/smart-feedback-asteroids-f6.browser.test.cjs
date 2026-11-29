@@ -7,7 +7,42 @@ const data=core.parseReadingData(html),bank=core.parseSmartFeedback(html);
 const base='http://127.0.0.1:8765/language-skills-hub/';
 const artifact=process.env.F6_EVIDENCE||'sf-f6-evidence';fs.mkdirSync(artifact,{recursive:true});
 const practice=(l,v)=>base+'cteni/asteroids/index.html?lang='+l+'&level='+v+'&practice=1';
+async function mobileWorkspaceLayout(page,tag){
+ // Allow the browser to paint the new viewport; no retry or relaxed threshold.
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ const geometry=await page.evaluate(()=>{
+  const reader=document.getElementById('reading'),tasks=document.getElementById('tasks'),workspace=reader.parentElement;
+  const r=reader.getBoundingClientRect(),t=tasks.getBoundingClientRect();
+  return {workspaceDisplay:getComputedStyle(workspace).display,readerPosition:getComputedStyle(reader).position,tasksPosition:getComputedStyle(tasks).position,
+   readerBottom:r.bottom,tasksTop:t.top,readerRight:r.right,tasksRight:t.right,width:innerWidth};
+ });
+ assert.equal(geometry.workspaceDisplay,'block',tag+' mobile workspace flow');
+ assert.equal(geometry.readerPosition,'static',tag+' reader not sticky');
+ assert.equal(geometry.tasksPosition,'static',tag+' tasks not sticky');
+ assert.ok(geometry.tasksTop>=geometry.readerBottom+12,tag+' panels must not overlap '+JSON.stringify(geometry));
+ return geometry;
+}
+async function clickSkill(page,index,tag){
+ const tab=page.locator('#skillTabs button').nth(index);
+ try{
+  // Exercise actual pointer input. No force, dispatchEvent or keyboard fallback.
+  await tab.scrollIntoViewIfNeeded();
+  await tab.click({timeout:10000});
+  assert.equal(await page.locator('#skillTabs button').nth(index).getAttribute('aria-selected'),'true',tag+' selected skill');
+ }catch(error){
+  const diagnostics=await tab.evaluate(el=>{
+   const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom};};
+   const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+   return {tab:rect(el),hit:hit?.outerHTML.slice(0,500),reader:rect(document.getElementById('reading')),tasks:rect(document.getElementById('tasks')),width:innerWidth,scrollY};
+  }).catch(()=>null);
+  const filename=tag.replace(/[^a-zA-Z0-9_-]/g,'-');
+  fs.writeFileSync(path.join(artifact,filename+'-navigation-failure.json'),JSON.stringify(diagnostics,null,2));
+  await page.screenshot({path:path.join(artifact,filename+'-navigation-failure.png')}).catch(()=>{});
+  throw error;
+ }
+}
 async function mobileChoiceLayout(page,tag){
+ await mobileWorkspaceLayout(page,tag);
  const choices=page.locator('#questions .qcard .choice');
  const layouts=await page.locator('#questions .qcard .choices').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).display));
  assert.ok(layouts.length&&layouts.every(x=>x==='block'),tag+' mobile answer list uses normal block flow');
@@ -99,18 +134,20 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
      await page.locator('#check').click();
      await card(qs[0]).locator('.sf-practice[data-state="correct"]').waitFor();
      assert.equal(await page.locator('#result .first-try').textContent(),first,tag+' first attempt preserved');
-     await page.locator('#skillTabs button').nth(1).click();
+     await clickSkill(page,1,tag+' unchecked other skill');
      assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' unchecked other skill');
      await page.locator('#checkAll').click();
      await page.locator('#questions .sf-practice').first().waitFor();
      await page.setViewportSize({width:320,height:844});
+     await mobileWorkspaceLayout(page,tag+' 320px before navigation');
      for(let i=0;i<v.tabs.length;i++){
-      await page.locator('#skillTabs button').nth(i).click();
+      await clickSkill(page,i,tag+' 320px checked '+v.tabs[i].id);
       await page.locator('#questions .sf-practice').first().waitFor();
       await mobileChoiceLayout(page,tag+' 320px checked '+v.tabs[i].id);
      }
      await page.setViewportSize({width:390,height:844});
-     await page.locator('#skillTabs button').first().click();
+     await mobileWorkspaceLayout(page,tag+' 390px before navigation');
+     await clickSkill(page,0,tag+' restored first skill');
      await card(qs[0]).locator('.sf-practice[data-state="correct"]').waitFor();
      await page.locator('#clear').click();
      assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' cleared');

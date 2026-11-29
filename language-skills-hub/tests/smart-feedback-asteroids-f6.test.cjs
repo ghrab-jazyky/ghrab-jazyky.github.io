@@ -20,9 +20,16 @@ test('F6: certified TEST runtime, bank, scoring, annotations, exports and lock b
 test('F6: exact concurrent Christmas Quest release and production manifest unchanged',()=>{
  const release='74f9ce793a2146a13d079ee77f2c2a89b7e20b8c';
  for(const p of ['version.json','konverzace/christmas-quest/index.html','data/cards.json','assets/temporary-test-lock.js','assets/hub.js']){
-  const expected=execFileSync('git',['show',release+':language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8');
-  assert.equal(createHash('sha256').update(read(p)).digest('hex'),createHash('sha256').update(expected).digest('hex'),p);
+  // Compare exact raw working-tree bytes with the pinned Git object without
+  // piping the multi-megabyte historical game through execFileSync stdout.
+  const expected=execFileSync('git',['rev-parse','--verify',release+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8'}).trim();
+  assert.match(expected,/^[0-9a-f]{40}$/);
+  const actual=execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
+  assert.equal(actual,expected,p);
  }
+ // Independent SHA-256 pin from the approved JP5b release contract.
+ assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,'konverzace/christmas-quest/index.html'))).digest('hex'),
+  '7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96');
 });
 test('F6: reuses all 24 validated source variants and every correct, wrong and blank state',async()=>{
  const html=read('cteni/asteroids/index.html'),data=core.parseReadingData(html);let n=0,questions=0;

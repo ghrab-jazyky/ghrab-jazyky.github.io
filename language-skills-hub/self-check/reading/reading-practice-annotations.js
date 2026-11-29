@@ -410,6 +410,10 @@ function installPracticeSmartFeedback(core){
   // margins let the label follow the text without a grid track height cache.
   // Scoped to practice; pinch zoom and user font scaling remain available.
   '@media(max-width:850px){#questions .qcard .choices{display:block;-webkit-text-size-adjust:100%;text-size-adjust:100%}#questions .qcard .choices>.choice+.choice{margin-block-start:7px}#questions .qcard .choices .choice{display:block;position:relative;min-width:0;min-height:44px;height:auto;max-height:none;padding:10px 11px;padding-inline-start:38px;font-size:1rem;line-height:1.5;-webkit-text-size-adjust:100%;text-size-adjust:100%}#questions .qcard .choices .choice>input{position:absolute;inset-inline-start:11px;top:calc(10px + .25em);margin:0;width:16px;height:16px}#questions .qcard .choices .choice>span{display:block;min-width:0;max-width:100%;height:auto;max-height:none;font:inherit;white-space:normal;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%}}',
+  // The card's desktop workspace is a two-column grid with sticky panels.
+  // On narrow screens use actual document flow for both panels, not a
+  // single-column grid with cached track heights during WebKit resizing.
+  '@media screen and (max-width:850px){main.workspace{display:block}main.workspace>#reading,main.workspace>#tasks{position:static;display:block;width:100%;min-width:0;height:auto;max-height:none;overflow:visible}main.workspace>#tasks{margin-block-start:14px}main.workspace>#reading #readingBody{max-height:none;overflow:visible}}',
   '#questions .sf-practice{margin:12px 0 7px;padding:12px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;background:var(--field);color:var(--text);min-width:0;overflow-wrap:anywhere;line-height:1.55}',
   '#questions .sf-practice[data-state="correct"]{border-left-color:var(--good)}',
   '#questions .sf-practice[data-state="wrong"]{border-left-color:var(--bad)}',
