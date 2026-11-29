@@ -94,13 +94,36 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
       const feedback=card(q).locator('.sf-practice'),f=authored.questions[q.id];
       if(i===0){assert.ok((await feedback.textContent()).includes(f.distractors[wrong].whyWrong),tag+' wrong');assert.ok((await feedback.textContent()).includes(f.distractors[wrong].tip),tag+' tailored tip');}
       if(i===1)assert.ok((await feedback.textContent()).includes(f.unanswered.tip),tag+' blank tip');
+      // RA04A: check actual rendered visibility, not textContent (which
+      // includes closed native details and the legacy fallback DOM).
+      const verdict=card(q).locator('.verdict');
+      assert.equal(await feedback.locator('details').evaluate(el=>el.open),false,tag+' deliberate reveal');
+      assert.equal(await verdict.locator(':scope > strong').isVisible(),false,tag+' duplicate status concealed');
+      for(const legacy of await verdict.locator(':scope > div, :scope > .reason').all())
+       assert.equal(await legacy.isVisible(),false,tag+' legacy solution concealed');
+      if(i!==2){
+       const answer=feedback.locator('.sf-practice-answer');
+       assert.equal(await answer.isVisible(),false,tag+' answer hidden before reveal');
+       assert.equal(await answer.locator('p').textContent(),q.choices[q.answer]);
+       assert.equal(await feedback.locator('.sf-practice-retry').isVisible(),true,tag+' retry available');
+       const visibleTip=await feedback.locator('.sf-practice-tip').innerText();
+       assert.ok(visibleTip.includes(i===0?f.distractors[wrong].tip:f.unanswered.tip));
+      }
+      assert.equal(await feedback.locator('.sf-practice-detail > .sf-practice-part').first().isVisible(),false,tag+' detailed reasoning concealed');
+      if(lang==='en'&&level==='B2'&&i===0)
+       await feedback.screenshot({path:path.join(artifact,tag+'-ra04a-before-reveal.png')});
       await feedback.locator('summary').click();
-      assert.ok((await feedback.textContent()).includes(f.correctWhy),tag+' correct why');
+      assert.equal(await feedback.locator('details').evaluate(el=>el.open),true);
+      if(i!==2)assert.equal(await feedback.locator('.sf-practice-answer').isVisible(),true,tag+' answer visible on explicit reveal');
+      assert.ok((await feedback.innerText()).includes(f.correctWhy),tag+' visible correct why');
+      assert.equal(await verdict.locator('.evidence-button').isVisible(),true,tag+' original evidence navigation stays available');
       for(const e of f.evidence){
        const visible=(await page.locator('#paragraph-'+e.p).textContent()).includes(e.text);
        assert.equal((await feedback.locator('.sf-practice-quote p').allTextContents()).includes(e.text),visible,tag+' quote visibility');
       }
       assert.equal(await card(q).locator('.evidence-button').count(),1,tag+' original evidence control');
+      await feedback.locator('summary').click();
+      if(i!==2)assert.equal(await feedback.locator('.sf-practice-answer').isVisible(),false,tag+' disclosure collapses again');
      }
      if(lang==='en'&&level==='B2'){
       await card(qs[0]).scrollIntoViewIfNeeded();
@@ -127,6 +150,7 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
        await card(qs[i]).locator('.sf-practice').screenshot({path:path.join(artifact,tag+'-'+s+'-light.png')});
      }
      const first=await page.locator('#result .first-try').textContent();
+     assert.equal(await card(qs[0]).locator('.sf-practice-answer').isVisible(),false,tag+' genuine retry without visible solution');
      await card(qs[0]).locator('.sf-practice-retry').click();
      assert.equal(await card(qs[0]).locator('input:checked').evaluate(e=>e===document.activeElement),true,tag+' retry focus');
      await card(qs[0]).locator('input[type="radio"]').nth(qs[0].answer).check();
@@ -144,6 +168,14 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
       await clickSkill(page,i,tag+' 320px checked '+v.tabs[i].id);
       await page.locator('#questions .sf-practice').first().waitFor();
       await mobileChoiceLayout(page,tag+' 320px checked '+v.tabs[i].id);
+      if(v.tabs[i].id==='structure'){
+       const gap=v.questions.find(q=>q.kind==='gap');
+       if(gap){
+        const panel=card(gap).locator('.sf-practice');
+        assert.match(await panel.innerText(),/věta.*(?:textu|v textu)/,tag+' gap disclosure exception explained');
+        assert.equal(await panel.locator('.sf-practice-answer').isVisible(),false);
+       }
+      }
      }
      await page.setViewportSize({width:390,height:844});
      await mobileWorkspaceLayout(page,tag+' 390px before navigation');
@@ -185,6 +217,7 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
    await page.locator('.sf-practice-fallback').first().waitFor();
    assert.equal(await page.locator('.sf-practice').count(),0);
    assert.ok(await page.locator('.verdict:not([hidden]) .evidence-button').count());
+   assert.equal(await page.locator('.verdict:not([hidden]) > div').first().isVisible(),true,'invalid bank retains ordinary visible answer');
    await page.unrouteAll();
    await page.goto(base+'self-check/reading/index.html?topic=rl-asteroids&lang=en&level=B2',{waitUntil:'load'});
    await page.locator('#workspace:not([hidden])').waitFor();
