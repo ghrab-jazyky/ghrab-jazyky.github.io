@@ -1,0 +1,85 @@
+name: CQ JP5b integrated LSH gate (development only)
+on:
+  push:
+    branches: ['cq/japan-v0.9.0-jp5b']
+    paths:
+      - '.github/workflows/cq-jp5b-integrated.yml'
+      - 'language-skills-hub/konverzace/christmas-quest/index.html'
+      - 'language-skills-hub/version.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cq-jp5b-integrated
+  cancel-in-progress: false
+jobs:
+  preview-and-regression:
+    if: github.ref == 'refs/heads/cq/japan-v0.9.0-jp5b'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify integration ancestry, exact game and unrelated LSH pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 2bd5812d58158e2e5c6b32d6c0719cec0abd9e01 HEAD
+          git merge-base --is-ancestor 6cd4b15f6549b701346b7470b6f32cba71f370ff HEAD
+          echo '7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum -c -
+          node - <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),cp=require('node:child_process');
+          const file='language-skills-hub/version.json';
+          const old=JSON.parse(cp.execFileSync('git',['show','2bd5812d58158e2e5c6b32d6c0719cec0abd9e01:'+file],{encoding:'utf8'}));
+          old.contentHashes['cl-christmas-quest']='7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96';
+          assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),old);
+          JS
+          git diff --exit-code 2bd5812d58158e2e5c6b32d6c0719cec0abd9e01 HEAD -- language-skills-hub/cteni language-skills-hub/poslech language-skills-hub/data language-skills-hub/assets language-skills-hub/printouts tools/build-lsh-pages-preview.cjs
+      - name: Catalog and targeted cross-component regression
+        run: |
+          set -o pipefail
+          mkdir -p cq-evidence
+          node --test language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/city-quest-d3-integrity.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f42.test.cjs | tee cq-evidence/static.log
+      - name: Build exact publication allowlist without publishing
+        run: |
+          set -o pipefail
+          node tools/build-lsh-pages-preview.cjs | tee cq-evidence/preview.log
+          cp release-preview/evidence/publication-manifest.json cq-evidence/
+          echo '7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96  release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-jp5b-integrated-static
+          path: cq-evidence/
+  developer-lock-browser:
+    if: github.ref == 'refs/heads/cq/japan-v0.9.0-jp5b'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare real Chromium and WebKit
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Full LSH catalog and developer lock browser regression
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p cq-evidence
+          node --test language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs | tee cq-evidence/lock-browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-jp5b-integrated-lock-browser
+          path: cq-evidence/
