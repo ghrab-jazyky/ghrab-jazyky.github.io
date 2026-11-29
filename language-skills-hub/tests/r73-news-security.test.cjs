@@ -13,11 +13,16 @@ const session=read('self-check/session/session-ui.js'),student=read('self-check/
 // shared engine, after deterministic + browser regression review. Keep its
 // exact reviewed blob pin; never disable integrity checks.
 test('E4 security contract uses the same LSH runtime, with no security fork',()=>{
+ // RA-02 supersedes only the three shared runtime pins below, after R30
+ // 45/45 contract and 54/54 browser cases (including 12/12 new deadline
+ // regressions) passed on 78ae6bc399b48219f922b5d97e9138ce0d2eb066.
+ // Previous blobs remain available in the certified base 4d8cc333e02c65bcd83d6a5304d6d389eeccf608.
+ // Exact byte checks remain mandatory for every file, including the new runtime.
  const pinned={
-  'self-check/listening/listening-student.js':'ec8e1a7b6ee1cdbcbd8d07f1f7ffa06aaaed5de6',
-  'self-check/session/attempt-core.js':'500620698d4421c59da07f5b3de30cfb42e89b04',
+  'self-check/listening/listening-student.js':'fa9b56eceeb37525ba7f8eee72c4ed90d0f565bf',
+  'self-check/session/attempt-core.js':'6731cea52af8311a5905f1ab863b4bd0224a5087',
   'self-check/session/tab-guard.js':'cb753d0e440eafa06d077fecbbb627afd3f600bf',
-   'self-check/session/session-ui.js':'69ca9b2df4217dcda3f27f4fad15a7b9a0d150b4',
+   'self-check/session/session-ui.js':'297accfde41ad746203ae4c8009b545ef3331054',
   // F4.2-certified additive local logo preparation and offline download;
   // old 460908927f4e23b4eeb1c653cb2aa4990bbbff19 preserved in git history.
   // All security/event normalization, existing generate/download semantics,
@@ -30,7 +35,7 @@ test('E4 security contract uses the same LSH runtime, with no security fork',()=
  for(const [file,expected] of Object.entries(pinned)){
   const b=fs.readFileSync(path.join(root,file));
   const actual=crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
-  assert.equal(actual,expected,file+' changed outside E4 scope');
+  assert.equal(actual,expected,file+' changed outside E4/RA-02 reviewed scope');
  }
  assert.equal(typeof pdf.prepareLocalLogo,'function');
  assert.equal(typeof pdf.downloadLocal,'function');
