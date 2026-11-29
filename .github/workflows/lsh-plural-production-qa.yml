@@ -7,10 +7,16 @@ on:
     paths:
       - 'language-skills-hub/**'
       - '.github/workflows/lsh-plural-stage-qa.yml'
+      - '.github/workflows/lsh-plural-production-qa.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/lsh-plural-production-qa.yml'
 permissions:
   contents: read
 concurrency:
-  group: lsh-plural-production-qa
+  group: lsh-plural-production-qa-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   full-node-regression:
@@ -18,6 +24,9 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Historical Asteroids regression contracts use git show on pinned ancestors.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
