@@ -1,0 +1,218 @@
+{
+  "prototype": "AU1B",
+  "source_sha256": "810cde172e63c7472d3ebb33b7da9f204b77a296c6fc04626511990e0cfaa19f",
+  "results": [
+    {
+      "name": "Ready overlay, not charged, no quiz choices before start",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PAIR start and visible current and next colours",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Four starting colours, distinct current and next swatches",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PAIR A shoots / B explains",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Swap preserves both colours and allowed only once per shot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Non-clearing regular shot attaches actual colour and advances tide",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Next becomes current; PAIR swaps roles and allows next swap",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Wrong language answer: one tide point, no score or charge",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Wrong language answer reveals explanation and locks choices",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Pause blocks all shot and language actions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Resume preserves board and queue",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reset clears score, quiz state, tide and charge",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Correct answer charges exactly one Sunburst and adds 50 points",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No multiple claims while charged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Special ball visibly selected, regular queue unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Cancel power preserves charge",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Real Sunburst shot clears connected group, spends charge once",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No next quiz after only one shot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "New question after two resolved shots",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 1 completes by ordinary coloured shots",
+      "pass": true,
+      "detail": {
+        "score": 255,
+        "shots": 3,
+        "groups": 3
+      }
+    },
+    {
+      "name": "No language bonus required in round 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 2 completes by ordinary coloured shots",
+      "pass": true,
+      "detail": {
+        "score": 635,
+        "shots": 4,
+        "groups": 4
+      }
+    },
+    {
+      "name": "No language bonus required in round 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Round 3 completes by ordinary coloured shots",
+      "pass": true,
+      "detail": {
+        "score": 1110,
+        "shots": 5,
+        "groups": 5
+      }
+    },
+    {
+      "name": "No language bonus required in round 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Keyboard X swaps colours",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Keyboard aim and fire",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Tide lowers board after four non-clearing shots",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No browser exceptions",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Zero external network requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Mobile no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile current colour readable before canvas",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile genuine touch clears matching group",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Fullscreen entry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Fullscreen exit",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reachable bank shot with loaded colour",
+      "pass": true,
+      "detail": {
+        "a": 0.775,
+        "n": 5,
+        "hit": 1,
+        "cell": [
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Reflected bank shot clears a group with animations",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Animations produce no JS exceptions",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 38,
+  "total": 38
+}
