@@ -1,9 +1,25 @@
 {
   "kind": "LSH_TEACHER_CHANGELOG_V1",
   "schemaVersion": 1,
-  "latestAnnouncementSequence": 11,
-  "contentRevision": 7,
+  "latestAnnouncementSequence": 12,
+  "contentRevision": 8,
   "releases": [
+    {
+      "id": "lsh-2026-11-29-asteroids-smart-feedback-practice",
+      "sequence": 12,
+      "publishedAt": "2026-11-29",
+      "title": "Reading Lab: Smart Feedback také při procvičování Asteroids",
+      "changes": [
+        {
+          "id": "reading-asteroids-smart-feedback-practice",
+          "area": "reading",
+          "category": "methodology",
+          "title": "Učení z chyb a další pokus při práci s textem",
+          "description": "Na kartě Asteroids je podrobná zpětná vazba nově dostupná také při procvičování v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2. Po kontrole dovednosti student uvidí vysvětlení své konkrétní chyby nebo radu k nezodpovězené otázce. Může se vrátit k možnostem, odpověď upravit a znovu ji zkontrolovat. Rozbalovací rozbor nabízí zdůvodnění řešení i oporu v textu. Výsledek prvního pokusu zůstává zachován. Testový režim se nemění.",
+          "teacherBenefit": "Při samostatném procvičování mohou studenti cíleně zlepšovat čtenářské strategie a porovnat svůj první pokus s dalším řešením; učitel se může soustředit na skutečné obtíže."
+        }
+      ]
+    },
     {
       "id": "lsh-2026-11-29-christmas-quest-japan-preview",
       "sequence": 11,

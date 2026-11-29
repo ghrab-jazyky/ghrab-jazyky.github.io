@@ -7,8 +7,8 @@ const {valid}=require('../assets/whats-new-data.js');
 const BASE_BLOB='b74708c2593b91c03edae09ce848f04529177fb6';
 const blob=o=>{const b=Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};
 function historical(data){
- assert.ok([10,11].includes(data.latestAnnouncementSequence),'unexpected release sequence');
- const h=data.latestAnnouncementSequence===10?data:{...data,latestAnnouncementSequence:10,contentRevision:6,releases:data.releases.slice(1)};
+ assert.ok([10,11,12].includes(data.latestAnnouncementSequence),'unexpected release sequence');
+ const h={...data,latestAnnouncementSequence:10,contentRevision:6,releases:data.releases.filter(r=>r.sequence<=10)};
  assert.equal(blob(h),BASE_BLOB,'exact previous 10 releases and metadata must be preserved');
  return h;
 }
@@ -34,7 +34,9 @@ test('JP5b draft: exact old history and fail-closed publication date',()=>{
   assert.throws(()=>project(h,null),/explicit date/);
  }else{
   assert.ok(draft.publishedAt<=new Date().toISOString().slice(0,10),'no future publication');
-  assert.deepEqual(published,project(h,draft.publishedAt),'public history must equal explicitly dated draft projection');
+  const jp5b={...published,latestAnnouncementSequence:11,contentRevision:7,releases:published.releases.filter(r=>r.sequence<=11)};
+  assert.deepEqual(jp5b,project(h,draft.publishedAt),'exact public history through sequence 11 must equal explicitly dated draft projection');
+  assert.equal(blob(jp5b),'8d74bf8e87dd1cf7aef0d8c365c52b997a75dbdd','approved Japan publication remains byte-identical');
  }
 });
 test('JP5b draft: dry-run append and historical integrity (synthetic test date, not a release date)',()=>{

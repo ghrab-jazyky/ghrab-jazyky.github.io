@@ -7,8 +7,8 @@ const STORAGE_KEY='lsh:teacher-whats-new:last-offered-sequence:v1';
 // Only the explicitly selected historical baseline replay expects sequence 9.
 const historic=process.env.LSH_TEACHER_CHANGELOG_BASELINE==='1';
 const latest=historic?9:JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/teacher-changelog.json'),'utf8')).latestAnnouncementSequence;
-assert.ok([9,10,11].includes(latest),'Unexpected teacher changelog release');
-const expectedChanges=latest===9?13:latest===10?14:15;
+assert.ok([9,10,11,12].includes(latest),'Unexpected teacher changelog release');
+const expectedChanges=latest+4;
 async function withPage(engine,run,{width=390,height=844}={}) {
  const browser=await engine.launch({headless:true});
  try {
@@ -31,12 +31,17 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
    await page.locator('#whatsNewCatalog[open]').waitFor();
    assert.deepEqual(await page.locator('.wn-release').evaluateAll(els=>els.map(el=>Number(el.dataset.wnSequence))),Array.from({length:latest},(_,i)=>latest-i));
    assert.equal(await page.locator('.wn-change').count(),expectedChanges);
-   if(latest===11){
-    assert.match(await page.locator('.wn-release').first().innerText(),/Christmas Quest: Japonsko/);
-    assert.match(await page.locator('.wn-release').first().innerText(),/nelze ji sdílet se studenty/);
+   if(latest===12){
+    assert.match(await page.locator('.wn-release').first().innerText(),/Smart Feedback také při procvičování Asteroids/);
+    assert.match(await page.locator('.wn-release').first().innerText(),/A1–C2/);
+   }
+   if(latest>=11){
+    const japan=page.locator('.wn-release').nth(latest-11);
+    assert.match(await japan.innerText(),/Christmas Quest: Japonsko/);
+    assert.match(await japan.innerText(),/nelze ji sdílet se studenty/);
    }
    if(!historic){
-    const asteroidIndex=latest===11?1:0;
+    const asteroidIndex=latest-10;
     assert.match(await page.locator('.wn-release').nth(asteroidIndex).innerText(),/Smart Feedback pro Asteroids/);
     assert.match(await page.locator('.wn-release').nth(asteroidIndex).innerText(),/A1–C2/);
    }

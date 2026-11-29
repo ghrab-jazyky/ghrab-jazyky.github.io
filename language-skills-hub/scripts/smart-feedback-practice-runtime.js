@@ -1,0 +1,141 @@
+/* F6: Asteroids practice-only progressive feedback. The existing card owns
+ * selection, first-attempt tracking, checking, evidence navigation and storage.
+ * This module is a read-only projection of the validated, already loaded bank.
+ */
+function installPracticeSmartFeedback(core){
+ 'use strict';
+ const tasks=document.getElementById('questions'),reader=document.getElementById('readingBody');
+ if(!tasks||!reader||typeof DATA==='undefined'||typeof state==='undefined'||
+    typeof checked!=='function'||typeof curr!=='function')return;
+ const root=document.documentElement;
+ const marker='lsh-smart-feedback-asteroids-v1';
+ const nodes=document.querySelectorAll('script[id="'+marker+'"][type="application/json"]');
+ const bankHtml=nodes.length===1?'<script type="application/json" id="'+marker+'">'+nodes[0].textContent+'</script>':'';
+ const cache=new Map();
+ const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
+ const element=(tag,cls,text)=>{
+  const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;
+ };
+ const style=element('style');
+ style.id='sf-practice-style';
+ style.textContent=[
+  // F6 mobile: remove the enclosing grid as well as the inner grid/flex label.
+  // After a viewport resize WebKit could retain an old auto-row height even
+  // when the child span had already reflowed. Normal block flow and sibling
+  // margins let the label follow the text without a grid track height cache.
+  // Scoped to practice; pinch zoom and user font scaling remain available.
+  '@media(max-width:850px){#questions .qcard .choices{display:block;-webkit-text-size-adjust:100%;text-size-adjust:100%}#questions .qcard .choices>.choice+.choice{margin-block-start:7px}#questions .qcard .choices .choice{display:block;position:relative;min-width:0;min-height:44px;height:auto;max-height:none;padding:10px 11px;padding-inline-start:38px;font-size:1rem;line-height:1.5;-webkit-text-size-adjust:100%;text-size-adjust:100%}#questions .qcard .choices .choice>input{position:absolute;inset-inline-start:11px;top:calc(10px + .25em);margin:0;width:16px;height:16px}#questions .qcard .choices .choice>span{display:block;min-width:0;max-width:100%;height:auto;max-height:none;font:inherit;white-space:normal;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%}}',
+  // The card's desktop workspace is a two-column grid with sticky panels.
+  // On narrow screens use actual document flow for both panels, not a
+  // single-column grid with cached track heights during WebKit resizing.
+  '@media screen and (max-width:850px){main.workspace{display:block}main.workspace>#reading,main.workspace>#tasks{position:static;display:block;width:100%;min-width:0;height:auto;max-height:none;overflow:visible}main.workspace>#tasks{margin-block-start:14px}main.workspace>#reading #readingBody{max-height:none;overflow:visible}}',
+  '#questions .sf-practice{margin:12px 0 7px;padding:12px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;background:var(--field);color:var(--text);min-width:0;overflow-wrap:anywhere;line-height:1.55}',
+  '#questions .sf-practice[data-state="correct"]{border-left-color:var(--good)}',
+  '#questions .sf-practice[data-state="wrong"]{border-left-color:var(--bad)}',
+  '#questions .sf-practice[data-state="unanswered"]{border-left-color:var(--warn)}',
+  '#questions .sf-practice-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}',
+  '#questions .sf-practice-title{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:850}',
+  '#questions .sf-practice-state{font-size:.75rem;color:var(--muted);font-weight:750}',
+  '#questions .sf-practice-part{margin:8px 0;min-width:0}',
+  '#questions .sf-practice-part h4{font-size:.81rem;margin:0 0 3px;color:var(--text);font-weight:800}',
+  '#questions .sf-practice-part p{margin:0;color:var(--text);font-size:.84rem}',
+  '#questions .sf-practice-tip{padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--panel2)}',
+  '#questions .sf-practice-detail{margin:10px 0 0;border-top:1px solid var(--border);padding-top:7px}',
+  '#questions .sf-practice-detail summary{cursor:pointer;color:var(--accent);font-weight:800;font-size:.82rem;padding:5px 0}',
+  '#questions .sf-practice-quote{margin:6px 0;padding:8px 10px;background:var(--panel2);border-left:2px solid var(--accent);border-radius:5px;overflow-wrap:anywhere}',
+  '#questions .sf-practice-quote p{margin:2px 0 0;color:var(--text);font-size:.84rem}',
+  '#questions .sf-practice-quote-label,#questions .sf-practice-note{color:var(--muted);font-size:.75rem;font-weight:650}',
+  '#questions .verdict .sf-practice-retry{border:1px solid var(--border);border-radius:8px;text-decoration:none;padding:7px 10px;margin:9px 0 0;font-size:.8rem;min-height:44px}',
+  '#questions .sf-practice-retry:hover{border-color:var(--accent)}',
+  '#questions .sf-practice-fallback{display:block;color:var(--muted);margin:7px 0}',
+  '@media print{#questions .sf-practice,#questions .sf-practice-fallback{display:none!important}}'
+ ].join('\n');
+ document.head.append(style);
+ function identity(){return state.language+'/'+state.level}
+ function record(){
+  const id=identity();
+  if(cache.has(id))return cache.get(id);
+  const rec={status:'pending',bank:null};cache.set(id,rec);
+  const language=state.language,level=state.level;
+  Promise.resolve().then(()=>core.validateSmartFeedback(bankHtml,'rl-asteroids',language,level,core.variantFromData(DATA,language,level)))
+   .then(bank=>{rec.bank=bank;rec.status='ready';},()=>{rec.status='fallback';})
+   .then(()=>{if(identity()===id)schedule()});
+  return rec;
+ }
+ function section(parent,label,value,cls=''){
+  const part=element('section','sf-practice-part '+cls);
+  part.append(element('h4','',label),element('p','',value));parent.append(part);
+ }
+ function addFeedback(card,verdict,q,selected,bank,signature){
+  const v=curr(),f=bank.questions[q.id],correct=selected===q.answer;
+  const item={id:q.id,prompt:q.q,correct,answered:selected!==null,selectedIndex:selected,
+   selectedAnswer:selected===null?null:q.choices[selected],correctIndex:q.answer,correctAnswer:q.choices[q.answer]};
+  const rich=correct?{status:'correct',correctWhy:f.correctWhy,evidence:f.evidence}:core.resolveSmartFeedback(item,bank,v);
+  if(!rich)return;
+  const panel=element('section','sf-practice');panel.lang='cs';panel.dataset.state=rich.status;
+  panel.dataset.signature=signature;panel.setAttribute('aria-label','Smart Feedback – procvičování');
+  const head=element('div','sf-practice-head');
+  head.append(element('strong','sf-practice-title','Smart Feedback · strategie'),
+   element('span','sf-practice-state',correct?'Správná odpověď':selected===null?'Nezodpovězeno':'Můžeš odpověď opravit'));
+  panel.append(head);
+  if(rich.status==='wrong')section(panel,'Proč tvoje volba nesedí',rich.whyWrong);
+  if(rich.status==='unanswered')section(panel,'Zkus otázku dokončit','Odpověď zatím chybí. Využij radu a vrať se k úloze.');
+  if(!correct){
+   section(panel,'Strategie pro další pokus',rich.tip,'sf-practice-tip');
+   const retry=element('button','sf-practice-retry','Vrátit se k odpovědím');retry.type='button';
+   retry.addEventListener('click',()=>{
+    const input=card.querySelector('.choices input:checked')||card.querySelector('.choices input');
+    input?.focus(); // Do not change the answer, first attempt or checked state.
+   });
+   panel.append(retry);
+  }
+  const detail=element('details','sf-practice-detail');
+  detail.append(element('summary','',correct?'Proč je to správně · opora v textu':'Podrobný rozbor a opora v textu'));
+  section(detail,'Proč je tato odpověď správná',rich.correctWhy);
+  let omitted=0;
+  for(const e of rich.evidence){
+   // The original practice card hides the missing sentence until structure is
+   // checked. Never reveal that sentence through an additional feedback quote.
+   const paragraph=reader.querySelector('#paragraph-'+e.p);
+   if(!paragraph||!paragraph.textContent.includes(e.text)){omitted++;continue;}
+   const quote=element('blockquote','sf-practice-quote');
+   const text=element('p','',e.text);text.lang=state.language;
+   quote.append(element('span','sf-practice-quote-label','Odstavec '+(e.p+1)),text);
+   detail.append(quote);
+  }
+  if(omitted)detail.append(element('p','sf-practice-note','Část opory je v dosud skryté části textu. Zobrazí se po kontrole soudržnosti textu.'));
+  panel.append(detail);
+  // Keep the original result, correction and exact-evidence button intact.
+  verdict.insertBefore(panel,verdict.querySelector('.evidence-button'));
+ }
+ function sync(){
+  const id=identity(),rec=record(),v=curr();
+  root.dataset.sfPracticeVariant=id;root.dataset.sfPracticeStatus=rec.status;
+  for(const card of tasks.querySelectorAll('.qcard[data-question]')){
+   const verdict=card.querySelector('.verdict');if(!verdict)continue;
+   const panel=verdict.querySelector('.sf-practice'),fallback=verdict.querySelector('.sf-practice-fallback');
+   const q=v.questions.find(item=>item.id===card.dataset.question);
+   if(!q||verdict.hidden||!checked(q.tab)||rec.status==='pending'){panel?.remove();fallback?.remove();continue;}
+   if(rec.status!=='ready'||!own(rec.bank.questions,q.id)){
+    panel?.remove();
+    if(!fallback){const notice=element('small','sf-practice-fallback','Rozšířená zpětná vazba není dostupná. Původní vysvětlení zůstává k dispozici.');notice.lang='cs';verdict.append(notice);}
+    continue;
+   }
+   fallback?.remove();
+   const input=card.querySelector('.choices input:checked');
+   const selected=input?Number(input.value):null;
+   if(input&&(!/^\d+$/.test(input.value)||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)){panel?.remove();continue;}
+   const signature=id+':'+q.id+':'+selected+':'+String(checked('structure'));
+   if(panel?.dataset.signature===signature)continue;
+   panel?.remove();addFeedback(card,verdict,q,selected,rec.bank,signature);
+  }
+ }
+ let queued=false;
+ function schedule(){
+  if(queued)return;queued=true;queueMicrotask(()=>{queued=false;sync()});
+ }
+ const observer=new MutationObserver(schedule);
+ observer.observe(tasks,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+ observer.observe(reader,{subtree:true,childList:true});
+ schedule();
+}
