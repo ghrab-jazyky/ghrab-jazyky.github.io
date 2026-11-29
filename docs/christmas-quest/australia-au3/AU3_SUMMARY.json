@@ -1,0 +1,38 @@
+{
+  "stage": "AU3",
+  "base_commit": "7075350ca6828ee90a74bbed7ce2f5649da6d473",
+  "prototype_sha256": "1d61c078ac9ae6c962e8d04b6f0c722776a4ef3745e7e7f0dcee95f9d1c7b486",
+  "bank_sha256": "895208e56f2f176f6e01833377b5321898f5325d41d9c61684e7c27e5c909be2",
+  "variants": 24,
+  "questions": 288,
+  "questions_per_round": 4,
+  "language_checks": {
+    "passed": 856,
+    "total": 856,
+    "structural_and_source": 707,
+    "browser": 149
+  },
+  "arcade_regression": {
+    "passed": 44,
+    "total": 44,
+    "shots_per_round": [
+      6,
+      8,
+      10
+    ]
+  },
+  "url_parser_unit": {
+    "passed": 28,
+    "total": 28
+  },
+  "combined": {
+    "passed": 928,
+    "total": 928
+  },
+  "limitations": [
+    "Browser fixture uses in-memory HTML; file and loopback HTTP navigation blocked by runner. URL parsing is unit-tested, not browser navigation.",
+    "All 24 variants have correct and incorrect first-question UI tests; all 288 questions are structurally checked and content is authored/reviewed, not all played individually.",
+    "Arcade UI English; quiz panel localized. No physical iPad or learner pilot. CEFR labels are design targets, not externally calibrated.",
+    "No LSH integration or production changes."
+  ]
+}
