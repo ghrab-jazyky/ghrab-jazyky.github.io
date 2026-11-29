@@ -1,0 +1,52 @@
+{
+  "stage": "AU4",
+  "decision": "GO for integration engineering only; no release or student pilot",
+  "au3_commit": "0c758c5435aa758a6589e8972d9ea8bceff283e1",
+  "main_observed": "4d8cc333e02c65bcd83d6a5304d6d389eeccf608",
+  "prototype_sha256": "22381228bb7dd5f37dd4af627c21a7d06d0a6b235ea91a6704cc540a554a7720",
+  "prototype_git_blob": "126657bbf59597b3c1eeaae3988b19f436a5d920",
+  "reviewed_items": 288,
+  "variants": 24,
+  "revised_items": 25,
+  "unchanged_items": 263,
+  "edits_by_language": {
+    "en": 8,
+    "es": 6,
+    "de": 5,
+    "fr": 6
+  },
+  "findings": {
+    "content_edits": 25,
+    "technical_fixes": 1,
+    "technical_fix": "defer next question while Sunburst charged"
+  },
+  "audit": {
+    "passed": 973,
+    "total": 973,
+    "controlled_dom_answer_paths": 576,
+    "real_charge_hold_shots": 3
+  },
+  "arcade": {
+    "passed": 44,
+    "total": 44,
+    "ordinary_shots_per_round": [
+      6,
+      8,
+      10
+    ]
+  },
+  "url_parser": {
+    "passed": 28,
+    "total": 28
+  },
+  "combined": {
+    "passed": 1045,
+    "total": 1045
+  },
+  "limitations": [
+    "ChatGPT separate review, not external native-speaker review or calibrated CEFR; optional bonus does not measure proficiency",
+    "In-memory Chromium, no live URL or physical iPad or learner pilot",
+    "Shared arcade UI English, quiz panel localized",
+    "No integration, deployment or changes to main; rebase integration against current main"
+  ]
+}
