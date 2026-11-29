@@ -1,0 +1,17 @@
+{
+  "idSuffix": "christmas-quest-japan-preview",
+  "sequence": 11,
+  "contentRevision": 7,
+  "publishedAt": null,
+  "title": "Christmas Quest: Japonsko",
+  "changes": [
+    {
+      "id": "conversation-christmas-quest-japan-preview",
+      "area": "conversation",
+      "category": "content",
+      "title": "Japonsko ve vývojářské verzi Christmas Questu",
+      "description": "Do připravované hry Christmas Quest přibyla šestá destinace – Japonsko. Hra má tři kola zaměřená na vánoční jídlo a zimní tradice, samostatnou hru i spolupráci ve dvojicích. Postup se ukládá po dokončeném kole. Karta zatím zůstává uzamčena pro běžné použití a nelze ji sdílet se studenty.",
+      "teacherBenefit": "Po budoucím zpřístupnění nabídne hra propojení slovní zásoby, porozumění pokynům, spolupráce a kulturních reálií."
+    }
+  ]
+}
