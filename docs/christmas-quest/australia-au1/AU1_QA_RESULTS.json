@@ -1,0 +1,160 @@
+{
+  "stage": "AU1",
+  "reference": "EN/B1",
+  "artifact": "Beach_Lights_Pop_AU1.html",
+  "sha256": "4517a5e29f3511dbbb646bb43787771162f3af51951d42d1eb2a010b0eb3f4fb",
+  "git_blob_sha1": "89d597cd327244e9b02fb03d7e413ccda4995fff",
+  "environment": {
+    "browser": "Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie)",
+    "method": "Playwright set_content, real pointer/touch/keyboard interaction; file:// navigation restricted by test environment",
+    "desktop": [
+      1366,
+      900
+    ],
+    "mobile_emulation": [
+      390,
+      844
+    ],
+    "additional_desktop": [
+      1366,
+      768
+    ]
+  },
+  "result": {
+    "pass": 22,
+    "fail": 0,
+    "total": 22
+  },
+  "checks": [
+    {
+      "name": "Ready and six vocabulary types available",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "PAIR start",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "PAIR initial role",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Wrong answer: no clear, pressure increases, roles alternate",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Pause",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Resume",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Reset returns to start",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "SOLO start",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Round 1 completes by pointer-driven gameplay",
+      "pass_": true,
+      "detail": {
+        "score": 240,
+        "shots": 3,
+        "groups": 3
+      }
+    },
+    {
+      "name": "Round 2 completes by pointer-driven gameplay",
+      "pass_": true,
+      "detail": {
+        "score": 525,
+        "shots": 4,
+        "groups": 4
+      }
+    },
+    {
+      "name": "Round 3 completes by pointer-driven gameplay",
+      "pass_": true,
+      "detail": {
+        "score": 1045,
+        "shots": 5,
+        "groups": 5
+      }
+    },
+    {
+      "name": "Keyboard aim and fire",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Tide advances after four incorrect shots",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "No browser exceptions",
+      "pass_": true,
+      "detail": []
+    },
+    {
+      "name": "No external network requests",
+      "pass_": true,
+      "detail": []
+    },
+    {
+      "name": "Mobile viewport no horizontal overflow",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile touch shot resolved",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Fullscreen entry",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Fullscreen exit",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Reachable bank shot exists",
+      "pass_": true,
+      "detail": {
+        "angle": -1.1
+      }
+    },
+    {
+      "name": "Bank shot cleared a group with animations enabled",
+      "pass_": true,
+      "detail": null
+    },
+    {
+      "name": "Animation mode no browser errors",
+      "pass_": true,
+      "detail": []
+    }
+  ],
+  "limitations": [
+    "Prototype only, not production release certification.",
+    "No physical iPad or Safari test.",
+    "No LSH lock, persistence, language bank or integration included in standalone.",
+    "No human student playtest or didactic validation."
+  ]
+}
