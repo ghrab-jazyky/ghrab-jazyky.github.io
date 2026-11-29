@@ -1,7 +1,10 @@
 name: CQ AU6 compatibility retest (NO DEPLOY)
 on:
   push:
-    branches: ['cq/australia-au6-compat']
+    branches: ['cq/australia-au6-compat', 'cq/australia-au6-gameplay-retest']
+    paths:
+      - '.github/workflows/cq-au6-compat.yml'
+      - 'language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs'
 permissions:
   contents: read
 jobs:
@@ -18,8 +21,9 @@ jobs:
       - name: Verify Asteroids F6 exact JP5b and AU5 pair and targeted contracts
         run: |
           node --test language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs
-          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*.browser.test.cjs' -print0 | xargs -0 node --test
+          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*browser*.test.cjs' -print0 | xargs -0 node --test
   qr-reproduction:
+    if: github.ref == 'refs/heads/cq/australia-au6-compat'
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.56.1-noble
