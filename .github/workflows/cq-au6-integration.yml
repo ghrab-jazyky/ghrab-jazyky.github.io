@@ -1,0 +1,88 @@
+name: CQ AU6 targeted integration certification (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/australia-au6-qa']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'language-skills-hub/konverzace/christmas-quest/**'
+      - 'language-skills-hub/tests/christmas-quest-au6-*'
+      - '.github/workflows/cq-au6-integration.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-au6-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Static contracts and historical changelog
+        run: |
+          node --check language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs
+          node --test language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs
+          node tools/build-lsh-pages-preview.cjs
+          test "$(git hash-object release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f
+          test ! -e release-preview/site/language-skills-hub/docs/christmas-quest-au5-changelog-draft.json
+  gameplay:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            tls: '0'
+          - engine: webkit
+            tls: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Playwright
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Actual loopback origin integration
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_TLS: ${{ matrix.tls }}
+          CQ_TLS_KEY: /tmp/cq-au6-key.pem
+          CQ_TLS_CERT: /tmp/cq-au6-cert.pem
+        run: |
+          if [ "$CQ_TLS" = 1 ]; then
+            openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -keyout "$CQ_TLS_KEY" -out "$CQ_TLS_CERT"
+          fi
+          node language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-au6-${{ matrix.engine }}-evidence
+          path: cq-au6-evidence/
+          if-no-files-found: warn
+  lock:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Playwright
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Existing catalog and developer lock, simulated production HTTPS
+        run: node --test language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs
