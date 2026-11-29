@@ -1,0 +1,43 @@
+name: LSH F6 exact published practice verification
+on:
+  workflow_run:
+    workflows: ['Publish allowlisted LSH Pages (explicit owner approval only)']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  verify-approved-publication:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Compare exact approved public bytes
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,time,urllib.request
+          root=pathlib.Path('language-skills-hub')
+          files=['self-check/reading/reading-practice-annotations.js','data/teacher-changelog.json','cteni/asteroids/index.html','self-check/reading/reading.js']
+          expected={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in files}
+          notes=json.loads((root/files[1]).read_text(encoding='utf-8'))
+          if b'F6 Smart Feedback practice bundle' in (root/files[0]).read_bytes():
+              assert any(r['id']=='lsh-2026-11-29-asteroids-smart-feedback-practice' and r['sequence']==11 for r in notes['releases'])
+          base='https://ghrab-jazyky.github.io/language-skills-hub/'
+          for attempt in range(1,21):
+              try:
+                  for p,digest in expected.items():
+                      req=urllib.request.Request(base+p+'?verify='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'LSH-F6-publication-verifier'})
+                      with urllib.request.urlopen(req,timeout=18) as response:
+                          assert response.status==200
+                          actual=hashlib.sha256(response.read()).hexdigest()
+                      assert actual==digest,(p,actual,digest)
+                  print('PASS exact approved publication bytes: practice bridge, changelog, Asteroids card, TEST runtime')
+                  break
+              except Exception as exc:
+                  print('Attempt',attempt,repr(exc),flush=True)
+                  if attempt==20: raise
+                  time.sleep(8)
+          PY

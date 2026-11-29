@@ -7,6 +7,18 @@ const data=core.parseReadingData(html),bank=core.parseSmartFeedback(html);
 const base='http://127.0.0.1:8765/language-skills-hub/';
 const artifact=process.env.F6_EVIDENCE||'sf-f6-evidence';fs.mkdirSync(artifact,{recursive:true});
 const practice=(l,v)=>base+'cteni/asteroids/index.html?lang='+l+'&level='+v+'&practice=1';
+async function mobileChoiceLayout(page,tag){
+ const issues=await page.locator('#questions .qcard .choice').evaluateAll(nodes=>nodes.flatMap(label=>{
+  const span=label.querySelector('span');if(!span)return ['missing answer span'];
+  const range=document.createRange();range.selectNodeContents(span);
+  const a=label.getBoundingClientRect(),b=range.getBoundingClientRect();
+  return b.bottom>a.bottom+2||b.top<a.top-2||b.right>a.right+2||b.left<a.left-2?
+   [{answer:span.textContent,label:{top:a.top,bottom:a.bottom,left:a.left,right:a.right},text:{top:b.top,bottom:b.bottom,left:b.left,right:b.right}}]:[];
+ }));
+ assert.deepEqual(issues,[],tag+' wrapped answer containment');
+ const panels=await page.locator('#questions .sf-practice').evaluateAll(nodes=>nodes.map(el=>el.scrollWidth-el.clientWidth));
+ assert.ok(panels.every(n=>n<=3),tag+' feedback horizontal overflow '+JSON.stringify(panels));
+}
 const ready=async(page,lang,level,status='ready')=>{
  await page.waitForFunction(([id,s])=>document.documentElement.dataset.sfPracticeVariant===id&&document.documentElement.dataset.sfPracticeStatus===s,[lang+'/'+level,status]);
 };
@@ -52,8 +64,22 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
      if(lang==='en'&&level==='B2'){
       await card(qs[0]).scrollIntoViewIfNeeded();
       await page.screenshot({path:path.join(artifact,tag+'-desktop.png')});
-      await page.setViewportSize({width:390,height:844});await page.locator('#theme').click();
+      for(const [i,s]of ['wrong','unanswered','correct'].entries())
+       await card(qs[i]).locator('.sf-practice').screenshot({path:path.join(artifact,tag+'-'+s+'-dark.png')});
+     }
+     await page.setViewportSize({width:390,height:844});
+     await mobileChoiceLayout(page,tag+' 390px dark');
+     if((lang==='en'&&level==='B2')||(lang==='de'&&level==='C2')){
+      await page.setViewportSize({width:320,height:844});
+      await mobileChoiceLayout(page,tag+' 320px dark');
+      await page.setViewportSize({width:390,height:844});
+     }
+     if(lang==='en'&&level==='B2'){
+      await page.locator('#theme').click();
+      await mobileChoiceLayout(page,tag+' 390px light');
       await card(qs[0]).scrollIntoViewIfNeeded();await page.screenshot({path:path.join(artifact,tag+'-mobile-light.png')});
+      for(const [i,s]of ['wrong','unanswered','correct'].entries())
+       await card(qs[i]).locator('.sf-practice').screenshot({path:path.join(artifact,tag+'-'+s+'-light.png')});
      }
      const first=await page.locator('#result .first-try').textContent();
      await card(qs[0]).locator('.sf-practice-retry').click();

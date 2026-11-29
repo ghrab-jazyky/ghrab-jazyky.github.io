@@ -3,11 +3,23 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const load=(f)=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
-const data=load('data/teacher-changelog.json');
+const published=load('data/teacher-changelog.json');
+// Preserve the entire Stage F contract over the exact historical projection.
+const data={...published,latestAnnouncementSequence:10,contentRevision:6,releases:published.releases.slice(1)};
 const version=load('version.json');
 const cards=load('data/cards.json');
 const validate=require('../assets/whats-new-data.js').valid;
 const crypto=require('node:crypto');
+test('F6: exact new practice announcement and all ten earlier entries preserved',()=>{
+ assert.equal(validate(published),true);
+ assert.equal(published.latestAnnouncementSequence,11);
+ assert.equal(published.contentRevision,7);
+ assert.deepEqual(published.releases.map(r=>r.sequence),[11,10,9,8,7,6,5,4,3,2,1]);
+ assert.equal(published.releases.reduce((n,r)=>n+r.changes.length,0),15);
+ assert.deepEqual(published.releases[0],{"id":"lsh-2026-11-29-asteroids-smart-feedback-practice","sequence":11,"publishedAt":"2026-11-29","title":"Reading Lab: Smart Feedback také při procvičování Asteroids","changes":[{"id":"reading-asteroids-smart-feedback-practice","area":"reading","category":"methodology","title":"Učení z chyb a další pokus při práci s textem","description":"Na kartě Asteroids je podrobná zpětná vazba nově dostupná také při procvičování v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2. Po kontrole dovednosti student uvidí vysvětlení své konkrétní chyby nebo radu k nezodpovězené otázce. Může se vrátit k možnostem, odpověď upravit a znovu ji zkontrolovat. Rozbalovací rozbor nabízí zdůvodnění řešení i oporu v textu. Výsledek prvního pokusu zůstává zachován. Testový režim se nemění.","teacherBenefit":"Při samostatném procvičování mohou studenti cíleně zlepšovat čtenářské strategie a porovnat svůj první pokus s dalším řešením; učitel se může soustředit na skutečné obtíže."}]});
+ const oldJson=JSON.stringify(data,null,2)+'\n';
+ assert.equal(crypto.createHash('sha1').update(Buffer.from('blob '+Buffer.byteLength(oldJson)+'\0'+oldJson)).digest('hex'),'b74708c2593b91c03edae09ce848f04529177fb6');
+});
 test('Stage F: curated release history is valid and chronological',()=>{
  assert.equal(validate(data),true);
  assert.deepEqual(data.releases.map(r=>r.sequence),[10,9,8,7,6,5,4,3,2,1]);
@@ -53,13 +65,13 @@ test('Stage F: published history only describes deployed baseline topics',()=>{
  }
 });
 test('Stage F: public notes exclude technical terms, URLs and answer keys',()=>{
- const body=data.releases.flatMap(r=>r.changes).map(c=>
+ const body=published.releases.flatMap(r=>r.changes).map(c=>
   [c.title,c.description,c.teacherBenefit].join(' ')).join('\n');
  assert.doesNotMatch(body,/<|>|https?:|github|CI\/CD|SHA|commit|recovery|odemykac|serverový klíč|správné odpovědi|interní QA/i);
 });
 test('Stage F: no premature dated publication or unreviewed schema fields',()=>{
  const latestToday=new Date().toISOString().slice(0,10);
- for(const release of data.releases){
+ for(const release of published.releases){
   assert.ok(release.publishedAt<=latestToday,'Future date: '+release.publishedAt);
   assert.deepEqual(Object.keys(release).sort(),['id','sequence','publishedAt','title','changes'].sort());
   for(const change of release.changes){

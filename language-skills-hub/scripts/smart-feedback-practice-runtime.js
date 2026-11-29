@@ -19,6 +19,7 @@ function installPracticeSmartFeedback(core){
  const style=element('style');
  style.id='sf-practice-style';
  style.textContent=[
+  '@media(max-width:850px){#questions .qcard .choices .choice{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;min-height:44px;height:auto;line-height:1.45}#questions .qcard .choices .choice>span{display:block;min-width:0;overflow-wrap:anywhere;white-space:normal}}',
   '#questions .sf-practice{margin:12px 0 7px;padding:12px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;background:var(--field);color:var(--text);min-width:0;overflow-wrap:anywhere;line-height:1.55}',
   '#questions .sf-practice[data-state="correct"]{border-left-color:var(--good)}',
   '#questions .sf-practice[data-state="wrong"]{border-left-color:var(--bad)}',
@@ -35,7 +36,7 @@ function installPracticeSmartFeedback(core){
   '#questions .sf-practice-quote{margin:6px 0;padding:8px 10px;background:var(--panel2);border-left:2px solid var(--accent);border-radius:5px;overflow-wrap:anywhere}',
   '#questions .sf-practice-quote p{margin:2px 0 0;color:var(--text);font-size:.84rem}',
   '#questions .sf-practice-quote-label,#questions .sf-practice-note{color:var(--muted);font-size:.75rem;font-weight:650}',
-  '#questions .verdict .sf-practice-retry{border:1px solid var(--border);border-radius:8px;text-decoration:none;padding:7px 10px;margin:9px 0 0;font-size:.8rem;min-height:36px}',
+  '#questions .verdict .sf-practice-retry{border:1px solid var(--border);border-radius:8px;text-decoration:none;padding:7px 10px;margin:9px 0 0;font-size:.8rem;min-height:44px}',
   '#questions .sf-practice-retry:hover{border-color:var(--accent)}',
   '#questions .sf-practice-fallback{display:block;color:var(--muted);margin:7px 0}',
   '@media print{#questions .sf-practice,#questions .sf-practice-fallback{display:none!important}}'
@@ -66,13 +67,13 @@ function installPracticeSmartFeedback(core){
   panel.dataset.signature=signature;panel.setAttribute('aria-label','Smart Feedback – procvičování');
   const head=element('div','sf-practice-head');
   head.append(element('strong','sf-practice-title','Smart Feedback · strategie'),
-   element('span','sf-practice-state',correct?'Správná odpověď':selected===null?'Nezodpovězeno':'Ještě jeden pokus'));
+   element('span','sf-practice-state',correct?'Správná odpověď':selected===null?'Nezodpovězeno':'Můžeš odpověď opravit'));
   panel.append(head);
   if(rich.status==='wrong')section(panel,'Proč tvoje volba nesedí',rich.whyWrong);
   if(rich.status==='unanswered')section(panel,'Zkus otázku dokončit','Odpověď zatím chybí. Využij radu a vrať se k úloze.');
   if(!correct){
    section(panel,'Strategie pro další pokus',rich.tip,'sf-practice-tip');
-   const retry=element('button','sf-practice-retry','Zkusit znovu');retry.type='button';
+   const retry=element('button','sf-practice-retry','Vrátit se k odpovědím');retry.type='button';
    retry.addEventListener('click',()=>{
     const input=card.querySelector('.choices input:checked')||card.querySelector('.choices input');
     input?.focus(); // Do not change the answer, first attempt or checked state.
@@ -81,7 +82,7 @@ function installPracticeSmartFeedback(core){
   }
   const detail=element('details','sf-practice-detail');
   detail.append(element('summary','',correct?'Proč je to správně · opora v textu':'Podrobný rozbor a opora v textu'));
-  section(detail,'Proč je správná odpověď správně',rich.correctWhy);
+  section(detail,'Proč je tato odpověď správná',rich.correctWhy);
   let omitted=0;
   for(const e of rich.evidence){
    // The original practice card hides the missing sentence until structure is

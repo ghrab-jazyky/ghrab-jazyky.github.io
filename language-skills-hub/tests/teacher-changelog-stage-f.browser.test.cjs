@@ -6,7 +6,7 @@ const base=process.env.LSH_TEACHER_CHANGELOG_BASE||'http://127.0.0.1:8765/langua
 const STORAGE_KEY='lsh:teacher-whats-new:last-offered-sequence:v1';
 // Only the explicitly selected historical baseline replay expects sequence 9.
 const historic=process.env.LSH_TEACHER_CHANGELOG_BASELINE==='1';
-const latest=historic?9:10;
+const latest=historic?9:11;
 async function withPage(engine,run,{width=390,height=844}={}) {
  const browser=await engine.launch({headless:true});
  try {
@@ -27,13 +27,14 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(chooserShown,false,'Chooser must not flash before the announcement');
    await page.locator('#wnPromptYes').click();
    await page.locator('#whatsNewCatalog[open]').waitFor();
-   assert.deepEqual(await page.locator('.wn-release').evaluateAll(els=>els.map(el=>Number(el.dataset.wnSequence))),historic?[9,8,7,6,5,4,3,2,1]:[10,9,8,7,6,5,4,3,2,1]);
-   assert.equal(await page.locator('.wn-change').count(),historic?13:14);
+   assert.deepEqual(await page.locator('.wn-release').evaluateAll(els=>els.map(el=>Number(el.dataset.wnSequence))),historic?[9,8,7,6,5,4,3,2,1]:[11,10,9,8,7,6,5,4,3,2,1]);
+   assert.equal(await page.locator('.wn-change').count(),historic?13:15);
    if(!historic){
-    assert.match(await page.locator('.wn-release').first().innerText(),/Smart Feedback pro Asteroids/);
+    assert.match(await page.locator('.wn-release').first().innerText(),/Smart Feedback také při procvičování Asteroids/);
+    assert.match(await page.locator('.wn-release').nth(1).innerText(),/Smart Feedback pro Asteroids/);
     assert.match(await page.locator('.wn-release').first().innerText(),/A1–C2/);
    }
-   const historyIndex=historic?0:1;
+   const historyIndex=historic?0:2;
    assert.match(await page.locator('.wn-release').nth(historyIndex).innerText(),/Christmas Quest/);
    assert.match(await page.locator('.wn-release').nth(historyIndex+1).innerText(),/Language Skills Hub nyní také jako aplikace/);
    assert.match(await page.locator('.wn-release').nth(historyIndex+2).innerText(),/City Quest/);
@@ -45,7 +46,7 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
    assert.match(await page.locator('.wn-release').nth(historyIndex+5).innerText(),/časovaných testů/i);
    assert.match(await page.locator('.wn-release').nth(historyIndex+6).innerText(),/konverzace v restauraci/i);
    assert.match(await page.locator('.wn-release').nth(historyIndex+7).innerText(),/How to Choose Your News/);
-   assert.equal(await page.locator('.wn-benefit').count(),historic?13:14);
+   assert.equal(await page.locator('.wn-benefit').count(),historic?13:15);
    assert.doesNotMatch(await page.locator('#whatsNewCatalog').innerText(),/DEMO|PREPROD|CI\/CD|commit SHA/i);
    await page.locator('#wnCatalogContinue').click();
    await page.locator('#skillChooser:not([hidden])').waitFor();

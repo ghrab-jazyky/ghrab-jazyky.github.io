@@ -12,3 +12,6 @@ The existing practice bridge retains its exact original annotation bytes; an add
 
 ## Evidence and gate
 F6 workflow is read-only. Exact bundle build parity, historical prefix, unchanged TEST and data checks; 1,689 response states; Chromium and WebKit all 24 variants with offline check, three response states, quotes, retry, first attempt, skill switch, clear, invalid-bank fallback and TEST isolation. Browser screenshots and per-variant JSON are retained as artifacts. Actual results PENDING until CI evidence retrieved. No physical-device or external independent audit claimed. No merge or Pages publication without successful checks and owner release decision. Teacher changelog will be prepared at release approval, not published by this development commit.
+
+## Internal review addendum
+See [ACCEPTANCE_REVIEW.md](ACCEPTANCE_REVIEW.md) for completed predecessor evidence, copy/layout corrections, and the final exact-head gates.
