@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 const {chromium,webkit}=require('playwright');
 const root=path.resolve(__dirname,'../..'),rel='language-skills-hub/konverzace/christmas-quest/index.html';
 const pin='7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96',oldPin='efb43df3583bf3a920c5d3ec27b36ee7d7e9840f0a1fb4a0d864ecbe3e5283d0';
-const bytes=fs.readFileSync(path.join(root,rel)),oldBytes=cp.execFileSync('git',['show','d8d032ee1fc51a009df3d20d8fb64135f9b23be3:'+rel],{maxBuffer:30*1024*1024,cwd:root});
+const bytes=fs.readFileSync(path.join(root,rel)),oldBytes=cp.execFileSync('git',['-c','safe.directory='+root,'show','d8d032ee1fc51a009df3d20d8fb64135f9b23be3:'+rel],{maxBuffer:30*1024*1024,cwd:root});
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 assert.equal(sha(bytes),pin);assert.equal(sha(oldBytes),oldPin);
 const engineName=process.env.CQ_ENGINE||'chromium',engine=engineName==='webkit'?webkit:chromium;
