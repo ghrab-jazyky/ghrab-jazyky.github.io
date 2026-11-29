@@ -1,0 +1,76 @@
+name: CQ JP5b clean release preflight (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/japan-v0.9.0-release']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cq-jp5b-release-preflight
+  cancel-in-progress: true
+jobs:
+  release-preflight:
+    if: github.ref == 'refs/heads/cq/japan-v0.9.0-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source identity and clean release diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p cq-release-evidence
+          git merge-base --is-ancestor 32857aa4b7a232788ad611d3c6064c60a6fde90b HEAD
+          git diff --name-only 32857aa4b7a232788ad611d3c6064c60a6fde90b HEAD | tee cq-release-evidence/changed.txt
+          echo '7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum -c -
+          test "$(git rev-parse HEAD:language-skills-hub/konverzace/christmas-quest/index.html)" = 99c8ae3abe860a2a75e1146f73d12d3459a0d97e
+          test ! -e 'language-skills-hub/tests/christmas-quest-jp5b-full-app.test.cjs'
+          test ! -e docs/christmas-quest/jp5b-recovery/INTEGRATION_HANDOFF.zip.b64
+          test ! -e .github/workflows/cq-jp5b-recovery.yml
+          test ! -e .github/workflows/cq-jp5b-integrated.yml
+          test ! -e .github/workflows/cq-jp5b-browser.yml
+          test ! -e .github/workflows/cq-jp5b-full-app.yml
+          test ! -e .github/workflows/cq-jp5b-gameplay.yml
+          git diff --exit-code 32857aa4b7a232788ad611d3c6064c60a6fde90b HEAD -- language-skills-hub/cteni language-skills-hub/poslech language-skills-hub/assets language-skills-hub/self-check language-skills-hub/printouts tools/build-lsh-pages-preview.cjs
+          node - <<'JS'
+          const fs=require('node:fs'),a=require('node:assert/strict'),cp=require('node:child_process');
+          const file='language-skills-hub/version.json';
+          const old=JSON.parse(cp.execFileSync('git',['show','32857aa4b7a232788ad611d3c6064c60a6fde90b:'+file],{encoding:'utf8'}));
+          old.contentHashes['cl-christmas-quest']='7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96';
+          a.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),old);
+          JS
+          test "$(bash language-skills-hub/scripts/pdf-scope.sh < cq-release-evidence/changed.txt)" = false
+      - name: A01 static/browser discovery contract and script syntax
+        run: |
+          set -euo pipefail
+          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*browser.test.cjs' | LC_ALL=C sort | tee cq-release-evidence/static-inventory.txt
+          if grep -F 'christmas-quest-jp5b-full-app' cq-release-evidence/static-inventory.txt; then exit 1; fi
+          if grep -F 'christmas-quest-jp5b-gameplay' cq-release-evidence/static-inventory.txt; then exit 1; fi
+          grep -Fx 'language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs' cq-release-evidence/static-inventory.txt
+          node --check 'language-skills-hub/tests/christmas-quest-jp5b-full-app.inspect.cjs'
+          node --check 'language-skills-hub/tests/christmas-quest-jp5b-gameplay.e2e.cjs'
+          node --check 'language-skills-hub/tests/teacher-changelog-stage-f.browser.test.cjs'
+      - name: A02 exact changelog history and draft projection
+        run: |
+          set -o pipefail
+          node --test language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/teacher-changelog-integration.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/rl-pdf-scope.test.cjs | tee cq-release-evidence/static.log
+      - name: A03 build final-tree publication preview only
+        run: |
+          set -euo pipefail
+          node tools/build-lsh-pages-preview.cjs | tee cq-release-evidence/build.log
+          cp release-preview/evidence/publication-manifest.json cq-release-evidence/
+          echo '7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96  release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum -c -
+          test ! -e release-preview/site/language-skills-hub/docs/christmas-quest-jp5b-changelog-draft.json
+          test ! -e release-preview/site/language-skills-hub/tests
+          test ! -e release-preview/site/docs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-jp5b-release-preflight
+          path: cq-release-evidence/
