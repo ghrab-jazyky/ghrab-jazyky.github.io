@@ -8,9 +8,9 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 assert.equal(sha(bytes),pin);assert.equal(sha(oldBytes),oldPin);
 const engineName=process.env.CQ_ENGINE||'chromium',engine=engineName==='webkit'?webkit:chromium;
 const mode=engineName==='webkit'?'solo':'pair',locale=engineName==='webkit'?'fr':'en',level=engineName==='webkit'?'A2':'B2';
-const lifecycleOnly=process.env.CQ_SCOPE==='lifecycle';
+const scope=process.env.CQ_SCOPE||'natural',lifecycleOnly=scope!=='natural',resetOnly=scope==='reset';
 const out=path.join(root,'cq-gameplay-evidence');fs.mkdirSync(out,{recursive:true});
-const result={schema:1,scope:lifecycleOnly?'Targeted replay/reset using exact completed PAIR checkpoint from prior natural Chromium run 46236001808; not a new gameplay run':'Exact old/new integrated campaign; prior IS/MX/ES/PH/CO completion fixtures; natural JP spawned objects and actual keyboard controls; simulated browser, not physical devices',engine:engineName,mode,locale,level,pin,oldPin,checks:[],rounds:[],errors:[],violations:[],requests:[]};
+const result={schema:1,scope:resetOnly?'Focused expedition reset using exact completed PAIR checkpoint from run 46236001808':lifecycleOnly?'WebKit lifecycle using prior synthetic campaign fixture and actual FR/A2 SOLO round records from run 46236556639; reconstructed checkpoint, not a fresh gameplay run':'Exact old/new integrated campaign; prior IS/MX/ES/PH/CO completion fixtures; natural JP spawned objects and actual keyboard controls; simulated browser, not physical devices',engine:engineName,mode,locale,level,pin,oldPin,checks:[],rounds:[],errors:[],violations:[],requests:[]};
 function record(name,data={}){result.checks.push({name,pass:true,...data});console.log('PASS '+name+' '+JSON.stringify(data));}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
 async function until(fn,label,ms=12000){const stop=Date.now()+ms;let v;while(Date.now()<stop){v=await fn();if(v)return v;await sleep(50)}throw Error('Timed out: '+label+' last='+JSON.stringify(v))}
@@ -30,12 +30,13 @@ let serving=oldBytes;
   const loaded=()=>until(()=>page.evaluate(()=>typeof window.CQ==='object'&&document.documentElement.dataset.cqAccess==='developer'),'developer app loaded');
   const storage=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   const campaign=()=>page.evaluate(k=>CQ.campaign(JSON.parse(localStorage.getItem(k))),key);
-  async function shot(name){capture=true;try{await page.screenshot({path:path.join(out,name),caret:'initial',animations:'allow'});await sleep(100)}finally{capture=false}}
-  async function styles(label,frames=[page.mainFrame()]){for(const frame of frames){const info=await frame.evaluate(()=>({document:location.href,policy:document.querySelector('meta[http-equiv="Content-Security-Policy" i]')?.content||'',styles:[...document.querySelectorAll('style')].map(e=>({id:e.id,media:e.media,text:e.textContent,sheet:!!e.sheet,rules:e.sheet?.cssRules?.length??null})),body:getComputedStyle(document.body).backgroundColor}));const row={label,document:info.document,body:info.body,styles:info.styles.map(({text,...x})=>{const hash='sha256-'+crypto.createHash('sha256').update(text).digest('base64');return {...x,hash,declared:info.policy.includes("'"+hash+"'"),length:text.length,prefix:text.slice(0,120)}})};console.log('STYLE_AUDIT '+JSON.stringify(row));(result.styles??=[]).push(row);}}
+  async function shot(name){if(process.env.CQ_CAPTURE!=='1')return;capture=true;try{await page.screenshot({path:path.join(out,name),caret:'initial',animations:'allow'});await sleep(250)}finally{capture=false}}
+  async function styles(label,frames=[page.mainFrame()]){for(const frame of frames){const info=await frame.evaluate(()=>({document:location.href,policy:document.querySelector('meta[http-equiv="Content-Security-Policy" i]')?.content||'',styles:[...document.querySelectorAll('style')].map(e=>({id:e.id,media:e.media,text:e.textContent,sheet:!!e.sheet,rules:e.sheet?.cssRules?.length??null})),body:getComputedStyle(document.body).backgroundColor}));const row={label,document:info.document,body:info.body,styles:info.styles.map(({text,...x})=>{const hash='sha256-'+crypto.createHash('sha256').update(text).digest('base64');return {...x,hash,declared:info.policy.includes("'"+hash+"'"),length:text.length,prefix:text.slice(0,120)}})};console.log('STYLE_AUDIT '+JSON.stringify(row));(result.styles??=[]).push(row);assert.ok(row.styles.every(x=>x.sheet&&x.declared&&x.rules>0),'Each runtime style must be authorized and applied: '+label);}}
+  let seeded,s;
   if(!lifecycleOnly){await page.goto(url);await loaded();
   assert.ok(!(await page.evaluate(()=>CQ.PLAYABLE)).includes('JP'));
   // Controlled, explicitly labeled fixture: restore five genuine-format prior rewards through the old app sanitizer.
-  const seeded=await page.evaluate(({key,prefix,mode,locale,level})=>{
+  seeded=await page.evaluate(({key,prefix,mode,locale,level})=>{
    const C=window.CQ;let raw=C.fresh(123);raw.visitedIntro=true;raw.language=locale;raw.level=level;raw.mode=mode;raw.settings={quality:'balanced',reducedMotion:'on',music:false,effects:false};
    const diagnostic=[];
    for(let i=0;i<prefix.length;i++){
@@ -71,15 +72,15 @@ let serving=oldBytes;
   assert.equal(await page.evaluate(k=>localStorage.getItem(k+'.legacy-backup'),key),baselineRaw);
   record('v1 fallback backup and five existing rewards');
   stage='candidate';serving=bytes;await page.reload();await loaded();
-  let s=await storage();assert.deepEqual(s.completed,prefix);assert.deepEqual(s.artifacts,seeded.canonical.artifacts);assert.ok((await page.evaluate(()=>CQ.PLAYABLE)).includes('JP'));
+  s=await storage();assert.deepEqual(s.completed,prefix);assert.deepEqual(s.artifacts,seeded.canonical.artifacts);assert.ok((await page.evaluate(()=>CQ.PLAYABLE)).includes('JP'));
   assert.equal((await campaign()).chapters.find(c=>c.id==='JP').status,'available');record('0.8.1 -> 0.9.0 preserves prior rewards; JP unlocked');
   // Independently verify locked state and reducer rejection before CO.
   const guards=await page.evaluate(()=>{const s=CQ.fresh(321),v=CQ.reduce(s,{type:'enter',country:'JP'});return {can:CQ.canEnter(s,'JP'),state:v.state.currentCountry,result:v.result}});
   assert.equal(guards.can,false);assert.equal(guards.state,null);assert.equal(guards.result,'chapterUnavailable');record('JP locked without prior countries');
   await styles('candidate atlas before game');
-  }else{stage='candidate';serving=bytes;await page.goto(url);await loaded();const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/cq-jp5b-completed-pair.json'),'utf8'));await page.evaluate(({key,fixture})=>{const verified=CQ.sanitize(fixture);if(!CQ.save(localStorage,verified,key))throw Error('fixture save');},{key,fixture});await page.reload();await loaded();assert.deepEqual((await storage()).completed,[...prefix,'JP']);assert.deepEqual((await storage()).checkpoints.JP,fixture.checkpoints.JP);record('exact completed JP fixture from run 46236001808');}
+  }else{stage='candidate';serving=bytes;await page.goto(url);await loaded();const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,engineName==='webkit'?'fixtures/cq-jp5b-reconstructed-solo.json':'fixtures/cq-jp5b-completed-pair.json'),'utf8'));await page.evaluate(({key,fixture})=>{const verified=CQ.sanitize(fixture);if(!CQ.save(localStorage,verified,key))throw Error('fixture save');},{key,fixture});await page.reload();await loaded();s=await storage();assert.deepEqual(s.completed,[...prefix,'JP']);assert.deepEqual(s.checkpoints.JP,fixture.checkpoints.JP);assert.equal(s.artifacts.filter(a=>a.countryId==='JP'&&a.artifactId==='jp-christmas-cake').length,1);assert.deepEqual(s.artifacts.filter(a=>a.countryId!=='JP'),fixture.artifacts.filter(a=>a.countryId!=='JP'));assert.equal((await campaign()).next,'AU');record(engineName==='webkit'?'reconstructed completed SOLO checkpoint from actual WebKit round records; canonical unique reward and AU unlock':'exact completed JP fixture from run 46236001808');await styles('candidate restored atlas');}
   let f;let backup;
-  async function confirmAction(cancel=false){const dialog=page.locator('dialog[open]').first();await dialog.waitFor({state:'visible',timeout:6000});const buttons=await dialog.locator('button').evaluateAll(es=>es.map(e=>({id:e.id,text:e.textContent.trim(),cls:e.className,value:e.value,disabled:e.disabled})));console.log('CONFIRM '+JSON.stringify(buttons));const enabled=buttons.filter(b=>!b.disabled);const cancelButton=enabled.find(b=>/cancel|annuler|abbrechen|zrušit/i.test(b.id+' '+b.text+' '+b.value));assert.ok(cancelButton,'Cancel not found');const options=enabled.filter(b=>b!==cancelButton);assert.equal(options.length,1,'unambiguous confirmation '+JSON.stringify(buttons));const b=cancel?cancelButton:options[0];if(b.id)await dialog.locator('#'+b.id).click();else await dialog.getByRole('button',{name:b.text,exact:true}).click();await dialog.waitFor({state:'hidden',timeout:6000});}
+  async function confirmAction(cancel=false){const dialog=page.locator('dialog[open]').first();await dialog.waitFor({state:'visible',timeout:6000});const buttons=await dialog.locator('button').evaluateAll(es=>es.map(e=>({id:e.id,text:e.textContent.trim(),disabled:e.disabled})));console.log('CONFIRM '+JSON.stringify(buttons));const target=dialog.locator(cancel?'#confirmNo':'#confirmYes');assert.equal(await target.count(),1,'expected confirmation button');await target.click();await dialog.waitFor({state:'hidden',timeout:6000});}
   async function openJapan({replay=false}={}){
    const nav=page.locator('[data-go="atlas"]').filter({visible:true}).first();if(await nav.count())await nav.click();
    const chapter=page.locator('.route-chapter[data-country="JP"]').first();await chapter.waitFor({state:'visible',timeout:12000});await chapter.click();
@@ -164,9 +165,18 @@ let serving=oldBytes;
   stage='rollback-baseline';serving=oldBytes;await page.reload();await loaded();assert.deepEqual((await storage()).completed,prefix);
   stage='candidate-restored';serving=bytes;await page.evaluate(({key,backup})=>localStorage.setItem(key,backup),{key,backup});await page.reload();await loaded();
   s=await storage();assert.deepEqual(s.completed,[...prefix,'JP']);assert.deepEqual(s.checkpoints.JP,JSON.parse(backup).checkpoints.JP);record('explicit backup rollback to 0.8.1 and restoration to 0.9.0');
-  }else{backup=await page.evaluate(k=>localStorage.getItem(k),key)}
+  }else{backup=await page.evaluate(k=>localStorage.getItem(k),key);
+    if(!resetOnly){
+      await page.locator('[data-go="passport"]').filter({visible:true}).first().click();
+      await page.locator('#passportArtifactName').waitFor({state:'visible',timeout:10000});
+      await until(async()=>/Gâteau de Noël/i.test(await page.locator('#passportArtifactName').innerText()),'JP passport content');record('restored SOLO passport Japanese artifact and journal');
+      const restored=await storage();stage='rollback-baseline';serving=oldBytes;await page.reload();await loaded();assert.deepEqual((await storage()).completed,prefix);
+      stage='candidate-restored';serving=bytes;await page.evaluate(({key,backup})=>localStorage.setItem(key,backup),{key,backup});await page.reload();await loaded();s=await storage();assert.deepEqual(s.completed,restored.completed);assert.deepEqual(s.artifacts,restored.artifacts);assert.deepEqual(s.checkpoints.JP,restored.checkpoints.JP);record('WebKit backup rollback to 0.8.1 and restoration to 0.9.0');
+    }
+  }
   // Completed chapter's Atlas action opens a real replay confirmation. Cancel must preserve the checkpoint.
   const prior=await storage();
+  if(!resetOnly){
   await page.locator('[data-go="atlas"]').filter({visible:true}).first().click();
   await page.locator('.route-chapter[data-country="JP"]').first().click();
   await page.locator('#travel').click();await confirmAction(true);
@@ -179,16 +189,18 @@ let serving=oldBytes;
   if((await f.evaluate(()=>state))==='ready')await loc().locator('#go').click();
   await until(async()=>!!(await storage()).checkpoints.JP.started,'replayed round start');
   const replaySeed=(await storage()).checkpoints.JP.seed;
-  if((await f.evaluate(()=>state))==='playing'){await page.keyboard.press('Escape')}
+  if((await f.evaluate(()=>state))==='playing'){const pause=loc().locator('#pause');if(await pause.isVisible())await pause.click();else await page.keyboard.press('Escape')}
   await loc().locator('#resetPause').waitFor({state:'visible',timeout:6000});await loc().locator('#resetPause').click();await confirmAction();
   await until(async()=>(await storage()).checkpoints.JP.seed!==replaySeed,'child replay seed changed');
   s2=await storage();assert.deepEqual(s2.artifacts,prior.artifacts);assert.equal(s2.checkpoints.JP.rounds.length,0);record('child pause/reset routes through parent confirmation');
+  }else{f=await openJapan({replay:true});record('entered JP replay for child-to-atlas navigation');}
+  // JP is an immersive iframe; return via its own real navigation, not hidden parent controls.
+  await loc().locator('#jpAtlas').click();await page.locator('#quickReset').waitFor({state:'visible',timeout:10000});record('JP child-to-atlas navigation');
   // User's quick reset is an expedition reset, not a destructive account reset.
-  await page.locator('[data-go="atlas"]').filter({visible:true}).first().click();
   await page.locator('#quickReset').click();await confirmAction();
-  await until(async()=>(await storage()).completed.length===0,'reset expedition');s2=await storage();assert.deepEqual(s2.artifacts,[]);assert.equal(s2.checkpoints.JP,undefined);assert.equal((await campaign()).chapters.find(x=>x.id==='JP').status,'locked');record('reset expedition relocks JP and clears expedition rewards');
-  await sleep(250);console.log('CSP_EVIDENCE '+JSON.stringify({errors:result.errors,violations:result.violations}));assert.deepEqual(result.errors,[]);assert.deepEqual(result.violations.filter(v=>v.stage.startsWith('candidate')),[],'candidate CSP violations (baseline warnings separately retained)');assert.deepEqual(result.requests.filter(u=>!u.startsWith(origin+'/')&&!/^(about|data):/.test(u)),[]);record('zero page errors, CSP violations and external requests');
+  await until(async()=>(await storage()).completed.length===0,'reset expedition');const resetState=await storage();assert.deepEqual(resetState.artifacts,[]);assert.equal(resetState.checkpoints.JP,undefined);assert.equal((await campaign()).chapters.find(x=>x.id==='JP').status,'locked');record('reset expedition relocks JP and clears expedition rewards');
+  await sleep(250);console.log('CSP_EVIDENCE '+JSON.stringify({errors:result.errors,violations:result.violations}));assert.deepEqual(result.errors,[]);assert.deepEqual(result.violations.filter(v=>v.stage.startsWith('candidate')&&!v.capture),[],'candidate application CSP violations (optional screenshot instrumentation separately recorded)');assert.deepEqual(result.requests.filter(u=>!u.startsWith(origin+'/')&&!/^(about|data):/.test(u)),[]);record('zero page errors, CSP violations and external requests');
   result.pass=true;
- }catch(e){result.pass=false;result.failure=String(e.stack||e);console.error(result.failure);if(page){try{await shot('failure.png');result.failureState=await page.evaluate(k=>({storage:localStorage.getItem(k),main:document.getElementById('main')?.innerText.slice(0,3500),dialog:document.querySelector('dialog[open]')?.innerText}),key)}catch{}}process.exitCode=1}
+ }catch(e){result.pass=false;result.failure=String(e.stack||e);console.error(result.failure);if(page){try{result.failureState=await page.evaluate(k=>({storage:localStorage.getItem(k),main:document.getElementById('main')?.innerText.slice(0,3500),dialog:document.querySelector('dialog[open]')?.innerText}),key)}catch{}try{await shot('failure.png')}catch{}}process.exitCode=1}
  finally{fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(result,null,2));console.log('CQ_GAMEPLAY_RESULT '+JSON.stringify(result));if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});

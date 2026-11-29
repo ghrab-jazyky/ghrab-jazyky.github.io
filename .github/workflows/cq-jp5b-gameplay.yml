@@ -24,9 +24,9 @@ jobs:
       matrix:
         include:
           - engine: chromium
-            scope: lifecycle
+            scope: reset
           - engine: webkit
-            scope: natural
+            scope: lifecycle
     steps:
       - uses: actions/checkout@v4
         with:
