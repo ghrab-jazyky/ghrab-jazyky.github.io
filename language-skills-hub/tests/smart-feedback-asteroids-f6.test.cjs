@@ -12,9 +12,13 @@ test('F6: exact original bridge prefix, exact bundled validator and no runtime n
  assert.doesNotMatch(runtime,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|localStorage|sessionStorage)\b/);
  assert.doesNotMatch(runtime,/\.innerHTML\s*=|\.outerHTML\s*=|\.checked\s*=|\.value\s*=/);
 });
-test('F6: certified TEST runtime, bank, scoring, annotations, exports and lock bytes unchanged',()=>{
+test('F6: historical TEST runtime and live unaffected bank, scoring, annotations, exports and lock bytes unchanged',()=>{
  for(const p of ['cteni/asteroids/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading.css','self-check/reading/index.html','self-check/reading/reading-annotations.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js','self-check/session/session-ui.js','self-check/session/attempt-core.js','self-check/session/tab-guard.js','self-check/session/unlock-gestures.js','printouts/rl-asteroids/manifest-all.json']){
-  assert.equal(createHash('sha256').update(read(p)).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
+  const superseded=['self-check/reading/reading.js','self-check/reading/index.html','self-check/session/session-ui.js','self-check/session/attempt-core.js'];
+  // RA-02 replacement is covered by the R30 deadline regressions. Unaffected
+  // paths still compare byte-for-byte; historical claims keep their original proof.
+  const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):read(p);
+  assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
  }
 });
 test('F6: exact concurrent Christmas Quest release and production manifest unchanged',()=>{

@@ -109,6 +109,11 @@ test('F2 exact original score implementation and score parity across all 24 vari
     fs.readFileSync(path.join(root,'self-check/reading/reading-core.js'),'utf8'),
     fs.readFileSync(path.join(root,'scripts/smart-feedback-practice-runtime.js'),'utf8'));
    assert.deepEqual(current,Buffer.from(expected),p+' original annotations + exact F6 bundle only');
+  }else if(['session/session-ui.js','session/attempt-core.js'].includes(p)){
+   // RA-02 supersedes only these two live pins. Keep the historical proof
+   // against the actual certified F6 release; R30 tests the replacement.
+   const certified=execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/self-check/'+p],{cwd:repo,maxBuffer:5000000});
+   assert.deepEqual(certified,baseline,p+' unchanged at F6 release');
   }else assert.deepEqual(current,baseline,p+' unchanged');
  }
 });
