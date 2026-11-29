@@ -101,6 +101,14 @@ test('F2 exact original score implementation and score parity across all 24 vari
  for(const p of ['reading/reading-annotations.js','reading/reading-practice-annotations.js','results/grade-core.js','results/export-core.js','session/session-ui.js','session/attempt-core.js','session/tab-guard.js','session/unlock-gestures.js']){
   const current=fs.readFileSync(path.join(root,'self-check',p));
   const baseline=execFileSync('git',['show',BASE+':language-skills-hub/self-check/'+p],{cwd:repo,maxBuffer:5000000});
-  assert.deepEqual(current,baseline,p+' unchanged');
+  if(p==='reading/reading-practice-annotations.js'){
+   // F6 adds an independently scoped practice presentation bundle. The entire
+   // certified annotation bridge must still match its historical bytes.
+   const {buildBridge}=require('../scripts/smart-feedback-practice-bundle.cjs');
+   const expected=buildBridge(baseline.toString('utf8'),
+    fs.readFileSync(path.join(root,'self-check/reading/reading-core.js'),'utf8'),
+    fs.readFileSync(path.join(root,'scripts/smart-feedback-practice-runtime.js'),'utf8'));
+   assert.deepEqual(current,Buffer.from(expected),p+' original annotations + exact F6 bundle only');
+  }else assert.deepEqual(current,baseline,p+' unchanged');
  }
 });

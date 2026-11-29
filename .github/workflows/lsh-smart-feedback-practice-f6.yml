@@ -1,0 +1,57 @@
+name: LSH Asteroids Smart Feedback F6 practice certification (NO DEPLOY)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'language-skills-hub/**'
+      - '.github/workflows/lsh-smart-feedback-practice-f6.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lsh-smart-feedback-f6-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate exact bundle, untouched runtime and all content states
+        run: |
+          node --check language-skills-hub/self-check/reading/reading-practice-annotations.js
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+          node --test language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f1.test.cjs
+  browsers:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Practice matrix in Chromium and WebKit, TEST isolation
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-f6-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill $server_pid' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/cteni/asteroids/index.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test --test-concurrency=1 language-skills-hub/tests/smart-feedback-asteroids-f6.browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smart-feedback-f6-evidence
+          path: sf-f6-evidence/
+          if-no-files-found: warn

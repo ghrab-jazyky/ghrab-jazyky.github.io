@@ -1,0 +1,118 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium,webkit}=require('playwright');
+const core=require('../self-check/reading/reading-core.js');
+const html=fs.readFileSync(path.join(__dirname,'../cteni/asteroids/index.html'),'utf8');
+const data=core.parseReadingData(html),bank=core.parseSmartFeedback(html);
+const base='http://127.0.0.1:8765/language-skills-hub/';
+const artifact=process.env.F6_EVIDENCE||'sf-f6-evidence';fs.mkdirSync(artifact,{recursive:true});
+const practice=(l,v)=>base+'cteni/asteroids/index.html?lang='+l+'&level='+v+'&practice=1';
+const ready=async(page,lang,level,status='ready')=>{
+ await page.waitForFunction(([id,s])=>document.documentElement.dataset.sfPracticeVariant===id&&document.documentElement.dataset.sfPracticeStatus===s,[lang+'/'+level,status]);
+};
+for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
+ test('F6 '+name+' all 24 practice variants: checked-only feedback, retry, evidence, first attempt, offline',{timeout:600000},async()=>{
+  const browser=await engine.launch({headless:true});
+  const evidence=[];
+  try{
+   for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
+    const tag=name+'-'+lang+'-'+level,v=core.variantFromData(data,lang,level),authored=bank.variants[lang+'/'+level];
+    const context=await browser.newContext({viewport:{width:level==='A1'?390:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
+    const traffic=[],errors=[],workers=[],sockets=[];let active=false;
+    context.on('request',r=>{if(active&&/^https?:/.test(r.url()))traffic.push(r.url())});
+    context.on('serviceworker',w=>workers.push(w.url()));
+    const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('worker',w=>workers.push(w.url()));page.on('websocket',w=>sockets.push(w.url()));
+    try{
+     await page.goto(practice(lang,level),{waitUntil:'load'});await ready(page,lang,level);
+     assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' before check');
+     assert.ok(await page.locator('#readingAnnotationTools, .lsh-anno-header-toggle').count(),tag+' existing annotations');
+     const qs=v.questions.filter(q=>q.tab===v.tabs[0].id);assert.equal(qs.length,3,tag);
+     const card=q=>page.locator('.qcard[data-question="'+q.id+'"]');
+     const wrong=(qs[0].answer+1)%qs[0].choices.length;
+     active=true;await context.setOffline(true);
+     await card(qs[0]).locator('input[type="radio"]').nth(wrong).check();
+     await card(qs[2]).locator('input[type="radio"]').nth(qs[2].answer).check();
+     assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' no premature answers');
+     await page.locator('#check').click();
+     await card(qs[0]).locator('.sf-practice[data-state="wrong"]').waitFor();
+     await card(qs[1]).locator('.sf-practice[data-state="unanswered"]').waitFor();
+     await card(qs[2]).locator('.sf-practice[data-state="correct"]').waitFor();
+     for(const [i,q]of qs.entries()){
+      const feedback=card(q).locator('.sf-practice'),f=authored.questions[q.id];
+      if(i===0){assert.ok((await feedback.textContent()).includes(f.distractors[wrong].whyWrong),tag+' wrong');assert.ok((await feedback.textContent()).includes(f.distractors[wrong].tip),tag+' tailored tip');}
+      if(i===1)assert.ok((await feedback.textContent()).includes(f.unanswered.tip),tag+' blank tip');
+      await feedback.locator('summary').click();
+      assert.ok((await feedback.textContent()).includes(f.correctWhy),tag+' correct why');
+      for(const e of f.evidence){
+       const visible=(await page.locator('#paragraph-'+e.p).textContent()).includes(e.text);
+       assert.equal((await feedback.locator('.sf-practice-quote p').allTextContents()).includes(e.text),visible,tag+' quote visibility');
+      }
+      assert.equal(await card(q).locator('.evidence-button').count(),1,tag+' original evidence control');
+     }
+     if(lang==='en'&&level==='B2'){
+      await card(qs[0]).scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(artifact,tag+'-desktop.png')});
+      await page.setViewportSize({width:390,height:844});await page.locator('#theme').click();
+      await card(qs[0]).scrollIntoViewIfNeeded();await page.screenshot({path:path.join(artifact,tag+'-mobile-light.png')});
+     }
+     const first=await page.locator('#result .first-try').textContent();
+     await card(qs[0]).locator('.sf-practice-retry').click();
+     assert.equal(await card(qs[0]).locator('input:checked').evaluate(e=>e===document.activeElement),true,tag+' retry focus');
+     await card(qs[0]).locator('input[type="radio"]').nth(qs[0].answer).check();
+     await card(qs[0]).locator('.sf-practice').waitFor({state:'detached'});
+     await page.locator('#check').click();
+     await card(qs[0]).locator('.sf-practice[data-state="correct"]').waitFor();
+     assert.equal(await page.locator('#result .first-try').textContent(),first,tag+' first attempt preserved');
+     await page.locator('#skillTabs button').nth(1).click();
+     assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' unchecked other skill');
+     await page.locator('#checkAll').click();
+     await page.locator('#questions .sf-practice').first().waitFor();
+     await page.locator('#skillTabs button').first().click();
+     await card(qs[0]).locator('.sf-practice[data-state="correct"]').waitFor();
+     await page.locator('#clear').click();
+     assert.equal(await page.locator('#questions .sf-practice').count(),0,tag+' cleared');
+     assert.deepEqual(traffic,[],tag+' post-ready traffic');
+     assert.deepEqual(errors,[],tag+' page errors');assert.deepEqual(workers,[],tag+' workers');assert.deepEqual(sockets,[],tag+' sockets');
+     evidence.push({tag,result:'PASS',traffic,errors,workers,sockets});
+    }finally{await context.close();}
+   }
+   assert.equal(evidence.length,24);
+  }finally{fs.writeFileSync(path.join(artifact,name+'-matrix.json'),JSON.stringify(evidence,null,2));await browser.close();}
+ });
+ test('F6 '+name+' variant switching, invalid bank fallback and TEST isolation',{timeout:150000},async()=>{
+  const browser=await engine.launch({headless:true});
+  try{
+   const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
+   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+   await page.goto(practice('en','B2'),{waitUntil:'load'});await ready(page,'en','B2');
+   await page.locator('#check').click();await page.locator('.sf-practice').first().waitFor();
+   await page.locator('#language').selectOption('es');await ready(page,'es','B2');
+   assert.equal(await page.locator('.sf-practice').count(),0);
+   await page.locator('#check').click();await page.locator('.sf-practice').first().waitFor();
+   await page.locator('#levels button[data-level="A1"]').click();await ready(page,'es','A1');
+   assert.equal(await page.locator('.sf-practice').count(),0);
+   // Corrupt just the selected fingerprint: the original practice UI must remain functional.
+   const fp=bank.variants['fr/C2'].sourceFingerprint;
+   await page.route('**/cteni/asteroids/index.html?*',async route=>{
+    const response=await route.fetch(),body=await response.text();
+    await route.fulfill({response,body:body.replace(fp,'0'.repeat(64))});
+   });
+   await page.goto(practice('fr','C2'),{waitUntil:'load'});await ready(page,'fr','C2','fallback');
+   await page.locator('#check').click();
+   await page.locator('.sf-practice-fallback').first().waitFor();
+   assert.equal(await page.locator('.sf-practice').count(),0);
+   assert.ok(await page.locator('.verdict:not([hidden]) .evidence-button').count());
+   await page.unrouteAll();
+   await page.goto(base+'self-check/reading/index.html?topic=rl-asteroids&lang=en&level=B2',{waitUntil:'load'});
+   await page.locator('#workspace:not([hidden])').waitFor();
+   assert.equal(await page.locator('.sf-practice').count(),0);
+   await page.locator('#submitButton').click();
+   await page.locator('#sfAccept').waitFor();
+   assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'SUMMARY');
+   assert.equal(await page.locator('#resultDetails article').count(),0);
+   await page.locator('#sfAccept').click();await page.locator('#resultDetails .sf-card').first().waitFor();
+   assert.equal(await page.locator('.sf-practice').count(),0);assert.deepEqual(errors,[]);
+   await context.close();
+  }finally{await browser.close();}
+ });
+}

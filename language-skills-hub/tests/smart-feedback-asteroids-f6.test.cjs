@@ -1,0 +1,36 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
+const root=path.resolve(__dirname,'..'),repo=path.dirname(root),base='32857aa4b7a232788ad611d3c6064c60a6fde90b';
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const old=p=>execFileSync('git',['show',base+':language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8');
+const core=require('../self-check/reading/reading-core.js');
+const {buildBridge}=require('../scripts/smart-feedback-practice-bundle.cjs');
+test('F6: exact original bridge prefix, exact bundled validator and no runtime network API',()=>{
+ const runtime=read('scripts/smart-feedback-practice-runtime.js');
+ assert.equal(read('self-check/reading/reading-practice-annotations.js'),buildBridge(old('self-check/reading/reading-practice-annotations.js'),read('self-check/reading/reading-core.js'),runtime));
+ assert.doesNotMatch(runtime,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|localStorage|sessionStorage)\b/);
+ assert.doesNotMatch(runtime,/\.innerHTML\s*=|\.outerHTML\s*=|\.checked\s*=|\.value\s*=/);
+});
+test('F6: certified TEST runtime, bank, scoring, annotations, exports and lock bytes unchanged',()=>{
+ for(const p of ['cteni/asteroids/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading.css','self-check/reading/index.html','self-check/reading/reading-annotations.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js','self-check/session/session-ui.js','self-check/session/attempt-core.js','self-check/session/tab-guard.js','self-check/session/unlock-gestures.js','printouts/rl-asteroids/manifest-all.json','version.json']){
+  assert.equal(createHash('sha256').update(read(p)).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
+ }
+});
+test('F6: reuses all 24 validated source variants and every correct, wrong and blank state',async()=>{
+ const html=read('cteni/asteroids/index.html'),data=core.parseReadingData(html);let n=0,questions=0;
+ for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
+  const v=core.variantFromData(data,lang,level),b=await core.validateSmartFeedback(html,'rl-asteroids',lang,level,v);
+  for(const q of v.questions){
+   assert.ok(b.questions[q.id].correctWhy);questions++;n++;
+   for(let i=0;i<q.choices.length;i++){
+    if(i===q.answer)continue;
+    const item=core.score(v,{[q.id]:i}).details.find(d=>d.id===q.id);
+    assert.ok(core.resolveSmartFeedback(item,b,v)?.whyWrong);n++;
+   }
+   const blank=core.score(v,{}).details.find(d=>d.id===q.id);
+   assert.ok(core.resolveSmartFeedback(blank,b,v)?.tip);n++;
+  }
+ }
+ assert.equal(questions,360);assert.equal(n,1689);
+});
