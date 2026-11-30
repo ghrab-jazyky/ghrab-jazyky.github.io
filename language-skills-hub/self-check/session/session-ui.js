@@ -210,8 +210,8 @@
    const idle=Object.freeze({phase:'ready',startedAt:null,deadlineAt:null,submittedAt:null,remainingMs:0,
     expired:false,persistent:false,answers:{},reviewMarks:null,incidents:[],resumptions:[],
     tabMonitoringAvailable:false,blocked});
-   return Object.freeze({initialize:()=>idle,save(){},saveReviewMarks(){throw new Error('Attempt unavailable')},
-    finish:()=>idle,status:()=>idle,stop(){}});
+   return Object.freeze({initialize:()=>idle,save:()=>false,saveReviewMarks(){throw new Error('Attempt unavailable')},
+    finish(){throw new Error('Attempt unavailable')},status:()=>idle,stop(){}});
   }
   if(hash.get('lsh_session')!==localSession){
    ownUrl.hash='lsh_session='+localSession;
@@ -346,7 +346,7 @@
   const dims=()=>({w:root.innerWidth||document.documentElement.clientWidth,
     h:root.innerHeight||document.documentElement.clientHeight});
   function resetBaseline(){const d=dims();baselineWidth=d.w;baselineHeight=d.h;}
-  function active(){return engine.status().phase==='running'&&!engine.status().expired;}
+  function active(){const s=engine.status();return !purged&&s.phase==='running'&&!s.expired;}
   function lock(kind){
    if(!active())return;
    overrideLockReason=null;
@@ -515,9 +515,14 @@
    else autoSubmit();
    return engine.status();
   }
+  // RA-02: report acceptance, not merely whether the form was read.
   function save(){
-   const s=engine.status();
-   if(s.phase==='running'&&!s.expired)engine.saveAnswers(cfg.getAnswers());
+   if(!active())return false;
+   try{engine.saveAnswers(cfg.getAnswers());return true;}
+   catch(error){
+    if(error?.message==='Attempt is not editable'&&!active())return false;
+    throw error;
+   }
   }
   function saveReviewMarks(marks){
    if(purged)throw new Error('Attempt erased');
@@ -525,8 +530,10 @@
   }
   function finish(){
    const s=engine.status();
+   if(purged)throw new Error('Attempt erased');
    if(s.phase==='submitted')return s;
-   if(s.phase==='running'&&!s.expired)save();
+   // Never resample a form at submission. The last accepted engine snapshot
+   // is authoritative, even if a dialog or delayed event crossed the deadline.
    const out=engine.finish();tabMonitor.deactivate();render();return out;
   }
   const status=()=>Object.freeze({...engine.status(),persistent:engine.status().persistent&&registryWriteAvailable,

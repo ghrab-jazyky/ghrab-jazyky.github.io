@@ -125,7 +125,7 @@
  }[locale];
  let variant=null;
  const answers=Object.create(null);
- let submitted=false,timedUI=null,lastReport=null,annotationAPI=null;
+ let submitted=false,timedUI=null,lastReport=null,annotationAPI=null,submittedReflection='';
  let smartPilot=false,smartBank=null,smartLogoReady=false;
  const annotationKey=['lsh-reading-annotations-v1',selected.topic,selected.lang,selected.level].join(':');
  let annotationRaw=null,annotationReadable=false,timedAnnotationWrite=false;
@@ -271,10 +271,10 @@
      radio.type='radio';radio.name=q.id;radio.value=String(i);
      radio.setAttribute('aria-label',choice);
      radio.addEventListener('change',()=>{
-      if(submitted)return;
+      if(!responseEditable())return;
       answers[q.id]=i;
+      saveResponse();
       updateProgress();
-      timedUI?.save();
      });
      const choiceText=add('span',null,choice);
      choiceText.dataset.annotationAnchor='c:'+q.id+':'+i;
@@ -490,8 +490,38 @@
   annotationAPI=null;
   if(error)console.warn('Reading annotations unavailable',error?.message||error);
  }
+ // RA-02: restoring is replacement, not merge. A rejected selection of
+ // a previously unanswered question must be cleared too.
+ function restoreResponses(saved){
+  for(const id of Object.keys(answers))delete answers[id];
+  const inputs=[...$('questionList').querySelectorAll('input[type="radio"]')];
+  for(const input of inputs)input.checked=false;
+  for(const q of variant.questions){
+   const index=saved?.answers?.[q.id];
+   if(!Number.isInteger(index)||index<0||index>=q.choices.length)continue;
+   const input=inputs.find(el=>el.name===q.id&&el.value===String(index));
+   if(input){input.checked=true;answers[q.id]=index;}
+  }
+  $('reflection').value=typeof saved?.reflection==='string'?saved.reflection.slice(0,5000):'';
+  updateProgress();
+ }
+ function responseEditable(){
+  if(submitted)return false;
+  if(!timedUI)return true;
+  const s=timedUI.status();
+  if(s.phase==='running'&&!s.expired)return true;
+  restoreResponses(s.answers);return false;
+ }
+ function saveResponse(){
+  if(timedUI?.save()===false)restoreResponses(timedUI.status().answers);
+ }
  function submit(automatic=false,restored=false){
   if(submitted||!variant)return;
+  if(timedUI&&!automatic&&!restored){
+   const s=timedUI.status();
+   if(s.expired)automatic=true;
+   else if(s.phase!=='running')return;
+  }
   const missing=variant.questions.length-getAnsweredCount();
   let message=ui.confirm+(missing?' '+missing+' '+ui.missing:'');
   if(!automatic&&annotationAPI?.hasDraft())message+='\n\nRozpracovaná poznámka nebude uložena.';
@@ -501,9 +531,12 @@
    if(omitted)message+='\n\nKapacita starších anotací je překročena. Při uložení má '+omitted+' anotací nižší prioritu než odpovědi a reflexe a nebudou součástí uloženého snímku.';
   }
   if(!automatic&&!window.confirm(message))return;
-  const report=core.score(variant,answers);
-  if(timedUI&&!restored){
-   try{timedUI.finish();}
+  if(timedUI){
+   try{
+    const snapshot=restored?timedUI.status():timedUI.finish();
+    if(snapshot.phase!=='submitted')throw new Error('Attempt not submitted');
+    restoreResponses(snapshot.answers);
+   }
    catch(error){
     // An exceptional save error must not appear as a successful submission.
     // Never modify the deadline, session state machine or scoring.
@@ -511,7 +544,9 @@
     console.warn('Reading submission failed',error?.message||error);return;
    }
   }
+  const report=core.score(variant,answers);
   lastReport=report;
+  submittedReflection=$('reflection').value.trim();
   submitted=true;
   annotationAPI?.refresh();
   $('submitButton').disabled=true;
@@ -528,7 +563,9 @@
  async function start(){
   translate();themeInit();
   $('submitButton').addEventListener('click',()=>submit(false,false));
-  $('reflection').addEventListener('input',()=>timedUI?.save());
+  $('reflection').addEventListener('input',()=>{
+   if(responseEditable())saveResponse();
+  });
   const archiveData=()=>{
    if(!submitted||!lastReport||!exportCore)throw new Error('No submitted result.');
    const state=timedUI?.status();
@@ -564,7 +601,7 @@
      correctAnswer:item.correctAnswer,correct:item.correct,
      awarded:item.correct?1:0,explanation:item.explanation||''
     })),
-    reflection:$('reflection').value.trim(),
+    reflection:submittedReflection,
     security:window.LSHPdfReport.securityFromAttempt(timedUI?.status())
    };
   };
@@ -699,15 +736,8 @@
     workspace:$('workspace'),
     getAnswers:timedAnswers,
     restoreAnswers:saved=>{
-     if(!saved||typeof saved!=='object')return;
-     for(const q of variant.questions){
-      const index=saved.answers?.[q.id];
-      if(!Number.isInteger(index)||index<0||index>=q.choices.length)continue;
-      const input=[...$('questionList').querySelectorAll('input')].find(el=>
-       el.name===q.id&&el.value===String(index));
-      if(input){input.checked=true;answers[q.id]=index;}
-     }
-     if(typeof saved.reflection==='string')$('reflection').value=saved.reflection.slice(0,5000);
+     saved=saved&&typeof saved==='object'?saved:{};
+     restoreResponses(saved);
      if(annotationAPI)annotationAPI.restore(saved.annotations);
      else retainedTimedAnnotations=Array.isArray(saved.annotations)?saved.annotations:[];
      const records=annotationAPI?.snapshot()||retainedTimedAnnotations;

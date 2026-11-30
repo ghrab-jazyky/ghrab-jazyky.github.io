@@ -8,7 +8,11 @@ const file='language-skills-hub/cteni/asteroids/index.html';
 const core=require('../self-check/reading/reading-core.js');
 const sourceEdits=require('../scripts/smart-feedback-f42-source-edits.cjs');
 const original=execFileSync('git',['show',BASE+':'+file],{cwd:repo,maxBuffer:6000000}).toString('utf8');
-const candidate=fs.readFileSync(path.join(repo,file),'utf8');
+// The immutable F4.2/RA03B editorial proof must use its certified source.
+// Live data is independently checked by F6 and certify-ra04f-applied.cjs.
+const candidate=execFileSync('git',['show','d7c235f88dd5f237878bb491d3b5716f0f0a9b75:'+file],{cwd:repo,maxBuffer:6000000}).toString('utf8');
+const ra03b=require('../scripts/ra03b-feedback-edits.cjs');
+const historicalCandidate=require('../scripts/ra03a-asteroids-ui-edits.cjs').revertSource(ra03b.revertSource(candidate));
 const data=core.parseReadingData(candidate),v=core.variantFromData(data,'en','B2');
 const marker='<script type="application/json" id="lsh-smart-feedback-asteroids-v1">';
 const originalBank={schemaVersion:1,topicId:'rl-asteroids',feedbackLanguage:'cs',variants:{}};
@@ -23,14 +27,14 @@ const embed=b=>marker+JSON.stringify(b).replace(/</g,'\\u003c')+'</script>';
 const validate=s=>core.validateSmartFeedback(s,'rl-asteroids','en','B2',v);
 const sha=s=>createHash('sha256').update(s).digest('hex');
 test('F4.2 exact byte preservation except six owner-approved source edits and one inert bank',()=>{
- assert.equal(candidate.replace(embed(originalBank)+'\n',''),sourceEdits.applySource(original));
- assert.equal(sourceEdits.revertSource(candidate.replace(embed(originalBank)+'\n','')),original);
+ assert.equal(historicalCandidate.replace(embed(originalBank)+'\n',''),sourceEdits.applySource(original));
+ assert.equal(sourceEdits.revertSource(historicalCandidate.replace(embed(originalBank)+'\n','')),original);
  assert.equal(sha(original),'59167c05eb80b492300b368fc0a1f45f19c1af6631d4a19c560dae98e0d45bac');
  assert.notEqual(sha(candidate),sha(original));
  assert.ok(candidate.length<=2500000);
  assert.deepEqual(core.parseReadingData(candidate),sourceEdits.expectedData(core,core.parseReadingData(original)));
 
- assert.deepEqual(core.parseSmartFeedback(candidate),originalBank);
+ assert.deepEqual(core.parseSmartFeedback(candidate),ra03b.changeBank(originalBank));
 });
 test('F2 native Web Crypto and every answer state across all 24 variants (1689 cases)',async()=>{
  const count={correct:0,wrong:0,unanswered:0};
@@ -105,10 +109,15 @@ test('F2 exact original score implementation and score parity across all 24 vari
    // F6 adds an independently scoped practice presentation bundle. The entire
    // certified annotation bridge must still match its historical bytes.
    const {buildBridge}=require('../scripts/smart-feedback-practice-bundle.cjs');
-   const expected=buildBridge(baseline.toString('utf8'),
+   const expected=buildBridge(baseline.toString('utf8').replace(" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);",()=>" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);\n // Gap disclosure repaints source anchors; protect a draft before disclosure.\n tasks.addEventListener('click',event=>{if(event.target.closest?.('[data-gap-disclosure]'))blockWhileEditing(event)},true);"),
     fs.readFileSync(path.join(root,'self-check/reading/reading-core.js'),'utf8'),
     fs.readFileSync(path.join(root,'scripts/smart-feedback-practice-runtime.js'),'utf8'));
    assert.deepEqual(current,Buffer.from(expected),p+' original annotations + exact F6 bundle only');
+  }else if(['session/session-ui.js','session/attempt-core.js'].includes(p)){
+   // RA-02 supersedes only these two live pins. Keep the historical proof
+   // against the actual certified F6 release; R30 tests the replacement.
+   const certified=execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/self-check/'+p],{cwd:repo,maxBuffer:5000000});
+   assert.deepEqual(certified,baseline,p+' unchanged at F6 release');
   }else assert.deepEqual(current,baseline,p+' unchanged');
  }
 });

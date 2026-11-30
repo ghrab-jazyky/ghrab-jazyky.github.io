@@ -80,10 +80,10 @@
     input.value=String(j);
     input.setAttribute('aria-label',option);
     input.addEventListener('change',()=>{
-     if(submitted)return;
+     if(!responseEditable())return;
      if(q.type==='single')answers[part][i]=j;
      else answers[part][i]=[...item.querySelectorAll('input:checked')].map(x=>Number(x.value));
-     progress();timedUI?.save();
+     saveResponse();progress();
     });
     label.append(input,element('span',null,option));
     item.appendChild(label);
@@ -123,7 +123,7 @@
     option.value=String(order[k]);select.appendChild(option);
    }
    select.addEventListener('change',()=>{
-    if(submitted)return;
+    if(!responseEditable())return;
     const value=select.value===''?null:Number(select.value);
     if(Number.isInteger(value)){
      for(let j=0;j<chosen.sequence.length;j++)if(j!==i&&answers.sequence[j]===value){
@@ -132,7 +132,7 @@
      }
     }
     answers.sequence[i]=value;
-    progress();timedUI?.save();
+    saveResponse();progress();
    });
    row.append(label,select);list.appendChild(row);
   }
@@ -152,9 +152,9 @@
    input.setAttribute('aria-label','Factual listening detail '+(i+1));
    input.placeholder='Short fact from the audio';
    input.addEventListener('input',()=>{
-    if(submitted)return;
+    if(!responseEditable())return;
     answers.cloze[i]=input.value;
-    progress();timedUI?.save();
+    saveResponse();progress();
    });
    row.append(label,input);list.appendChild(row);
   });
@@ -177,13 +177,13 @@
      const option=element('option',null,data.options[k]);option.value=String(k);select.appendChild(option);
     }
     select.addEventListener('change',()=>{
-     if(submitted)return;
+     if(!responseEditable())return;
      const picked=select.value===''?null:Number(select.value);
      if(Number.isInteger(picked))for(let j=0;j<data.items.length;j++)if(j!==i&&answers.matching[j]===picked){
       answers.matching[j]=null;const other=$('matching-'+j);if(other)other.value='';
      }
      answers.matching[i]=picked;
-     progress();timedUI?.save();
+     saveResponse();progress();
     });
     row.append(label,select);list.appendChild(row);
    }
@@ -362,15 +362,90 @@
   $('results').focus({preventScroll:true});
   $('results').scrollIntoView({behavior:'smooth',block:'start'});
  }
+ // RA-02: restore the accepted answer model, clearing stale controls.
+ function restoreResponses(saved){
+  saved=saved&&typeof saved==='object'?saved:{};
+  for(const part of Object.keys(answers))answers[part]=[];
+  for(const input of $('taskList').querySelectorAll('input')){
+   if(input.type==='radio'||input.type==='checkbox')input.checked=false;
+   else input.value='';
+  }
+  for(const select of $('taskList').querySelectorAll('select'))select.value='';
+  for(const part of ['gist','detail']){
+   const arr=Array.isArray(saved[part])?saved[part]:[];
+   for(let i=0;i<chosen[part].length;i++){
+    const q=chosen[part][i],picked=arr[i];
+    const indices=q.type==='single'?(Number.isInteger(picked)?[picked]:[]):
+     (Array.isArray(picked)?picked:[]);
+    if(q.type==='single'){
+     if(indices.length===1&&indices[0]>=0&&indices[0]<q.options.length)
+      answers[part][i]=indices[0];
+    }else{
+     const clean=indices.filter(n=>Number.isInteger(n)&&n>=0&&n<q.options.length);
+     answers[part][i]=[...new Set(clean)];
+    }
+    for(const input of $('taskList').querySelectorAll('input')){
+     if(input.name===part+'-'+i&&indices.includes(Number(input.value)))input.checked=true;
+    }
+   }
+  }
+  const usedMatch=new Set();
+   for(let i=0;i<(chosen.matching?.items.length||0);i++){
+    const value=saved.matching?.[i];
+    if(!Number.isInteger(value)||value<0||value>=chosen.matching.options.length||usedMatch.has(value))continue;
+    usedMatch.add(value);answers.matching[i]=value;
+    const sel=$('matching-'+i);if(sel)sel.value=String(value);
+   }
+   const usedSequence=new Set();
+  for(let i=0;i<chosen.sequence.length;i++){
+   const value=saved.sequence?.[i];
+   if(!Number.isInteger(value)||value<0||value>=chosen.sequence.length||usedSequence.has(value))continue;
+   usedSequence.add(value);
+   answers.sequence[i]=value;
+   const sel=$('seq-'+i);if(sel)sel.value=String(value);
+  }
+  const count=core.cloze(chosen,selection.topic,selection.level).length;
+  for(let i=0;i<count;i++){
+   const value=saved.cloze?.[i];
+   if(typeof value!=='string'||value.length>120)continue;
+   answers.cloze[i]=value;
+   const field=$('cloze-'+i);if(field)field.value=value;
+  }
+  progress();
+ }
+ function responseEditable(){
+  if(submitted)return false;
+  if(!timedUI)return true;
+  const s=timedUI.status();
+  if(s.phase==='running'&&!s.expired)return true;
+  restoreResponses(s.answers);return false;
+ }
+ function saveResponse(){
+  if(timedUI?.save()===false)restoreResponses(timedUI.status().answers);
+ }
  function submit(automatic=false,restored=false){
   if(submitted||!chosen)return;
+  if(timedUI&&!automatic&&!restored){
+   const s=timedUI.status();
+   if(s.expired)automatic=true;
+   else if(s.phase!=='running')return;
+  }
   const pending=totalTasks()-completed();
   const question='Submit your answers now?'+(pending?' '+pending+' task(s) are still unanswered.':'');
   if(!automatic&&!window.confirm(question))return;
+  if(timedUI){
+   try{
+    const snapshot=restored?timedUI.status():timedUI.finish();
+    if(snapshot.phase!=='submitted')throw new Error('Attempt not submitted');
+    restoreResponses(snapshot.answers);
+   }catch(error){
+    if(!automatic)window.alert('The test could not be submitted. Please contact your teacher.');
+    console.warn('Listening submission failed',error?.message||error);return;
+   }
+  }
   let report;
   try{report=core.assessAuto(chosen,answers,selection.topic,selection.level)}
   catch(_){if(!automatic)window.alert('Please review your responses. A short detail must be no longer than 120 characters.');return}
-  if(timedUI&&!restored)timedUI.finish();
   submitted=true;
   for(const el of $('taskList').querySelectorAll('input,textarea,select'))el.disabled=true;
   $('submitButton').disabled=true;
@@ -396,50 +471,7 @@
     skill:'listening',topic:selection.topic,lang:'en',level:selection.level,
     workspace:$('workspace'),
     getAnswers:()=>JSON.parse(JSON.stringify(answers)),
-    restoreAnswers:saved=>{
-     if(!saved||typeof saved!=='object')return;
-     for(const part of ['gist','detail']){
-      const arr=Array.isArray(saved[part])?saved[part]:[];
-      for(let i=0;i<chosen[part].length;i++){
-       const q=chosen[part][i],picked=arr[i];
-       const indices=q.type==='single'?(Number.isInteger(picked)?[picked]:[]):
-        (Array.isArray(picked)?picked:[]);
-       if(q.type==='single'){
-        if(indices.length===1&&indices[0]>=0&&indices[0]<q.options.length)
-         answers[part][i]=indices[0];
-       }else{
-        const clean=indices.filter(n=>Number.isInteger(n)&&n>=0&&n<q.options.length);
-        answers[part][i]=[...new Set(clean)];
-       }
-       for(const input of $('taskList').querySelectorAll('input')){
-        if(input.name===part+'-'+i&&indices.includes(Number(input.value)))input.checked=true;
-       }
-      }
-     }
-     const usedMatch=new Set();
-      for(let i=0;i<(chosen.matching?.items.length||0);i++){
-       const value=saved.matching?.[i];
-       if(!Number.isInteger(value)||value<0||value>=chosen.matching.options.length||usedMatch.has(value))continue;
-       usedMatch.add(value);answers.matching[i]=value;
-       const sel=$('matching-'+i);if(sel)sel.value=String(value);
-      }
-      const usedSequence=new Set();
-     for(let i=0;i<chosen.sequence.length;i++){
-      const value=saved.sequence?.[i];
-      if(!Number.isInteger(value)||value<0||value>=chosen.sequence.length||usedSequence.has(value))continue;
-      usedSequence.add(value);
-      answers.sequence[i]=value;
-      const sel=$('seq-'+i);if(sel)sel.value=String(value);
-     }
-     const count=core.cloze(chosen,selection.topic,selection.level).length;
-     for(let i=0;i<count;i++){
-      const value=saved.cloze?.[i];
-      if(typeof value!=='string'||value.length>120)continue;
-      answers.cloze[i]=value;
-      const field=$('cloze-'+i);if(field)field.value=value;
-     }
-     progress();
-    },
+    restoreAnswers:restoreResponses,
     onSubmit:({automatic,restored})=>submit(automatic,restored)
    })||null;
    if(timedUI)timedUI.initialize();

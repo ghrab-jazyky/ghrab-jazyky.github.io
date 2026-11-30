@@ -1,0 +1,85 @@
+name: LSH RA05 integrated reference audit (NO DEPLOY)
+on:
+  push:
+    branches: [integration/lsh-asteroids-ra05]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lsh-ra05-integration
+  cancel-in-progress: false
+jobs:
+  exact-tree:
+    if: github.ref == 'refs/heads/integration/lsh-asteroids-ra05'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node language-skills-hub/scripts/certify-ra05-integration.cjs
+          node language-skills-hub/scripts/certify-ra04f-applied.cjs
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+  unit:
+    needs: exact-tree
+    if: github.ref == 'refs/heads/integration/lsh-asteroids-ra05'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*browser*' -print0 | sort -z | xargs -0 node --test --test-concurrency=2
+  integrated-browser:
+    needs: exact-tree
+    if: github.ref == 'refs/heads/integration/lsh-asteroids-ra05'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra05-http.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/index.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test --test-concurrency=1 language-skills-hub/tests/ra04f-c2-depth.browser.test.cjs language-skills-hub/tests/r30-attempt.browser.test.cjs language-skills-hub/tests/ra03a-asteroids-ui.browser.test.cjs
+  pdf-corpus:
+    needs: exact-tree
+    if: github.ref == 'refs/heads/integration/lsh-asteroids-ra05'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qpdf poppler-utils
+          node language-skills-hub/scripts/verify-reading-print-assets.cjs

@@ -15,9 +15,10 @@ const sample={
  ],
  open:'What did you learn?'
 };
-test('RL-PDF: practice text remains complete and excludes questions',()=>{
+test('RL-PDF: practice text conceals the gap and excludes questions',()=>{
  const doc=projection.printable(sample,'practice','text');
- assert.deepEqual(doc.paragraphs,sample.paragraphs);
+ assert.deepEqual(doc.paragraphs,['First sentence. […] Last sentence.','Second paragraph.']);
+ assert.ok(!JSON.stringify(doc).includes(sample.gap.sentence));
  assert.equal(doc.sections.length,0);
  assert.equal(doc.reflection,'');
 });
@@ -26,7 +27,7 @@ test('RL-PDF: a practice worksheet with the gap exercise conceals the sentence',
  const reading=projection.printable(v,'practice','text');
  const worksheet=projection.printable(v,'practice','all');
  const testText=projection.printable(v,'test','text');
- assert.equal(reading.paragraphs[0],sample.paragraphs[0]);
+ assert.equal(reading.paragraphs[0],'First sentence. […] Last sentence.');
  assert.equal(reading.sections.length,0);
  assert.equal(worksheet.paragraphs[0],'First sentence. […] Last sentence.');
  assert.equal(worksheet.sections.length,2);
@@ -47,7 +48,8 @@ test('RL-PDF: test print hides the deliberately removed passage',()=>{
  assert.ok(!JSON.stringify(doc.sections).includes('"explanation":'));
 });
 test('RL-PDF: mismatched source gap fails closed',()=>{
- assert.throws(()=>projection.printable({...sample,gap:{p:0,sentence:'Absent'}},'test','text'),/Missing sentence/);
+ for(const mode of ['practice','test'])for(const format of ['text','all'])
+  assert.throws(()=>projection.printable({...sample,gap:{p:0,sentence:'Absent'}},mode,format),/Missing sentence/);
  assert.throws(()=>projection.printable(sample,'test','answers'),/Invalid reading print format/);
 });
 test('RL-02: accepts bounded, non-graded annotations only',()=>{

@@ -1,0 +1,130 @@
+name: LSH RA03B print corpus and target-language feedback (NO DEPLOY)
+on:
+  push:
+    branches: [fix/lsh-ra03b-print-feedback]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lsh-ra03b-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    if: github.ref == 'refs/heads/fix/lsh-ra03b-print-feedback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact source and content, all 96 print projections and feedback states
+        run: |
+          node --test language-skills-hub/tests/ra03a-asteroids-ui.test.cjs language-skills-hub/tests/ra03b-feedback.test.cjs language-skills-hub/tests/rl-pdf-all-variants.test.cjs language-skills-hub/tests/rl-pdf-annotations-pilot.test.cjs language-skills-hub/tests/rl-pdf-asteroids-c1-didactic.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f1.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f42.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs
+  feedback-browser:
+    if: github.ref == 'refs/heads/fix/lsh-ra03b-print-feedback'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Three target-language tips in both modes and engines
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra03b-http.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/cteni/asteroids/index.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test language-skills-hub/tests/ra03b-feedback.browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra03b-feedback-visual
+          path: ra03b-evidence/*.png
+          if-no-files-found: warn
+  pdf-build:
+    needs: contracts
+    if: github.ref == 'refs/heads/fix/lsh-ra03b-print-feedback'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Pinned renderer and inspection dependencies
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qpdf poppler-utils
+          npm install --no-save --ignore-scripts playwright@1.56.1 hyphen@1.14.1
+      - name: Generate 96 PDFs, preserve 80 exact historical bytes, verify every output
+        run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra03b-pdf.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/self-check/reading/print-page.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
+          node language-skills-hub/scripts/ra03b-pdf-parity.cjs
+          node language-skills-hub/scripts/verify-reading-print-assets.cjs
+          node --test language-skills-hub/tests/rl-pdf-hardening.browser.test.cjs
+      - name: Render every changed PDF page for independent review
+        run: |
+          set -eu
+          mkdir -p ra03b-pdf-visual
+          for lang in en es de fr; do
+            for level in B1 B2 C1 C2; do
+              file="language-skills-hub/printouts/rl-asteroids/$lang/$level/practice-text.pdf"
+              cp "$file" "ra03b-pdf-visual/$lang-$level-practice-text.pdf"
+              pdftoppm -scale-to 1500 -png "$file" "ra03b-pdf-visual/$lang-$level"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ra03b-pdf-visual
+          path: ra03b-pdf-visual/*
+          if-no-files-found: error
+      - name: Save only the validated PDF assets to this exact development branch
+        run: |
+          set -eu
+          test "$GITHUB_REF" = "refs/heads/fix/lsh-ra03b-print-feedback"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "$GITHUB_REF" | awk '{print $1}')" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add language-skills-hub/printouts/rl-asteroids
+          git diff --cached --name-only > /tmp/ra03b-changed.txt
+          test "$(wc -l < /tmp/ra03b-changed.txt)" -eq 17
+          if grep -Ev '^language-skills-hub/printouts/rl-asteroids/((en|es|de|fr)/(B1|B2|C1|C2)/practice-text\.pdf|manifest-all\.json)$' /tmp/ra03b-changed.txt; then
+            echo "Unexpected changed files"
+            exit 1
+          fi
+          git commit -m "build(ra03b): verify and save 16 corrected Asteroids practice PDFs"
+          git push origin HEAD:"$GITHUB_REF"
+          git rev-parse HEAD

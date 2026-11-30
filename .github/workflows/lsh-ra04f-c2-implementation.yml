@@ -1,0 +1,130 @@
+name: LSH RA04F C2 depth implementation (NO DEPLOY)
+on:
+  push:
+    branches: [fix/lsh-ra04f-c2-depth]
+    paths-ignore:
+      - 'language-skills-hub/printouts/rl-asteroids/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lsh-ra04f-c2-depth
+  cancel-in-progress: false
+jobs:
+  contracts:
+    if: github.ref == 'refs/heads/fix/lsh-ra04f-c2-depth'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node language-skills-hub/scripts/certify-ra04f-applied.cjs
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+  browser:
+    needs: contracts
+    if: github.ref == 'refs/heads/fix/lsh-ra04f-c2-depth'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra04f-http.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/cteni/asteroids/index.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test --test-concurrency=1 --test-name-pattern='C2 TEST shares revised source' language-skills-hub/tests/ra04f-c2-depth.browser.test.cjs
+  pdf-build:
+    needs: contracts
+    if: github.ref == 'refs/heads/fix/lsh-ra04f-c2-depth'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qpdf poppler-utils python3-venv
+          python3 -m venv /tmp/ra04f-venv
+          /tmp/ra04f-venv/bin/pip install --disable-pip-version-check pymupdf==1.26.5
+          npm install --no-save --ignore-scripts playwright@1.56.1 hyphen@1.14.1
+      - run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra04f-pdf.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/self-check/reading/print-page.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
+          node language-skills-hub/scripts/ra04f-pdf-parity.cjs
+          mkdir -p ra04f-pdf-visual
+          for lang in en es de fr; do
+            for mode in practice test; do
+              file="language-skills-hub/printouts/rl-asteroids/$lang/C2/$mode-all.pdf"
+              cp "$file" "ra04f-pdf-visual/$lang-$mode-all.pdf"
+            done
+          done
+          node language-skills-hub/scripts/verify-reading-print-assets.cjs
+          /tmp/ra04f-venv/bin/python language-skills-hub/scripts/ra04f-reflection-geometry.py > ra04f-pdf-visual/geometry.json
+      - run: |
+          set -eu
+          for lang in en es de fr; do
+            for mode in practice test; do
+              file="language-skills-hub/printouts/rl-asteroids/$lang/C2/$mode-all.pdf"
+              cp "$file" "ra04f-pdf-visual/$lang-$mode-all.pdf"
+              pdftoppm -scale-to 1500 -png "$file" "ra04f-pdf-visual/$lang-$mode"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra04f-pdf-visual
+          path: ra04f-pdf-visual/*
+          if-no-files-found: warn
+      - name: Save exact-head eight C2 worksheets
+        run: |
+          set -eu
+          test "$GITHUB_REF" = "refs/heads/fix/lsh-ra04f-c2-depth"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "$GITHUB_REF" | awk '{print $1}')" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add language-skills-hub/printouts/rl-asteroids
+          git diff --cached --name-only > /tmp/ra04f-changed.txt
+          test "$(wc -l < /tmp/ra04f-changed.txt)" -eq 9
+          if grep -Ev '^language-skills-hub/printouts/rl-asteroids/((en|es|de|fr)/C2/(practice|test)-all\.pdf|manifest-all\.json)$' /tmp/ra04f-changed.txt; then
+            exit 1
+          fi
+          git commit -m "build(ra04f): verify and save eight revised C2 depth worksheets"
+          git push origin HEAD:"$GITHUB_REF"

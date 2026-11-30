@@ -1,0 +1,21 @@
+{
+  "status": "DRAFT_NOT_PUBLISHED",
+  "publishedAt": null,
+  "title": "Reading Lab: referenční karta Asteroids po hloubkovém auditu",
+  "changes": [
+    {
+      "area": "reading",
+      "category": "methodology",
+      "title": "Přesnější zpětná vazba a náročnější úlohy C2",
+      "description": "U chybné nebo nezodpovězené úlohy dostane student nejprve strategii pro další pokus. Vynechaná věta se v procvičování zobrazí až po správné kontrole nebo výslovném odkrytí řešení. V C2 bylo přepracováno 31 úloh ve čtyřech jazycích, včetně souvisejícího Smart Feedbacku.",
+      "teacherBenefit": "Studenti mohou pracovat s vlastní chybou a rozvíjet přesné vyhledávání a kritické čtení."
+    },
+    {
+      "area": "reading",
+      "category": "functionality",
+      "title": "Spolehlivější testy, anotace a tisk",
+      "description": "Opraveno ukládání odpovědí při vypršení časového limitu a návaznost výsledků. Zpřesněno rozhraní karty a práce s poznámkami při odhalování řešení. Čtecí PDF zachovává mezeru, pracovní listy mají skutečné linky pro písemnou reflexi. V ES/FR C1 je pět řádků.",
+      "teacherBenefit": "Materiály lépe odpovídají interaktivním úlohám, počet stran se nezvýšil. Test je nadále lokální návrh hodnocení, nikoli zabezpečená zkouška."
+    }
+  ]
+}

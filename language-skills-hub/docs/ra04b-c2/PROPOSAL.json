@@ -1,0 +1,1017 @@
+{
+  "schema": "LSH_RA04B_C2_REVIEW_PROPOSAL_V1",
+  "status": "REVIEW_CANDIDATE_NOT_APPLIED",
+  "baseCommit": "64bd50a078c3afbc225bb02912064b0f5d45acdd",
+  "baseSourceSHA256": "9b13a1d07ba5a6689aee6da5aaa879489bb46b3e7350a0e829362af0da25427e",
+  "previewSourceSHA256": "cdcff7922f5c2d6dbd486d81ca2315f6eb31c1bead6ba48f9fd2eb0dbb622b2e",
+  "fingerprints": {
+    "en": {
+      "before": "86181b433cdccd0e760745dbba662cf026a6946a3b5aedef25091d06d839faec",
+      "after": "845b8ff10960c744fb0b257d4606d40fec864bc9472d02b3c0cf4445f3f56fe2"
+    },
+    "es": {
+      "before": "0404d079b26b8a53812f7aa9bd8e59ca507f4afc6cfa017e69657b98163f2c86",
+      "after": "ef2417a8e1476f83482e0b67646a81e593ac8b6338089419017f998686b27683"
+    },
+    "de": {
+      "before": "80b57aee1f28061088075fe7213744fcd5eadc37112c1dd47cc41543abb23179",
+      "after": "a05b0f82eba4d362cef467445e751678ad8c0fcbd2810431a5a392c1687b50f1"
+    },
+    "fr": {
+      "before": "e4c776429565cb4d71851fa91e34bd134bb01cc3749b543daf6bd4a8a2698feb",
+      "after": "ae1e59ba9cf7433522b33b11e094901ded72cd82d2cb244ea4be6cae11441815"
+    }
+  },
+  "edits": [
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-structure-1",
+      "construct": "discourse-level backward/forward cohesion",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Which sentence fits the gap best?",
+          "choices": [
+            "Policy decisions introduce a further difficulty: most governments have now agreed to leave asteroid questions entirely to private companies, which publish only a small part of the data they collect.",
+            "Policy decisions introduce a further difficulty: resources devoted to very rare disasters compete with other urgent needs, while the benefits of successful preparation are largely invisible.",
+            "Policy decisions introduce a further difficulty: the public trusts films more than scientists, whatever evidence is presented to it.",
+            "Policy decisions introduce a further difficulty: launching spacecraft has become far cheaper than building and running telescopes, so long-term observation is now rarely funded."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 4,
+              "text": "Policy decisions introduce a further difficulty: resources devoted to very rare disasters compete with other urgent needs, while the benefits of successful preparation are largely invisible."
+            },
+            {
+              "p": 4,
+              "text": "It would be irresponsible to promise absolute safety"
+            }
+          ],
+          "explanation": "The paragraph weighs costs, rare risks and invisible benefits.",
+          "id": "en-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Doplněná věta zavádí politické dilema: prostředky na prevenci vzácných katastrof soupeří s aktuálními potřebami a přínos prevence je málo viditelný. Následující věty rozvíjejí odpovědné investice a důvěru.",
+          "evidence": [
+            {
+              "p": 4,
+              "text": "Policy decisions introduce a further difficulty: resources devoted to very rare disasters compete with other urgent needs, while the benefits of successful preparation are largely invisible."
+            },
+            {
+              "p": 4,
+              "text": "It would be irresponsible to promise absolute safety; it would be equally unwise to demand perfect predictions before investing in observation."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text netvrdí, že vlády předaly odpovědnost soukromým firmám. Takový úvod by zavedl nové téma, které další věty o investicích a odpovědnosti nerozvíjejí.",
+              "tip": "Ověř, zda následující text vysvětluje aktéry a problém zavedený doplněnou větou."
+            },
+            "2": {
+              "whyWrong": "Text nekonstatuje, že veřejnost důvěřuje filmům bez ohledu na důkazy. Následující argument řeší odpovědné předpovědi a otevřenou revizi rozhodnutí.",
+              "tip": "Rozliš dřívější kritiku filmové metafory a nové politické dilema."
+            },
+            "3": {
+              "whyWrong": "Článek nedokládá poměr cen sond a dalekohledů ani zánik financování pozorování. Následující věty naopak vysvětlují, proč má smysl do pozorování investovat.",
+              "tip": "Nevkládej do mezery nepodložené ekonomické tvrzení; ověř logickou návaznost na další větu."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti následující věty a hledej téma, které propojuje jejich argumenty o přípravě a veřejném rozhodování."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Which sentence fits the gap best?",
+          "choices": [
+            "The preceding example therefore invites a more closely controlled comparison: how much of a measured deflection is attributable to the force of the impact and how much to the target’s structure?",
+            "Policy decisions introduce a further difficulty: resources devoted to very rare disasters compete with other urgent needs, while the benefits of successful preparation are largely invisible.",
+            "A further problem of interpretation concerns the observation record itself: the accuracy of calculated trajectories tells us little about the representativeness of the objects from which those calculations are drawn.",
+            "The next distinction is between the language in which an object’s trajectory is described and the language in which a possible impact is reported to the public."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "an observed result provides evidence, not exemption from further testing."
+            },
+            {
+              "p": 4,
+              "text": "Policy decisions introduce a further difficulty: resources devoted to very rare disasters compete with other urgent needs, while the benefits of successful preparation are largely invisible."
+            },
+            {
+              "p": 4,
+              "text": "It would be irresponsible to promise absolute safety; it would be equally unwise to demand perfect predictions before investing in observation."
+            }
+          ],
+          "explanation": "The missing sentence shifts the argument from conditional technical feasibility to the competing demands of public policy. The following balanced contrast explains why neither promises of certainty nor postponing investment are responsible.",
+          "id": "en-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Věta převádí předchozí úvahu o podmíněném technickém úspěchu do politické roviny: i uskutečnitelná prevence soutěží o prostředky a její přínos nemusí být viditelný. Dvojice vět „It would be irresponsible …; it would be equally unwise …“ toto dilema dále rozvíjí: odpovědná příprava nesmí slibovat jistotu ani čekat na dokonalé předpovědi.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "an observed result provides evidence, not exemption from further testing."
+            },
+            {
+              "p": 4,
+              "text": "Policy decisions introduce a further difficulty: resources devoted to very rare disasters compete with other urgent needs, while the benefits of successful preparation are largely invisible."
+            },
+            {
+              "p": 4,
+              "text": "It would be irresponsible to promise absolute safety; it would be equally unwise to demand perfect predictions before investing in observation."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Věta věrohodně navazuje na závěr předchozího odstavce o různých strukturách těles. Následující odstavec však neporovnává experimentální proměnné; přechází k rozhodování o prevenci za nejistoty.",
+              "tip": "Po spojení „The preceding example“ hledej v následujících větách pokračování experimentálního srovnání."
+            },
+            "2": {
+              "whyWrong": "Tato věta navazuje na dřívější úvahu o selektivitě pozorování. Znovu otevírá reprezentativnost katalogu, ale bezprostřední pokračování nehodnotí jeho úplnost.",
+              "tip": "Rozliš návrat k dřívějšímu problému měření a nový krok argumentace v závěrečném odstavci."
+            },
+            "3": {
+              "whyWrong": "Veřejná komunikace je skutečným tématem článku, ale tato věta slibuje srovnání dvou typů jazyka. Následující věty takové srovnání neprovádějí; mluví o odpovědnosti, investicích a rozhodování.",
+              "tip": "U konstrukce „The next distinction is between … and …“ ověř, zda následující věty rozvíjejí oba členy tohoto rozdílu."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej závěr předchozího odstavce s dvojicí tvrzení „It would be irresponsible …; it would be equally unwise …“. Který typ problému může tato dvojice rozvíjet?"
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-structure-2",
+      "construct": "anaphoric reference: antecedent vs cause vs interpretation",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "What does “Such revisions” refer to?",
+          "choices": [
+            "Updates to the dates of planned missions",
+            "Corrections made to the design of a spacecraft",
+            "Changes to the official names that are given to newly found asteroids",
+            "Changes in which a preliminary risk estimate rises before it falls"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "sometimes making a preliminary risk estimate rise before it falls."
+            }
+          ],
+          "explanation": "It refers to changing risk estimates.",
+          "id": "en-c2-structure-2",
+          "target": [
+            1,
+            "Such revisions"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Ukazovací výraz odkazuje na revize odhadu rizika po dalších měřeních, konkrétně na možnost, že hodnota nejprve vzroste a následně klesne. Následující věta hodnotí právě tyto změny.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Subsequent data constrain those possibilities, sometimes making a preliminary risk estimate rise before it falls. Such revisions are often interpreted as institutional indecision, although they may be precisely what responsible evidence-based reasoning looks like."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Termíny plánovaných misí nejsou v předcházející větě uvedeny. Revize se týká odhadu rizika z nových pozorování.",
+              "tip": "Rozliš revizi harmonogramu a revizi vědeckého odhadu."
+            },
+            "1": {
+              "whyWrong": "Konstrukční úpravy sondy patří k jinému možnému tématu. Zájmeno zde navazuje na změny vypočtené pravděpodobnosti.",
+              "tip": "Při hledání referentu sleduj bezprostřední kontext, ne vzdálenější téma DART."
+            },
+            "2": {
+              "whyWrong": "Text před výrazem nepopisuje změny názvů asteroidů. Popisuje, jak nové údaje omezují množinu trajektorií.",
+              "tip": "Rozliš změnu označení objektu a změnu poznatku o jeho dráze."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi bezprostředně před výrazem proces, který může vysvětlit kritiku zdánlivé nerozhodnosti."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "What does “Such revisions” refer to?",
+          "choices": [
+            "Changes in which objects are represented in the observed catalogue",
+            "Changes in the precision of the instruments used to collect orbital data",
+            "Changes in how the same estimated risk is interpreted by the public",
+            "Changes in the estimated risk as further measurements constrain possible orbits"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Subsequent data constrain those possibilities, sometimes making a preliminary risk estimate rise before it falls. Such revisions are often interpreted as institutional indecision, although they may be precisely what responsible evidence-based reasoning looks like."
+            }
+          ],
+          "explanation": "“Such revisions” refers to the revisions of the estimated risk just described, including a possible rise followed by a fall as new measurements constrain the orbital solutions.",
+          "id": "en-c2-structure-2",
+          "target": [
+            1,
+            "Such revisions"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "„Such revisions“ odkazuje na změny odhadu rizika v předchozí větě. Nová měření jsou jejich příčinou a hodnocení institucí je až jejich následnou interpretací; nejde o pouhou změnu přístrojů ani katalogu.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Subsequent data constrain those possibilities, sometimes making a preliminary risk estimate rise before it falls. Such revisions are often interpreted as institutional indecision, although they may be precisely what responsible evidence-based reasoning looks like."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Selektivita katalogu je související téma odstavce, nikoli referent bezprostředně po větě o měnícím se odhadu.",
+              "tip": "Zkus odlišit změnu zastoupení objektů v katalogu od změny vypočtené hodnoty."
+            },
+            "1": {
+              "whyWrong": "Předchozí věta připisuje změnu novým datům, nikoli změně přesnosti samotných přístrojů.",
+              "tip": "Urči, co se podle předchozí věty skutečně mění a co tuto změnu způsobuje."
+            },
+            "2": {
+              "whyWrong": "Interpretace změn jako nerozhodnosti následuje až po výrazu „Such revisions“. Není tím, k čemu tento výraz odkazuje.",
+              "tip": "Sleduj pořadí referentu a následného hodnocení ve dvou větách."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej „Such revisions“. V předcházející větě odliš příčinu změny, změněnou veličinu a její následné hodnocení."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-structure-1",
+      "construct": "discourse-level backward/forward cohesion",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "¿Qué frase completa mejor el hueco?",
+          "choices": [
+            "Las decisiones políticas añaden otra dificultad: el público confía más en el cine que en los científicos, presenten estos las pruebas que presenten.",
+            "Las decisiones políticas añaden otra dificultad: los recursos destinados a catástrofes muy raras compiten con necesidades inmediatas, mientras que los beneficios de prepararse con éxito apenas se ven.",
+            "Las decisiones políticas añaden otra dificultad: lanzar naves es ya mucho más barato que construir y mantener telescopios, por lo que casi nadie financia la observación a largo plazo.",
+            "Las decisiones políticas añaden otra dificultad: casi todos los gobiernos han acordado dejar los asteroides por completo en manos de empresas privadas, que solo publican una pequeña parte de los datos que reúnen."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Las decisiones políticas añaden otra dificultad: los recursos destinados a catástrofes muy raras compiten con necesidades inmediatas, mientras que los beneficios de prepararse con éxito apenas se ven."
+            },
+            {
+              "p": 3,
+              "text": "Sería irresponsable prometer seguridad absoluta"
+            }
+          ],
+          "explanation": "El párrafo sopesa costes, riesgos raros y beneficios invisibles.",
+          "id": "es-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Doplněná věta zavádí politické dilema: prostředky na prevenci vzácných katastrof soupeří s aktuálními potřebami a přínos prevence je málo viditelný. Následující věty rozvíjejí odpovědné investice a důvěru.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Las decisiones políticas añaden otra dificultad: los recursos destinados a catástrofes muy raras compiten con necesidades inmediatas, mientras que los beneficios de prepararse con éxito apenas se ven."
+            },
+            {
+              "p": 3,
+              "text": "Sería irresponsable prometer seguridad absoluta; sería igualmente imprudente exigir predicciones perfectas antes de invertir en observación."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nekonstatuje, že veřejnost důvěřuje filmům bez ohledu na důkazy. Následující argument řeší odpovědné předpovědi a otevřenou revizi rozhodnutí.",
+              "tip": "Rozliš dřívější kritiku filmové metafory a nové politické dilema."
+            },
+            "2": {
+              "whyWrong": "Článek nedokládá poměr cen sond a dalekohledů ani zánik financování pozorování. Následující věty naopak vysvětlují, proč má smysl do pozorování investovat.",
+              "tip": "Nevkládej do mezery nepodložené ekonomické tvrzení; ověř logickou návaznost na další větu."
+            },
+            "3": {
+              "whyWrong": "Text netvrdí, že vlády předaly odpovědnost soukromým firmám. Takový úvod by zavedl nové téma, které další věty o investicích a odpovědnosti nerozvíjejí.",
+              "tip": "Ověř, zda následující text vysvětluje aktéry a problém zavedený doplněnou větou."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti následující věty a hledej téma, které propojuje jejich argumenty o přípravě a veřejném rozhodování."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "¿Qué frase completa mejor el hueco?",
+          "choices": [
+            "Queda por distinguir, además, el lenguaje con que se describe la trayectoria de un objeto del que se emplea para comunicar al público un posible impacto.",
+            "Las decisiones políticas añaden otra dificultad: los recursos destinados a catástrofes muy raras compiten con necesidades inmediatas, mientras que los beneficios de prepararse con éxito apenas se ven.",
+            "El ejemplo anterior invita, por tanto, a una comparación experimental más controlada: ¿qué parte del efecto de un impacto depende de su intensidad y cuál de la estructura del objeto?",
+            "Otro problema de interpretación afecta al registro de observaciones: la precisión de las trayectorias calculadas dice poco sobre qué cuerpos están representados en el catálogo."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "una roca compacta y un conjunto de fragmentos podrían reaccionar de manera diferente al mismo impulso."
+            },
+            {
+              "p": 3,
+              "text": "Las decisiones políticas añaden otra dificultad: los recursos destinados a catástrofes muy raras compiten con necesidades inmediatas, mientras que los beneficios de prepararse con éxito apenas se ven."
+            },
+            {
+              "p": 3,
+              "text": "Sería irresponsable prometer seguridad absoluta; sería igualmente imprudente exigir predicciones perfectas antes de invertir en observación."
+            }
+          ],
+          "explanation": "La frase traslada el argumento de las condiciones técnicas de la desviación a las decisiones sobre recursos y prevención. El contraste posterior explica por qué no conviene ni prometer certezas ni aplazar la observación hasta tener predicciones perfectas.",
+          "id": "es-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Správná věta přesouvá argument od podmínek technického zásahu k veřejnému rozhodování o vzácných rizicích. Paralela „Sería irresponsable …; sería igualmente imprudente …“ rozvíjí dvě krajnosti, kterým má odpovědná příprava čelit: falešné jistotě a neodůvodněnému odkladu investic.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "una roca compacta y un conjunto de fragmentos podrían reaccionar de manera diferente al mismo impulso."
+            },
+            {
+              "p": 3,
+              "text": "Las decisiones políticas añaden otra dificultad: los recursos destinados a catástrofes muy raras compiten con necesidades inmediatas, mientras que los beneficios de prepararse con éxito apenas se ven."
+            },
+            {
+              "p": 3,
+              "text": "Sería irresponsable prometer seguridad absoluta; sería igualmente imprudente exigir predicciones perfectas antes de invertir en observación."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Komunikace je v článku důležitá, tato věta by ale uvedla srovnání dvou druhů jazyka. Další věty takové srovnání nerozvíjejí.",
+              "tip": "U výrazu „distinguir … del …“ ověř, zda pokračování skutečně porovnává oba popsané druhy jazyka."
+            },
+            "2": {
+              "whyWrong": "Věta dobře navazuje na předchozí zmínku o odlišných strukturách těles. Závěrečný odstavec však nepopisuje další experiment; přechází k odpovědnému rozhodování.",
+              "tip": "Hledej, zda věty po mezeře skutečně pokračují experimentálním srovnáním, které „El ejemplo anterior“ uvádí."
+            },
+            "3": {
+              "whyWrong": "Věta využívá dřívější úvahu o omezené detekci, ale následující text nerozvíjí reprezentativnost katalogu. Přechází k širšímu problému veřejné přípravy.",
+              "tip": "Porovnej téma druhého odstavce s novým tématem závěru; nespoléhej jen na známá klíčová slova."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej závěr předchozího odstavce s dvojicí „Sería irresponsable …; sería igualmente imprudente …“. Jaký problém tyto dvě výhrady společně rozvíjejí?"
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-structure-2",
+      "construct": "anaphoric reference: antecedent vs cause vs interpretation",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "¿A qué se refiere «Estas revisiones»?",
+          "choices": [
+            "A los cambios en que una estimación del riesgo sube antes de bajar",
+            "A las nuevas fechas de lanzamiento de las misiones espaciales previstas",
+            "A las correcciones en el diseño de una nave",
+            "A los cambios de nombre de algunos asteroides"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "una estimación preliminar del riesgo puede subir antes de bajar."
+            }
+          ],
+          "explanation": "Se refiere a los cambios en las estimaciones.",
+          "id": "es-c2-structure-2",
+          "target": [
+            1,
+            "Estas revisiones"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Ukazovací výraz odkazuje na revize odhadu rizika po dalších měřeních, konkrétně na možnost, že hodnota nejprve vzroste a následně klesne. Následující věta hodnotí právě tyto změny.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los datos posteriores restringen las posibilidades, de modo que una estimación preliminar del riesgo puede subir antes de bajar. Estas revisiones suelen interpretarse como indecisión institucional, aunque en realidad pueden ser una muestra de razonamiento responsable."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Termíny plánovaných misí nejsou v předcházející větě uvedeny. Revize se týká odhadu rizika z nových pozorování.",
+              "tip": "Rozliš revizi harmonogramu a revizi vědeckého odhadu."
+            },
+            "2": {
+              "whyWrong": "Konstrukční úpravy sondy patří k jinému možnému tématu. Zájmeno zde navazuje na změny vypočtené pravděpodobnosti.",
+              "tip": "Při hledání referentu sleduj bezprostřední kontext, ne vzdálenější téma DART."
+            },
+            "3": {
+              "whyWrong": "Text před výrazem nepopisuje změny názvů asteroidů. Popisuje, jak nové údaje omezují množinu trajektorií.",
+              "tip": "Rozliš změnu označení objektu a změnu poznatku o jeho dráze."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi bezprostředně před výrazem proces, který může vysvětlit kritiku zdánlivé nerozhodnosti."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "¿A qué se refiere «Estas revisiones»?",
+          "choices": [
+            "A los cambios en la estimación del riesgo a medida que los datos posteriores restringen las trayectorias posibles",
+            "A los cambios en los cuerpos que llegan a estar representados en el catálogo de observaciones",
+            "A los cambios en la precisión de los instrumentos con los que se recogen las mediciones",
+            "A los cambios en la interpretación pública de una estimación del riesgo que permanece igual"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los datos posteriores restringen las posibilidades, de modo que una estimación preliminar del riesgo puede subir antes de bajar. Estas revisiones suelen interpretarse como indecisión institucional, aunque en realidad pueden ser una muestra de razonamiento responsable."
+            }
+          ],
+          "explanation": "«Estas revisiones» retoma los cambios en la estimación del riesgo descritos inmediatamente antes, a medida que nuevos datos restringen las trayectorias posibles.",
+          "id": "es-c2-structure-2",
+          "target": [
+            1,
+            "Estas revisiones"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "„Estas revisiones“ navazuje na změny odhadu rizika, které umožňují nová data. Jde o předchozí popsaný proces, nikoli o změnu souboru pozorovaných těles, přístrojů nebo veřejného výkladu stále stejné hodnoty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los datos posteriores restringen las posibilidades, de modo que una estimación preliminar del riesgo puede subir antes de bajar. Estas revisiones suelen interpretarse como indecisión institucional, aunque en realidad pueden ser una muestra de razonamiento responsable."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Výběrovost pozorování patří k tématu odstavce, ale demonstrativum zde navazuje na bezprostřední větu o změnách odhadu.",
+              "tip": "Odliš obsah katalogu od veličiny, o níž se mluví přímo před „Estas revisiones“."
+            },
+            "2": {
+              "whyWrong": "Text uvádí další data jako příčinu změny odhadu; netvrdí, že se mění přesnost přístrojů.",
+              "tip": "Urči v předchozí větě příčinu a výsledek procesu."
+            },
+            "3": {
+              "whyWrong": "Následná interpretace jako nerozhodnosti je hodnocením revizí, nikoli jejich referentem.",
+              "tip": "Sleduj, co se nejprve mění a co autor hodnotí až v následující větě."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti větu před „Estas revisiones“; odliš nové údaje, změněnou veličinu a následnou interpretaci."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-structure-1",
+      "construct": "discourse-level backward/forward cohesion",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Welcher Satz passt am besten in die Lücke?",
+          "choices": [
+            "Politisch ist die Lage zusätzlich schwierig: Viele Regierungen haben vereinbart, Asteroidenfragen ganz privaten Unternehmen zu überlassen, die kaum Daten veröffentlichen.",
+            "Politisch ist die Lage zusätzlich schwierig: Die Öffentlichkeit vertraut Filmen mehr als Forschern, ganz gleich, welche Belege vorliegen.",
+            "Politisch ist die Lage zusätzlich schwierig: Raumsonden sind inzwischen billiger als Teleskope, sodass kaum noch jemand langfristige Beobachtung finanziert.",
+            "Politisch ist die Lage zusätzlich schwierig: Mittel zur Vorsorge gegen extrem seltene Katastrophen konkurrieren mit unmittelbaren gesellschaftlichen Bedürfnissen."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Politisch ist die Lage zusätzlich schwierig: Mittel zur Vorsorge gegen extrem seltene Katastrophen konkurrieren mit unmittelbaren gesellschaftlichen Bedürfnissen."
+            },
+            {
+              "p": 3,
+              "text": "Gleichzeitig bleibt der Nutzen gelungener Vorbereitung meist unsichtbar."
+            }
+          ],
+          "explanation": "Der Absatz wägt Kosten, seltene Risiken und unsichtbaren Nutzen ab.",
+          "id": "de-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Doplněná věta zavádí politické dilema: prostředky na prevenci vzácných katastrof soupeří s aktuálními potřebami a přínos prevence je málo viditelný. Následující věty rozvíjejí odpovědné investice a důvěru.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Politisch ist die Lage zusätzlich schwierig: Mittel zur Vorsorge gegen extrem seltene Katastrophen konkurrieren mit unmittelbaren gesellschaftlichen Bedürfnissen."
+            },
+            {
+              "p": 3,
+              "text": "Gleichzeitig bleibt der Nutzen gelungener Vorbereitung meist unsichtbar."
+            },
+            {
+              "p": 3,
+              "text": "Absolute Sicherheit zu versprechen wäre unverantwortlich; perfekte Vorhersagen abzuwarten, bevor in Beobachtung investiert wird, wäre ebenso unklug."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text netvrdí, že vlády předaly odpovědnost soukromým firmám. Takový úvod by zavedl nové téma, které další věty o investicích a odpovědnosti nerozvíjejí.",
+              "tip": "Ověř, zda následující text vysvětluje aktéry a problém zavedený doplněnou větou."
+            },
+            "1": {
+              "whyWrong": "Text nekonstatuje, že veřejnost důvěřuje filmům bez ohledu na důkazy. Následující argument řeší odpovědné předpovědi a otevřenou revizi rozhodnutí.",
+              "tip": "Rozliš dřívější kritiku filmové metafory a nové politické dilema."
+            },
+            "2": {
+              "whyWrong": "Článek nedokládá poměr cen sond a dalekohledů ani zánik financování pozorování. Následující věty naopak vysvětlují, proč má smysl do pozorování investovat.",
+              "tip": "Nevkládej do mezery nepodložené ekonomické tvrzení; ověř logickou návaznost na další větu."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti následující věty a hledej téma, které propojuje jejich argumenty o přípravě a veřejném rozhodování."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Welcher Satz passt am besten in die Lücke?",
+          "choices": [
+            "Eine weitere Deutungsfrage betrifft den Beobachtungskatalog: Die Genauigkeit berechneter Bahnen sagt wenig darüber aus, welche Körper darin erfasst sind.",
+            "Zudem wäre zwischen der Sprache zur Beschreibung einer Umlaufbahn und der Sprache zur öffentlichen Darstellung eines möglichen Einschlags zu unterscheiden.",
+            "Der Versuch wirft somit eine weitere experimentelle Frage auf: Welchen Anteil hat der innere Aufbau des Zielkörpers am gemessenen Effekt?",
+            "Politisch ist die Lage zusätzlich schwierig: Mittel zur Vorsorge gegen extrem seltene Katastrophen konkurrieren mit unmittelbaren gesellschaftlichen Bedürfnissen."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Ein kompakter Fels und eine locker zusammengehaltene Ansammlung von Fragmenten können auf denselben Impuls unterschiedlich reagieren."
+            },
+            {
+              "p": 3,
+              "text": "Politisch ist die Lage zusätzlich schwierig: Mittel zur Vorsorge gegen extrem seltene Katastrophen konkurrieren mit unmittelbaren gesellschaftlichen Bedürfnissen."
+            },
+            {
+              "p": 3,
+              "text": "Gleichzeitig bleibt der Nutzen gelungener Vorbereitung meist unsichtbar."
+            }
+          ],
+          "explanation": "Der Satz leitet von den technischen Bedingungen zur politischen Abwägung über. „Gleichzeitig“ ergänzt den Wettbewerb um Ressourcen um den schwer sichtbaren Nutzen der Vorsorge. Anschließend werden zwei Extreme verantwortungsvoller Entscheidungen gegenübergestellt.",
+          "id": "de-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Věta přechází od technické podmíněnosti zásahu k politickému dilematu omezených zdrojů. Bezprostřední „Gleichzeitig bleibt der Nutzen gelungener Vorbereitung meist unsichtbar“ přidává druhé hledisko téhož dilematu: obtížně viditelný přínos prevence. Další věta odmítá dvě krajnosti v rozhodování.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Ein kompakter Fels und eine locker zusammengehaltene Ansammlung von Fragmenten können auf denselben Impuls unterschiedlich reagieren."
+            },
+            {
+              "p": 3,
+              "text": "Politisch ist die Lage zusätzlich schwierig: Mittel zur Vorsorge gegen extrem seltene Katastrophen konkurrieren mit unmittelbaren gesellschaftlichen Bedürfnissen."
+            },
+            {
+              "p": 3,
+              "text": "Gleichzeitig bleibt der Nutzen gelungener Vorbereitung meist unsichtbar."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato věta se vrací k dřívějšímu problému reprezentativnosti katalogu. Následující „Gleichzeitig“ však nepřidává další omezení detekce; rozvíjí náklady a přínosy přípravy.",
+              "tip": "Ověř, zda věta po mezeře doplňuje omezení katalogu, nebo jinou dvojici souvisejících hledisek."
+            },
+            "1": {
+              "whyWrong": "Věta je tematicky příbuzná komunikaci rizika, ale uvádí rozdíl dvou jazykových způsobů vyjádření. Následující věty tento rozdíl nerozebírají.",
+              "tip": "U „zwischen … und …“ ověř, zda se pokračování opravdu věnuje oběma členům rozlišení."
+            },
+            "2": {
+              "whyWrong": "Věta navazuje na předchozí technické téma, ale dále text nepodává experimentální odpověď. Přechází k veřejnému rozhodování a prevenci.",
+              "tip": "Ověř, zda věty po mezeře odpovídají na otázku uvedenou po dvojtečce."
+            }
+          },
+          "unanswered": {
+            "tip": "Co musí předcházet větě „Gleichzeitig bleibt der Nutzen gelungener Vorbereitung meist unsichtbar“? Hledej souběžné, argumentačně související hledisko."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-structure-2",
+      "construct": "anaphoric reference: antecedent vs cause vs interpretation",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "Worauf bezieht sich „Solche Korrekturen“?",
+          "choices": [
+            "Auf neue Termine geplanter Missionen",
+            "Auf Änderungen, bei denen eine Schätzung erst steigt und dann sinkt",
+            "Auf technische Verbesserungen, die beim Bau einer Raumsonde nötig waren",
+            "Auf neue Namen für entdeckte Asteroiden"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "weshalb eine frühe Risikoschätzung vorübergehend steigen kann, bevor sie wieder sinkt."
+            }
+          ],
+          "explanation": "Gemeint sind die sich ändernden Schätzungen.",
+          "id": "de-c2-structure-2",
+          "target": [
+            1,
+            "Solche Korrekturen"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Ukazovací výraz odkazuje na revize odhadu rizika po dalších měřeních, konkrétně na možnost, že hodnota nejprve vzroste a následně klesne. Následující věta hodnotí právě tyto změny.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Neue Daten begrenzen diesen Spielraum, weshalb eine frühe Risikoschätzung vorübergehend steigen kann, bevor sie wieder sinkt. Solche Korrekturen werden gern als institutionelle Unentschlossenheit ausgelegt, obwohl sie gerade Ausdruck sorgfältiger wissenschaftlicher Arbeit sein können."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Termíny plánovaných misí nejsou v předcházející větě uvedeny. Revize se týká odhadu rizika z nových pozorování.",
+              "tip": "Rozliš revizi harmonogramu a revizi vědeckého odhadu."
+            },
+            "2": {
+              "whyWrong": "Konstrukční úpravy sondy patří k jinému možnému tématu. Zájmeno zde navazuje na změny vypočtené pravděpodobnosti.",
+              "tip": "Při hledání referentu sleduj bezprostřední kontext, ne vzdálenější téma DART."
+            },
+            "3": {
+              "whyWrong": "Text před výrazem nepopisuje změny názvů asteroidů. Popisuje, jak nové údaje omezují množinu trajektorií.",
+              "tip": "Rozliš změnu označení objektu a změnu poznatku o jeho dráze."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi bezprostředně před výrazem proces, který může vysvětlit kritiku zdánlivé nerozhodnosti."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "Worauf bezieht sich „Solche Korrekturen“?",
+          "choices": [
+            "Auf Änderungen bei der Zusammensetzung des Katalogs beobachteter Objekte",
+            "Auf Änderungen der Risikoschätzung, wenn neue Daten die möglichen Bahnen eingrenzen",
+            "Auf Änderungen der Genauigkeit der verwendeten Messinstrumente",
+            "Auf Änderungen der öffentlichen Deutung eines unveränderten Risikowerts"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Neue Daten begrenzen diesen Spielraum, weshalb eine frühe Risikoschätzung vorübergehend steigen kann, bevor sie wieder sinkt. Solche Korrekturen werden gern als institutionelle Unentschlossenheit ausgelegt, obwohl sie gerade Ausdruck sorgfältiger wissenschaftlicher Arbeit sein können."
+            }
+          ],
+          "explanation": "„Solche Korrekturen“ verweist auf die unmittelbar zuvor beschriebenen Änderungen der Risikoschätzung, wenn neue Daten den Spielraum möglicher Bahnen eingrenzen.",
+          "id": "de-c2-structure-2",
+          "target": [
+            1,
+            "Solche Korrekturen"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "„Solche Korrekturen“ odkazuje na změny odhadu rizika vyvolané novými daty. Předchozí věta popisuje změněný odhad; následná věta teprve hodnotí, jak může být taková změna vnímána.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Neue Daten begrenzen diesen Spielraum, weshalb eine frühe Risikoschätzung vorübergehend steigen kann, bevor sie wieder sinkt. Solche Korrekturen werden gern als institutionelle Unentschlossenheit ausgelegt, obwohl sie gerade Ausdruck sorgfältiger wissenschaftlicher Arbeit sein können."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Katalog se řeší jinde v odstavci, nikoli jako bezprostřední referent výrazu „Solche Korrekturen“.",
+              "tip": "Porovnej změnu katalogu s procesem přímo před ukazovacím výrazem."
+            },
+            "2": {
+              "whyWrong": "Nová měření mění prostor možných drah a odhad rizika, ne nutně přesnost přístrojů.",
+              "tip": "Rozliš nové údaje, přístroj a výsledek měření."
+            },
+            "3": {
+              "whyWrong": "Veřejné či institucionální hodnocení je následnou interpretací korekce, nikoli samotnou korekcí.",
+              "tip": "Sleduj pořadí změny a jejího hodnocení v obou větách."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi „Solche Korrekturen“ a v předcházející větě rozliš nové údaje, změněný odhad a pozdější interpretaci."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-structure-1",
+      "construct": "discourse-level backward/forward cohesion",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Quelle phrase complète le mieux le texte ?",
+          "choices": [
+            "Les choix politiques ajoutent une difficulté : le public fait davantage confiance au cinéma qu’aux chercheurs, quelles que soient les preuves présentées.",
+            "Les choix politiques ajoutent une difficulté : la plupart des gouvernements ont décidé de confier entièrement la question des astéroïdes à des entreprises privées, qui ne publient d’ailleurs qu’une petite partie de leurs données.",
+            "Les choix politiques ajoutent une difficulté : lancer des sondes coûte désormais beaucoup moins cher que construire et entretenir des télescopes, si bien que l’observation à long terme n’est presque plus financée.",
+            "Les choix politiques ajoutent une difficulté : les ressources consacrées à des catastrophes très rares entrent en concurrence avec des besoins urgents, tandis que les bénéfices d’une préparation réussie sont presque invisibles."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Les choix politiques ajoutent une difficulté : les ressources consacrées à des catastrophes très rares entrent en concurrence avec des besoins urgents, tandis que les bénéfices d’une préparation réussie sont presque invisibles."
+            },
+            {
+              "p": 3,
+              "text": "Promettre une sécurité absolue serait irresponsable"
+            }
+          ],
+          "explanation": "Le paragraphe pèse coûts, risques rares et bénéfices invisibles.",
+          "id": "fr-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Doplněná věta zavádí politické dilema: prostředky na prevenci vzácných katastrof soupeří s aktuálními potřebami a přínos prevence je málo viditelný. Následující věty rozvíjejí odpovědné investice a důvěru.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Les choix politiques ajoutent une difficulté : les ressources consacrées à des catastrophes très rares entrent en concurrence avec des besoins urgents, tandis que les bénéfices d’une préparation réussie sont presque invisibles."
+            },
+            {
+              "p": 3,
+              "text": "Promettre une sécurité absolue serait irresponsable ; exiger des prévisions parfaites avant d’investir dans l’observation le serait tout autant."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nekonstatuje, že veřejnost důvěřuje filmům bez ohledu na důkazy. Následující argument řeší odpovědné předpovědi a otevřenou revizi rozhodnutí.",
+              "tip": "Rozliš dřívější kritiku filmové metafory a nové politické dilema."
+            },
+            "1": {
+              "whyWrong": "Text netvrdí, že vlády předaly odpovědnost soukromým firmám. Takový úvod by zavedl nové téma, které další věty o investicích a odpovědnosti nerozvíjejí.",
+              "tip": "Ověř, zda následující text vysvětluje aktéry a problém zavedený doplněnou větou."
+            },
+            "2": {
+              "whyWrong": "Článek nedokládá poměr cen sond a dalekohledů ani zánik financování pozorování. Následující věty naopak vysvětlují, proč má smysl do pozorování investovat.",
+              "tip": "Nevkládej do mezery nepodložené ekonomické tvrzení; ověř logickou návaznost na další větu."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti následující věty a hledej téma, které propojuje jejich argumenty o přípravě a veřejném rozhodování."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Quelle phrase complète le mieux le texte ?",
+          "choices": [
+            "Il reste, en outre, à distinguer le langage dans lequel on décrit la trajectoire d’un objet de celui dans lequel on présente au public un impact possible.",
+            "Une autre difficulté d’interprétation tient au relevé des observations : la précision des trajectoires calculées renseigne peu sur les objets effectivement représentés dans le catalogue.",
+            "L’expérience précédente invite donc à une comparaison expérimentale plus rigoureuse : quelle part de la déviation mesurée tient à la force du choc, et quelle part à la structure de la cible ?",
+            "Les choix politiques ajoutent une difficulté : les ressources consacrées à des catastrophes très rares entrent en concurrence avec des besoins urgents, tandis que les bénéfices d’une préparation réussie sont presque invisibles."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Une roche compacte et un ensemble de fragments ne réagissent pas forcément de la même manière à un choc."
+            },
+            {
+              "p": 3,
+              "text": "Les choix politiques ajoutent une difficulté : les ressources consacrées à des catastrophes très rares entrent en concurrence avec des besoins urgents, tandis que les bénéfices d’une préparation réussie sont presque invisibles."
+            },
+            {
+              "p": 3,
+              "text": "Promettre une sécurité absolue serait irresponsable ; exiger des prévisions parfaites avant d’investir dans l’observation le serait tout autant."
+            }
+          ],
+          "explanation": "La phrase fait passer l’argument des limites techniques aux arbitrages de la politique de prévention. La construction parallèle qui suit explique pourquoi ni la promesse d’une sécurité absolue ni l’attente de prévisions parfaites ne constituent une réponse responsable.",
+          "id": "fr-c2-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Správná věta zavádí politické hledisko po úvaze o možnostech a omezeních technického zásahu. Paralelní konstrukce „Promettre … serait irresponsable ; exiger … le serait tout autant“ ukazuje, proč je nutné rozhodovat o přípravě i bez absolutní jistoty a nepodléhat ani falešným slibům, ani odkladu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Une roche compacte et un ensemble de fragments ne réagissent pas forcément de la même manière à un choc."
+            },
+            {
+              "p": 3,
+              "text": "Les choix politiques ajoutent une difficulté : les ressources consacrées à des catastrophes très rares entrent en concurrence avec des besoins urgents, tandis que les bénéfices d’une préparation réussie sont presque invisibles."
+            },
+            {
+              "p": 3,
+              "text": "Promettre une sécurité absolue serait irresponsable ; exiger des prévisions parfaites avant d’investir dans l’observation le serait tout autant."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Věta využívá téma komunikace, ale slibuje rozlišení dvou způsobů vyjadřování. Následující text místo toho formuluje odpovědnost při rozhodování.",
+              "tip": "U konstrukce „distinguer … de celui …“ ověř, zda následující text oba způsoby vyjadřování porovnává."
+            },
+            "1": {
+              "whyWrong": "Věta se vrací k dřívější otázce přesnosti a úplnosti pozorování. Závěrečný odstavec však nerozvíjí výběrovost katalogu, nýbrž připravenost a veřejné rozhodování.",
+              "tip": "Odliš návrat ke druhému odstavci od nového kroku argumentace v závěru."
+            },
+            "2": {
+              "whyWrong": "Předchozí odstavec skutečně mluví o struktuře těles, takže věta působí jako přirozené pokračování. Následující odstavec však neodpovídá na experimentální otázku; rozvíjí investice a odpovědnost.",
+              "tip": "Ověř, zda věty za mezerou rozvíjejí experimentální otázku po dvojtečce."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej konec předchozího odstavce s paralelou „Promettre … serait irresponsable ; exiger … le serait tout autant“. Jaké dilema může tato dvojice rozvíjet?"
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-structure-2",
+      "construct": "anaphoric reference: antecedent vs cause vs interpretation",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "À quoi renvoie « Ces révisions » ?",
+          "choices": [
+            "Aux nouvelles dates des missions prévues",
+            "Aux révisions du risque au fil des nouvelles observations",
+            "Aux changements de nom de certains astéroïdes récemment découverts",
+            "Aux corrections apportées à la conception d’une nouvelle sonde spatiale"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "une estimation initiale du risque peut augmenter avant de diminuer."
+            }
+          ],
+          "explanation": "Il s’agit des estimations qui changent.",
+          "id": "fr-c2-structure-2",
+          "target": [
+            1,
+            "Ces révisions"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Ukazovací výraz odkazuje na revize odhadu rizika po dalších měřeních, konkrétně na možnost, že hodnota nejprve vzroste a následně klesne. Následující věta hodnotí právě tyto změny.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Les observations ultérieures réduisent cette marge, si bien qu’une estimation initiale du risque peut augmenter avant de diminuer. Ces révisions sont parfois dénoncées comme une hésitation des institutions alors qu’elles peuvent, au contraire, témoigner d’un raisonnement rigoureux."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Termíny plánovaných misí nejsou v předcházející větě uvedeny. Revize se týká odhadu rizika z nových pozorování.",
+              "tip": "Rozliš revizi harmonogramu a revizi vědeckého odhadu."
+            },
+            "2": {
+              "whyWrong": "Text před výrazem nepopisuje změny názvů asteroidů. Popisuje, jak nové údaje omezují množinu trajektorií.",
+              "tip": "Rozliš změnu označení objektu a změnu poznatku o jeho dráze."
+            },
+            "3": {
+              "whyWrong": "Konstrukční úpravy sondy patří k jinému možnému tématu. Zájmeno zde navazuje na změny vypočtené pravděpodobnosti.",
+              "tip": "Při hledání referentu sleduj bezprostřední kontext, ne vzdálenější téma DART."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi bezprostředně před výrazem proces, který může vysvětlit kritiku zdánlivé nerozhodnosti."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "mc",
+          "q": "À quoi renvoie « Ces révisions » ?",
+          "choices": [
+            "Aux changements dans les objets représentés dans le catalogue des observations",
+            "Aux changements de l’estimation du risque à mesure que de nouvelles données réduisent les trajectoires possibles",
+            "Aux changements de la précision des instruments qui servent à effectuer les mesures",
+            "Aux changements dans l’interprétation publique d’une estimation du risque restée identique"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Les observations ultérieures réduisent cette marge, si bien qu’une estimation initiale du risque peut augmenter avant de diminuer. Ces révisions sont parfois dénoncées comme une hésitation des institutions alors qu’elles peuvent, au contraire, témoigner d’un raisonnement rigoureux."
+            }
+          ],
+          "explanation": "« Ces révisions » reprend les changements de l’estimation du risque évoqués dans la phrase précédente, à mesure que les nouvelles observations réduisent l’éventail des trajectoires possibles.",
+          "id": "fr-c2-structure-2",
+          "target": [
+            1,
+            "Ces révisions"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "„Ces révisions“ označuje změny odhadu rizika popsané bezprostředně před tímto výrazem. Nová pozorování jsou příčinou; hodnocení jako váhání institucí následuje až potom.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Les observations ultérieures réduisent cette marge, si bien qu’une estimation initiale du risque peut augmenter avant de diminuer. Ces révisions sont parfois dénoncées comme une hésitation des institutions alors qu’elles peuvent, au contraire, témoigner d’un raisonnement rigoureux."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Výběrovost katalogu je související téma, ale není referentem demonstrativa v této dvojici vět.",
+              "tip": "Najdi, co se mění přímo ve větě před „Ces révisions“."
+            },
+            "2": {
+              "whyWrong": "Předchozí věta popisuje doplnění pozorování a změnu odhadu; nemluví o změně přesnosti přístrojů.",
+              "tip": "Rozliš nové údaje od vlastností přístrojů a od vypočtené veličiny."
+            },
+            "3": {
+              "whyWrong": "Následný veřejný nebo institucionální výklad je reakcí na revize, nikoli tím, co se reviduje.",
+              "tip": "Rozliš referent a jeho následné hodnocení v argumentaci."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti větu před „Ces révisions“ a urči změněnou veličinu; odděl ji od příčiny a následného hodnocení."
+          }
+        }
+      }
+    }
+  ],
+  "impact": {
+    "variants": 24,
+    "questions": 360,
+    "states": 1689,
+    "changedItems": 8,
+    "pdfChanged": [
+      "en/C2/practice/all",
+      "en/C2/test/all",
+      "es/C2/practice/all",
+      "es/C2/test/all",
+      "de/C2/practice/all",
+      "de/C2/test/all",
+      "fr/C2/practice/all",
+      "fr/C2/test/all"
+    ],
+    "pdfUnchanged": 88,
+    "unchangedReadingTexts": 24,
+    "unchangedCorrectIndices": 360
+  },
+  "releaseBlockers": [
+    "Preserve historical timed attempt revision and original answer labels before content update",
+    "Revision-aware practice answer and choice-annotation migration",
+    "Implement and certify gap reveal policy",
+    "Regenerate and visually inspect eight C2 worksheets; verify all 96 assets against exact new source",
+    "Integrate historical exact-source proof ledgers and run final CI"
+  ]
+}

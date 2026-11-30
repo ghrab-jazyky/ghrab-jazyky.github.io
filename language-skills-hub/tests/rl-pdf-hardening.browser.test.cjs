@@ -40,7 +40,10 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    await page.locator('#printButton:not([disabled])').waitFor();
    assert.equal(await page.locator('#warmupSection').isVisible(),false);
    assert.equal(await page.locator('#studentIdentification').isVisible(),false);
-   assert.equal((await page.locator('#readingParagraphs').innerText()).includes('[…]'),false);
+   assert.equal((await page.locator('#readingParagraphs').innerText()).includes('[…]'),true);
+   assert.equal(await page.locator('#gapNote').isVisible(),true);
+   assert.match(await page.locator('#gapNote').innerText(),/practice activity/);
+   assert.equal(await page.locator('.exercise-question').count(),0);
    await page.goto(base+'self-check/reading/print-page.html?topic=rl-asteroids&lang=en&level=B2&mode=test&format=text');
    await page.locator('#printButton:not([disabled])').waitFor();
    assert.equal(await page.locator('#gapNote').isVisible(),true);
