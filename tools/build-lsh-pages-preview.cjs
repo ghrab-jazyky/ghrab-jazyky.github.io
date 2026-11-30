@@ -51,16 +51,31 @@ assert.equal(cards.entries.length,36);
 assert.equal(Object.keys(manifest.contentHashes).length,36);
 const asteroids=src+'cteni/asteroids/index.html',ast=read(asteroids);
 const astBlob=crypto.createHash('sha1').update('blob '+ast.length+'\0').update(ast).digest('hex');
-// F3 reviewed content candidate; owner approval for the final main SHA remains mandatory.
-assert.equal(astBlob,'15b58830bdf6b4e774527bcd15c456beb9cb71d3','Smart Feedback candidate card bytes changed; re-audit before publication');
-assert.equal(sha(ast),'6776eb422a143ed03a442abb057aa9e39d8175fdcbe9b01d4e126076630a8bc1','Smart Feedback candidate SHA256 mismatch');
+// RA05 exact certified card. Never derive the approved pin from mutable version.json.
+// The independent owner-approved main SHA workflow gate remains mandatory.
+const approvedAuditCommit='69618bc97c091af6cf803c32c48ff06c38f2869d';
+const approvedAuditBlob='0940f772f5690f0129badf6c5906d013e3981470';
+const approvedAuditSHA256='b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1';
+assert.equal(astBlob,approvedAuditBlob,'RA05 audited card bytes changed; re-audit before publication');
+assert.equal(sha(ast),approvedAuditSHA256,'RA05 audited card SHA256 mismatch');
+assert.equal(manifest.contentHashes['rl-asteroids'],approvedAuditSHA256,'RA05 catalog hash mismatch');
+// F3/F4.2 was a historical additive-bank revision, not the current approved
+// content. Retain its exact proof on the immutable pre-audit commit.
+const historicalCommit='4d8cc333e02c65bcd83d6a5304d6d389eeccf608';
+const historical=execFileSync('git',['show',historicalCommit+':'+asteroids],{cwd:root,maxBuffer:6000000});
+assert.equal(sha(historical),'6776eb422a143ed03a442abb057aa9e39d8175fdcbe9b01d4e126076630a8bc1','Historical F4.2 SHA256 mismatch');
+assert.equal(crypto.createHash('sha1').update('blob '+historical.length+'\0').update(historical).digest('hex'),'15b58830bdf6b4e774527bcd15c456beb9cb71d3','Historical F4.2 blob mismatch');
 const sfMarker='<script type="application/json" id="lsh-smart-feedback-asteroids-v1">';
 const astText=ast.toString('utf8');
 assert.equal(astText.split(sfMarker).length,2,'Exactly one Smart Feedback block required');
 const sfStart=astText.indexOf(sfMarker),sfEnd=astText.indexOf('</script>\n',sfStart);
 assert.ok(sfEnd>sfStart,'Unterminated Smart Feedback block');
+const historicalText=historical.toString('utf8');
+assert.equal(historicalText.split(sfMarker).length,2,'Historical Smart Feedback marker mismatch');
+const oldStart=historicalText.indexOf(sfMarker),oldEnd=historicalText.indexOf('</script>\n',oldStart);
+assert.ok(oldEnd>oldStart,'Unterminated historical Smart Feedback block');
 const sourceEdits=require('../language-skills-hub/scripts/smart-feedback-f42-source-edits.cjs');
-const approvedSource=astText.slice(0,sfStart)+astText.slice(sfEnd+'</script>\n'.length);
+const approvedSource=historicalText.slice(0,oldStart)+historicalText.slice(oldEnd+'</script>\n'.length);
 const baselineAst=Buffer.from(sourceEdits.revertSource(approvedSource),'utf8');
 assert.equal(sha(baselineAst),'59167c05eb80b492300b368fc0a1f45f19c1af6631d4a19c560dae98e0d45bac','R12 approved original source changed outside the additive bank');
 assert.equal(crypto.createHash('sha1').update('blob '+baselineAst.length+'\0').update(baselineAst).digest('hex'),'d0ddfe9aae769eff948ee7cf52092139678b64d3','R12 baseline blob mismatch');
@@ -74,6 +89,18 @@ const cardChecks=cards.entries.map(c=>{
 });
 const pdfManifest=json(src+'printouts/rl-asteroids/manifest-all.json');
 assert.equal(pdfManifest.files.length,96);
+const pdfInputDigest=crypto.createHash('sha256');
+for(const filename of [
+ 'data/cards.json','cteni/asteroids/index.html','assets/school-logo.png',
+ 'self-check/reading/reading-core.js','self-check/reading/print-core.js',
+ 'self-check/reading/print-page.html','self-check/reading/print-page.js',
+ 'self-check/reading/print-page.css','scripts/build-reading-print-pdfs.cjs'
+]){
+ const bytes=read(src+filename);
+ pdfInputDigest.update(filename+'\0'+bytes.length+'\0');pdfInputDigest.update(bytes);
+}
+assert.equal(pdfManifest.sourceSha256,pdfInputDigest.digest('hex'),'PDF generator input digest mismatch');
+assert.equal(pdfManifest.sourceSha256,'961bef4d736eeda1f2b0030bd7059383b4429ec76fbae484fa458bbb5eebbf2c','RA05 approved PDF provenance mismatch');
 for(const f of pdfManifest.files){const p=src+f.path,b=read(p);assert.ok(allowed(p));assert.equal(b.length,f.bytes,p+' bytes');assert.equal(sha(b),f.sha256,p+' hash');}
 const include=tracked.filter(allowed),exclude=tracked.filter(p=>!allowed(p));
 assert.ok(include.length>0);
@@ -94,7 +121,7 @@ assert.ok(!fs.existsSync(path.join(output,src+'docs')));
 for(const f of ['index.html','404.html',src+'index.html',src+'manifest.webmanifest',src+'sw.js','zkusebni/index.html'])assert.ok(fs.existsSync(path.join(output,f)),f);
 fs.writeFileSync(path.join(output,'.nojekyll'),'');
 const report={schema:'lsh-pages-allowlist-v1',sha:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
- asteroids:{sourceCommit:'5809a6c3f35bbedde852295f1c6508888ed37f0c',didacticRevisionBase:'c8d3fbf855bbd387c4589b7536501b727b1e47c7',cardRevision:'F4.2',approvedSourceRevisionBase:'fcfa2e4d7fb8a910d24c240e049cbf36ed86bd32',approvedSourceSha256:'26bb864931932d9f966950cd96a72dbac332fba48e1338267105f33ca4924399',baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',gitBlob:astBlob,sha256:sha(ast)},cardChecks,pdfs:pdfManifest.files.length,
+ asteroids:{sourceCommit:approvedAuditCommit,cardRevision:'RA05',auditRunId:46375398337,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
  included:include.length,excluded:exclude.length,excludedPaths:exclude,files:include.map(p=>({path:p,sha256:sha(read(p))}))};
 fs.mkdirSync(evidence,{recursive:true});fs.writeFileSync(path.join(evidence,'publication-manifest.json'),JSON.stringify(report,null,2)+'\n');
 console.log('PASS 36/36 card hashes, '+report.pdfs+'/96 PDF hashes, '+include.length+' allowlisted files, '+exclude.length+' excluded source files.');

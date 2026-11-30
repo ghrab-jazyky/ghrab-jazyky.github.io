@@ -1,0 +1,81 @@
+name: LSH Pages publication preflight (NO DEPLOY)
+on:
+  push:
+    branches: [fix/lsh-ra05-publish-gate]
+  pull_request:
+    paths:
+      - 'tools/build-lsh-pages-preview.cjs'
+      - '.github/workflows/lsh-pages-approved-publish.yml'
+      - '.github/workflows/lsh-pages-publication-preflight.yml'
+      - 'language-skills-hub/cteni/asteroids/index.html'
+      - 'language-skills-hub/version.json'
+      - 'language-skills-hub/printouts/rl-asteroids/**'
+      - 'language-skills-hub/self-check/reading/print-*'
+      - 'language-skills-hub/scripts/build-reading-print-pdfs.cjs'
+      - 'language-skills-hub/data/cards.json'
+      - 'language-skills-hub/assets/school-logo.png'
+      - 'language-skills-hub/self-check/reading/reading-core.js'
+permissions:
+  contents: read
+jobs:
+  publication-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate actual audited source and build full allowlisted Pages package
+        run: |
+          node language-skills-hub/scripts/certify-ra04f-applied.cjs
+          node --test language-skills-hub/tests/city-quest-d3-integrity.test.cjs
+          node tools/build-lsh-pages-preview.cjs
+      - name: Verify published file inventory and excluded paths
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
+          const report=JSON.parse(fs.readFileSync('release-preview/evidence/publication-manifest.json','utf8'));
+          assert.equal(report.asteroids.cardRevision,'RA05');
+          assert.equal(report.asteroids.gitBlob,'0940f772f5690f0129badf6c5906d013e3981470');
+          assert.equal(report.asteroids.sha256,'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1');
+          assert.equal(report.cardChecks.length,36);assert.equal(report.pdfs,96);
+          assert.equal(report.files.length,report.included);
+          for(const record of report.files){
+           const bytes=fs.readFileSync(path.join('release-preview/site',record.path));
+           assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),record.sha256,record.path);
+           assert.ok(!/(^|\/)(docs|tests|authoring|scripts|qa|node_modules|\.github)(\/|$)/i.test(record.path),record.path);
+          }
+          assert.ok(!report.files.some(f=>f.path.startsWith('language-skills-hub/konverzace/christmas-quest/')&&f.path!=='language-skills-hub/konverzace/christmas-quest/index.html'));
+          console.log('PASS complete allowlisted artifact: '+report.included+' files');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ra05-publication-preflight-manifest
+          path: release-preview/evidence/
+          if-no-files-found: error
+      - name: Negative check — mutated card with matching manifest still rejected
+        run: |
+          set -eu
+          rm -rf release-preview
+          card=language-skills-hub/cteni/asteroids/index.html
+          manifest=language-skills-hub/version.json
+          cp "$card" /tmp/ra05-card-backup
+          cp "$manifest" /tmp/ra05-version-backup
+          trap 'cp /tmp/ra05-card-backup "$card"; cp /tmp/ra05-version-backup "$manifest"' EXIT
+          printf '\n' >> "$card"
+          node - <<'NODE'
+          const fs=require('node:fs'),crypto=require('node:crypto'),p='language-skills-hub/version.json';
+          const version=JSON.parse(fs.readFileSync(p,'utf8'));
+          version.contentHashes['rl-asteroids']=crypto.createHash('sha256').update(fs.readFileSync('language-skills-hub/cteni/asteroids/index.html')).digest('hex');
+          fs.writeFileSync(p,JSON.stringify(version,null,2)+'\n');
+          NODE
+          if node tools/build-lsh-pages-preview.cjs >/tmp/ra05-negative.log 2>&1; then
+            echo "Unsafe success on mutated card"; exit 1
+          fi
+          grep -F 'RA05 audited card bytes changed; re-audit before publication' /tmp/ra05-negative.log
+          test ! -e release-preview/site
+          echo 'PASS independently pinned audited content rejects tampering before creating artifact'
