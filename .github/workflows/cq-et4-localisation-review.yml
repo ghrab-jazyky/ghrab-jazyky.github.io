@@ -1,0 +1,54 @@
+name: CQ ET4 48-variant localisation certification (NO DEPLOY)
+on:
+  pull_request:
+    branches: ['cq/ethiopia-et2-1-checkpoint']
+    paths:
+      - 'docs/christmas-quest/ethiopia-et4/**'
+      - '.github/workflows/cq-et4-localisation-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-et4-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  gameplay:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.event.pull_request.head.ref == 'cq/ethiopia-et4-localisation' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify deterministic source build and syntax
+        run: |
+          node --check docs/christmas-quest/ethiopia-et4/ET4_build.cjs
+          node docs/christmas-quest/ethiopia-et4/ET4_build.cjs --check
+          node --check docs/christmas-quest/ethiopia-et4/ET4_browser_regression.cjs
+          node -e "const f=require('fs').readFileSync('docs/christmas-quest/ethiopia-et4/ET_The_Lost_Calendar_ET4.html','utf8');new (require('node:vm').Script)(f.match(/<script>([\\s\\S]*?)<\\/script>/)[1]);"
+      - name: Install Playwright
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Exact-source actual-input gameplay and all levels/modes
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/ethiopia-et4/ET4_browser_regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-et4-${{ matrix.engine }}-${{ matrix.lang }}-evidence
+          path: cq-et4-evidence/
+          if-no-files-found: warn
+          retention-days: 30
