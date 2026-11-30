@@ -27,16 +27,18 @@ for(const lang of ['en','es','de','fr']){
      if(q.explanation)assert.equal(encoded.includes('"explanation":'),false);
     }
    }
-   assert.deepEqual(output.get('practice-text').paragraphs,v.paragraphs);
+   if(!v.gap){
+    for(const p of output.values())assert.deepEqual(p.paragraphs,v.paragraphs);
+   }
    if(v.gap){
     gaps++;
     assert.equal(v.questions.filter(q=>q.kind==='gap').length,1);
-    for(const key of ['practice-all','test-text','test-all']){
+    for(const key of ['practice-text','practice-all','test-text','test-all']){
      const p=output.get(key);
      assert.ok(p.paragraphs[v.gap.p].includes('[…]'),key);
      assert.ok(!p.paragraphs[v.gap.p].includes(v.gap.sentence),key);
     }
-    assert.ok(output.get('practice-text').paragraphs[v.gap.p].includes(v.gap.sentence));
+    for(const key of ['practice-text','test-text'])assert.ok(!JSON.stringify(output.get(key)).includes(v.gap.sentence),key+' must not disclose the gap sentence');
     for(const key of ['practice-all','test-all']){
      const q=output.get(key).sections.flatMap(s=>s.questions);
      assert.ok(q.some(item=>item.kind==='gap'&&item.choices.includes(v.gap.sentence)));

@@ -85,3 +85,31 @@ test('R30 timed state does not send answers over a network and has no student id
  assert.doesNotMatch(src,/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|studentName|studentId|emailAddress/);
  assert.deepEqual(core.STATES,['ready','running','interrupted','submitted']);
 });
+
+test('RA02 serialization crossing the exact deadline must not commit',()=>{
+ for(const skill of ['reading','listening']){
+  const storage=store();let time=1000000;const input=config(storage,()=>time,{skill});
+  const a=core.open(input);a.start();a.saveAnswers({q:0,reflection:'accepted'});
+  const deadline=a.status().deadlineAt;time=deadline-1;
+  assert.throws(()=>a.saveAnswers({toJSON(){time=deadline;return {q:1,reflection:'late'}}}),/Attempt is not editable/);
+  assert.equal(a.status().expired,true);
+  assert.deepEqual(a.finish().answers,{q:0,reflection:'accepted'});
+  assert.deepEqual(core.open(input).status().answers,{q:0,reflection:'accepted'});
+ }
+});
+test('RA02 accepted volatile snapshot is authoritative without persistence',()=>{
+ for(const skill of ['reading','listening']){
+  let time=1000000;const a=core.open(config(null,()=>time,{skill}));a.start();
+  a.saveAnswers({q:0});time=a.status().deadlineAt;
+  assert.throws(()=>a.saveAnswers({q:1}),/Attempt is not editable/);
+  assert.equal(a.finish().persistent,false);assert.deepEqual(a.status().answers,{q:0});
+ }
+});
+test('RA02 deadline is exclusive, interruption does not permit editing, finish never extends it',()=>{
+ const storage=store();let time=1000000;const a=core.open(config(storage,()=>time));a.start();
+ const deadline=a.status().deadlineAt;time=deadline-1;a.saveAnswers({q:2});
+ a.interrupt('hidden');assert.throws(()=>a.saveAnswers({q:3}),/Attempt is not editable/);
+ time=deadline;assert.throws(()=>a.resume(),/Attempt cannot resume/);
+ assert.throws(()=>a.saveAnswers({q:4}),/Attempt is not editable/);
+ const final=a.finish();assert.deepEqual(final.answers,{q:2});assert.equal(final.deadlineAt,deadline);
+});

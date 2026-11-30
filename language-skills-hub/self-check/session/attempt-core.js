@@ -118,7 +118,9 @@
    const parsed=JSON.parse(raw);
    requireValid(parsed&&typeof parsed==='object'&&!Array.isArray(parsed),
     'Invalid stored answers');
-   state.answers=parsed;persist();return status();
+   // RA-02: validation and serialization may cross the exact deadline.
+  requireValid(state.phase==='running'&&!expired(),'Attempt is not editable');
+  state.answers=parsed;persist();return status();
   }
   function saveReviewMarks(marks){
    requireValid(state.phase==='submitted','Review available only after submission');

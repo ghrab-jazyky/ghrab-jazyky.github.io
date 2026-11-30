@@ -54,7 +54,12 @@ body{margin:0;background:#e9eef2;color:#1c2b36;font-family:Arial,Helvetica,sans-
  text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .answer-line{height:20pt;border-bottom:.7px dotted #5f7687;max-width:125mm;margin:5pt 0 0}
 .reflection p{text-align:justify;font:11pt/1.5 Georgia,"Times New Roman",serif}
-.writing-lines{height:70pt;background:repeating-linear-gradient(to bottom,transparent 0,transparent 20pt,#6f8796 20.5pt)}
+/* RA04E: actual vector borders, not a repeating gradient whose PDF rendering
+   differs between viewers. Keep the existing 20pt handwriting baseline. */
+.writing-lines{padding-bottom:10pt;break-inside:avoid-page}
+.writing-line{display:block;height:20pt;border-bottom:.65pt solid #8295a1;break-inside:avoid-page}
+.writing-lines[data-lines="3"]{height:70pt}
+.writing-lines[data-lines="5"]{height:110pt}
 .paper-footer{font:8pt/1.35 Arial,Helvetica,sans-serif;color:#516371;
  border-top:.6px solid #b4c4ce;padding-top:7pt;margin-top:18pt;break-inside:avoid}
 @media screen and (max-width:850px){
@@ -92,6 +97,14 @@ body{margin:0;background:#e9eef2;color:#1c2b36;font-family:Arial,Helvetica,sans-
  .paper[data-level="B1"][data-format="all"] .answer-line{height:20pt;margin-top:3pt}
  .paper[data-level="B1"][data-format="all"] .reflection p{margin-bottom:4pt}
  .paper[data-level="B1"][data-format="all"] .writing-lines{height:70pt}
+ /* F08: recover 42pt across 21 C1 tasks, not by reducing text or answer-line height. */
+ html:is([lang="es"],[lang="fr"]) .paper[data-level="C1"][data-format="all"] .exercise-question{margin-bottom:10pt}
+ /* RA04F B02: recover space for the longer revised German C2 worksheet.
+    Keep the 11pt reading, 10.5pt exercises, line heights, 20pt answer spaces,
+    and three full reflection rules. Apply only to DE C2 full worksheets. */
+ html[lang="de"] .paper[data-level="C2"][data-format="all"] .exercise-question{margin-bottom:8pt}
+ html[lang="de"] .paper[data-level="C2"][data-format="all"] .exercise-options li{margin:2pt 0}
+ html[lang="de"] .paper[data-level="C2"][data-format="all"] .exercise-group{margin-bottom:12px}
  /* Dense but readable EN C1/C2 text-only sheets. Retain 11pt Georgia and
     avoid a nearly empty second page; other languages/levels remain untouched. */
  html[lang="en"] .paper[data-format="text"][data-level="C1"] .paper-header,

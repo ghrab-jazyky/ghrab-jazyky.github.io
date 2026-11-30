@@ -75,7 +75,16 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
    base=await contextFor(browser,name+'-baseline',{baseline:true});
    const norm=x=>x.map(r=>r.method+' '+new URL(r.url).pathname+new URL(r.url).search).sort();
    flow=await contextFor(browser,name+'-mixed');
-   assert.deepEqual(norm(flow.traffic.before),norm(base.traffic.before),'Bootstrap request multiset changed');
+   // RA-02 changes only three cache-version URLs, never the number of
+   // bootstrap requests. Derive the exact expected multiset from the
+   // original F1 baseline; no generic query stripping or request exemptions.
+   const expectedBootstrap=norm(base.traffic.before);
+   for(const asset of ['reading/reading.js','session/attempt-core.js','session/session-ui.js']){
+    const original='GET /language-skills-hub/self-check/'+asset;
+    assert.equal(expectedBootstrap.filter(r=>r===original).length,1,'Missing or duplicate historical request '+original);
+    expectedBootstrap[expectedBootstrap.indexOf(original)]=original+'?v=ra02-deadline-1';
+   }
+   assert.deepEqual(norm(flow.traffic.before),expectedBootstrap.sort(),'Bootstrap request multiset changed beyond RA-02 cache versions');
    const {page,traffic}=flow;
    assert.equal(await page.locator('#results').isHidden(),true);
    assert.equal(await page.locator('#resultDetails article').count(),0);

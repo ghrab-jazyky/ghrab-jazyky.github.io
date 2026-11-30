@@ -1,0 +1,769 @@
+{
+  "schema": "LSH_RA04B_C2_ITEM_REVIEW_V1",
+  "baseCommit": "64bd50a078c3afbc225bb02912064b0f5d45acdd",
+  "scope": "Desk review of all C2 stems, choices, keys and primary evidence, not a psychometric or external CEFR certification.",
+  "counts": {
+    "KEEP_MONITOR": 27,
+    "KEEP": 26,
+    "UPGRADE_LATER": 23,
+    "REVISED_PROPOSAL": 8
+  },
+  "items": [
+    {
+      "id": "en-c2-gist-1",
+      "language": "en",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 3,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Platná syntéza hlavní argumentace; klíč je blízký závěru. Příliš kategorické alternativy snižují rozlišovací schopnost."
+    },
+    {
+      "id": "en-c2-gist-2",
+      "language": "en",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 0,
+      "decision": "KEEP",
+      "rationale": "Rozpoznání funkce úvodního odstavce; správná interpretace rámování rizika, nikoli náhodný fakt."
+    },
+    {
+      "id": "en-c2-gist-3",
+      "language": "en",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 2,
+      "decision": "KEEP",
+      "rationale": "Parafráze rozdílu mezi blízkostí, nebezpečím a pravděpodobností. Smysluplná hlavní myšlenka."
+    },
+    {
+      "id": "en-c2-scan-1",
+      "language": "en",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovné dohledání adjektiva/adjektiv. Jde o platný scanning, ale ne o dostatečně náročný indikátor C2. Ve všech jazycích klíč A."
+    },
+    {
+      "id": "en-c2-scan-2",
+      "language": "en",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovné dohledání adjektiva v části o DART. Nízká kognitivní náročnost; ve všech jazycích klíč A."
+    },
+    {
+      "id": "en-c2-scan-3",
+      "language": "en",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 1,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovná lexikální shoda s negovaným výrazem. Nízká náročnost; ve všech jazycích klíč B."
+    },
+    {
+      "id": "en-c2-inference-1",
+      "language": "en",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 2,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Smysluplné odlišení přesnosti měření a úplnosti pozorování; některé alternativy jsou zjevné generalizace."
+    },
+    {
+      "id": "en-c2-inference-2",
+      "language": "en",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 0,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Inferenční interpretace revize odhadu jako odpovědnosti; blízké explicitnímu tvrzení textu."
+    },
+    {
+      "id": "en-c2-inference-3",
+      "language": "en",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 3,
+      "decision": "KEEP",
+      "rationale": "Rozlišení důkazu jednoho experimentu a zobecnění na jiná tělesa. Klíč je podložen kontextem."
+    },
+    {
+      "id": "en-c2-tone-1",
+      "language": "en",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 1,
+      "decision": "KEEP",
+      "rationale": "Rozlišení nuancí v rámci stejné kategorie tónu (měřený/ironický); správný klíč vyplývá z argumentu."
+    },
+    {
+      "id": "en-c2-tone-2",
+      "language": "en",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 0,
+      "decision": "KEEP",
+      "rationale": "Kritický postoj k filmové metafoře a odlišení důvodu kritiky. Dílčí distraktory jsou nápadné, ale konstrukt je vhodný."
+    },
+    {
+      "id": "en-c2-tone-3",
+      "language": "en",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 1,
+      "decision": "KEEP",
+      "rationale": "Suchá ironie/wry comment k titulku z roku 2004; správná možnost vyplývá z obratu hrozby ve vědeckou příležitost."
+    },
+    {
+      "id": "en-c2-critical-1",
+      "language": "en",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 1,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Správné rozpoznání nepodloženého zobecnění o univerzální ochraně; absolutní formulace každého budoucího dopadu je snadno rozpoznatelná."
+    },
+    {
+      "id": "en-c2-critical-2",
+      "language": "en",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 2,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Platné rozlišení tvrzení a explicitního rozporu, ale odpověď je přímo negována v textu. Posílit distraktory a argumentační hranice."
+    },
+    {
+      "id": "en-c2-critical-3",
+      "language": "en",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 2,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Apophis: platné vyvození závěru z historie revize rizika; nepodložené absolutní či nepravdivé alternativy snižují náročnost."
+    },
+    {
+      "id": "en-c2-matching-1",
+      "language": "en",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 1,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace parafrázovaného tvrzení o podmínkách interpretace procenta; spíše orientace než diskriminační C2 úloha."
+    },
+    {
+      "id": "en-c2-matching-2",
+      "language": "en",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 0,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace odlišení vědeckého důvodu ke zkoumání a politického důvodu k akci; EN má pět možností."
+    },
+    {
+      "id": "en-c2-matching-3",
+      "language": "en",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 3,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace zmínky Dimorphos jako měsíce Didymos; doslovné hledání, pět možností."
+    },
+    {
+      "id": "en-c2-structure-1",
+      "language": "en",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 1,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Všechny možnosti mají stejný náběh; původní distraktory především zavádějí nepodložená tvrzení. Návrh využívá tři věrohodné, ale různě nenavazující argumentační posuny."
+    },
+    {
+      "id": "en-c2-structure-2",
+      "language": "en",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 3,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Referenční úloha má nesouvisející alternativy (termíny misí, názvy těles, konstrukce sond). Návrh staví na odlišení příčiny, změny odhadu a následné interpretace."
+    },
+    {
+      "id": "en-c2-structure-3",
+      "language": "en",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 3,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Funkce however: platné rozpoznání omezení technického úspěchu. Původní krátká opora cituje předchozí tvrzení; Smart Feedback správně obsahuje i větu s however. Později sjednotit obě opory."
+    },
+    {
+      "id": "es-c2-gist-1",
+      "language": "es",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 2,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Platná syntéza hlavní argumentace; klíč je blízký závěru. Příliš kategorické alternativy snižují rozlišovací schopnost."
+    },
+    {
+      "id": "es-c2-gist-2",
+      "language": "es",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 3,
+      "decision": "KEEP",
+      "rationale": "Rozpoznání funkce úvodního odstavce; správná interpretace rámování rizika, nikoli náhodný fakt."
+    },
+    {
+      "id": "es-c2-gist-3",
+      "language": "es",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 2,
+      "decision": "KEEP",
+      "rationale": "Parafráze rozdílu mezi blízkostí, nebezpečím a pravděpodobností. Smysluplná hlavní myšlenka."
+    },
+    {
+      "id": "es-c2-scan-1",
+      "language": "es",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Dohledání dvojice neutral / completa; platný scanning, snadná shoda, klíč A."
+    },
+    {
+      "id": "es-c2-scan-2",
+      "language": "es",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovné dohledání adjektiva v části o DART. Nízká kognitivní náročnost; ve všech jazycích klíč A."
+    },
+    {
+      "id": "es-c2-scan-3",
+      "language": "es",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 1,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovná lexikální shoda s negovaným výrazem. Nízká náročnost; ve všech jazycích klíč B."
+    },
+    {
+      "id": "es-c2-inference-1",
+      "language": "es",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 1,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Smysluplné odlišení přesnosti měření a úplnosti pozorování; některé alternativy jsou zjevné generalizace."
+    },
+    {
+      "id": "es-c2-inference-2",
+      "language": "es",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 3,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Inferenční interpretace revize odhadu jako odpovědnosti; blízké explicitnímu tvrzení textu."
+    },
+    {
+      "id": "es-c2-inference-3",
+      "language": "es",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 0,
+      "decision": "KEEP",
+      "rationale": "Rozlišení důkazu jednoho experimentu a zobecnění na jiná tělesa. Klíč je podložen kontextem."
+    },
+    {
+      "id": "es-c2-tone-1",
+      "language": "es",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 3,
+      "decision": "KEEP",
+      "rationale": "Rozlišení nuancí v rámci stejné kategorie tónu (měřený/ironický); správný klíč vyplývá z argumentu."
+    },
+    {
+      "id": "es-c2-tone-2",
+      "language": "es",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 2,
+      "decision": "KEEP",
+      "rationale": "Kritický postoj k filmové metafoře a odlišení důvodu kritiky. Dílčí distraktory jsou nápadné, ale konstrukt je vhodný."
+    },
+    {
+      "id": "es-c2-tone-3",
+      "language": "es",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 0,
+      "decision": "KEEP",
+      "rationale": "Rozlišení postoje autora a jeho důvodu v konkrétním výroku; vhodný doplněk k hlavnímu tématu."
+    },
+    {
+      "id": "es-c2-critical-1",
+      "language": "es",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 2,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Správné rozpoznání nepodloženého zobecnění o univerzální ochraně; absolutní formulace každého budoucího dopadu je snadno rozpoznatelná."
+    },
+    {
+      "id": "es-c2-critical-2",
+      "language": "es",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 3,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Platné rozlišení tvrzení a explicitního rozporu, ale odpověď je přímo negována v textu. Posílit distraktory a argumentační hranice."
+    },
+    {
+      "id": "es-c2-critical-3",
+      "language": "es",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 3,
+      "decision": "UPGRADE_LATER",
+      "rationale": "DART: otázka po další podmínce účinnosti, klíč v přímé parafrázi. Jeden distraktor opakuje výslovně vyloučený předpoklad; další jsou vzdálená témata."
+    },
+    {
+      "id": "es-c2-matching-1",
+      "language": "es",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 1,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace parafrázovaného tvrzení o podmínkách interpretace procenta; spíše orientace než diskriminační C2 úloha."
+    },
+    {
+      "id": "es-c2-matching-2",
+      "language": "es",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 0,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace jasně identifikovatelného tvrzení v úvodu; nízká náročnost, platný dílčí cíl."
+    },
+    {
+      "id": "es-c2-matching-3",
+      "language": "es",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 2,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace konkrétního tvrzení o DART; správný klíč. V EN je o jeden odstavec a možnost více."
+    },
+    {
+      "id": "es-c2-structure-1",
+      "language": "es",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 1,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Všechny možnosti mají stejný náběh; původní distraktory především zavádějí nepodložená tvrzení. Návrh využívá tři věrohodné, ale různě nenavazující argumentační posuny."
+    },
+    {
+      "id": "es-c2-structure-2",
+      "language": "es",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 0,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Referenční úloha má nesouvisející alternativy (termíny misí, názvy těles, konstrukce sond). Návrh staví na odlišení příčiny, změny odhadu a následné interpretace."
+    },
+    {
+      "id": "es-c2-structure-3",
+      "language": "es",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 1,
+      "decision": "KEEP",
+      "rationale": "Funkce Además: přidání dalšího důsledku metafory; význam jasně podložen prvním odstavcem."
+    },
+    {
+      "id": "de-c2-gist-1",
+      "language": "de",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 0,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Platná syntéza hlavní argumentace; klíč je blízký závěru. Příliš kategorické alternativy snižují rozlišovací schopnost."
+    },
+    {
+      "id": "de-c2-gist-2",
+      "language": "de",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 2,
+      "decision": "KEEP",
+      "rationale": "Rozpoznání funkce úvodního odstavce; správná interpretace rámování rizika, nikoli náhodný fakt."
+    },
+    {
+      "id": "de-c2-gist-3",
+      "language": "de",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 2,
+      "decision": "KEEP",
+      "rationale": "Parafráze rozdílu mezi blízkostí, nebezpečím a pravděpodobností. Smysluplná hlavní myšlenka."
+    },
+    {
+      "id": "de-c2-scan-1",
+      "language": "de",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovné dohledání adjektiva/adjektiv. Jde o platný scanning, ale ne o dostatečně náročný indikátor C2. Ve všech jazycích klíč A."
+    },
+    {
+      "id": "de-c2-scan-2",
+      "language": "de",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovné dohledání adjektiva v části o DART. Nízká kognitivní náročnost; ve všech jazycích klíč A."
+    },
+    {
+      "id": "de-c2-scan-3",
+      "language": "de",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 1,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovná lexikální shoda s negovaným výrazem. Nízká náročnost; ve všech jazycích klíč B."
+    },
+    {
+      "id": "de-c2-inference-1",
+      "language": "de",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 3,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Smysluplné odlišení přesnosti měření a úplnosti pozorování; některé alternativy jsou zjevné generalizace."
+    },
+    {
+      "id": "de-c2-inference-2",
+      "language": "de",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 1,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Inferenční interpretace revize odhadu jako odpovědnosti; blízké explicitnímu tvrzení textu."
+    },
+    {
+      "id": "de-c2-inference-3",
+      "language": "de",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 2,
+      "decision": "KEEP",
+      "rationale": "Rozlišení důkazu jednoho experimentu a zobecnění na jiná tělesa. Klíč je podložen kontextem."
+    },
+    {
+      "id": "de-c2-tone-1",
+      "language": "de",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 3,
+      "decision": "KEEP",
+      "rationale": "Rozlišení nuancí v rámci stejné kategorie tónu (měřený/ironický); správný klíč vyplývá z argumentu."
+    },
+    {
+      "id": "de-c2-tone-2",
+      "language": "de",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 3,
+      "decision": "KEEP",
+      "rationale": "Kritický postoj k filmové metafoře a odlišení důvodu kritiky. Dílčí distraktory jsou nápadné, ale konstrukt je vhodný."
+    },
+    {
+      "id": "de-c2-tone-3",
+      "language": "de",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 0,
+      "decision": "KEEP",
+      "rationale": "Rozlišení postoje autora a jeho důvodu v konkrétním výroku; vhodný doplněk k hlavnímu tématu."
+    },
+    {
+      "id": "de-c2-critical-1",
+      "language": "de",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 1,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Správné rozpoznání nepodloženého zobecnění o univerzální ochraně; absolutní formulace každého budoucího dopadu je snadno rozpoznatelná."
+    },
+    {
+      "id": "de-c2-critical-2",
+      "language": "de",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 3,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Platné rozlišení tvrzení a explicitního rozporu, ale odpověď je přímo negována v textu. Posílit distraktory a argumentační hranice."
+    },
+    {
+      "id": "de-c2-critical-3",
+      "language": "de",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 2,
+      "decision": "UPGRADE_LATER",
+      "rationale": "DART: otázka po další podmínce účinnosti, klíč v přímé parafrázi. Jeden distraktor opakuje výslovně vyloučený předpoklad; další jsou vzdálená témata."
+    },
+    {
+      "id": "de-c2-matching-1",
+      "language": "de",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 1,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace parafrázovaného tvrzení o podmínkách interpretace procenta; spíše orientace než diskriminační C2 úloha."
+    },
+    {
+      "id": "de-c2-matching-2",
+      "language": "de",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 0,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace jasně identifikovatelného tvrzení v úvodu; nízká náročnost, platný dílčí cíl."
+    },
+    {
+      "id": "de-c2-matching-3",
+      "language": "de",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 2,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace konkrétního tvrzení o DART; správný klíč. V EN je o jeden odstavec a možnost více."
+    },
+    {
+      "id": "de-c2-structure-1",
+      "language": "de",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 3,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Všechny možnosti mají stejný náběh; původní distraktory především zavádějí nepodložená tvrzení. Návrh využívá tři věrohodné, ale různě nenavazující argumentační posuny."
+    },
+    {
+      "id": "de-c2-structure-2",
+      "language": "de",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 1,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Referenční úloha má nesouvisející alternativy (termíny misí, názvy těles, konstrukce sond). Návrh staví na odlišení příčiny, změny odhadu a následné interpretace."
+    },
+    {
+      "id": "de-c2-structure-3",
+      "language": "de",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 0,
+      "decision": "KEEP",
+      "rationale": "Anaforické Darin navazuje na kladný člen kontrastu nicht … sondern; dobře ukotveno v argumentaci."
+    },
+    {
+      "id": "fr-c2-gist-1",
+      "language": "fr",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 1,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Platná syntéza hlavní argumentace; klíč je blízký závěru. Příliš kategorické alternativy snižují rozlišovací schopnost."
+    },
+    {
+      "id": "fr-c2-gist-2",
+      "language": "fr",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 3,
+      "decision": "KEEP",
+      "rationale": "Rozpoznání funkce úvodního odstavce; správná interpretace rámování rizika, nikoli náhodný fakt."
+    },
+    {
+      "id": "fr-c2-gist-3",
+      "language": "fr",
+      "level": "C2",
+      "skill": "gist",
+      "correctIndex": 2,
+      "decision": "KEEP",
+      "rationale": "Parafráze rozdílu mezi blízkostí, nebezpečím a pravděpodobností. Smysluplná hlavní myšlenka."
+    },
+    {
+      "id": "fr-c2-scan-1",
+      "language": "fr",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovné dohledání adjektiva/adjektiv. Jde o platný scanning, ale ne o dostatečně náročný indikátor C2. Ve všech jazycích klíč A."
+    },
+    {
+      "id": "fr-c2-scan-2",
+      "language": "fr",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 0,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Doslovné dohledání adjektiva v části o DART. Nízká kognitivní náročnost; ve všech jazycích klíč A."
+    },
+    {
+      "id": "fr-c2-scan-3",
+      "language": "fr",
+      "level": "C2",
+      "skill": "scan",
+      "correctIndex": 1,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Dohledání negovaného adjektiva infaillibles; platný scanning, snadná shoda, klíč B."
+    },
+    {
+      "id": "fr-c2-inference-1",
+      "language": "fr",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 0,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Smysluplné odlišení přesnosti měření a úplnosti pozorování; některé alternativy jsou zjevné generalizace."
+    },
+    {
+      "id": "fr-c2-inference-2",
+      "language": "fr",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 2,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Inferenční interpretace revize odhadu jako odpovědnosti; blízké explicitnímu tvrzení textu."
+    },
+    {
+      "id": "fr-c2-inference-3",
+      "language": "fr",
+      "level": "C2",
+      "skill": "inference",
+      "correctIndex": 1,
+      "decision": "KEEP",
+      "rationale": "Rozlišení důkazu jednoho experimentu a zobecnění na jiná tělesa. Klíč je podložen kontextem."
+    },
+    {
+      "id": "fr-c2-tone-1",
+      "language": "fr",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 1,
+      "decision": "KEEP",
+      "rationale": "Rozlišení nuancí v rámci stejné kategorie tónu (měřený/ironický); správný klíč vyplývá z argumentu."
+    },
+    {
+      "id": "fr-c2-tone-2",
+      "language": "fr",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 3,
+      "decision": "KEEP",
+      "rationale": "Kritický postoj k filmové metafoře a odlišení důvodu kritiky. Dílčí distraktory jsou nápadné, ale konstrukt je vhodný."
+    },
+    {
+      "id": "fr-c2-tone-3",
+      "language": "fr",
+      "level": "C2",
+      "skill": "tone",
+      "correctIndex": 0,
+      "decision": "KEEP",
+      "rationale": "Rozlišení postoje autora a jeho důvodu v konkrétním výroku; vhodný doplněk k hlavnímu tématu."
+    },
+    {
+      "id": "fr-c2-critical-1",
+      "language": "fr",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 2,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Správné rozpoznání nepodloženého zobecnění o univerzální ochraně; absolutní formulace každého budoucího dopadu je snadno rozpoznatelná."
+    },
+    {
+      "id": "fr-c2-critical-2",
+      "language": "fr",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 2,
+      "decision": "UPGRADE_LATER",
+      "rationale": "Platné rozlišení tvrzení a explicitního rozporu, ale odpověď je přímo negována v textu. Posílit distraktory a argumentační hranice."
+    },
+    {
+      "id": "fr-c2-critical-3",
+      "language": "fr",
+      "level": "C2",
+      "skill": "critical",
+      "correctIndex": 3,
+      "decision": "UPGRADE_LATER",
+      "rationale": "DART: otázka po další podmínce účinnosti, klíč v přímé parafrázi. Jeden distraktor opakuje výslovně vyloučený předpoklad; další jsou vzdálená témata."
+    },
+    {
+      "id": "fr-c2-matching-1",
+      "language": "fr",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 1,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace parafrázovaného tvrzení o podmínkách interpretace procenta; spíše orientace než diskriminační C2 úloha."
+    },
+    {
+      "id": "fr-c2-matching-2",
+      "language": "fr",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 0,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace jasně identifikovatelného tvrzení v úvodu; nízká náročnost, platný dílčí cíl."
+    },
+    {
+      "id": "fr-c2-matching-3",
+      "language": "fr",
+      "level": "C2",
+      "skill": "matching",
+      "correctIndex": 2,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Lokalizace konkrétního tvrzení o DART; správný klíč. V EN je o jeden odstavec a možnost více."
+    },
+    {
+      "id": "fr-c2-structure-1",
+      "language": "fr",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 3,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Všechny možnosti mají stejný náběh; původní distraktory především zavádějí nepodložená tvrzení. Návrh využívá tři věrohodné, ale různě nenavazující argumentační posuny."
+    },
+    {
+      "id": "fr-c2-structure-2",
+      "language": "fr",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 1,
+      "decision": "REVISED_PROPOSAL",
+      "rationale": "Referenční úloha má nesouvisející alternativy (termíny misí, názvy těles, konstrukce sond). Návrh staví na odlišení příčiny, změny odhadu a následné interpretace."
+    },
+    {
+      "id": "fr-c2-structure-3",
+      "language": "fr",
+      "level": "C2",
+      "skill": "structure",
+      "correctIndex": 3,
+      "decision": "KEEP_MONITOR",
+      "rationale": "Rekonstrukce elidovaného doivent: skutečná syntaktická koheze, i když jde spíše o lokální gramatickou vazbu než náročnou globální interpretaci."
+    }
+  ]
+}
