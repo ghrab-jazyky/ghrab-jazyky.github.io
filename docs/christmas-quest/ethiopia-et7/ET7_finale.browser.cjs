@@ -28,7 +28,11 @@ async function run(){
   const stored=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   const journey=()=>page.evaluate(k=>CQ.campaign(JSON.parse(localStorage.getItem(k))),key);
   const snap=()=>page.evaluate(()=>({views:[...document.querySelectorAll('main .view')].filter(e=>e.getClientRects().length).map(e=>({id:e.id,text:e.innerText.slice(0,3500)})),buttons:[...document.querySelectorAll('button,a')].filter(e=>e.getClientRects().length).map(e=>({id:e.id,text:e.innerText.trim().slice(0,150),go:e.dataset.go,disabled:e.disabled})),finale:document.querySelector('#finale')?.innerText.slice(0,6000)}));
-  await page.goto(url);await page.locator('#cqDeveloperNotice').waitFor({state:'visible'});a.equal(await page.evaluate(()=>typeof CQ),'undefined');
+  await page.goto(url);
+  // HTTP loopback intentionally bypasses the production guest lock; the separate
+  // developer-lock job tests real locked behavior on a simulated production origin.
+  if(tls){await page.locator('#cqDeveloperNotice').waitFor({state:'visible'});a.equal(await page.evaluate(()=>typeof CQ),'undefined');}
+  else await page.waitForFunction(()=>typeof CQ==='object'||document.documentElement.dataset.cqAccess==='locked');
   await page.evaluate(k=>localStorage.setItem(k,'enabled'),gate);await page.reload();await loaded();
   async function seed(complete){
    const s=await page.evaluate(({fixture,key,lang,level,mode,prefix,complete})=>{
@@ -41,9 +45,10 @@ async function run(){
    a.equal(s.artifacts.length,complete?8:7);await page.reload();await loaded();
   }
   async function atlas(){const nav=page.locator('[data-go="atlas"]').filter({visible:true}).first();if(await nav.count())await nav.click();await page.locator('#atlas').waitFor({state:'visible'});}
-  async function finaleButton(){return page.locator('[data-go="finale"]').filter({visible:true}).first()}
+  async function finaleButton(){return page.locator('#atlasFinale,[data-go="finale"]').filter({visible:true}).first()}
   await seed(false);await atlas();const partial=await journey();a.equal(partial.complete,false);a.equal(partial.next,'ET');result.partial=await snap();console.log('ET7_PARTIAL '+JSON.stringify(result.partial));
   const partialButton=await finaleButton();if(await partialButton.count()&&await partialButton.isEnabled()){await partialButton.click();await page.locator('#finale').waitFor({state:'visible'});result.partialFinale=await snap();console.log('ET7_PARTIAL_FINALE '+JSON.stringify(result.partialFinale));}
+  a.ok(!(await stored()).finalesSeen.includes('grand'),'grand finale not earned with seven artifacts');
   pass('seven artifacts do not mark campaign complete');
   await seed(true);await atlas();const full=await journey();a.equal(full.complete,true);a.equal(full.count,8);a.equal(full.next,null);
   result.fullAtlas=await snap();console.log('ET7_FULL_ATLAS '+JSON.stringify(result.fullAtlas));
@@ -56,6 +61,9 @@ async function run(){
   a.equal(await btn.isEnabled(),true,'finale enabled');await btn.click();await page.locator('#finale').waitFor({state:'visible'});
   result.fullFinale=await snap();console.log('ET7_FULL_FINALE '+JSON.stringify(result.fullFinale));
   a.ok(result.fullFinale.finale?.trim().length>20,'real shell finale content');
+  a.ok((await stored()).finalesSeen.includes('grand'),'grand finale recorded by shell only after all eight artifacts');
+  a.match(result.fullFinale.finale,lang==='fr'?/atlas/i:/atlas/i,'finale story');
+  a.doesNotMatch(result.fullFinale.finale,lang==='fr'?/jeu ne figure pas encore|pas encore dans cet aperçu/i:/not included in this preview|not yet.*preview/i,'no unfinished-preview placeholder');
   if(result.partialFinale)a.notEqual(result.fullFinale.finale,result.partialFinale.finale,'full finale differs from partial finale');
   a.equal((await stored()).artifacts.length,8);a.equal((await journey()).complete,true);
   pass('eight-artifact campaign opens real shell finale, not child mock');
