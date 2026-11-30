@@ -1,0 +1,75 @@
+name: CQ ET5.1 candidate build and targeted integration (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/ethiopia-et5-integration']
+    paths:
+      - 'docs/christmas-quest/ethiopia-et5/**'
+      - '.github/workflows/cq-et5-integration.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-et5-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Pinned source, rules, protocol and reproducible build
+        run: |
+          node docs/christmas-quest/ethiopia-et5/ET5_rules.test.cjs
+          node docs/christmas-quest/ethiopia-et5/ET5_parent.test.cjs
+          node --check docs/christmas-quest/ethiopia-et5/ET5_integration.browser.cjs
+          node docs/christmas-quest/ethiopia-et5/ET5_candidate_build.cjs
+          test "$(git hash-object language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f
+          test "$(git hash-object docs/christmas-quest/ethiopia-et5/ET4_1_CERTIFIED_SOURCE.html)" = 2ba82957ddfcca17581542f1255f02a7b681260f
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: et5-exact-candidate
+          path: cq-et5-evidence/
+          if-no-files-found: warn
+  integration:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            tls: '0'
+          - engine: webkit
+            tls: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Playwright
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Real campaign origin and three-room playthrough
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_TLS: ${{ matrix.tls }}
+          CQ_TLS_KEY: /tmp/cq-et5-key.pem
+          CQ_TLS_CERT: /tmp/cq-et5-cert.pem
+        run: |
+          if [ "$CQ_TLS" = 1 ]; then
+            openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -keyout "$CQ_TLS_KEY" -out "$CQ_TLS_CERT"
+          fi
+          node docs/christmas-quest/ethiopia-et5/ET5_integration.browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: et5-${{ matrix.engine }}-evidence
+          path: cq-et5-evidence/
+          if-no-files-found: warn
