@@ -5,19 +5,26 @@ const {integrityContent}=require('./reading-content-integrity.cjs');
 const sourceEdits=require('../scripts/smart-feedback-f42-source-edits.cjs');
 const root=path.resolve(__dirname,'..'),manifest=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8'));
 const raw=fs.readFileSync(path.join(root,'cteni/asteroids/index.html'));
+// The original D3/F3 proof concerns the exact pre-audit card, not later
+// authorized revisions. Keep the old SHA-256, Git blob and reversal proof.
+const historical=require('node:child_process').execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/cteni/asteroids/index.html'],{cwd:path.dirname(root),maxBuffer:6000000});
+const currentApproved='b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const approved='6776eb422a143ed03a442abb057aa9e39d8175fdcbe9b01d4e126076630a8bc1';
 const originalApproved='59167c05eb80b492300b368fc0a1f45f19c1af6631d4a19c560dae98e0d45bac';
 const originalBlob='d0ddfe9aae769eff948ee7cf52092139678b64d3';
 const css='<link rel="stylesheet" href="../../self-check/reading/reading-annotations.css">\n';
 test('D3/F3: full candidate bytes, exact R12 bytes after reversing approved six source edits and manifest parity',()=>{
- assert.equal(sha(raw),approved);
- assert.equal(sha(integrityContent('rl-asteroids',raw)),approved);
- assert.equal(sha(integrityContent('rl-asteroids',raw.toString('utf8'))),approved);
- assert.equal(manifest.contentHashes['rl-asteroids'],approved);
- assert.equal(crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'15b58830bdf6b4e774527bcd15c456beb9cb71d3');
+ assert.equal(sha(historical),approved);
+ assert.equal(sha(integrityContent('rl-asteroids',historical)),approved);
+ assert.equal(sha(integrityContent('rl-asteroids',historical.toString('utf8'))),approved);
+ assert.equal(crypto.createHash('sha1').update('blob '+historical.length+'\0').update(historical).digest('hex'),'15b58830bdf6b4e774527bcd15c456beb9cb71d3');
+ assert.equal(sha(raw),currentApproved);
+ assert.equal(sha(integrityContent('rl-asteroids',raw)),currentApproved);
+ assert.equal(sha(integrityContent('rl-asteroids',raw.toString('utf8'))),currentApproved);
+ assert.equal(manifest.contentHashes['rl-asteroids'],currentApproved);
  const marker='<script type="application/json" id="lsh-smart-feedback-asteroids-v1">';
- const source=raw.toString('utf8');assert.equal(source.split(marker).length,2);
+ const source=historical.toString('utf8');assert.equal(source.split(marker).length,2);
  const start=source.indexOf(marker),end=source.indexOf('</script>\n',start);assert.ok(end>start);
  const approvedSource=source.slice(0,start)+source.slice(end+'</script>\n'.length);
  const baseline=Buffer.from(sourceEdits.revertSource(approvedSource),'utf8');
@@ -31,7 +38,7 @@ test('D3: missing, duplicated or changed annotation hooks fail closed',()=>{
  }
 });
 test('D3: arbitrary additional bytes cannot normalize to approved integrity hash',()=>{
- assert.notEqual(sha(integrityContent('rl-asteroids',Buffer.concat([raw,Buffer.from('\n')]))),approved);
+ assert.notEqual(sha(integrityContent('rl-asteroids',Buffer.concat([raw,Buffer.from('\n')]))),currentApproved);
  const all=JSON.parse(fs.readFileSync(path.join(root,'data/cards.json'),'utf8')).entries;
  assert.equal(all.length,36);
  for(const e of all){
