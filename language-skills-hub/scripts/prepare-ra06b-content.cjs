@@ -13,7 +13,7 @@ const norm=s=>(s??'').toLowerCase().replace(/[^\p{L}\p{N}_]+/gu,' ').trim();
 function grams(s,n){const w=norm(s).split(' ').filter(Boolean),out=new Set();for(let i=0;i+n<=w.length;i++)out.add(w.slice(i,i+n).join(' '));return out;}
 const hits=(a,b)=>[...a].filter(x=>b.has(x));
 function leakage(data,bank){
- const L1=[],L2=[];let tips=0;
+ const L1=[],L2=[],visibleTips=[];let tips=0;
  for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
   const v=data[lang][level],fbank=bank.variants[lang+'/'+level].questions;
   for(const q of v.questions){
@@ -26,27 +26,34 @@ function leakage(data,bank){
    }
    const correct=q.choices[q.answer],others=q.choices.filter((_,i)=>i!==q.answer),otherGrams=new Set(others.flatMap(o=>[...grams(o,3)])),unique=new Set([...grams(correct,3)].filter(x=>!otherGrams.has(x)));
    for(const [field,t] of Object.entries(visible)){
+    visibleTips.push({lang,level,id:q.id,kind:q.kind,field,tip:t,correctAnswer:correct,selectedAnswer:field==='unanswered.tip'?'':q.choices[Number(field.match(/^D(\d+)\.tip$/)[1])]});
     const found=hits(unique,grams(t,3)),quotes=[...t.matchAll(/[„"“«]([^"“”»]{3,80})[“"”»]/gu)].map(m=>norm(m[1])).filter(x=>x&&norm(correct).includes(x)&&!others.some(o=>norm(o).includes(x)));
     if(found.length||quotes.length)L2.push({lang,level,id:q.id,field,found,quotes});
    }
   }
  }
- return {L1,L2,tips};
+ return {L1,L2,tips,visibleTips};
 }
 (async()=>{
- assert.equal(p.schema,'LSH_RA06B_DESK_REVIEW_V1');assert.equal(p.edits.length,16);assert.equal(p.review.length,54);assert.equal(sha(old),p.baseSourceSHA256);
+ assert.equal(p.schema,'LSH_RA06B_DESK_REVIEW_V1');assert.equal(p.edits.length,39);assert.equal(p.review.length,54);assert.equal(new Set(p.review.map(x=>x.id)).size,54);assert.equal(p.review.filter(x=>x.disposition==='REVISE_BATCH_1').length,16);assert.equal(p.review.filter(x=>x.disposition==='REVISE_BATCH_2').length,23);assert.equal(p.review.filter(x=>x.disposition.startsWith('RETAIN_')).length,15);assert.equal(sha(old),p.baseSourceSHA256);
  const d0=core.parseReadingData(old),b0=core.parseSmartFeedback(old),d=copy(d0),b=copy(b0),changed=new Set();
- const targetIds=new Set(p.review.filter(x=>x.disposition==='REVISE_BATCH_1').map(x=>x.id));assert.equal(targetIds.size,16);
+ const targetIds=new Set(p.review.filter(x=>['REVISE_BATCH_1','REVISE_BATCH_2'].includes(x.disposition)).map(x=>x.id));assert.equal(targetIds.size,39);
  for(const e of p.edits){
   assert.equal(e.level,'C2');assert.ok(targetIds.has(e.id));assert.ok(!changed.has(e.id));changed.add(e.id);
   const v=d[e.lang][e.level],f=b.variants[e.lang+'/'+e.level],i=v.questions.findIndex(q=>q.id===e.id);
   assert.ok(i>=0);assert.deepEqual(v.questions[i],e.before.question);assert.deepEqual(f.questions[e.id],e.before.feedback);
   const q=e.after.question;
-  assert.deepEqual({...q,choices:[],explanation:''},{...e.before.question,choices:[],explanation:''},e.id+' question metadata, evidence and key index');
+  const metadata=x=>({...x,choices:[],explanation:'',...(e.id==='en-c2-structure-3'?{evidence:[]}: {})});
+  assert.deepEqual(metadata(q),metadata(e.before.question),e.id+' question metadata and key index');
+  if(e.id==='en-c2-structure-3'){
+   assert.deepEqual(q.evidence,e.after.feedback.evidence);
+   assert.ok(q.evidence.some(x=>x.text.includes('however')));
+   assert.ok(q.evidence.every(x=>v.paragraphs[x.p].includes(x.text)));
+  }else assert.deepEqual(q.evidence,e.before.question.evidence);
   assert.equal(q.choices.length,e.before.question.choices.length);assert.equal(new Set(q.choices).size,q.choices.length);
   assert.notDeepEqual(q.choices,e.before.question.choices);
   assert.equal(e.after.feedback.correctIndex,q.answer);
-  assert.deepEqual(e.after.feedback.evidence,e.before.feedback.evidence);
+  if(e.id!=='en-c2-structure-3')assert.deepEqual(e.after.feedback.evidence,e.before.feedback.evidence);
   assert.notEqual(q.kind,'gap');
   v.questions[i]=copy(q);f.questions[e.id]=copy(e.after.feedback);
  }
@@ -84,9 +91,12 @@ function leakage(data,bank){
  assert.ok(current===old||current===candidate,'unexpected local source');
  assert.ok([p.baseSourceSHA256,candidateHash].includes(parsed.contentHashes['rl-asteroids']),'unexpected version pin');
  const newVersion=version.replace(parsed.contentHashes['rl-asteroids'],candidateHash);
- const report={status:'PASS: generated candidate model (not release)',baseCommit:p.baseCommit,baseSHA256:p.baseSourceSHA256,candidateSHA256:candidateHash,fingerprints,variants,questions,states,editedQuestions:changed.size,samePrint,changedPrint,visibleTips:leaks.tips,L1:leaks.L1,L2:leaks.L2,manualTipReview:'OPEN',remainingC2:'25 batch-2 items; 1 gap tip review; 12 fixed paragraph labels retained',browser:'NOT_RUN_BY_THIS_SCRIPT',pdf:'NOT_REBUILT',publication:'PROHIBITED'};
+ const report={status:'PASS: generated candidate model (not release)',baseCommit:p.baseCommit,baseSHA256:p.baseSourceSHA256,candidateSHA256:candidateHash,fingerprints,variants,questions,states,editedQuestions:changed.size,samePrint,changedPrint,visibleTips:leaks.tips,L1:leaks.L1,L2:leaks.L2,manualTipReview:'OPEN',remainingC2:'54/54 residual desk decisions: 39 revised, 15 retained; independent/native review not claimed',browser:'NOT_RUN_BY_THIS_SCRIPT',pdf:'NOT_REBUILT',publication:'PROHIBITED'};
  const out=process.env.RA06B_EVIDENCE_DIR||path.join(repo,'ra06b-evidence');fs.mkdirSync(out,{recursive:true});
  fs.writeFileSync(path.join(out,'REPORT.json'),JSON.stringify(report,null,2)+'\n');
+ const columns=['lang','level','id','kind','field','tip','correctAnswer','selectedAnswer'];
+ const cell=x=>String(x).replace(/[\t\r\n]/g,' ');
+ fs.writeFileSync(path.join(out,'VISIBLE_TIPS_REVIEW.tsv'),columns.join('\t')+'\n'+leaks.visibleTips.map(x=>columns.map(k=>cell(x[k])).join('\t')).join('\n')+'\n');
  fs.writeFileSync(path.join(out,'index.html'),candidate);
  fs.writeFileSync(path.join(out,'version.json'),newVersion);
  if(process.argv.includes('--write')){
