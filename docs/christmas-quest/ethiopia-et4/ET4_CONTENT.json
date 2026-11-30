@@ -1,0 +1,354 @@
+{
+  "version": "ET4.0",
+  "baseline": "29749988ae25af675c18a2c0149bfda4a8b4ca87",
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "fr"
+  ],
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "modes": [
+    "solo",
+    "pair"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ethiopianorthodox.org/english/calendar.html",
+      "scope": "Genna and Ethiopian calendar structure"
+    },
+    {
+      "url": "https://www.ena.et/web/eng/w/en_41847",
+      "scope": "Genna observance in Ethiopia; 7 January example"
+    }
+  ],
+  "variants": {
+    "en": {
+      "A1": {
+        "clues": [
+          "First: Moon, west. Next: Star, north-east. Then: Sun, south-east. Go to the east door.",
+          "First: Bell, north-west. Then: Moon, north-east. Next: Flame, south-west. Last: Star, south-east. Exit in the north-east. Avoid the traps.",
+          "Find the Flame in the north-west. Then Moon, north in the middle; Sun, east; Bell, south-west; Star, south-east. Go to the north-east door. Watch the Warden."
+        ],
+        "culture": [
+          "Many Ethiopian Orthodox Christians celebrate Genna, their Christmas, usually on 7 January.",
+          "The Ethiopian calendar has 13 months. Twelve have 30 days. The last has 5 or 6 days.",
+          "People use calendars to mark special days. Christmas dates can be different."
+        ],
+        "pair": "Tell your partner: what first? Where? What next?"
+      },
+      "A2": {
+        "clues": [
+          "Look for the Moon in the west first. After that, go to the north-east for the Star. The Sun in the south-east is last. Leave by the east door.",
+          "Start with the Bell in the north-west. Collect the Moon in the north-east before the Flame in the south-west. Take the Star in the south-east last. Go out in the north-east. Stay away from glowing traps.",
+          "Start with the Flame in the north-west. Find the Moon in the middle of the north wall, then the Sun in the east. Take the Bell in the south-west before the Star in the south-east. The exit is in the north-east. Avoid the Warden."
+        ],
+        "culture": [
+          "In Ethiopia, many Orthodox Christians celebrate Christmas, called Genna, usually on 7 January. Not everyone celebrates on the same day.",
+          "There are twelve months of 30 days and one short month of five or six days in the Ethiopian calendar.",
+          "Calendars help people remember festivals and special days. Our imaginary archive explores different traditions."
+        ],
+        "pair": "Give short directions in order. Ask your partner to repeat the next step."
+      },
+      "B1": {
+        "clues": [
+          "Find the Moon in the western stacks, then the Star in the north-east, then the Sun in the south-east. Leave through the eastern arch.",
+          "Recover the Bell in the north-west, then the Moon in the north-east. Next, find the Flame in the south-west and the Star in the south-east. The north-eastern gate is your exit. Avoid glowing echo traps.",
+          "Recover the Flame in the north-west, then the Moon at the northern centre. Find the Sun in the east, the Bell in the south-west, and finally the Star in the south-east. Reach the north-eastern arch. The Warden tracks explorers."
+        ],
+        "culture": [
+          "Many Ethiopian Orthodox Christians celebrate Genna, usually on 7 January in the Gregorian calendar. Different Christian traditions do not all celebrate on the same date.",
+          "The Ethiopian calendar has twelve months of thirty days and a short thirteenth month of five or six days. The extra day occurs in a leap year.",
+          "Calendars connect festivals, memories and communities. Ethiopia has diverse religious and cultural traditions. This archive is fictional."
+        ],
+        "pair": "Explain the route in your own words. Your partner must ask for clarification if needed."
+      },
+      "B2": {
+        "clues": [
+          "Begin among the western shelves, where the Moon is sealed. Once it is secured, turn north-east for the Star; only then should you head south-east for the Sun. The arch to the east marks your way out.",
+          "The Bell in the north-west must precede the Moon in the north-east. Cross to the south-west for the Flame before recovering the Star in the south-east. Make for the north-eastern gate, keeping clear of the echo traps when they flare.",
+          "Retrieve the north-western Flame before approaching the Moon halfway along the northern edge. Continue east for the Sun; the Bell in the south-west must be collected before the south-eastern Star. Head for the north-eastern arch while evading the pursuing Warden."
+        ],
+        "culture": [
+          "Genna is Christmas for many Ethiopian Orthodox Christians. It generally falls on 7 January in the Gregorian calendar; the difference in dates reflects different calendrical traditions.",
+          "The Ethiopian calendar divides its year into twelve thirty-day months plus a short thirteenth month, which has five days in an ordinary year and six in a leap year.",
+          "Calendars organise time but also carry cultural meaning. It would be misleading to reduce Ethiopia's diverse communities to one festive custom; the archive is an imaginative setting."
+        ],
+        "pair": "Paraphrase the sequence and clarify the order, rather than reading the briefing aloud."
+      },
+      "C1": {
+        "clues": [
+          "The Moon, hidden in the western stacks, is the prerequisite for recovering the north-eastern Star. With those two in hand, make the south-eastern Sun your final objective. Your escape route lies through the eastern arch.",
+          "Although the north-eastern Moon may be tempting, the north-western Bell takes precedence. Proceed from the Moon to the south-western Flame and subsequently to the south-eastern Star. Withdraw through the north-eastern gate, anticipating intermittent echo traps.",
+          "Secure the Flame in the north-west before moving towards the Moon on the central stretch of the northern boundary. The eastern Sun comes next, followed by the south-western Bell; the south-eastern Star completes the sequence. Reach the arch in the north-east, mindful of the Warden's pursuit."
+        ],
+        "culture": [
+          "For many Ethiopian Orthodox Christians, the feast of Genna is generally observed on 7 January according to the Gregorian calendar. The apparent discrepancy with 25 December reflects calendrical traditions rather than a different celebration of Christmas.",
+          "The Ethiopian calendar consists of twelve months of thirty days, supplemented by a thirteenth month of five days, or six in a leap year. Its structure illustrates that the same annual cycle can be divided in different ways.",
+          "A calendar does more than quantify time: it helps communities organise religious observances and shared memories. The fictional archive invites comparison without treating any single Ethiopian tradition as representative of everyone."
+        ],
+        "pair": "Reformulate the directions, making prerequisites and hazards explicit; your partner should confirm the sequence."
+      },
+      "C2": {
+        "clues": [
+          "Do not mistake geographical proximity for priority: the western stacks conceal the Moon, whose recovery licenses that of the Star in the north-east. The Sun, situated in the south-east, belongs at the end of the sequence; the eastern arch is your eventual point of departure.",
+          "The itinerary is non-negotiable: the Bell in the north-west precedes the Moon across the northern expanse, in the north-east. Only after both have been secured may you retrieve the south-western Flame and, thereafter, the south-eastern Star. The north-eastern gateway is your destination; time your crossings to avoid intermittent echo traps.",
+          "Whatever shortcuts the vault appears to afford, begin with the Flame in the north-west; the Moon at the midpoint of the northern boundary must follow. The eastern Sun takes precedence over the Bell in the south-west, after which the south-eastern Star concludes the sequence. Make your way to the north-eastern arch without letting the Warden intercept you."
+        ],
+        "culture": [
+          "Genna, the Christmas feast observed by many Ethiopian Orthodox Christians, generally corresponds to 7 January in the Gregorian calendar. Describing it simply as a belated Christmas would impose one calendrical frame of reference on another.",
+          "Twelve thirty-day months and a supplementary thirteenth month of five or six days constitute the Ethiopian calendar. Its arrangement challenges the assumption that the familiar division of a solar year into twelve unequal months is inevitable.",
+          "Calendrical systems are cultural frameworks as well as instruments of measurement. The reconstructed artefact is fictional; its purpose is to prompt reflection on diversity within and between communities, not to homogenise Ethiopia's religious life."
+        ],
+        "pair": "Relay the constraints with precision, anticipating ambiguous references and negotiating a safe route without revealing the briefing."
+      }
+    },
+    "es": {
+      "A1": {
+        "clues": [
+          "Primero: Luna, oeste. Después: Estrella, noreste. Luego: Sol, sureste. Sal por la puerta del este.",
+          "Primero: Campana, noroeste. Después: Luna, noreste. Luego: Llama, suroeste. Al final: Estrella, sureste. Sal por el noreste. Evita las trampas.",
+          "Busca la Llama al noroeste. Luego: Luna, centro del norte; Sol, este; Campana, suroeste; Estrella, sureste. Sal por el noreste. Cuidado con el guardián."
+        ],
+        "culture": [
+          "Muchos cristianos ortodoxos etíopes celebran Genna, su Navidad, normalmente el 7 de enero.",
+          "El calendario etíope tiene 13 meses. Doce tienen 30 días. El último tiene 5 o 6 días.",
+          "Los calendarios marcan días especiales. La fecha de Navidad puede ser diferente."
+        ],
+        "pair": "Di a tu pareja: ¿qué primero? ¿Dónde? ¿Y después?"
+      },
+      "A2": {
+        "clues": [
+          "Busca primero la Luna en el oeste. Después ve al noreste para recoger la Estrella. El Sol del sureste es el último. Sal por la puerta del este.",
+          "Empieza con la Campana en el noroeste. Recoge la Luna en el noreste antes de la Llama en el suroeste. Toma la Estrella del sureste al final. Sal por el noreste y evita las trampas luminosas.",
+          "Empieza con la Llama del noroeste. Busca la Luna en el centro del borde norte y luego el Sol en el este. Recoge la Campana del suroeste antes de la Estrella del sureste. La salida está al noreste. Evita al guardián."
+        ],
+        "culture": [
+          "En Etiopía, muchos cristianos ortodoxos celebran la Navidad, llamada Genna, normalmente el 7 de enero. No todos celebran el mismo día.",
+          "El calendario etíope tiene doce meses de 30 días y un mes corto de cinco o seis días.",
+          "Los calendarios ayudan a recordar fiestas y días especiales. Nuestro archivo imaginario explora distintas tradiciones."
+        ],
+        "pair": "Da instrucciones breves en orden. Pide a tu pareja que repita el siguiente paso."
+      },
+      "B1": {
+        "clues": [
+          "Encuentra la Luna entre las estanterías del oeste, luego la Estrella en el noreste y después el Sol en el sureste. Sal por el arco oriental.",
+          "Recupera la Campana del noroeste y luego la Luna del noreste. A continuación busca la Llama del suroeste y la Estrella del sureste. La puerta de salida está al noreste. Evita las trampas de eco cuando brillen.",
+          "Recupera la Llama del noroeste y después la Luna en el centro del borde norte. Busca el Sol en el este, la Campana en el suroeste y, por último, la Estrella en el sureste. Llega al arco del noreste. El guardián te persigue."
+        ],
+        "culture": [
+          "Muchos cristianos ortodoxos etíopes celebran Genna, normalmente el 7 de enero del calendario gregoriano. No todas las tradiciones cristianas celebran la Navidad en la misma fecha.",
+          "El calendario etíope tiene doce meses de treinta días y un decimotercer mes corto de cinco o seis días. El día adicional corresponde al año bisiesto.",
+          "Los calendarios conectan fiestas, recuerdos y comunidades. Etiopía tiene tradiciones religiosas y culturales diversas. Este archivo es ficticio."
+        ],
+        "pair": "Explica la ruta con tus propias palabras. Tu pareja debe pedir aclaraciones si las necesita."
+      },
+      "B2": {
+        "clues": [
+          "Comienza entre las estanterías occidentales, donde está sellada la Luna. Una vez recuperada, dirígete al noreste en busca de la Estrella; solo entonces ve al sureste por el Sol. El arco del este señala la salida.",
+          "La Campana del noroeste debe preceder a la Luna del noreste. Cruza hacia el suroeste para recuperar la Llama antes de recoger la Estrella del sureste. Dirígete a la puerta del noreste, manteniéndote lejos de las trampas de eco activas.",
+          "Recoge la Llama del noroeste antes de acercarte a la Luna situada a mitad del borde norte. Continúa hacia el este por el Sol; la Campana del suroeste debe recogerse antes que la Estrella del sureste. Alcanza el arco del noreste evitando al guardián."
+        ],
+        "culture": [
+          "Genna es la Navidad para muchos cristianos ortodoxos etíopes. Suele corresponder al 7 de enero del calendario gregoriano; la diferencia de fechas refleja distintas tradiciones calendáricas.",
+          "El calendario etíope divide el año en doce meses de treinta días y un decimotercer mes breve, de cinco días en un año común y seis en un año bisiesto.",
+          "Los calendarios organizan el tiempo, pero también tienen significado cultural. Sería engañoso reducir la diversidad de Etiopía a una sola costumbre festiva; el archivo es imaginario."
+        ],
+        "pair": "Parafrasea la secuencia y aclara el orden sin leer el texto en voz alta."
+      },
+      "C1": {
+        "clues": [
+          "La recuperación de la Luna, oculta entre las estanterías occidentales, es un requisito previo para obtener la Estrella del noreste. Con ambas en tu poder, convierte el Sol del sureste en tu último objetivo. El arco oriental constituye la vía de salida.",
+          "Por tentadora que resulte la Luna del noreste, tiene prioridad la Campana del noroeste. Tras la Luna, recupera la Llama del suroeste y, posteriormente, la Estrella del sureste. Retírate por la puerta nororiental, anticipando la activación intermitente de las trampas de eco.",
+          "Asegura la Llama del noroeste antes de dirigirte a la Luna, situada en el tramo central del límite norte. A continuación corresponde el Sol del este, seguido de la Campana del suroeste; la Estrella del sureste completa la secuencia. Alcanza el arco nororiental sin perder de vista al guardián."
+        ],
+        "culture": [
+          "Para muchos cristianos ortodoxos etíopes, la festividad de Genna suele celebrarse el 7 de enero según el calendario gregoriano. La aparente discrepancia con el 25 de diciembre refleja tradiciones de cómputo del tiempo, no una celebración distinta de la Navidad.",
+          "El calendario etíope consta de doce meses de treinta días, complementados por un decimotercer mes de cinco días, o seis en año bisiesto. Su estructura muestra que un mismo ciclo anual puede dividirse de distintas maneras.",
+          "Un calendario no se limita a cuantificar el tiempo: permite organizar celebraciones religiosas y recuerdos compartidos. El archivo ficticio invita a comparar sin presentar una tradición etíope como representativa de toda la población."
+        ],
+        "pair": "Reformula las instrucciones, explicitando los requisitos y riesgos; tu pareja debe confirmar la secuencia."
+      },
+      "C2": {
+        "clues": [
+          "No confundas la proximidad geográfica con la prioridad: las estanterías occidentales albergan la Luna, cuya recuperación permite obtener la Estrella del noreste. El Sol, situado en el sureste, debe cerrar la secuencia; el arco oriental será tu punto de salida.",
+          "El itinerario no admite alteraciones: la Campana del noroeste precede a la Luna del extremo nororiental. Solo una vez aseguradas ambas podrás recuperar la Llama del suroeste y, acto seguido, la Estrella del sureste. La puerta nororiental es el destino; calcula tus desplazamientos para eludir las trampas de eco intermitentes.",
+          "Por muchos atajos que parezca ofrecer la cámara, empieza con la Llama del noroeste; ha de seguirle la Luna en el punto medio del límite norte. El Sol del este tiene precedencia sobre la Campana del suroeste, tras la cual la Estrella del sureste cierra la secuencia. Llega al arco nororiental sin que el guardián te intercepte."
+        ],
+        "culture": [
+          "Genna, la festividad navideña que observan muchos cristianos ortodoxos etíopes, corresponde generalmente al 7 de enero en el calendario gregoriano. Calificarla sin más de Navidad tardía impondría el marco calendárico de una tradición sobre otra.",
+          "Doce meses de treinta días y un decimotercer mes suplementario de cinco o seis días conforman el calendario etíope. Esta disposición cuestiona que nuestra división habitual del año solar en doce meses desiguales sea la única posible.",
+          "Los sistemas calendáricos constituyen marcos culturales además de instrumentos de medida. El artefacto reconstruido es ficticio: pretende suscitar una reflexión sobre la diversidad dentro de las comunidades y entre ellas, no homogeneizar la vida religiosa de Etiopía."
+        ],
+        "pair": "Transmite las restricciones con precisión, anticipa referencias ambiguas y negocia una ruta segura sin mostrar el texto."
+      }
+    },
+    "de": {
+      "A1": {
+        "clues": [
+          "Zuerst: Mond, Westen. Dann: Stern, Nordosten. Danach: Sonne, Südosten. Geh zum Tor im Osten.",
+          "Zuerst: Glocke, Nordwesten. Dann: Mond, Nordosten. Danach: Flamme, Südwesten. Zuletzt: Stern, Südosten. Ausgang im Nordosten. Meide Fallen.",
+          "Suche die Flamme im Nordwesten. Dann: Mond, Mitte im Norden; Sonne, Osten; Glocke, Südwesten; Stern, Südosten. Geh zum Tor im Nordosten. Achtung, Wächter!"
+        ],
+        "culture": [
+          "Viele äthiopisch-orthodoxe Christen feiern Genna, ihr Weihnachtsfest, meist am 7. Januar.",
+          "Der äthiopische Kalender hat 13 Monate. Zwölf haben 30 Tage. Der letzte hat 5 oder 6 Tage.",
+          "Kalender zeigen besondere Tage. Weihnachten kann an verschiedenen Tagen sein."
+        ],
+        "pair": "Sag deinem Partner: Was zuerst? Wo? Was dann?"
+      },
+      "A2": {
+        "clues": [
+          "Suche zuerst den Mond im Westen. Geh danach nach Nordosten zum Stern. Die Sonne im Südosten kommt zuletzt. Verlasse den Raum durch das Tor im Osten.",
+          "Beginne mit der Glocke im Nordwesten. Hole den Mond im Nordosten vor der Flamme im Südwesten. Sammle zuletzt den Stern im Südosten. Geh im Nordosten hinaus. Meide leuchtende Fallen.",
+          "Beginne mit der Flamme im Nordwesten. Suche den Mond in der Mitte des Nordrands, dann die Sonne im Osten. Hole die Glocke im Südwesten vor dem Stern im Südosten. Der Ausgang liegt im Nordosten. Weiche dem Wächter aus."
+        ],
+        "culture": [
+          "In Äthiopien feiern viele orthodoxe Christen Weihnachten, genannt Genna, meist am 7. Januar. Nicht alle feiern am selben Tag.",
+          "Der äthiopische Kalender hat zwölf Monate mit je 30 Tagen und einen kurzen Monat mit fünf oder sechs Tagen.",
+          "Kalender helfen uns, Feste und besondere Tage im Blick zu behalten. Unser erfundenes Archiv zeigt verschiedene Traditionen."
+        ],
+        "pair": "Gib kurze Anweisungen in der richtigen Reihenfolge. Bitte deinen Partner, den nächsten Schritt zu wiederholen."
+      },
+      "B1": {
+        "clues": [
+          "Finde den Mond zwischen den westlichen Regalen, dann den Stern im Nordosten und danach die Sonne im Südosten. Verlasse das Archiv durch den östlichen Torbogen.",
+          "Berge die Glocke im Nordwesten und dann den Mond im Nordosten. Suche anschließend die Flamme im Südwesten und den Stern im Südosten. Das Tor im Nordosten ist dein Ausgang. Meide die leuchtenden Echofallen.",
+          "Berge die Flamme im Nordwesten, dann den Mond in der Mitte des Nordrands. Finde die Sonne im Osten, die Glocke im Südwesten und zuletzt den Stern im Südosten. Erreiche den Torbogen im Nordosten. Der Wächter verfolgt dich."
+        ],
+        "culture": [
+          "Viele äthiopisch-orthodoxe Christen feiern Genna meist am 7. Januar nach dem gregorianischen Kalender. Nicht alle christlichen Traditionen feiern Weihnachten am selben Datum.",
+          "Der äthiopische Kalender hat zwölf Monate mit je dreißig Tagen und einen kurzen dreizehnten Monat mit fünf oder sechs Tagen. Der zusätzliche Tag gehört zum Schaltjahr.",
+          "Kalender verbinden Feste, Erinnerungen und Gemeinschaften. Äthiopien hat vielfältige religiöse und kulturelle Traditionen. Dieses Archiv ist erfunden."
+        ],
+        "pair": "Erkläre die Route mit eigenen Worten. Dein Partner soll bei Bedarf nachfragen."
+      },
+      "B2": {
+        "clues": [
+          "Beginne bei den westlichen Regalen, wo der Mond versiegelt ist. Sobald du ihn geborgen hast, wende dich nach Nordosten zum Stern; erst danach geht es zur Sonne im Südosten. Der östliche Torbogen weist dir den Ausgang.",
+          "Die Glocke im Nordwesten muss vor dem Mond im Nordosten geborgen werden. Durchquere den Raum zur Flamme im Südwesten, bevor du den Stern im Südosten einsammelst. Steuere das nordöstliche Tor an und halte Abstand von aktiven Echofallen.",
+          "Berge die nordwestliche Flamme, bevor du dich dem Mond in der Mitte des Nordrands näherst. Weiter geht es nach Osten zur Sonne; die Glocke im Südwesten kommt vor dem Stern im Südosten. Erreiche den nordöstlichen Torbogen und entkomme dem Wächter."
+        ],
+        "culture": [
+          "Genna ist das Weihnachtsfest vieler äthiopisch-orthodoxer Christen. Es fällt nach dem gregorianischen Kalender gewöhnlich auf den 7. Januar; die unterschiedlichen Daten spiegeln verschiedene Kalendertraditionen wider.",
+          "Der äthiopische Kalender unterteilt das Jahr in zwölf Monate zu je dreißig Tagen und einen kurzen dreizehnten Monat mit fünf Tagen im Normaljahr und sechs im Schaltjahr.",
+          "Kalender strukturieren Zeit und haben zugleich kulturelle Bedeutung. Es wäre irreführend, Äthiopiens vielfältige Gemeinschaften auf einen einzigen Festbrauch zu reduzieren; das Archiv ist eine erfundene Umgebung."
+        ],
+        "pair": "Formuliere die Abfolge um und verdeutliche die Reihenfolge, statt den Text vorzulesen."
+      },
+      "C1": {
+        "clues": [
+          "Der in den westlichen Regalen verborgene Mond ist die Voraussetzung für die Bergung des nordöstlichen Sterns. Erst wenn beide gesichert sind, wird die Sonne im Südosten zum letzten Ziel. Der östliche Torbogen dient als Fluchtweg.",
+          "So verlockend der Mond im Nordosten auch sein mag, Vorrang hat die nordwestliche Glocke. Nach dem Mond ist die südwestliche Flamme zu bergen, anschließend der Stern im Südosten. Verlasse den Raum durch das nordöstliche Tor und rechne mit zeitweise aktiven Echofallen.",
+          "Sichere die Flamme im Nordwesten, bevor du den Mond im mittleren Abschnitt des Nordrands ansteuerst. Darauf folgen die östliche Sonne und die südwestliche Glocke; der südöstliche Stern vervollständigt die Abfolge. Erreiche den nordöstlichen Torbogen, ohne dem Wächter in die Quere zu kommen."
+        ],
+        "culture": [
+          "Für viele äthiopisch-orthodoxe Christen wird Genna gewöhnlich am 7. Januar nach gregorianischer Zeitrechnung begangen. Die scheinbare Abweichung vom 25. Dezember beruht auf unterschiedlichen Kalendertraditionen, nicht auf einem anderen Weihnachtsfest.",
+          "Der äthiopische Kalender umfasst zwölf Monate zu je dreißig Tagen, ergänzt durch einen dreizehnten Monat mit fünf beziehungsweise sechs Tagen im Schaltjahr. Diese Struktur veranschaulicht, wie unterschiedlich derselbe Jahreszyklus gegliedert werden kann.",
+          "Ein Kalender dient nicht nur der Zeitmessung, sondern ermöglicht Gemeinschaften auch, religiöse Feste und gemeinsame Erinnerungen zu ordnen. Das fiktive Archiv lädt zum Vergleich ein, ohne eine einzelne äthiopische Tradition als allgemeingültig darzustellen."
+        ],
+        "pair": "Formuliere die Anweisungen neu und verdeutliche Voraussetzungen und Gefahren; dein Partner soll die Abfolge bestätigen."
+      },
+      "C2": {
+        "clues": [
+          "Verwechsle räumliche Nähe nicht mit Vorrang: In den westlichen Regalen befindet sich der Mond, dessen Bergung die des nordöstlichen Sterns erst ermöglicht. Die im Südosten gelegene Sonne bildet den Abschluss; der östliche Torbogen ist der vorgesehene Ausgang.",
+          "Die Reihenfolge ist bindend: Der Glocke im Nordwesten folgt der Mond im Nordosten. Erst nachdem beide gesichert sind, darfst du die südwestliche Flamme und daraufhin den südöstlichen Stern bergen. Das nordöstliche Tor ist dein Ziel; stimme deine Bewegungen auf die zeitweilige Aktivierung der Echofallen ab.",
+          "Welche Abkürzungen das Gewölbe auch nahelegen mag: Zunächst ist die nordwestliche Flamme zu bergen, gefolgt vom Mond am Mittelpunkt des Nordrands. Die östliche Sonne hat Vorrang vor der südwestlichen Glocke, an die sich als Schlussstück der südöstliche Stern anschließt. Gelange zum nordöstlichen Torbogen, ohne vom Wächter abgefangen zu werden."
+        ],
+        "culture": [
+          "Genna, das Weihnachtsfest vieler äthiopisch-orthodoxer Christen, entspricht im gregorianischen Kalender gewöhnlich dem 7. Januar. Es kurzerhand als verspätetes Weihnachten zu bezeichnen hieße, den Bezugsrahmen einer Kalendertradition einer anderen aufzuzwingen.",
+          "Zwölf dreißigtägige Monate und ein ergänzender dreizehnter Monat mit fünf beziehungsweise sechs Tagen bilden den äthiopischen Kalender. Diese Gliederung stellt die vermeintliche Selbstverständlichkeit einer Einteilung des Sonnenjahres in zwölf ungleich lange Monate infrage.",
+          "Kalendersysteme sind sowohl kulturelle Bezugsrahmen als auch Messinstrumente. Das rekonstruierte Artefakt ist fiktiv und soll zur Reflexion über Vielfalt innerhalb von Gemeinschaften und zwischen ihnen anregen, statt Äthiopiens religiöses Leben zu vereinheitlichen."
+        ],
+        "pair": "Vermittle die Vorgaben präzise, kläre mehrdeutige Bezüge und handle eine sichere Route aus, ohne den Text zu zeigen."
+      }
+    },
+    "fr": {
+      "A1": {
+        "clues": [
+          "D'abord : Lune, ouest. Puis : Étoile, nord-est. Ensuite : Soleil, sud-est. Va à la porte de l'est.",
+          "D'abord : Cloche, nord-ouest. Puis : Lune, nord-est. Ensuite : Flamme, sud-ouest. Enfin : Étoile, sud-est. Sortie au nord-est. Évite les pièges.",
+          "Cherche la Flamme au nord-ouest. Puis : Lune, milieu du nord ; Soleil, est ; Cloche, sud-ouest ; Étoile, sud-est. Sors au nord-est. Attention au gardien !"
+        ],
+        "culture": [
+          "Beaucoup de chrétiens orthodoxes éthiopiens fêtent Genna, leur Noël, généralement le 7 janvier.",
+          "Le calendrier éthiopien a 13 mois. Douze ont 30 jours. Le dernier a 5 ou 6 jours.",
+          "Les calendriers indiquent les jours spéciaux. La date de Noël peut être différente."
+        ],
+        "pair": "Dis à ton partenaire : quoi d'abord ? Où ? Et ensuite ?"
+      },
+      "A2": {
+        "clues": [
+          "Cherche d'abord la Lune à l'ouest. Après, va au nord-est pour prendre l'Étoile. Le Soleil au sud-est est le dernier. Sors par la porte de l'est.",
+          "Commence par la Cloche au nord-ouest. Prends la Lune au nord-est avant la Flamme au sud-ouest. Prends l'Étoile au sud-est en dernier. Sors au nord-est. Évite les pièges lumineux.",
+          "Commence par la Flamme au nord-ouest. Cherche la Lune au milieu du bord nord, puis le Soleil à l'est. Prends la Cloche au sud-ouest avant l'Étoile au sud-est. La sortie est au nord-est. Évite le gardien."
+        ],
+        "culture": [
+          "En Éthiopie, beaucoup de chrétiens orthodoxes célèbrent Noël, appelé Genna, généralement le 7 janvier. Tout le monde ne fête pas Noël le même jour.",
+          "Le calendrier éthiopien compte douze mois de 30 jours et un mois court de cinq ou six jours.",
+          "Les calendriers aident à se souvenir des fêtes et des jours spéciaux. Nos archives imaginaires explorent différentes traditions."
+        ],
+        "pair": "Donne de courtes instructions dans l'ordre. Demande à ton partenaire de répéter l'étape suivante."
+      },
+      "B1": {
+        "clues": [
+          "Trouve la Lune dans les rayonnages de l'ouest, puis l'Étoile au nord-est et enfin le Soleil au sud-est. Sors par l'arche orientale.",
+          "Récupère la Cloche au nord-ouest, puis la Lune au nord-est. Cherche ensuite la Flamme au sud-ouest et l'Étoile au sud-est. La porte au nord-est est ta sortie. Évite les pièges d'écho lumineux.",
+          "Récupère la Flamme au nord-ouest, puis la Lune au milieu du bord nord. Trouve le Soleil à l'est, la Cloche au sud-ouest et enfin l'Étoile au sud-est. Rejoins l'arche au nord-est. Le gardien te poursuit."
+        ],
+        "culture": [
+          "De nombreux chrétiens orthodoxes éthiopiens célèbrent Genna, généralement le 7 janvier du calendrier grégorien. Toutes les traditions chrétiennes ne célèbrent pas Noël à la même date.",
+          "Le calendrier éthiopien comporte douze mois de trente jours et un treizième mois court de cinq ou six jours. Le jour supplémentaire correspond à l'année bissextile.",
+          "Les calendriers relient fêtes, souvenirs et communautés. L'Éthiopie possède des traditions religieuses et culturelles diverses. Ces archives sont fictives."
+        ],
+        "pair": "Explique le parcours avec tes propres mots. Ton partenaire doit demander des précisions si nécessaire."
+      },
+      "B2": {
+        "clues": [
+          "Commence parmi les rayonnages occidentaux où la Lune est scellée. Une fois celle-ci récupérée, dirige-toi au nord-est vers l'Étoile ; ne cherche le Soleil au sud-est qu'ensuite. L'arche à l'est indique la sortie.",
+          "La Cloche au nord-ouest doit précéder la Lune au nord-est. Traverse la salle vers le sud-ouest pour récupérer la Flamme avant de prendre l'Étoile au sud-est. Gagne la porte du nord-est en restant à distance des pièges d'écho actifs.",
+          "Récupère la Flamme du nord-ouest avant de t'approcher de la Lune située au milieu du bord nord. Poursuis vers l'est pour le Soleil ; la Cloche du sud-ouest doit précéder l'Étoile du sud-est. Rejoins l'arche du nord-est en échappant au gardien."
+        ],
+        "culture": [
+          "Genna est la fête de Noël de nombreux chrétiens orthodoxes éthiopiens. Elle tombe généralement le 7 janvier du calendrier grégorien ; la différence de dates reflète des traditions calendaires distinctes.",
+          "Le calendrier éthiopien divise l'année en douze mois de trente jours et un treizième mois court de cinq jours en année ordinaire et de six jours en année bissextile.",
+          "Les calendriers structurent le temps, mais revêtent aussi une signification culturelle. Il serait trompeur de réduire la diversité éthiopienne à une seule coutume festive ; les archives sont imaginaires."
+        ],
+        "pair": "Reformule la séquence et précise l'ordre, plutôt que de lire le texte à voix haute."
+      },
+      "C1": {
+        "clues": [
+          "La récupération de la Lune, dissimulée dans les rayonnages occidentaux, conditionne celle de l'Étoile au nord-est. Une fois ces deux fragments acquis, fais du Soleil au sud-est ton ultime objectif. L'arche orientale constitue ta voie de sortie.",
+          "Si tentante que soit la Lune au nord-est, la priorité revient à la Cloche au nord-ouest. Après la Lune, récupère la Flamme au sud-ouest, puis l'Étoile au sud-est. Retire-toi par la porte du nord-est en anticipant l'activation intermittente des pièges d'écho.",
+          "Assure-toi de la Flamme au nord-ouest avant de gagner la Lune située dans la partie centrale du bord nord. Viennent ensuite le Soleil à l'est, puis la Cloche au sud-ouest ; l'Étoile au sud-est achève la séquence. Rejoins l'arche du nord-est en déjouant la poursuite du gardien."
+        ],
+        "culture": [
+          "Pour de nombreux chrétiens orthodoxes éthiopiens, la fête de Genna est généralement célébrée le 7 janvier selon le calendrier grégorien. L'écart apparent avec le 25 décembre relève de traditions calendaires différentes, non d'une autre célébration de Noël.",
+          "Le calendrier éthiopien comprend douze mois de trente jours, complétés par un treizième mois de cinq jours, ou six lors d'une année bissextile. Cette structure illustre les différentes façons de découper un même cycle annuel.",
+          "Un calendrier ne se borne pas à mesurer le temps : il permet aux communautés d'organiser observances religieuses et souvenirs partagés. Les archives fictives invitent à comparer sans ériger une tradition éthiopienne en norme universelle."
+        ],
+        "pair": "Reformule les consignes en explicitant les conditions et les dangers ; ton partenaire doit confirmer la séquence."
+      },
+      "C2": {
+        "clues": [
+          "Ne confonds pas proximité géographique et priorité : les rayonnages occidentaux abritent la Lune, dont la récupération autorise celle de l'Étoile au nord-est. Le Soleil, situé au sud-est, doit clore la séquence ; l'arche orientale sera ton point de sortie.",
+          "L'itinéraire ne souffre aucune inversion : la Cloche au nord-ouest précède la Lune à l'extrémité nord-est. Ce n'est qu'après les avoir récupérées que tu pourras prendre la Flamme au sud-ouest, puis l'Étoile au sud-est. La porte du nord-est est ta destination ; règle tes déplacements sur l'activation intermittente des pièges d'écho.",
+          "Quels que soient les raccourcis que semble offrir la salle, commence par la Flamme du nord-ouest ; la Lune au milieu du bord nord doit lui succéder. Le Soleil à l'est a préséance sur la Cloche au sud-ouest, après laquelle l'Étoile au sud-est clôt la séquence. Gagne l'arche du nord-est sans te laisser intercepter par le gardien."
+        ],
+        "culture": [
+          "Genna, la fête de Noël observée par de nombreux chrétiens orthodoxes éthiopiens, correspond généralement au 7 janvier dans le calendrier grégorien. La qualifier simplement de Noël tardif reviendrait à imposer le cadre de référence d'une tradition calendaire à une autre.",
+          "Douze mois de trente jours et un treizième mois complémentaire de cinq ou six jours constituent le calendrier éthiopien. Cette organisation remet en question le caractère prétendument incontournable de notre division de l'année solaire en douze mois inégaux.",
+          "Les systèmes calendaires constituent à la fois des cadres culturels et des instruments de mesure. L'artefact reconstitué est fictif : il vise à susciter une réflexion sur la diversité au sein des communautés et entre elles, plutôt qu'à uniformiser la vie religieuse éthiopienne."
+        ],
+        "pair": "Transmets les contraintes avec précision, anticipe les références ambiguës et négocie un parcours sûr sans dévoiler le texte."
+      }
+    }
+  }
+}
