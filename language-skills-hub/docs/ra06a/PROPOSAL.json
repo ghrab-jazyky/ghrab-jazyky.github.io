@@ -171,7 +171,7 @@
             "Cuerpos oscuros situados en zonas accesibles del cielo.",
             "Objetos brillantes en regiones difíciles de observar.",
             "Cuerpos cuyas órbitas se han determinado con precisión.",
-            "Luminosidad suficiente y una posición favorable."
+            "Una luminosidad suficiente y una posición favorable en el cielo."
           ],
           "answer": 3,
           "evidence": [
@@ -273,9 +273,9 @@
           "q": "Unter welcher Kombination von Bedingungen werden Objekte bei optischen Himmelsdurchmusterungen bevorzugt erfasst?",
           "choices": [
             "Dunkle Körper in gut zugänglichen Himmelsregionen.",
-            "Genügende Helligkeit und eine günstige Position.",
+            "Genügende Helligkeit bei einer günstigen Position am Himmel.",
             "Leuchtkräftige Objekte in schwer beobachtbaren Gebieten.",
-            "Körper mit einer bereits präzise bestimmten Umlaufbahn."
+            "Körper, deren Umlaufbahn bereits genau bestimmt ist."
           ],
           "answer": 1,
           "evidence": [
@@ -480,7 +480,7 @@
           "kind": "mc",
           "q": "Which quantity does the article identify as having been measurably altered by DART?",
           "choices": [
-            "Dimorphos’s orbital period.",
+            "Dimorphos’s period of revolution.",
             "The axial rotation of Didymos.",
             "The mean diameter of the smaller body.",
             "The system’s orbital period around the Sun."
@@ -585,7 +585,7 @@
           "q": "¿Qué magnitud identifica el artículo como modificada de forma medible por DART?",
           "choices": [
             "La rotación de Didymos sobre su eje.",
-            "El periodo orbital de Dimorphos.",
+            "El periodo de revolución de Dimorphos.",
             "El diámetro medio del cuerpo menor.",
             "El periodo orbital del sistema en torno al Sol."
           ],
@@ -691,7 +691,7 @@
             "Die Eigenrotation von Didymos.",
             "Der mittlere Durchmesser des kleineren Körpers.",
             "Die Umlaufzeit des Systems um die Sonne.",
-            "Die Umlaufzeit von Dimorphos."
+            "Die Umlaufdauer des Mondes Dimorphos."
           ],
           "answer": 3,
           "evidence": [
@@ -794,7 +794,7 @@
           "choices": [
             "La rotation de Didymos sur son axe.",
             "Le diamètre moyen du corps le plus petit.",
-            "La période orbitale de Dimorphos.",
+            "Le temps de révolution de Dimorphos.",
             "La période orbitale du système autour du Soleil."
           ],
           "answer": 2,
@@ -897,7 +897,7 @@
           "q": "Which three pieces of context does the writer explicitly require for interpreting an impact-risk percentage?",
           "choices": [
             "The measuring procedure, instrument type and interval covered.",
-            "The assumptions, timeframe and uncertainty.",
+            "The assumptions used, the period covered and the degree of uncertainty.",
             "The margin of error, catalogue size and discovery date.",
             "The working premises, target material and required direction of deflection."
           ],
@@ -1000,7 +1000,7 @@
           "kind": "mc",
           "q": "¿Qué tres elementos exige el autor para interpretar adecuadamente un porcentaje de riesgo de impacto?",
           "choices": [
-            "Los supuestos, el plazo y la incertidumbre.",
+            "Los supuestos de partida, el periodo cubierto y el grado de incertidumbre.",
             "El método de medición, el tipo de instrumento y el intervalo considerado.",
             "El margen de error, el tamaño del catálogo y la fecha de descubrimiento.",
             "Las premisas de trabajo, el material del cuerpo y la dirección del desvío."
@@ -1106,7 +1106,7 @@
           "choices": [
             "Das Messverfahren, der Instrumententyp und der betrachtete Zeitraum.",
             "Die Fehlerspanne, die Kataloggröße und das Entdeckungsdatum.",
-            "Die Annahmen, die Zeitspanne und die Unsicherheiten.",
+            "Die Annahmen, der Zeithorizont und die verbleibenden Unsicherheiten.",
             "Die Ausgangsprämissen, das Material des Körpers und die Ablenkungsrichtung."
           ],
           "answer": 2,
@@ -1211,7 +1211,7 @@
             "La méthode de mesure, le type d’instrument et la durée considérée.",
             "La marge d’erreur, la taille du catalogue et la date de découverte.",
             "Les prémisses de travail, la composition de la cible et la direction de la déviation.",
-            "Les hypothèses, la période couverte et l’incertitude."
+            "Les hypothèses retenues, la période couverte et le degré d’incertitude."
           ],
           "answer": 3,
           "evidence": [
@@ -1320,9 +1320,9 @@
           "kind": "mc",
           "q": "Which additional evidence would most directly support extending DART’s result to bodies with different internal structures?",
           "choices": [
-            "A finer reconstruction of the original measured deflection.",
+            "A finer reconstruction of the original deflection.",
             "A survey detecting more previously unrecorded near-Earth objects.",
-            "Comparable impacts on compact and fragmented bodies.",
+            "Comparable deflections in solid rock and loose aggregates.",
             "A more detailed accounting of the resources used by the mission."
           ],
           "answer": 2,
@@ -1442,7 +1442,7 @@
           "choices": [
             "Una reconstrucción más precisa de la desviación medida originalmente.",
             "Un estudio óptico que detecte más objetos cercanos a la Tierra.",
-            "Ensayos comparables con cuerpos compactos y fragmentados.",
+            "Ensayos comparables con roca compacta y agregados de fragmentos.",
             "Un cálculo más detallado de los recursos utilizados en la misión."
           ],
           "answer": 2,
@@ -1682,7 +1682,7 @@
           "choices": [
             "Une reconstitution plus précise de la déviation mesurée initialement.",
             "Un relevé optique repérant davantage d’objets proches de la Terre.",
-            "Des impacts comparables sur des corps compacts et fragmentés.",
+            "Des essais comparatifs de déviation sur roche compacte et agrégats.",
             "Un bilan plus détaillé des ressources mobilisées par la mission."
           ],
           "answer": 2,
@@ -1803,7 +1803,7 @@
             "Accept the delay: invest once the forecast has a sufficiently narrow margin of error.",
             "Reject the delay: the object's proximity alone warrants urgent political action.",
             "Accept the delay: later measurements are likely to remove the need for precautionary measures.",
-            "Reject the delay: improve the evidence and keep decisions revisable."
+            "Reject the delay: extend observation to reduce uncertainty and keep decisions revisable."
           ],
           "answer": 3,
           "evidence": [
@@ -1920,9 +1920,9 @@
           "kind": "mc",
           "q": "Un comité propone aplazar la inversión en observación hasta disponer de un porcentaje de riesgo casi seguro. ¿Qué respuesta se ajusta mejor al argumento del autor?",
           "choices": [
-            "Aceptar el aplazamiento: invertir cuando la predicción tenga un margen de error suficientemente reducido.",
-            "Rechazar el aplazamiento: mejorar las pruebas y mantener revisables las decisiones.",
-            "Rechazar el aplazamiento: la cercanía del cuerpo basta para justificar una actuación política urgente.",
+            "Aceptar el aplazamiento: invertir cuando la previsión sea lo bastante segura.",
+            "Rechazar el aplazamiento: recabar más datos y mantener abiertas a revisión las decisiones.",
+            "Rechazar el aplazamiento: la cercanía basta para exigir una acción política urgente.",
             "Aceptar el aplazamiento: las mediciones posteriores probablemente hagan innecesarias las medidas preventivas."
           ],
           "answer": 1,
@@ -2163,7 +2163,7 @@
             "Accepter le report : investir dès que la prévision présente une marge d’erreur suffisamment réduite.",
             "Refuser le report : la proximité du corps suffit à justifier une intervention politique urgente.",
             "Accepter le report : de nouvelles mesures rendraient probablement superflues les mesures préventives.",
-            "Refuser le report : améliorer les données et conserver la possibilité de revoir les décisions."
+            "Refuser le report : poursuivre les observations et garder la possibilité de revoir les décisions."
           ],
           "answer": 3,
           "evidence": [
@@ -2281,9 +2281,9 @@
           "q": "Dos propuestas difieren en el momento del desvío: una apuesta por un cambio grande de última hora y otra por un cambio menor, con años de antelación y con datos sobre estructura y trayectoria. ¿Qué valoración concuerda mejor con el texto?",
           "choices": [
             "La primera ofrece más garantías, pues la magnitud inicial del desvío pesa más que el tiempo de actuación.",
-            "Ambas serían comparables si alcanzaran el objetivo, ya que la estructura solo importa para localizarlo.",
+            "Ambas son comparables si alcanzan el objetivo; su composición solo importa para localizarlo.",
             "La segunda garantiza el resultado: actuar con antelación resuelve las dudas sobre la composición del cuerpo.",
-            "La segunda puede rendir más gracias al plazo y al conocimiento del objeto."
+            "Una corrección anticipada puede rendir más si se conocen las propiedades del objeto y su órbita."
           ],
           "answer": 3,
           "evidence": [
@@ -2401,9 +2401,9 @@
           "q": "Zwei Vorschläge unterscheiden sich im Zeitpunkt der Ablenkung: ein großer Eingriff in letzter Minute oder eine kleinere Ablenkung Jahre im Voraus bei bekanntem Aufbau und bekannter Bahn. Welche Bewertung entspricht dem Text am ehesten?",
           "choices": [
             "Der erste bietet mehr Sicherheit, weil die Größe der anfänglichen Bahnänderung mehr zählt als die verbleibende Zeit.",
-            "Beide sind vergleichbar, wenn sie das Ziel erreichen, denn dessen Beschaffenheit ist nur bei der Ortung relevant.",
+            "Beide sind vergleichbar, wenn sie das Ziel erreichen; sein Aufbau ist nur für die Ortung relevant.",
             "Der zweite garantiert den Erfolg, weil ein frühzeitiger Eingriff Zweifel an der Zusammensetzung des Körpers ausräumt.",
-            "Der zweite kann dank des Vorlaufs und der Kenntnis des Zielkörpers wirksamer sein."
+            "Eine frühe kleine Bahnkorrektur kann wirksamer sein, wenn Beschaffenheit und Bahn des Ziels bekannt sind."
           ],
           "answer": 3,
           "evidence": [
@@ -2520,7 +2520,7 @@
           "kind": "mc",
           "q": "Deux projets diffèrent par le moment de la déviation : un changement important à la dernière minute ou un changement plus faible, des années à l’avance, avec des données sur la structure et la trajectoire. Quelle appréciation correspond le mieux au texte ?",
           "choices": [
-            "Le second peut mieux réussir grâce au délai et à la connaissance de la cible.",
+            "Agir tôt peut être plus efficace quand on connaît suffisamment la nature et l’orbite de l’objet.",
             "Le premier offre davantage de garanties, car l’ampleur de la déviation initiale prime sur le temps restant.",
             "Les deux se valent s’ils atteignent la cible, puisque sa composition n’importe que pour la localisation.",
             "Le second garantit le succès : agir bien à l’avance dissipe les doutes sur la nature du corps."
@@ -2639,7 +2639,7 @@
             "Changes in the range of objects represented in the observational catalogue",
             "Changes in the accuracy of instruments used to collect orbital measurements",
             "Changes in the public interpretation of an otherwise unchanged risk figure",
-            "Changes in the risk estimate as new data narrow possible orbits"
+            "Changes in the risk estimate as later measurements narrow the possible orbits"
           ],
           "answer": 3,
           "evidence": [
@@ -2748,7 +2748,7 @@
           "kind": "mc",
           "q": "¿A qué se refiere «Estas revisiones»?",
           "choices": [
-            "A los cambios del riesgo estimado al acotarse las órbitas posibles",
+            "A los cambios del riesgo estimado al acotarse con nuevos datos las órbitas posibles",
             "A los cambios en los cuerpos que llegan a figurar en el catálogo de observaciones",
             "A los cambios en la precisión de los instrumentos utilizados para medir las órbitas",
             "A los cambios en la interpretación pública de una estimación que permanece constante"
@@ -2860,8 +2860,8 @@
           "kind": "mc",
           "q": "Worauf bezieht sich „Solche Korrekturen“?",
           "choices": [
-            "Auf Änderungen bei der Zusammensetzung des Katalogs beobachteter Himmelskörper",
-            "Auf Änderungen der Risikoschätzung durch Eingrenzung möglicher Bahnen",
+            "Auf Änderungen bei der Zusammensetzung des Katalogs aller tatsächlich beobachteten Himmelskörper",
+            "Auf Änderungen der Risikoschätzung bei zunehmend eingegrenzten möglichen Umlaufbahnen",
             "Auf Änderungen der Genauigkeit der zur Bahnbestimmung verwendeten Instrumente",
             "Auf Änderungen der öffentlichen Interpretation eines unveränderten Risikowerts"
           ],
@@ -2973,7 +2973,7 @@
           "q": "À quoi renvoie « Ces révisions » ?",
           "choices": [
             "Aux changements dans la gamme des objets représentés dans le catalogue des observations",
-            "Aux changements du risque estimé quand les orbites possibles se précisent",
+            "Aux changements du risque estimé lorsque les données précisent les orbites possibles",
             "Aux changements de la précision des instruments utilisés pour mesurer les trajectoires",
             "Aux changements dans la perception publique d’une estimation du risque restée constante"
           ],
@@ -3712,7 +3712,7 @@
           "kind": "gap",
           "q": "Welcher Satz passt am besten in die Lücke?",
           "choices": [
-            "Eine weitere Deutungsfrage betrifft den Beobachtungskatalog: Die Genauigkeit berechneter Bahnen sagt wenig darüber aus, welche Körper darin erfasst sind und welche der Beobachtung entgehen.",
+            "Eine weitere Deutungsfrage betrifft den Beobachtungskatalog: Die Genauigkeit berechneter Bahnen sagt wenig darüber aus, welche Körper darin erfasst sind.",
             "Zudem wäre zwischen der Sprache zur Beschreibung einer Umlaufbahn und der Sprache zur öffentlichen Darstellung eines möglichen Einschlags und seiner Folgen zu unterscheiden.",
             "Der Versuch wirft somit eine weitere experimentelle Frage auf: Welchen Anteil hat der innere Aufbau des Zielkörpers am gemessenen Effekt und welchen die Stärke des Aufpralls?",
             "Politisch ist die Lage zusätzlich schwierig: Mittel zur Vorsorge gegen extrem seltene Katastrophen konkurrieren mit unmittelbaren gesellschaftlichen Bedürfnissen."
@@ -3915,6 +3915,7 @@
       "id": "en-c2-scan-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -3928,10 +3929,12 @@
           3,
           5,
           0
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -3945,13 +3948,15 @@
           1,
           0,
           0
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "es-c2-scan-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -3965,30 +3970,34 @@
           6,
           0,
           7
-        ]
+        ],
+        "rank": 4
       },
       "after": {
-        "longest": false,
+        "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           55,
           53,
           55,
-          48
+          64
         ],
         "overlap": [
-          1,
+          2,
           0,
           1,
-          0
-        ]
+          1
+        ],
+        "rank": 4
       }
     },
     {
       "id": "de-c2-scan-1",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4002,30 +4011,34 @@
           6,
           4,
           0
-        ]
+        ],
+        "rank": 3
       },
       "after": {
-        "longest": false,
+        "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           50,
-          48,
+          60,
           56,
-          55
+          52
         ],
         "overlap": [
           1,
           0,
           0,
           1
-        ]
+        ],
+        "rank": 4
       }
     },
     {
       "id": "fr-c2-scan-1",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4039,10 +4052,12 @@
           10,
           8,
           0
-        ]
+        ],
+        "rank": 3
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4056,13 +4071,15 @@
           2,
           1,
           1
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "en-c2-scan-2",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4076,30 +4093,34 @@
           0,
           1,
           2
-        ]
+        ],
+        "rank": 2
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          27,
+          33,
           30,
           38,
           43
         ],
         "overlap": [
-          2,
+          1,
           0,
           0,
-          2
-        ]
+          1
+        ],
+        "rank": 2
       }
     },
     {
       "id": "es-c2-scan-2",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4113,30 +4134,34 @@
           3,
           1,
           2
-        ]
+        ],
+        "rank": 2
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           36,
-          32,
+          38,
           35,
           47
         ],
         "overlap": [
           0,
-          2,
+          1,
           0,
-          2
-        ]
+          1
+        ],
+        "rank": 3
       }
     },
     {
       "id": "de-c2-scan-2",
       "before": {
         "longest": false,
+        "shortest": true,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4150,30 +4175,34 @@
           1,
           1,
           2
-        ]
+        ],
+        "rank": 1
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           30,
           47,
           40,
-          29
+          37
         ],
         "overlap": [
           0,
           0,
-          1,
-          1
-        ]
+          0,
+          0
+        ],
+        "rank": 2
       }
     },
     {
       "id": "fr-c2-scan-2",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4187,30 +4216,34 @@
           1,
           3,
           2
-        ]
+        ],
+        "rank": 2
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           35,
           41,
-          33,
+          36,
           48
         ],
         "overlap": [
           0,
           0,
-          2,
-          2
-        ]
+          0,
+          0
+        ],
+        "rank": 2
       }
     },
     {
       "id": "en-c2-scan-3",
       "before": {
         "longest": false,
+        "shortest": true,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4224,30 +4257,34 @@
           5,
           2,
           3
-        ]
+        ],
+        "rank": 1
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           62,
-          43,
+          71,
           55,
           75
         ],
         "overlap": [
-          0,
-          0,
+          1,
+          1,
           0,
           0
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "es-c2-scan-3",
       "before": {
         "longest": false,
+        "shortest": true,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4261,14 +4298,16 @@
           2,
           2,
           3
-        ]
+        ],
+        "rank": 1
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          43,
+          74,
           73,
           72,
           74
@@ -4278,13 +4317,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "de-c2-scan-3",
       "before": {
         "longest": false,
+        "shortest": true,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4298,16 +4339,18 @@
           2,
           4,
           3
-        ]
+        ],
+        "rank": 1
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           68,
           60,
-          52,
+          68,
           75
         ],
         "overlap": [
@@ -4315,13 +4358,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "fr-c2-scan-3",
       "before": {
         "longest": false,
+        "shortest": true,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4335,30 +4380,34 @@
           2,
           3,
           5
-        ]
+        ],
+        "rank": 1
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           66,
           67,
           85,
-          53
+          71
         ],
         "overlap": [
           0,
           0,
           0,
           0
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "en-c2-critical-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": true,
         "lengths": [
@@ -4372,16 +4421,18 @@
           0,
           1,
           2
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
-          59,
+          50,
           65,
-          52,
+          58,
           64
         ],
         "overlap": [
@@ -4389,13 +4440,15 @@
           1,
           0,
           1
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "es-c2-critical-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": true,
         "lengths": [
@@ -4409,16 +4462,18 @@
           0,
           1,
           1
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
           69,
           63,
-          57,
+          64,
           65
         ],
         "overlap": [
@@ -4426,13 +4481,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "de-c2-critical-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": true,
         "lengths": [
@@ -4446,10 +4503,12 @@
           2,
           2,
           2
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4463,13 +4522,15 @@
           3,
           2,
           3
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "fr-c2-critical-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": true,
         "lengths": [
@@ -4483,30 +4544,34 @@
           0,
           1,
           2
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           69,
           66,
-          61,
+          67,
           64
         ],
         "overlap": [
+          2,
+          0,
           1,
-          0,
-          0,
           1
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "en-c2-critical-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4520,30 +4585,34 @@
           4,
           4,
           4
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
-        "stemEcho": false,
+        "stemEcho": true,
         "lengths": [
           85,
           80,
           94,
-          68
+          88
         ],
         "overlap": [
           4,
           4,
           4,
           4
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "es-c2-critical-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4557,16 +4626,18 @@
           4,
           4,
           4
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          105,
-          83,
-          102,
+          77,
+          90,
+          84,
           109
         ],
         "overlap": [
@@ -4574,13 +4645,15 @@
           4,
           4,
           4
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "de-c2-critical-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4594,10 +4667,12 @@
           4,
           4,
           4
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4611,13 +4686,15 @@
           4,
           4,
           4
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "fr-c2-critical-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": true,
         "lengths": [
@@ -4631,30 +4708,34 @@
           4,
           4,
           4
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           100,
           96,
           101,
-          94
+          97
         ],
         "overlap": [
           4,
           4,
           4,
           4
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "es-c2-critical-3",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4668,30 +4749,34 @@
           2,
           6,
           6
-        ]
+        ],
+        "rank": 2
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           105,
-          103,
+          92,
           108,
-          74
+          96
         ],
         "overlap": [
           0,
-          0,
           1,
-          1
-        ]
+          1,
+          0
+        ],
+        "rank": 2
       }
     },
     {
       "id": "de-c2-critical-3",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4705,30 +4790,34 @@
           3,
           5,
           8
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
-        "stemEcho": false,
+        "stemEcho": true,
         "lengths": [
           116,
-          113,
+          98,
           117,
-          82
+          105
         ],
         "overlap": [
           1,
-          0,
-          2,
-          1
-        ]
+          3,
+          1,
+          3
+        ],
+        "rank": 2
       }
     },
     {
       "id": "fr-c2-critical-3",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": true,
         "stemEcho": false,
         "lengths": [
@@ -4742,14 +4831,16 @@
           3,
           2,
           3
-        ]
+        ],
+        "rank": 2
       },
       "after": {
         "longest": false,
-        "convergent": true,
+        "shortest": false,
+        "convergent": false,
         "stemEcho": false,
         "lengths": [
-          77,
+          96,
           107,
           104,
           94
@@ -4757,15 +4848,17 @@
         "overlap": [
           2,
           0,
-          1,
-          1
-        ]
+          0,
+          2
+        ],
+        "rank": 2
       }
     },
     {
       "id": "en-c2-structure-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4779,30 +4872,34 @@
           3,
           5,
           5
-        ]
+        ],
+        "rank": 4
       },
       "after": {
-        "longest": false,
-        "convergent": false,
+        "longest": true,
+        "shortest": false,
+        "convergent": true,
         "stemEcho": false,
         "lengths": [
           74,
           75,
           74,
-          63
+          77
         ],
         "overlap": [
           3,
-          3,
           4,
-          4
-        ]
+          4,
+          5
+        ],
+        "rank": 4
       }
     },
     {
       "id": "es-c2-structure-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4816,14 +4913,16 @@
           3,
           3,
           5
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          66,
+          83,
           81,
           83,
           84
@@ -4833,13 +4932,15 @@
           3,
           4,
           3
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "de-c2-structure-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4853,15 +4954,17 @@
           3,
           3,
           3
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          78,
-          69,
+          96,
+          85,
           77,
           78
         ],
@@ -4870,13 +4973,15 @@
           3,
           3,
           3
-        ]
+        ],
+        "rank": 3
       }
     },
     {
       "id": "fr-c2-structure-2",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4890,15 +4995,17 @@
           5,
           3,
           6
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": true,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           87,
-          73,
+          84,
           86,
           87
         ],
@@ -4907,13 +5014,15 @@
           4,
           3,
           5
-        ]
+        ],
+        "rank": 1
       }
     },
     {
       "id": "en-c1-structure-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4927,10 +5036,12 @@
           9,
           9,
           9
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": true,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4944,13 +5055,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "rank": 1
       }
     },
     {
       "id": "es-c1-structure-1",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4964,10 +5077,12 @@
           10,
           10,
           9
-        ]
+        ],
+        "rank": 2
       },
       "after": {
         "longest": false,
+        "shortest": true,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -4981,13 +5096,15 @@
           0,
           2,
           1
-        ]
+        ],
+        "rank": 1
       }
     },
     {
       "id": "de-c1-structure-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5001,10 +5118,12 @@
           10,
           9,
           10
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": true,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5018,13 +5137,15 @@
           1,
           0,
           1
-        ]
+        ],
+        "rank": 1
       }
     },
     {
       "id": "fr-c1-structure-1",
       "before": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5038,10 +5159,12 @@
           6,
           6,
           6
-        ]
+        ],
+        "rank": 3
       },
       "after": {
         "longest": false,
+        "shortest": true,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5055,13 +5178,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "rank": 1
       }
     },
     {
       "id": "es-c2-structure-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5075,10 +5200,12 @@
           0,
           2,
           0
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5092,13 +5219,15 @@
           0,
           1,
           0
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "de-c2-structure-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5112,14 +5241,16 @@
           0,
           2,
           0
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": false,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          189,
+          153,
           173,
           174,
           162
@@ -5129,13 +5260,15 @@
           0,
           2,
           0
-        ]
+        ],
+        "rank": 2
       }
     },
     {
       "id": "fr-c2-structure-1",
       "before": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5149,10 +5282,12 @@
           3,
           1,
           1
-        ]
+        ],
+        "rank": 4
       },
       "after": {
         "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
@@ -5166,7 +5301,8 @@
           3,
           1,
           1
-        ]
+        ],
+        "rank": 4
       }
     }
   ],
