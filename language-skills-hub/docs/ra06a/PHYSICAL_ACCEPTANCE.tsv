@@ -1,0 +1,9 @@
+device	engine	viewport	input	mandatory_scenarios	result	evidence
+iPad (physical)	iPadOS Safari	portrait + landscape	touch / Pencil	four corners + alternatives; accidental activation; fullscreen; annotation create/edit/draft; gap reveal; offline; deadline	NOT_RUN	
+iPhone (physical)	iOS Safari	portrait + landscape	touch	practice / test; gestures; scroll and return; results; offline; deadline	NOT_RUN	
+Android (physical)	Chrome Android	portrait + landscape	touch	gestures; fullscreen; annotation; gap; deadline	NOT_RUN	
+Windows PC (physical)	Chrome + Edge	desktop	mouse + keyboard	lock; four corners + alternatives; focus; keyboard-only; deadline; CSV/PDF consistency	NOT_RUN	
+VoiceOver (physical)	Safari	iOS/iPadOS	screen reader	labels; focus; status; disclosure; keyboard navigation	NOT_RUN	
+TalkBack (physical)	Chrome	Android	screen reader	practice; test; results; disclosure; focus	NOT_RUN	
+NVDA (physical)	Chrome + Edge	Windows	screen reader	practice; test; results; labels; focus	NOT_RUN	
+A4 printer (physical)	PDF reader	A4 actual size and fit	print	representative all formats; all 96 digital corpus checked; school logo; grayscale; lines; clipping; legibility; C1/C2 worksheets	NOT_RUN	
