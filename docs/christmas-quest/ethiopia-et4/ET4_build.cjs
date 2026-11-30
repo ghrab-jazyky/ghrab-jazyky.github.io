@@ -16,8 +16,8 @@ function T4(value){
  if((m=v.match(/^Recover (\d+) fragments in the archivist’s order\. (.*)$/)))return pick('Recupera '+m[1]+' fragmentos en el orden indicado. ','Berge '+m[1]+' Fragmente in der vorgegebenen Reihenfolge. ','Récupère '+m[1]+' fragments dans l’ordre indiqué. ')+T4(m[2]);
  if((m=v.match(/^Recover (\d+) fragments in this room\.$/)))return pick('Recupera '+m[1]+' fragmentos en esta sala.','Berge '+m[1]+' Fragmente in diesem Raum.','Récupère '+m[1]+' fragments dans cette salle.');
  if((m=v.match(/^(\d+) (steps|STEPS)$/)))return m[1]+(m[2]==='STEPS'?pick(' PASOS',' SCHRITTE',' PAS'):pick(' pasos',' Schritte',' pas'));
- if((m=v.match(/^(\d) of 3 hearts$/)))return m[1]+pick(' de 3 corazones',' von 3 Herzen',' cœurs sur 3');
- if((m=v.match(/^(Moon|Star|Sun|Bell|Flame) (collected|not collected)$/)))return T4(m[1])+ (m[2]==='collected'?pick(' · recuperado',' · geborgen',' · récupéré'):pick(' · pendiente',' · fehlt',' · manquant'));
+ if((m=v.match(/^(\d) of 3 hearts$/)))return m[1]+pick(' de 3 corazones',' von 3 Herzen',m[1]==='1'?' cœur sur 3':' cœurs sur 3');
+ if((m=v.match(/^(Moon|Star|Sun|Bell|Flame) (collected|not collected)$/)))return T4(m[1])+ (m[2]==='collected'?pick(' · fragmento recuperado',' · geborgen',' · fragment récupéré'):pick(' · fragmento pendiente',' · fehlt',' · fragment manquant'));
  if(v.startsWith('PULSE / '))return d.PULSE+' / '+T4(v.slice(8));
  if((m=v.match(/^(SOLO|PAIR) \/ (STEP MODE|REAL TIME)$/)))return m[1]+' / '+T4(m[2]);
  if((m=v.match(/^PAGE (I|II) RESTORED$/)))return pick('PÁGINA '+m[1]+' RECUPERADA','SEITE '+m[1]+' GEBORGEN','PAGE '+m[1]+' RESTAURÉE');
@@ -29,9 +29,9 @@ function T4(value){
  if(v.startsWith('Shield absorbed the hit. '))return d['Shield absorbed the hit.']+' '+T4(v.slice('Shield absorbed the hit. '.length));
  if((m=v.match(/^(.*) −(\d+) points\.$/)))return T4(m[1])+' −'+m[2]+pick(' puntos.',' Punkte.',' points.');
  if((m=v.match(/^(Shield|Surge|Freeze) acquired\.$/)))return T4(m[1])+pick(' · conseguido.',' · erhalten.',' · obtenu.');
- if((m=v.match(/^(Moon|Star|Sun|Bell|Flame) restored\. Follow the next clue\.$/)))return T4(m[1])+pick(' · recuperado. Sigue la siguiente pista.',' · geborgen. Folge dem nächsten Hinweis.',' · récupéré. Suis l’indice suivant.');
+ if((m=v.match(/^(Moon|Star|Sun|Bell|Flame) restored\. Follow the next clue\.$/)))return T4(m[1])+pick(' · fragmento recuperado. Sigue la siguiente pista.',' · geborgen. Folge dem nächsten Hinweis.',' · fragment récupéré. Suis l’indice suivant.');
  if((m=v.match(/^The arch needs all (\d+) fragments\.$/)))return pick('El arco necesita los '+m[1]+' fragmentos.','Das Tor benötigt alle '+m[1]+' Fragmente.','L’arche exige les '+m[1]+' fragments.');
- if((m=v.match(/^(\d+) mist seals? dispelled\.$/)))return m[1]+pick(' sello(s) eliminado(s).',' Nebelsiegel entfernt.',' sceau(x) dissipé(s).');
+ if((m=v.match(/^(\d+) mist seals? dispelled\.$/)))return m[1]+pick(m[1]==='1'?' sello eliminado.':' sellos eliminados.',' Nebelsiegel entfernt.',m[1]==='1'?' sceau dissipé.':' sceaux dissipés.');
  return v;
 }
 function translateNode(node,raw){const trimmed=raw.trim();node.nodeValue=trimmed?raw.replace(trimmed,()=>T4(trimmed)):raw}
@@ -65,10 +65,10 @@ const simpleRules={
  fr:'Place la lumière sur une case libre. Elle va deux cases : en haut, en bas, à gauche et à droite. La pierre et le premier sceau l’arrêtent. Passe derrière un angle. Bouclier : un coup sans dégâts. Portée : trois cases la prochaine fois. Gel : arrête les ombres.'
 };
 const compass={
- en:'↑ north · ↓ south · ← west · → east',
- es:'↑ norte · ↓ sur · ← oeste · → este',
- de:'↑ Norden · ↓ Süden · ← Westen · → Osten',
- fr:'↑ nord · ↓ sud · ← ouest · → est'
+ en:'↑ north · ↗ north-east · → east · ↘ south-east · ↓ south · ↙ south-west · ← west · ↖ north-west',
+ es:'↑ norte · ↗ noreste · → este · ↘ sureste · ↓ sur · ↙ suroeste · ← oeste · ↖ noroeste',
+ de:'↑ Norden · ↗ Nordosten · → Osten · ↘ Südosten · ↓ Süden · ↙ Südwesten · ← Westen · ↖ Nordwesten',
+ fr:'↑ nord · ↗ nord-est · → est · ↘ sud-est · ↓ sud · ↙ sud-ouest · ← ouest · ↖ nord-ouest'
 };
 function briefingRules(){
  const base='Arm light on a clear tile. It travels two tiles in four directions, stopping at stone or the first seal. Escape around a corner. Shield absorbs a hit; surge extends your next pulse to three tiles; freeze stops the shades.';
@@ -93,6 +93,7 @@ replace("'FIELD BRIEF · ENGLISH B1'","'FIELD BRIEF · '+(locale==='en'?'ENGLISH
 replace("z.clue+'</div><p>Arm light on a clear tile. It travels two tiles in four directions, stopping at stone or the first seal. Escape around a corner. Shield absorbs a hit; surge extends your next pulse to three tiles; freeze stops the shades.</p>'","lesson().clues[i]+'</div>'+briefingRules()");
 replace("'<p>Read silently. Describe the route without showing this screen. The explorer can request the briefing again from pause.</p>'","'<p>Read silently. Describe the route without showing this screen. The explorer can request the briefing again from pause.</p><p class=\"et4-pair\">'+lesson().pair+'</p>'");
 replace("z.culture+'</p><p>'","lesson().culture[i]+'</p><p>'");
+replace("Standalone final-scene preview. The actual atlas and campaign artifact are not changed.</p>","Standalone final-scene preview. The actual atlas and campaign artifact are not changed.</p><div class=\"et4-reflection\"><p><strong>Optional language challenge</strong></p><p>'+lesson().reflection+'</p><p class=\"small\">Discuss or write your response. This does not affect your score.</p></div>");
 replace("text('CLEAR',cx,cy+18,8","text(T4('CLEAR'),cx,cy+18,8");
 replace("reset(0);arrival();requestAnimationFrame(frame);","captureStaticLocale();applyLocale();reset(0);arrival();requestAnimationFrame(frame);");
 replace("button:not(:disabled),input:not(:disabled)","button:not(:disabled),input:not(:disabled),select:not(:disabled)");
@@ -102,7 +103,7 @@ replace("</style>",`
 .et4-options label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:#ffe5af;min-width:0}
 .et4-options select{font:inherit;color:#fff0d4;background:#193b43;border:1px solid #c8a772;border-radius:8px;padding:8px;min-height:44px;width:100%}
 .et4-options option{background:#193b43;color:#fff0d4}
-.et4-pair,.et4-compass{border-left:2px solid #e8c77d;padding-left:9px}
+.et4-pair,.et4-compass,.et4-reflection{border-left:2px solid #e8c77d;padding-left:9px}\n.et4-reflection{background:#ffffff08;padding:6px 10px;border-radius:4px;margin-top:8px}.et4-reflection p{margin:5px 0}
 @media(max-width:350px){.et4-options{gap:5px}}
 </style>`);
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1],css=html.match(/<style>([\s\S]*?)<\/style>/)[1];
