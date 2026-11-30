@@ -1,5 +1,5 @@
 {
-  "version": "ET4.0",
+  "version": "ET4.1",
   "baseline": "29749988ae25af675c18a2c0149bfda4a8b4ca87",
   "languages": [
     "en",
@@ -22,11 +22,15 @@
   "sources": [
     {
       "url": "https://www.ethiopianorthodox.org/english/calendar.html",
-      "scope": "Genna and Ethiopian calendar structure"
+      "scope": "Primary Ethiopian Orthodox church source: Christmas (Gena/Liddet), calendar structure, leap year; checked 2026-11-30"
     },
     {
-      "url": "https://www.ena.et/web/eng/w/en_41847",
-      "scope": "Genna observance in Ethiopia; 7 January example"
+      "url": "https://www.timeanddate.com/calendar/ethiopia-calendar.html",
+      "scope": "Independent corroboration of 13-month calendar and Gregorian Christmas date; checked 2026-11-30"
+    },
+    {
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
+      "scope": "Illustrative CEFR descriptors for reading, directions and mediation; editorial alignment only, not empirical calibration; checked 2026-11-30"
     }
   ],
   "variants": {
@@ -42,7 +46,8 @@
           "The Ethiopian calendar has 13 months. Twelve have 30 days. The last has 5 or 6 days.",
           "People use calendars to mark special days. Christmas dates can be different."
         ],
-        "pair": "Tell your partner: what first? Where? What next?"
+        "pair": "Tell your partner: what first? Where? What next?",
+        "reflection": "Name the date of Genna. How many months are there?"
       },
       "A2": {
         "clues": [
@@ -55,7 +60,8 @@
           "There are twelve months of 30 days and one short month of five or six days in the Ethiopian calendar.",
           "Calendars help people remember festivals and special days. Our imaginary archive explores different traditions."
         ],
-        "pair": "Give short directions in order. Ask your partner to repeat the next step."
+        "pair": "Give short directions in order. Ask your partner to repeat the next step.",
+        "reflection": "In two or three sentences, say when Genna is celebrated and how long the last month is."
       },
       "B1": {
         "clues": [
@@ -68,7 +74,8 @@
           "The Ethiopian calendar has twelve months of thirty days and a short thirteenth month of five or six days. The extra day occurs in a leap year.",
           "Calendars connect festivals, memories and communities. Ethiopia has diverse religious and cultural traditions. This archive is fictional."
         ],
-        "pair": "Explain the route in your own words. Your partner must ask for clarification if needed."
+        "pair": "Explain the route in your own words. Your partner must ask for clarification if needed.",
+        "reflection": "Explain one similarity and one difference between the Ethiopian calendar and a calendar you use."
       },
       "B2": {
         "clues": [
@@ -81,7 +88,8 @@
           "The Ethiopian calendar divides its year into twelve thirty-day months plus a short thirteenth month, which has five days in an ordinary year and six in a leap year.",
           "Calendars organise time but also carry cultural meaning. It would be misleading to reduce Ethiopia's diverse communities to one festive custom; the archive is an imaginative setting."
         ],
-        "pair": "Paraphrase the sequence and clarify the order, rather than reading the briefing aloud."
+        "pair": "Paraphrase the sequence and clarify the order, rather than reading the briefing aloud.",
+        "reflection": "Explain why people may celebrate the same festival on different dates. Use one fact from the archive and give a careful comparison."
       },
       "C1": {
         "clues": [
@@ -94,11 +102,12 @@
           "The Ethiopian calendar consists of twelve months of thirty days, supplemented by a thirteenth month of five days, or six in a leap year. Its structure illustrates that the same annual cycle can be divided in different ways.",
           "A calendar does more than quantify time: it helps communities organise religious observances and shared memories. The fictional archive invites comparison without treating any single Ethiopian tradition as representative of everyone."
         ],
-        "pair": "Reformulate the directions, making prerequisites and hazards explicit; your partner should confirm the sequence."
+        "pair": "Reformulate the directions, making prerequisites and hazards explicit; your partner should confirm the sequence.",
+        "reflection": "Respond to the claim that Genna is simply a late Christmas. Use calendar evidence and explain why the wording can be misleading."
       },
       "C2": {
         "clues": [
-          "Do not mistake geographical proximity for priority: the western stacks conceal the Moon, whose recovery licenses that of the Star in the north-east. The Sun, situated in the south-east, belongs at the end of the sequence; the eastern arch is your eventual point of departure.",
+          "Do not mistake geographical proximity for priority: the western stacks conceal the Moon, which must be recovered before the Star in the north-east. The Sun, situated in the south-east, belongs at the end of the sequence; the eastern arch is your eventual point of departure.",
           "The itinerary is non-negotiable: the Bell in the north-west precedes the Moon across the northern expanse, in the north-east. Only after both have been secured may you retrieve the south-western Flame and, thereafter, the south-eastern Star. The north-eastern gateway is your destination; time your crossings to avoid intermittent echo traps.",
           "Whatever shortcuts the vault appears to afford, begin with the Flame in the north-west; the Moon at the midpoint of the northern boundary must follow. The eastern Sun takes precedence over the Bell in the south-west, after which the south-eastern Star concludes the sequence. Make your way to the north-eastern arch without letting the Warden intercept you."
         ],
@@ -107,7 +116,8 @@
           "Twelve thirty-day months and a supplementary thirteenth month of five or six days constitute the Ethiopian calendar. Its arrangement challenges the assumption that the familiar division of a solar year into twelve unequal months is inevitable.",
           "Calendrical systems are cultural frameworks as well as instruments of measurement. The reconstructed artefact is fictional; its purpose is to prompt reflection on diversity within and between communities, not to homogenise Ethiopia's religious life."
         ],
-        "pair": "Relay the constraints with precision, anticipating ambiguous references and negotiating a safe route without revealing the briefing."
+        "pair": "Relay the constraints with precision, anticipating ambiguous references and negotiating a safe route without revealing the briefing.",
+        "reflection": "Evaluate the claim that a familiar calendar is a neutral measure of all cultures. Distinguish the facts you learned from your interpretation and formulate a nuanced counterargument."
       }
     },
     "es": {
@@ -122,7 +132,8 @@
           "El calendario etíope tiene 13 meses. Doce tienen 30 días. El último tiene 5 o 6 días.",
           "Los calendarios marcan días especiales. La fecha de Navidad puede ser diferente."
         ],
-        "pair": "Di a tu pareja: ¿qué primero? ¿Dónde? ¿Y después?"
+        "pair": "Di a tu pareja: ¿qué primero? ¿Dónde? ¿Y después?",
+        "reflection": "Di la fecha de Genna. ¿Cuántos meses hay?"
       },
       "A2": {
         "clues": [
@@ -135,7 +146,8 @@
           "El calendario etíope tiene doce meses de 30 días y un mes corto de cinco o seis días.",
           "Los calendarios ayudan a recordar fiestas y días especiales. Nuestro archivo imaginario explora distintas tradiciones."
         ],
-        "pair": "Da instrucciones breves en orden. Pide a tu pareja que repita el siguiente paso."
+        "pair": "Da instrucciones breves en orden. Pide a tu pareja que repita el siguiente paso.",
+        "reflection": "En dos o tres frases, di cuándo se celebra Genna y cuánto dura el último mes."
       },
       "B1": {
         "clues": [
@@ -148,7 +160,8 @@
           "El calendario etíope tiene doce meses de treinta días y un decimotercer mes corto de cinco o seis días. El día adicional corresponde al año bisiesto.",
           "Los calendarios conectan fiestas, recuerdos y comunidades. Etiopía tiene tradiciones religiosas y culturales diversas. Este archivo es ficticio."
         ],
-        "pair": "Explica la ruta con tus propias palabras. Tu pareja debe pedir aclaraciones si las necesita."
+        "pair": "Explica la ruta con tus propias palabras. Tu pareja debe pedir aclaraciones si las necesita.",
+        "reflection": "Explica una semejanza y una diferencia entre el calendario etíope y uno que utilizas."
       },
       "B2": {
         "clues": [
@@ -161,7 +174,8 @@
           "El calendario etíope divide el año en doce meses de treinta días y un decimotercer mes breve, de cinco días en un año común y seis en un año bisiesto.",
           "Los calendarios organizan el tiempo, pero también tienen significado cultural. Sería engañoso reducir la diversidad de Etiopía a una sola costumbre festiva; el archivo es imaginario."
         ],
-        "pair": "Parafrasea la secuencia y aclara el orden sin leer el texto en voz alta."
+        "pair": "Parafrasea la secuencia y aclara el orden sin leer el texto en voz alta.",
+        "reflection": "Explica por qué se puede celebrar la misma fiesta en fechas distintas. Utiliza un dato del archivo y haz una comparación cuidadosa."
       },
       "C1": {
         "clues": [
@@ -174,7 +188,8 @@
           "El calendario etíope consta de doce meses de treinta días, complementados por un decimotercer mes de cinco días, o seis en año bisiesto. Su estructura muestra que un mismo ciclo anual puede dividirse de distintas maneras.",
           "Un calendario no se limita a cuantificar el tiempo: permite organizar celebraciones religiosas y recuerdos compartidos. El archivo ficticio invita a comparar sin presentar una tradición etíope como representativa de toda la población."
         ],
-        "pair": "Reformula las instrucciones, explicitando los requisitos y riesgos; tu pareja debe confirmar la secuencia."
+        "pair": "Reformula las instrucciones, explicitando los requisitos y riesgos; tu pareja debe confirmar la secuencia.",
+        "reflection": "Responde a la afirmación de que Genna es simplemente una Navidad tardía. Utiliza datos del calendario y explica por qué esa expresión puede resultar engañosa."
       },
       "C2": {
         "clues": [
@@ -187,7 +202,8 @@
           "Doce meses de treinta días y un decimotercer mes suplementario de cinco o seis días conforman el calendario etíope. Esta disposición cuestiona que nuestra división habitual del año solar en doce meses desiguales sea la única posible.",
           "Los sistemas calendáricos constituyen marcos culturales además de instrumentos de medida. El artefacto reconstruido es ficticio: pretende suscitar una reflexión sobre la diversidad dentro de las comunidades y entre ellas, no homogeneizar la vida religiosa de Etiopía."
         ],
-        "pair": "Transmite las restricciones con precisión, anticipa referencias ambiguas y negocia una ruta segura sin mostrar el texto."
+        "pair": "Transmite las restricciones con precisión, anticipa referencias ambiguas y negocia una ruta segura sin mostrar el texto.",
+        "reflection": "Evalúa la idea de que un calendario familiar es una medida neutral para todas las culturas. Distingue los datos de tu interpretación y formula un contraargumento matizado."
       }
     },
     "de": {
@@ -202,7 +218,8 @@
           "Der äthiopische Kalender hat 13 Monate. Zwölf haben 30 Tage. Der letzte hat 5 oder 6 Tage.",
           "Kalender zeigen besondere Tage. Weihnachten kann an verschiedenen Tagen sein."
         ],
-        "pair": "Sag deinem Partner: Was zuerst? Wo? Was dann?"
+        "pair": "Sag deinem Partner: Was zuerst? Wo? Was dann?",
+        "reflection": "Nenne das Datum von Genna. Wie viele Monate gibt es?"
       },
       "A2": {
         "clues": [
@@ -215,7 +232,8 @@
           "Der äthiopische Kalender hat zwölf Monate mit je 30 Tagen und einen kurzen Monat mit fünf oder sechs Tagen.",
           "Kalender helfen uns, Feste und besondere Tage im Blick zu behalten. Unser erfundenes Archiv zeigt verschiedene Traditionen."
         ],
-        "pair": "Gib kurze Anweisungen in der richtigen Reihenfolge. Bitte deinen Partner, den nächsten Schritt zu wiederholen."
+        "pair": "Gib kurze Anweisungen in der richtigen Reihenfolge. Bitte deinen Partner, den nächsten Schritt zu wiederholen.",
+        "reflection": "Sage in zwei oder drei Sätzen, wann Genna gefeiert wird und wie lang der letzte Monat ist."
       },
       "B1": {
         "clues": [
@@ -228,7 +246,8 @@
           "Der äthiopische Kalender hat zwölf Monate mit je dreißig Tagen und einen kurzen dreizehnten Monat mit fünf oder sechs Tagen. Der zusätzliche Tag gehört zum Schaltjahr.",
           "Kalender verbinden Feste, Erinnerungen und Gemeinschaften. Äthiopien hat vielfältige religiöse und kulturelle Traditionen. Dieses Archiv ist erfunden."
         ],
-        "pair": "Erkläre die Route mit eigenen Worten. Dein Partner soll bei Bedarf nachfragen."
+        "pair": "Erkläre die Route mit eigenen Worten. Dein Partner soll bei Bedarf nachfragen.",
+        "reflection": "Erkläre eine Gemeinsamkeit und einen Unterschied zwischen dem äthiopischen Kalender und einem Kalender, den du benutzt."
       },
       "B2": {
         "clues": [
@@ -241,7 +260,8 @@
           "Der äthiopische Kalender unterteilt das Jahr in zwölf Monate zu je dreißig Tagen und einen kurzen dreizehnten Monat mit fünf Tagen im Normaljahr und sechs im Schaltjahr.",
           "Kalender strukturieren Zeit und haben zugleich kulturelle Bedeutung. Es wäre irreführend, Äthiopiens vielfältige Gemeinschaften auf einen einzigen Festbrauch zu reduzieren; das Archiv ist eine erfundene Umgebung."
         ],
-        "pair": "Formuliere die Abfolge um und verdeutliche die Reihenfolge, statt den Text vorzulesen."
+        "pair": "Formuliere die Abfolge um und verdeutliche die Reihenfolge, statt den Text vorzulesen.",
+        "reflection": "Erkläre, warum dasselbe Fest an unterschiedlichen Tagen gefeiert werden kann. Nutze eine Information aus dem Archiv und vergleiche sorgfältig."
       },
       "C1": {
         "clues": [
@@ -251,10 +271,11 @@
         ],
         "culture": [
           "Für viele äthiopisch-orthodoxe Christen wird Genna gewöhnlich am 7. Januar nach gregorianischer Zeitrechnung begangen. Die scheinbare Abweichung vom 25. Dezember beruht auf unterschiedlichen Kalendertraditionen, nicht auf einem anderen Weihnachtsfest.",
-          "Der äthiopische Kalender umfasst zwölf Monate zu je dreißig Tagen, ergänzt durch einen dreizehnten Monat mit fünf beziehungsweise sechs Tagen im Schaltjahr. Diese Struktur veranschaulicht, wie unterschiedlich derselbe Jahreszyklus gegliedert werden kann.",
+          "Der äthiopische Kalender umfasst zwölf Monate zu je dreißig Tagen, ergänzt durch einen dreizehnten Monat mit fünf Tagen im Normaljahr oder sechs im Schaltjahr. Diese Struktur veranschaulicht, wie unterschiedlich derselbe Jahreszyklus gegliedert werden kann.",
           "Ein Kalender dient nicht nur der Zeitmessung, sondern ermöglicht Gemeinschaften auch, religiöse Feste und gemeinsame Erinnerungen zu ordnen. Das fiktive Archiv lädt zum Vergleich ein, ohne eine einzelne äthiopische Tradition als allgemeingültig darzustellen."
         ],
-        "pair": "Formuliere die Anweisungen neu und verdeutliche Voraussetzungen und Gefahren; dein Partner soll die Abfolge bestätigen."
+        "pair": "Formuliere die Anweisungen neu und verdeutliche Voraussetzungen und Gefahren; dein Partner soll die Abfolge bestätigen.",
+        "reflection": "Widersprich der Behauptung, Genna sei lediglich ein verspätetes Weihnachtsfest. Stütze dich auf Kalenderdaten und erkläre, warum diese Formulierung irreführend sein kann."
       },
       "C2": {
         "clues": [
@@ -267,7 +288,8 @@
           "Zwölf dreißigtägige Monate und ein ergänzender dreizehnter Monat mit fünf beziehungsweise sechs Tagen bilden den äthiopischen Kalender. Diese Gliederung stellt die vermeintliche Selbstverständlichkeit einer Einteilung des Sonnenjahres in zwölf ungleich lange Monate infrage.",
           "Kalendersysteme sind sowohl kulturelle Bezugsrahmen als auch Messinstrumente. Das rekonstruierte Artefakt ist fiktiv und soll zur Reflexion über Vielfalt innerhalb von Gemeinschaften und zwischen ihnen anregen, statt Äthiopiens religiöses Leben zu vereinheitlichen."
         ],
-        "pair": "Vermittle die Vorgaben präzise, kläre mehrdeutige Bezüge und handle eine sichere Route aus, ohne den Text zu zeigen."
+        "pair": "Vermittle die Vorgaben präzise, kläre mehrdeutige Bezüge und handle eine sichere Route aus, ohne den Text zu zeigen.",
+        "reflection": "Prüfe die Behauptung, ein vertrauter Kalender sei ein neutraler Maßstab für alle Kulturen. Unterscheide belegbare Fakten von deiner Deutung und formuliere ein differenziertes Gegenargument."
       }
     },
     "fr": {
@@ -282,7 +304,8 @@
           "Le calendrier éthiopien a 13 mois. Douze ont 30 jours. Le dernier a 5 ou 6 jours.",
           "Les calendriers indiquent les jours spéciaux. La date de Noël peut être différente."
         ],
-        "pair": "Dis à ton partenaire : quoi d'abord ? Où ? Et ensuite ?"
+        "pair": "Dis à ton partenaire : quoi d'abord ? Où ? Et ensuite ?",
+        "reflection": "Donne la date de Genna. Combien y a-t-il de mois ?"
       },
       "A2": {
         "clues": [
@@ -295,7 +318,8 @@
           "Le calendrier éthiopien compte douze mois de 30 jours et un mois court de cinq ou six jours.",
           "Les calendriers aident à se souvenir des fêtes et des jours spéciaux. Nos archives imaginaires explorent différentes traditions."
         ],
-        "pair": "Donne de courtes instructions dans l'ordre. Demande à ton partenaire de répéter l'étape suivante."
+        "pair": "Donne de courtes instructions dans l'ordre. Demande à ton partenaire de répéter l'étape suivante.",
+        "reflection": "En deux ou trois phrases, dis quand on fête Genna et combien de jours dure le dernier mois."
       },
       "B1": {
         "clues": [
@@ -308,7 +332,8 @@
           "Le calendrier éthiopien comporte douze mois de trente jours et un treizième mois court de cinq ou six jours. Le jour supplémentaire correspond à l'année bissextile.",
           "Les calendriers relient fêtes, souvenirs et communautés. L'Éthiopie possède des traditions religieuses et culturelles diverses. Ces archives sont fictives."
         ],
-        "pair": "Explique le parcours avec tes propres mots. Ton partenaire doit demander des précisions si nécessaire."
+        "pair": "Explique le parcours avec tes propres mots. Ton partenaire doit demander des précisions si nécessaire.",
+        "reflection": "Explique une ressemblance et une différence entre le calendrier éthiopien et un calendrier que tu utilises."
       },
       "B2": {
         "clues": [
@@ -321,20 +346,22 @@
           "Le calendrier éthiopien divise l'année en douze mois de trente jours et un treizième mois court de cinq jours en année ordinaire et de six jours en année bissextile.",
           "Les calendriers structurent le temps, mais revêtent aussi une signification culturelle. Il serait trompeur de réduire la diversité éthiopienne à une seule coutume festive ; les archives sont imaginaires."
         ],
-        "pair": "Reformule la séquence et précise l'ordre, plutôt que de lire le texte à voix haute."
+        "pair": "Reformule la séquence et précise l'ordre, plutôt que de lire le texte à voix haute.",
+        "reflection": "Explique pourquoi une même fête peut être célébrée à des dates différentes. Appuie-toi sur un fait des archives et compare avec soin."
       },
       "C1": {
         "clues": [
           "La récupération de la Lune, dissimulée dans les rayonnages occidentaux, conditionne celle de l'Étoile au nord-est. Une fois ces deux fragments acquis, fais du Soleil au sud-est ton ultime objectif. L'arche orientale constitue ta voie de sortie.",
           "Si tentante que soit la Lune au nord-est, la priorité revient à la Cloche au nord-ouest. Après la Lune, récupère la Flamme au sud-ouest, puis l'Étoile au sud-est. Retire-toi par la porte du nord-est en anticipant l'activation intermittente des pièges d'écho.",
-          "Assure-toi de la Flamme au nord-ouest avant de gagner la Lune située dans la partie centrale du bord nord. Viennent ensuite le Soleil à l'est, puis la Cloche au sud-ouest ; l'Étoile au sud-est achève la séquence. Rejoins l'arche du nord-est en déjouant la poursuite du gardien."
+          "Récupère d'abord la Flamme au nord-ouest avant de gagner la Lune située dans la partie centrale du bord nord. Viennent ensuite le Soleil à l'est, puis la Cloche au sud-ouest ; l'Étoile au sud-est achève la séquence. Rejoins l'arche du nord-est en déjouant la poursuite du gardien."
         ],
         "culture": [
           "Pour de nombreux chrétiens orthodoxes éthiopiens, la fête de Genna est généralement célébrée le 7 janvier selon le calendrier grégorien. L'écart apparent avec le 25 décembre relève de traditions calendaires différentes, non d'une autre célébration de Noël.",
           "Le calendrier éthiopien comprend douze mois de trente jours, complétés par un treizième mois de cinq jours, ou six lors d'une année bissextile. Cette structure illustre les différentes façons de découper un même cycle annuel.",
           "Un calendrier ne se borne pas à mesurer le temps : il permet aux communautés d'organiser observances religieuses et souvenirs partagés. Les archives fictives invitent à comparer sans ériger une tradition éthiopienne en norme universelle."
         ],
-        "pair": "Reformule les consignes en explicitant les conditions et les dangers ; ton partenaire doit confirmer la séquence."
+        "pair": "Reformule les consignes en explicitant les conditions et les dangers ; ton partenaire doit confirmer la séquence.",
+        "reflection": "Réponds à l'affirmation selon laquelle Genna serait simplement un Noël tardif. Appuie-toi sur les données du calendrier et explique en quoi cette formulation peut être trompeuse."
       },
       "C2": {
         "clues": [
@@ -347,7 +374,8 @@
           "Douze mois de trente jours et un treizième mois complémentaire de cinq ou six jours constituent le calendrier éthiopien. Cette organisation remet en question le caractère prétendument incontournable de notre division de l'année solaire en douze mois inégaux.",
           "Les systèmes calendaires constituent à la fois des cadres culturels et des instruments de mesure. L'artefact reconstitué est fictif : il vise à susciter une réflexion sur la diversité au sein des communautés et entre elles, plutôt qu'à uniformiser la vie religieuse éthiopienne."
         ],
-        "pair": "Transmets les contraintes avec précision, anticipe les références ambiguës et négocie un parcours sûr sans dévoiler le texte."
+        "pair": "Transmets les contraintes avec précision, anticipe les références ambiguës et négocie un parcours sûr sans dévoiler le texte.",
+        "reflection": "Évalue l'idée selon laquelle un calendrier familier constituerait une mesure neutre pour toutes les cultures. Distingue les faits de ton interprétation et formule un contre-argument nuancé."
       }
     }
   }
