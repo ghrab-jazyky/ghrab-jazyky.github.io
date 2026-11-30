@@ -1,0 +1,2186 @@
+{
+  "schema": "LSH_RA06B_DESK_REVIEW_V1",
+  "status": "REVIEWED_BATCH1_PROPOSAL_NOT_APPLIED",
+  "baseCommit": "8000ca5bf558061c76e0fb2eb524faf4a1e4b436",
+  "baseSourceBlob": "91e4456acde809efc3532631a5acceb6dc70cc61",
+  "baseSourceSHA256": "e7d61832dc897e2a514828955944c0fb9ad912d41bac56c5076560e238ed0058",
+  "scope": "54 residual C2 items, first 16 concrete question and Smart Feedback revisions; 12 matching retained; 1 gap retained with tip review open; 25 second-batch items. No production authorization.",
+  "review": [
+    {
+      "lang": "en",
+      "id": "en-c2-gist-1",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-gist-2",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-gist-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-inference-1",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-inference-2",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-inference-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-tone-1",
+      "flags": [
+        "shortest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-tone-2",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-tone-3",
+      "flags": [
+        "shortest"
+      ],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Evidence supports intended attitude, but competing attitudes need closer pragmatic distinctions. Revisit in batch 2."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-critical-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Evidence supports intended answer; review competing interpretations and avoid unsupported absolutes."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-matching-1",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-matching-2",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-matching-3",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-structure-1",
+      "flags": [],
+      "disposition": "RETAIN_GAP_PENDING_TIP_REVIEW",
+      "reason": "The missing sentence must remain verbatim. It introduces policy constraints after engineering and sets up the subsequent safety/investment contrast. Alternatives offer other plausible transitions but not the exact local progression."
+    },
+    {
+      "lang": "en",
+      "id": "en-c2-structure-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Check discourse reference or connector in context; improve alternatives only if a genuine competing interpretation is possible."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-gist-1",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-gist-2",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-gist-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-inference-1",
+      "flags": [
+        "longest",
+        "stemEcho"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-inference-2",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-inference-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-tone-1",
+      "flags": [],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-tone-2",
+      "flags": [],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-tone-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Evidence supports intended attitude, but competing attitudes need closer pragmatic distinctions. Revisit in batch 2."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-matching-1",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-matching-2",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-matching-3",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "es",
+      "id": "es-c2-structure-3",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Check discourse reference or connector in context; improve alternatives only if a genuine competing interpretation is possible."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-gist-1",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-gist-2",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-gist-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-inference-1",
+      "flags": [
+        "stemEcho"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-inference-2",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-inference-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-tone-1",
+      "flags": [
+        "shortest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-tone-2",
+      "flags": [],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-tone-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Evidence supports intended attitude, but competing attitudes need closer pragmatic distinctions. Revisit in batch 2."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-matching-1",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-matching-2",
+      "flags": [
+        "shortest"
+      ],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-matching-3",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "de",
+      "id": "de-c2-structure-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Check discourse reference or connector in context; improve alternatives only if a genuine competing interpretation is possible."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-gist-1",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-gist-2",
+      "flags": [],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-gist-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended key is supported; competing options are often partial readings or implausible extremes. Revisit distractor plausibility in batch 2."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-inference-1",
+      "flags": [],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-inference-2",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-inference-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Unique intended inference supported; distractors include absolute claims or excessive overreach. Rework into plausible bounded alternatives in batch 2."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-tone-1",
+      "flags": [
+        "shortest"
+      ],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-tone-2",
+      "flags": [],
+      "disposition": "REVISE_BATCH_1",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-tone-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Evidence supports intended attitude, but competing attitudes need closer pragmatic distinctions. Revisit in batch 2."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-matching-1",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-matching-2",
+      "flags": [],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-matching-3",
+      "flags": [
+        "longest"
+      ],
+      "disposition": "RETAIN_FIXED_RESPONSE_LABELS",
+      "reason": "The alternatives are ordinal paragraph labels, not semantic distractors. Length ranking is a category artefact. Evidence was compared against the paragraph list; the task is a scanning/matching subskill, not an inference test."
+    },
+    {
+      "lang": "fr",
+      "id": "fr-c2-structure-3",
+      "flags": [],
+      "disposition": "BATCH_2_PENDING",
+      "reason": "Check discourse reference or connector in context; improve alternatives only if a genuine competing interpretation is possible."
+    }
+  ],
+  "edits": [
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-gist-2",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length.",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "What does the opening paragraph mainly do?",
+          "choices": [
+            "It challenges a popular way of framing asteroid risk.",
+            "It explains how infrared surveys work in practice.",
+            "It reviews a recent and successful disaster film.",
+            "It describes the discovery of a hostile asteroid."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "The metaphor makes for compelling cinema, but it obscures the slower intellectual work"
+            }
+          ],
+          "explanation": "It rejects the image of a war with the universe.",
+          "id": "en-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Úvod kriticky rozebírá populární metaforu boje s nepřátelským vesmírem. Vysvětluje, proč poutavý obraz zastírá skutečnou práci s důkazy a rozdíl mezi blízkostí a hrozbou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetary defence is frequently presented as a contest between humanity and a hostile universe. The metaphor makes for compelling cinema, but it obscures the slower intellectual work on which any plausible intervention depends."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Infračervené pozorování se řeší až ve druhém odstavci. Úvod zpochybňuje rámec, v němž veřejnost chápe riziko.",
+              "tip": "Funkci odstavce určuj podle jeho hlavního argumentu."
+            },
+            "2": {
+              "whyWrong": "Zmínka o filmu je ilustrací přitažlivosti metafory, nikoli recenzí konkrétního filmu.",
+              "tip": "Odliš příklad použitý v argumentaci od jejího předmětu."
+            },
+            "3": {
+              "whyWrong": "Autor výslovně odmítá chápat asteroid jako nepřítele. Nevypráví zde o objevu konkrétního tělesa.",
+              "tip": "Ověř, zda možnost nepřijímá právě tu představu, kterou text zpochybňuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi protiklad mezi přitažlivostí metafory a tím, co zamlžuje."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "What does the opening paragraph mainly do?",
+          "choices": [
+            "It challenges a familiar way of framing asteroid risk.",
+            "It outlines how orbital evidence is used to calculate risk.",
+            "It establishes a scientific definition of near-Earth objects.",
+            "It sets out the criteria for deciding when intervention is justified."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "The metaphor makes for compelling cinema, but it obscures the slower intellectual work"
+            }
+          ],
+          "explanation": "The opening challenges the framing of risk; terminology and public decisions illustrate that broader point.",
+          "id": "en-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Úvod zpochybňuje způsob, jakým se riziko předkládá veřejnosti. Terminologické rozdíly a důsledky pro rozhodování jsou součástí tohoto širšího argumentu, nikoli jeho náhradou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetary defence is frequently presented as a contest between humanity and a hostile universe. The metaphor makes for compelling cinema, but it obscures the slower intellectual work on which any plausible intervention depends."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Odhad rizika na základě měření patří do dalšího odstavce; úvod se soustředí na rámování problému.",
+              "tip": "Zaměř se na to, co odstavec jako celek dělá, nikoli na téma celého článku."
+            },
+            "2": {
+              "whyWrong": "Definice blízkosti je jen dílčí příklad uvnitř argumentu; nevystihuje jeho hlavní funkci.",
+              "tip": "Odliš definici jednoho pojmu od účelu celého odstavce."
+            },
+            "3": {
+              "whyWrong": "Úvod upozorňuje na důsledky pro veřejné rozhodování, ale nestanovuje konkrétní podmínky zásahu.",
+              "tip": "Zkontroluj, zda odstavec skutečně stanovuje kritéria, nebo vysvětluje problém."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuď funkci úvodní metafory a vztah následujících vět k ní."
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-inference-1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference.",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "What does the writer imply by saying that “precision and completeness are not synonyms”?",
+          "choices": [
+            "Precise calculations are usually less reliable than rough estimates.",
+            "Infrared instruments are always more precise than optical ones.",
+            "An exact-looking figure may still leave out objects the instruments missed.",
+            "Scientists now prefer complete catalogues to precisely calculated orbits."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "apparently precise statistics can conceal selection effects"
+            }
+          ],
+          "explanation": "Precise numbers can hide what was never observed.",
+          "id": "en-c2-inference-1",
+          "target": [
+            1,
+            "Precision and completeness are not synonyms"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Přesnost vypočteného údaje se může týkat jen zachycených objektů. Pokud detekce některé objekty vynechá, i přesně vypadající statistika zůstane neúplná.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "The deeper difficulty is that the available catalogue is itself a product of observing conditions, so apparently precise statistics can conceal selection effects."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že přesný výpočet je obvykle méně spolehlivý než hrubý. Upozorňuje, že přesnost neřeší výběrové zkreslení.",
+              "tip": "Odděl přesnost měření a reprezentativnost souboru dat."
+            },
+            "1": {
+              "whyWrong": "Z doplňujícího přínosu infračervených přístrojů neplyne, že jsou vždy přesnější než optické. Omezení detekce přetrvávají.",
+              "tip": "Pozor na neoprávněnou hierarchii dvou metod z jedné jejich vlastnosti."
+            },
+            "3": {
+              "whyWrong": "Autor nestaví úplné katalogy jako alternativu, jíž vědci dávají přednost před přesnými drahami. Oba parametry jsou odlišné a důležité.",
+              "tip": "Nevytvářej falešnou volbu z pojmů, které autor rozlišuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš kvalitu odhadu pro zachycenou množinu a úplnost této množiny."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "What does the writer imply by saying that “precision and completeness are not synonyms”?",
+          "choices": [
+            "An extensive catalogue can compensate for uncertain individual orbits.",
+            "Differences between instruments mainly affect the precision of measured orbits.",
+            "Reliable estimates can still omit bodies that surveys missed.",
+            "Combining both survey methods resolves most uncertainties about coverage."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "apparently precise statistics can conceal selection effects"
+            }
+          ],
+          "explanation": "Reliable measurements do not establish that the observed sample is complete.",
+          "id": "en-c2-inference-1",
+          "target": [
+            1,
+            "Precision and completeness are not synonyms"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Spolehlivost údajů o pozorovaných tělesech sama o sobě nezajišťuje úplnost přehledu. Podmínky detekce určují, které objekty vůbec vstoupí do souboru dat.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "The deeper difficulty is that the available catalogue is itself a product of observing conditions, so apparently precise statistics can conceal selection effects."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Rozsáhlý katalog nenahrazuje nejistotu výpočtu dráhy jednotlivého objektu. Text tyto dva problémy rozlišuje.",
+              "tip": "Urči, ke které veličině se každá z uvedených vlastností vztahuje."
+            },
+            "1": {
+              "whyWrong": "Text řeší také výběr zachycených objektů; rozdíly přístrojů nelze zúžit na přesnost vypočtených drah.",
+              "tip": "Sleduj, v jaké fázi pozorování vzniká popisované omezení."
+            },
+            "3": {
+              "whyWrong": "Doplňující se metody mohou pomoci, ale text neprokazuje, že by odstranily většinu neúplnosti katalogu.",
+              "tip": "Rozliš možný přínos metody a rozsah, který je skutečně doložen."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, co lze zjistit o pozorovaných objektech, a co z pozorování samotného neplyne."
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-tone-1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "What is the tone of “The sensible conclusion is deliberately unspectacular”?",
+          "choices": [
+            "Measured: it warns that the research will take decades.",
+            "Measured: it prefers steady work to drama.",
+            "Ironic: it mocks scientists for lacking ambition.",
+            "Ironic: it hints that the real conclusion is spectacular."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 4,
+              "text": "We protect Earth not by claiming to have conquered chance"
+            }
+          ],
+          "explanation": "Calm, deliberate rejection of drama.",
+          "id": "en-c2-tone-1",
+          "target": [
+            4,
+            "deliberately unspectacular"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Slovo záměrně ukazuje vědomou volbu střízlivého závěru. Autor dává přednost soustavnému pozorování, otevřeným revizím a času na reakci před efektními prohlášeními.",
+          "evidence": [
+            {
+              "p": 4,
+              "text": "The sensible conclusion is deliberately unspectacular. We protect Earth not by claiming to have conquered chance, but by building systems that notice weak signals, revise judgements openly and leave enough time for measured action."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text zde nevyslovuje varování, že výzkum bude trvat několik desetiletí. Důraz klade na způsob práce, ne na předpověď její přesné délky.",
+              "tip": "Rozliš celkové hodnotící vyznění od konkrétního časového údaje."
+            },
+            "2": {
+              "whyWrong": "Autor vědce nezesměšňuje kvůli nedostatku ambicí. Jeho střízlivý závěr hodnotí soustavnou práci pozitivně.",
+              "tip": "Při určování ironie hledej rozpor mezi povrchovým významem a skutečným hodnocením."
+            },
+            "3": {
+              "whyWrong": "Není zde náznak, že skutečný závěr je skrytě spektakulární. Právě nenápadná práce je podle autora reálným základem ochrany.",
+              "tip": "Nevkládej do výroku ironii, pokud jej okolní argument výslovně potvrzuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Vysvětli tón podle kontrastu s dramatickým řešením a hodnotou systematické práce."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "What is the tone of “The sensible conclusion is deliberately unspectacular”?",
+          "choices": [
+            "Resigned: it accepts that effective protection remains out of reach.",
+            "Measured and firm: it values patient, systematic preparation over spectacle.",
+            "Cautiously reassuring: it presents scientific progress as evidence of declining danger.",
+            "Impatient: it treats the slow pace of research as a problem to overcome."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 4,
+              "text": "We protect Earth not by claiming to have conquered chance"
+            }
+          ],
+          "explanation": "The understated conclusion is purposeful and affirmative about systematic preparation, not resigned or dismissive.",
+          "id": "en-c2-tone-1",
+          "target": [
+            4,
+            "deliberately unspectacular"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor záměrně volí střízlivý, ale nikoli rezignovaný závěr. Nenápadnou soustavnou práci představuje jako účinnou a odpovědnou, nikoli jako nedostatek ambicí.",
+          "evidence": [
+            {
+              "p": 4,
+              "text": "The sensible conclusion is deliberately unspectacular. We protect Earth not by claiming to have conquered chance, but by building systems that notice weak signals, revise judgements openly and leave enough time for measured action."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor nekapituluje před nejistotou. Vysvětluje, jak je možné připravit účinnou reakci.",
+              "tip": "Ověř, zda autor popisuje možnost jednat, nebo její absenci."
+            },
+            "2": {
+              "whyWrong": "Závěr netvrdí, že nebezpečí samo klesá díky vědeckému pokroku. Hodnotí způsob přípravy a rozhodování.",
+              "tip": "Rozliš hodnocení přístupu a tvrzení o změně samotného rizika."
+            },
+            "3": {
+              "whyWrong": "Autor nevnímá pomalou práci jako překážku, kterou je nutné překonat rychlejším postupem. Považuje ji za podstatnou.",
+              "tip": "Hledej, jak autor hodnotí činnost popsanou v navazující větě."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči tón podle toho, jak navazující věta vysvětluje volbu závěru."
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-tone-2",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "How does the writer present the idea of “a contest between humanity and a hostile universe”?",
+          "choices": [
+            "Critically: entertaining, but misleading about the real work",
+            "Approvingly: an accurate summary of planetary defence",
+            "Critically: harmful because films exaggerate asteroid sizes",
+            "Approvingly: a useful way to win public support"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "it obscures the slower intellectual work"
+            }
+          ],
+          "explanation": "Good cinema, poor description.",
+          "id": "en-c2-tone-2",
+          "target": [
+            0,
+            "a contest between humanity and a hostile universe"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Metafora nepřátelského vesmíru může zaujmout publikum, ale podle autora skrývá pomalou práci s poznáním, na níž zásah závisí. Postoj je tedy kritický, nikoli odmítnutí její zábavnosti.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetary defence is frequently presented as a contest between humanity and a hostile universe. The metaphor makes for compelling cinema, but it obscures the slower intellectual work on which any plausible intervention depends."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Autor metaforu nepokládá za přesné shrnutí obrany. Právě její bojový rámec je zavádějící.",
+              "tip": "Rozliš uznání poutavosti obrazu a souhlas s jeho přesností."
+            },
+            "2": {
+              "whyWrong": "Text nekritizuje film proto, že zvětšuje asteroidy. Kritika se týká zastírání vědecké práce, nikoli fyzických rozměrů.",
+              "tip": "Urči konkrétní předmět autorovy kritiky."
+            },
+            "3": {
+              "whyWrong": "Autor neříká, že metafora je vhodným způsobem získávání podpory. Její schopnost upoutat nestačí k tomu, aby byla odpovědná.",
+              "tip": "Rozliš schopnost získat pozornost a legitimitu komunikační metody."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi hodnotící protiklad mezi působivostí metafory a tím, co zastírá."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "How does the writer present the idea of “a contest between humanity and a hostile universe”?",
+          "choices": [
+            "Qualified criticism: it acknowledges the appeal but questions the explanatory value.",
+            "Pragmatic approval: popular appeal is a necessary starting point for explaining risk.",
+            "Dismissal: the metaphor is irrelevant to public decision-making.",
+            "Cautious approval: the image helps distinguish genuine threats from mere proximity."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "it obscures the slower intellectual work"
+            }
+          ],
+          "explanation": "The writer acknowledges the metaphor's appeal while criticising what it obscures and its consequences for understanding risk.",
+          "id": "en-c2-tone-2",
+          "target": [
+            0,
+            "a contest between humanity and a hostile universe"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Autor uznává schopnost metafory zaujmout, ale zpochybňuje její výstižnost. Kritika je zaměřena na to, jak obraz boje zastírá skutečnou povahu práce a ovlivňuje porozumění riziku.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetary defence is frequently presented as a contest between humanity and a hostile universe. The metaphor makes for compelling cinema, but it obscures the slower intellectual work on which any plausible intervention depends."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Poutavost obrazu autor připouští, avšak nevyvozuje z ní, že jde o nezbytný výchozí bod odpovědné komunikace.",
+              "tip": "Odliš uznání jedné vlastnosti metafory od celkového souhlasu s ní."
+            },
+            "2": {
+              "whyWrong": "Text přisuzuje způsobu komunikace důsledky pro veřejnou debatu; nepovažuje metaforu za bezvýznamnou.",
+              "tip": "Sleduj vztah obrazného vyjádření k důsledkům pro veřejnost."
+            },
+            "3": {
+              "whyWrong": "Obraz boje podle autora nepomáhá rozlišit pouhou blízkost tělesa a skutečnou hrozbu. Právě směšování kategorií kritizuje.",
+              "tip": "Ověř, zda se hodnocení metafory shoduje s argumentem o pojmech."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, jaké vlastnosti autor metaforě přiznává a jaké důsledky jí přisuzuje."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-gist-2",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length.",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "¿Qué hace sobre todo el primer párrafo?",
+          "choices": [
+            "Describe el descubrimiento de un asteroide hostil.",
+            "Comenta una película de catástrofes reciente.",
+            "Explica cómo funcionan los estudios infrarrojos.",
+            "Cuestiona una forma popular de presentar el riesgo."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La metáfora funciona en el cine, pero oculta el trabajo intelectual"
+            }
+          ],
+          "explanation": "Rechaza la imagen de una guerra contra el universo.",
+          "id": "es-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Úvod kriticky rozebírá populární metaforu boje s nepřátelským vesmírem. Vysvětluje, proč poutavý obraz zastírá skutečnou práci s důkazy a rozdíl mezi blízkostí a hrozbou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La defensa planetaria se representa a menudo como una lucha entre la humanidad y un universo hostil. La metáfora funciona en el cine, pero oculta el trabajo intelectual, mucho más lento, del que depende cualquier intervención verosímil."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor výslovně odmítá chápat asteroid jako nepřítele. Nevypráví zde o objevu konkrétního tělesa.",
+              "tip": "Ověř, zda možnost nepřijímá právě tu představu, kterou text zpochybňuje."
+            },
+            "1": {
+              "whyWrong": "Zmínka o filmu je ilustrací přitažlivosti metafory, nikoli recenzí konkrétního filmu.",
+              "tip": "Odliš příklad použitý v argumentaci od jejího předmětu."
+            },
+            "2": {
+              "whyWrong": "Infračervené pozorování se řeší až ve druhém odstavci. Úvod zpochybňuje rámec, v němž veřejnost chápe riziko.",
+              "tip": "Funkci odstavce určuj podle jeho hlavního argumentu."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi protiklad mezi přitažlivostí metafory a tím, co zamlžuje."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "¿Qué hace sobre todo el primer párrafo?",
+          "choices": [
+            "Expone cómo se calcula el riesgo a partir de datos orbitales.",
+            "Establece una definición científica de los cuerpos cercanos a la Tierra.",
+            "Fija los criterios para decidir cuándo se justifica una intervención.",
+            "Cuestiona una forma habitual de presentar el riesgo."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La metáfora funciona en el cine, pero oculta el trabajo intelectual"
+            }
+          ],
+          "explanation": "El inicio cuestiona el marco con el que se presenta el riesgo; los términos y las decisiones públicas ilustran esa idea.",
+          "id": "es-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Úvod zpochybňuje způsob, jakým se riziko předkládá veřejnosti. Terminologické rozdíly a důsledky pro rozhodování jsou součástí tohoto širšího argumentu, nikoli jeho náhradou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La defensa planetaria se representa a menudo como una lucha entre la humanidad y un universo hostil. La metáfora funciona en el cine, pero oculta el trabajo intelectual, mucho más lento, del que depende cualquier intervención verosímil."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Odhad rizika na základě měření patří do dalšího odstavce; úvod se soustředí na rámování problému.",
+              "tip": "Zaměř se na to, co odstavec jako celek dělá, nikoli na téma celého článku."
+            },
+            "1": {
+              "whyWrong": "Definice blízkosti je jen dílčí příklad uvnitř argumentu; nevystihuje jeho hlavní funkci.",
+              "tip": "Odliš definici jednoho pojmu od účelu celého odstavce."
+            },
+            "2": {
+              "whyWrong": "Úvod upozorňuje na důsledky pro veřejné rozhodování, ale nestanovuje konkrétní podmínky zásahu.",
+              "tip": "Zkontroluj, zda odstavec skutečně stanovuje kritéria, nebo vysvětluje problém."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuď funkci úvodní metafory a vztah následujících vět k ní."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-inference-1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference.",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "¿Qué implica que la precisión de una cifra no deba confundirse con la «capacidad de descubrir todos los cuerpos relevantes»?",
+          "choices": [
+            "Los instrumentos infrarrojos son siempre más precisos.",
+            "Una cifra exacta puede dejar fuera objetos que no se han detectado.",
+            "Los cálculos precisos son menos fiables que los aproximados.",
+            "Los científicos prefieren catálogos completos a órbitas precisas."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "La precisión de una cifra no debe confundirse"
+            }
+          ],
+          "explanation": "Una cifra precisa puede ocultar lo no observado.",
+          "id": "es-c2-inference-1",
+          "target": [
+            1,
+            "capacidad de descubrir todos los cuerpos relevantes"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Přesnost vypočteného údaje se může týkat jen zachycených objektů. Pokud detekce některé objekty vynechá, i přesně vypadající statistika zůstane neúplná.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "La precisión de una cifra no debe confundirse con la capacidad de descubrir todos los cuerpos relevantes."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Z doplňujícího přínosu infračervených přístrojů neplyne, že jsou vždy přesnější než optické. Omezení detekce přetrvávají.",
+              "tip": "Pozor na neoprávněnou hierarchii dvou metod z jedné jejich vlastnosti."
+            },
+            "2": {
+              "whyWrong": "Text neříká, že přesný výpočet je obvykle méně spolehlivý než hrubý. Upozorňuje, že přesnost neřeší výběrové zkreslení.",
+              "tip": "Odděl přesnost měření a reprezentativnost souboru dat."
+            },
+            "3": {
+              "whyWrong": "Autor nestaví úplné katalogy jako alternativu, jíž vědci dávají přednost před přesnými drahami. Oba parametry jsou odlišné a důležité.",
+              "tip": "Nevytvářej falešnou volbu z pojmů, které autor rozlišuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš kvalitu odhadu pro zachycenou množinu a úplnost této množiny."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "¿Qué implica que la precisión de una cifra no deba confundirse con la «capacidad de descubrir todos los cuerpos relevantes»?",
+          "choices": [
+            "Un catálogo amplio puede compensar la incertidumbre de las órbitas individuales.",
+            "Incluso una estimación fiable puede omitir cuerpos no detectados.",
+            "Las diferencias entre instrumentos afectan sobre todo a la precisión orbital.",
+            "Combinar ambos métodos resuelve la mayor parte de la incertidumbre sobre la cobertura."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "La precisión de una cifra no debe confundirse"
+            }
+          ],
+          "explanation": "La fiabilidad de las mediciones no garantiza que la muestra observada sea completa.",
+          "id": "es-c2-inference-1",
+          "target": [
+            1,
+            "capacidad de descubrir todos los cuerpos relevantes"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Spolehlivost údajů o pozorovaných tělesech sama o sobě nezajišťuje úplnost přehledu. Podmínky detekce určují, které objekty vůbec vstoupí do souboru dat.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "La precisión de una cifra no debe confundirse con la capacidad de descubrir todos los cuerpos relevantes."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Rozsáhlý katalog nenahrazuje nejistotu výpočtu dráhy jednotlivého objektu. Text tyto dva problémy rozlišuje.",
+              "tip": "Urči, ke které veličině se každá z uvedených vlastností vztahuje."
+            },
+            "2": {
+              "whyWrong": "Text řeší také výběr zachycených objektů; rozdíly přístrojů nelze zúžit na přesnost vypočtených drah.",
+              "tip": "Sleduj, v jaké fázi pozorování vzniká popisované omezení."
+            },
+            "3": {
+              "whyWrong": "Doplňující se metody mohou pomoci, ale text neprokazuje, že by odstranily většinu neúplnosti katalogu.",
+              "tip": "Rozliš možný přínos metody a rozsah, který je skutečně doložen."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, co lze zjistit o pozorovaných objektech, a co z pozorování samotného neplyne."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-tone-1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "¿Qué tono tiene «deliberadamente poco espectacular»?",
+          "choices": [
+            "Irónico: insinúa que la conclusión real es espectacular.",
+            "Mesurado: admite que el tema es bastante aburrido.",
+            "Irónico: se burla de la falta de ambición científica.",
+            "Mesurado: prefiere el trabajo constante al dramatismo."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "protegemos la Tierra creando sistemas"
+            }
+          ],
+          "explanation": "Rechazo tranquilo del dramatismo.",
+          "id": "es-c2-tone-1",
+          "target": [
+            3,
+            "deliberadamente poco espectacular"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Střízlivé vyznění je vědomé: autor pokládá trvalé pozorování, opravování úsudků a včasné jednání za důležitější než dramatická gesta.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "La conclusión sensata es deliberadamente poco espectacular: protegemos la Tierra creando sistemas que detectan señales débiles, revisan sus juicios abiertamente y dejan tiempo suficiente para actuar con prudencia."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor netvrdí, že skutečný závěr je ve skutečnosti velkolepý. Okolní věty přímo potvrzují přednost nenápadné práce.",
+              "tip": "Hledej důkaz pro ironický rozpor, ne jen neobvyklé slovní spojení."
+            },
+            "1": {
+              "whyWrong": "Střízlivost neznamená, že autor hodnotí téma jako nudné. Odmítá dramatizaci, nikoli zájem o vědeckou práci.",
+              "tip": "Rozliš nízkou efektnost závěru a nízkou hodnotu tématu."
+            },
+            "2": {
+              "whyWrong": "Výrok není výsměchem nedostatku ambicí vědců. Autor naopak oceňuje odpovědné budování systémů.",
+              "tip": "Ověř, zda kritika směřuje k lidem, nebo k typu veřejných tvrzení."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuzuj tón společně s vysvětlením, jak podle autora skutečně chráníme Zemi."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "¿Qué tono tiene «deliberadamente poco espectacular»?",
+          "choices": [
+            "Resignado: acepta que una protección eficaz sigue fuera de nuestro alcance.",
+            "Tranquilizador: presenta los avances científicos como indicio de un peligro decreciente.",
+            "Impaciente: considera la lentitud de la investigación un obstáculo que superar.",
+            "Mesurado y firme: valora la preparación metódica frente al espectáculo."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "protegemos la Tierra creando sistemas"
+            }
+          ],
+          "explanation": "La sobriedad del cierre es intencional y afirma el valor de la preparación metódica; no expresa resignación.",
+          "id": "es-c2-tone-1",
+          "target": [
+            3,
+            "deliberadamente poco espectacular"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor záměrně volí střízlivý, ale nikoli rezignovaný závěr. Nenápadnou soustavnou práci představuje jako účinnou a odpovědnou, nikoli jako nedostatek ambicí.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "La conclusión sensata es deliberadamente poco espectacular: protegemos la Tierra creando sistemas que detectan señales débiles, revisan sus juicios abiertamente y dejan tiempo suficiente para actuar con prudencia."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor nekapituluje před nejistotou. Vysvětluje, jak je možné připravit účinnou reakci.",
+              "tip": "Ověř, zda autor popisuje možnost jednat, nebo její absenci."
+            },
+            "1": {
+              "whyWrong": "Závěr netvrdí, že nebezpečí samo klesá díky vědeckému pokroku. Hodnotí způsob přípravy a rozhodování.",
+              "tip": "Rozliš hodnocení přístupu a tvrzení o změně samotného rizika."
+            },
+            "2": {
+              "whyWrong": "Autor nevnímá pomalou práci jako překážku, kterou je nutné překonat rychlejším postupem. Považuje ji za podstatnou.",
+              "tip": "Hledej, jak autor hodnotí činnost popsanou v navazující větě."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči tón podle toho, jak navazující věta vysvětluje volbu závěru."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-tone-2",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "¿Cómo presenta el autor la idea de «una lucha entre la humanidad y un universo hostil»?",
+          "choices": [
+            "Favorable: una forma útil de conseguir apoyo público",
+            "Crítico: dañina porque el cine exagera el tamaño de los asteroides",
+            "Crítico: entretenida, pero engañosa sobre el trabajo real",
+            "Favorable: un resumen exacto de la defensa planetaria"
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "oculta el trabajo intelectual"
+            }
+          ],
+          "explanation": "Buen cine, mala descripción.",
+          "id": "es-c2-tone-2",
+          "target": [
+            0,
+            "una lucha entre la humanidad y un universo hostil"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Metafora nepřátelského vesmíru může zaujmout publikum, ale podle autora skrývá pomalou práci s poznáním, na níž zásah závisí. Postoj je tedy kritický, nikoli odmítnutí její zábavnosti.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La defensa planetaria se representa a menudo como una lucha entre la humanidad y un universo hostil. La metáfora funciona en el cine, pero oculta el trabajo intelectual, mucho más lento, del que depende cualquier intervención verosímil."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor neříká, že metafora je vhodným způsobem získávání podpory. Její schopnost upoutat nestačí k tomu, aby byla odpovědná.",
+              "tip": "Rozliš schopnost získat pozornost a legitimitu komunikační metody."
+            },
+            "1": {
+              "whyWrong": "Text nekritizuje film proto, že zvětšuje asteroidy. Kritika se týká zastírání vědecké práce, nikoli fyzických rozměrů.",
+              "tip": "Urči konkrétní předmět autorovy kritiky."
+            },
+            "3": {
+              "whyWrong": "Autor metaforu nepokládá za přesné shrnutí obrany. Právě její bojový rámec je zavádějící.",
+              "tip": "Rozliš uznání poutavosti obrazu a souhlas s jeho přesností."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi hodnotící protiklad mezi působivostí metafory a tím, co zastírá."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "¿Cómo presenta el autor la idea de «una lucha entre la humanidad y un universo hostil»?",
+          "choices": [
+            "Aprobación pragmática: su atractivo es un punto de partida necesario para explicar el riesgo.",
+            "Rechazo por irrelevancia: la metáfora no influye en las decisiones públicas.",
+            "Crítica matizada: reconoce su atractivo, pero cuestiona su valor explicativo.",
+            "Aprobación prudente: la imagen ayuda a distinguir amenazas reales de la mera proximidad."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "oculta el trabajo intelectual"
+            }
+          ],
+          "explanation": "El autor reconoce el atractivo de la metáfora, pero critica lo que oculta y sus efectos en la comprensión del riesgo.",
+          "id": "es-c2-tone-2",
+          "target": [
+            0,
+            "una lucha entre la humanidad y un universo hostil"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Autor uznává schopnost metafory zaujmout, ale zpochybňuje její výstižnost. Kritika je zaměřena na to, jak obraz boje zastírá skutečnou povahu práce a ovlivňuje porozumění riziku.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La defensa planetaria se representa a menudo como una lucha entre la humanidad y un universo hostil. La metáfora funciona en el cine, pero oculta el trabajo intelectual, mucho más lento, del que depende cualquier intervención verosímil."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Poutavost obrazu autor připouští, avšak nevyvozuje z ní, že jde o nezbytný výchozí bod odpovědné komunikace.",
+              "tip": "Odliš uznání jedné vlastnosti metafory od celkového souhlasu s ní."
+            },
+            "1": {
+              "whyWrong": "Text přisuzuje způsobu komunikace důsledky pro veřejnou debatu; nepovažuje metaforu za bezvýznamnou.",
+              "tip": "Sleduj vztah obrazného vyjádření k důsledkům pro veřejnost."
+            },
+            "3": {
+              "whyWrong": "Obraz boje podle autora nepomáhá rozlišit pouhou blízkost tělesa a skutečnou hrozbu. Právě směšování kategorií kritizuje.",
+              "tip": "Ověř, zda se hodnocení metafory shoduje s argumentem o pojmech."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, jaké vlastnosti autor metaforě přiznává a jaké důsledky jí přisuzuje."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-gist-2",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length.",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was leistet vor allem der erste Absatz?",
+          "choices": [
+            "Er bespricht einen aktuellen Katastrophenfilm.",
+            "Er beschreibt die Entdeckung eines feindlichen Asteroiden.",
+            "Er stellt eine verbreitete Darstellung des Risikos in Frage.",
+            "Er erklärt, wie Infrarotdurchmusterungen funktionieren."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Diese Metapher funktioniert im Kino, verstellt jedoch den Blick"
+            }
+          ],
+          "explanation": "Er lehnt das Bild eines Kampfes gegen das Universum ab.",
+          "id": "de-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Úvod kriticky rozebírá populární metaforu boje s nepřátelským vesmírem. Vysvětluje, proč poutavý obraz zastírá skutečnou práci s důkazy a rozdíl mezi blízkostí a hrozbou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetare Verteidigung wird häufig als Kampf der Menschheit gegen ein feindseliges Universum inszeniert. Diese Metapher funktioniert im Kino, verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit, von der jeder realistische Eingriff abhängt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Zmínka o filmu je ilustrací přitažlivosti metafory, nikoli recenzí konkrétního filmu.",
+              "tip": "Odliš příklad použitý v argumentaci od jejího předmětu."
+            },
+            "1": {
+              "whyWrong": "Autor výslovně odmítá chápat asteroid jako nepřítele. Nevypráví zde o objevu konkrétního tělesa.",
+              "tip": "Ověř, zda možnost nepřijímá právě tu představu, kterou text zpochybňuje."
+            },
+            "3": {
+              "whyWrong": "Infračervené pozorování se řeší až ve druhém odstavci. Úvod zpochybňuje rámec, v němž veřejnost chápe riziko.",
+              "tip": "Funkci odstavce určuj podle jeho hlavního argumentu."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi protiklad mezi přitažlivostí metafory a tím, co zamlžuje."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was leistet vor allem der erste Absatz?",
+          "choices": [
+            "Er skizziert, wie Bahndaten zur Risikoberechnung dienen.",
+            "Er legt eine wissenschaftliche Definition erdnaher Objekte fest.",
+            "Er hinterfragt eine verbreitete Darstellung des Asteroidenrisikos.",
+            "Er formuliert Kriterien für die Entscheidung über einen Eingriff."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Diese Metapher funktioniert im Kino, verstellt jedoch den Blick"
+            }
+          ],
+          "explanation": "Der Einstieg hinterfragt die Darstellung des Risikos; Begriffe und öffentliche Entscheidungen veranschaulichen dieses umfassendere Argument.",
+          "id": "de-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Úvod zpochybňuje způsob, jakým se riziko předkládá veřejnosti. Terminologické rozdíly a důsledky pro rozhodování jsou součástí tohoto širšího argumentu, nikoli jeho náhradou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetare Verteidigung wird häufig als Kampf der Menschheit gegen ein feindseliges Universum inszeniert. Diese Metapher funktioniert im Kino, verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit, von der jeder realistische Eingriff abhängt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Odhad rizika na základě měření patří do dalšího odstavce; úvod se soustředí na rámování problému.",
+              "tip": "Zaměř se na to, co odstavec jako celek dělá, nikoli na téma celého článku."
+            },
+            "1": {
+              "whyWrong": "Definice blízkosti je jen dílčí příklad uvnitř argumentu; nevystihuje jeho hlavní funkci.",
+              "tip": "Odliš definici jednoho pojmu od účelu celého odstavce."
+            },
+            "3": {
+              "whyWrong": "Úvod upozorňuje na důsledky pro veřejné rozhodování, ale nestanovuje konkrétní podmínky zásahu.",
+              "tip": "Zkontroluj, zda odstavec skutečně stanovuje kritéria, nebo vysvětluje problém."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuď funkci úvodní metafory a vztah následujících vět k ní."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-inference-1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference.",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was folgt daraus, dass die Genauigkeit einer Zahl wenig darüber aussagt, wie „vollständig der Katalog“ ist?",
+          "choices": [
+            "Genaue Berechnungen sind unzuverlässiger als grobe.",
+            "Infrarotinstrumente sind immer genauer.",
+            "Forscher ziehen vollständige Kataloge genauen Bahnen vor.",
+            "Eine genaue Zahl kann unentdeckte Objekte ausblenden."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Die scheinbare Genauigkeit einer Zahl sagt zudem wenig darüber aus"
+            }
+          ],
+          "explanation": "Genaue Zahlen können Unbeobachtetes verbergen.",
+          "id": "de-c2-inference-1",
+          "target": [
+            1,
+            "vollständig der Katalog"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Přesnost vypočteného údaje se může týkat jen zachycených objektů. Pokud detekce některé objekty vynechá, i přesně vypadající statistika zůstane neúplná.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Die scheinbare Genauigkeit einer Zahl sagt zudem wenig darüber aus, wie vollständig der Katalog entdeckter Objekte überhaupt ist."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že přesný výpočet je obvykle méně spolehlivý než hrubý. Upozorňuje, že přesnost neřeší výběrové zkreslení.",
+              "tip": "Odděl přesnost měření a reprezentativnost souboru dat."
+            },
+            "1": {
+              "whyWrong": "Z doplňujícího přínosu infračervených přístrojů neplyne, že jsou vždy přesnější než optické. Omezení detekce přetrvávají.",
+              "tip": "Pozor na neoprávněnou hierarchii dvou metod z jedné jejich vlastnosti."
+            },
+            "2": {
+              "whyWrong": "Autor nestaví úplné katalogy jako alternativu, jíž vědci dávají přednost před přesnými drahami. Oba parametry jsou odlišné a důležité.",
+              "tip": "Nevytvářej falešnou volbu z pojmů, které autor rozlišuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš kvalitu odhadu pro zachycenou množinu a úplnost této množiny."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was folgt daraus, dass die Genauigkeit einer Zahl wenig darüber aussagt, wie „vollständig der Katalog“ ist?",
+          "choices": [
+            "Ein umfangreicher Katalog kann unsichere Einzelbahnen ausgleichen.",
+            "Unterschiede zwischen Instrumenten betreffen vor allem die Bahngenauigkeit.",
+            "Die Kombination beider Methoden klärt die meisten Fragen zur Erfassungsbreite.",
+            "Auch verlässliche Schätzungen können übersehene Körper auslassen."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Die scheinbare Genauigkeit einer Zahl sagt zudem wenig darüber aus"
+            }
+          ],
+          "explanation": "Verlässliche Messungen gewährleisten nicht, dass die erfasste Menge vollständig ist.",
+          "id": "de-c2-inference-1",
+          "target": [
+            1,
+            "vollständig der Katalog"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Spolehlivost údajů o pozorovaných tělesech sama o sobě nezajišťuje úplnost přehledu. Podmínky detekce určují, které objekty vůbec vstoupí do souboru dat.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Die scheinbare Genauigkeit einer Zahl sagt zudem wenig darüber aus, wie vollständig der Katalog entdeckter Objekte überhaupt ist."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Rozsáhlý katalog nenahrazuje nejistotu výpočtu dráhy jednotlivého objektu. Text tyto dva problémy rozlišuje.",
+              "tip": "Urči, ke které veličině se každá z uvedených vlastností vztahuje."
+            },
+            "1": {
+              "whyWrong": "Text řeší také výběr zachycených objektů; rozdíly přístrojů nelze zúžit na přesnost vypočtených drah.",
+              "tip": "Sleduj, v jaké fázi pozorování vzniká popisované omezení."
+            },
+            "2": {
+              "whyWrong": "Doplňující se metody mohou pomoci, ale text neprokazuje, že by odstranily většinu neúplnosti katalogu.",
+              "tip": "Rozliš možný přínos metody a rozsah, který je skutečně doložen."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, co lze zjistit o pozorovaných objektech, a co z pozorování samotného neplyne."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-tone-1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Welchen Ton hat „klingt bewusst unspektakulär“?",
+          "choices": [
+            "Ironisch: Er verspottet den fehlenden Ehrgeiz der Forscher.",
+            "Ironisch: Er deutet an, dass der wahre Schluss spektakulär ist.",
+            "Besonnen: Er gibt zu, dass das Thema eher langweilig ist.",
+            "Besonnen: Er zieht stetige Arbeit der Dramatik vor."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Wir schützen die Erde nicht, indem wir den Zufall für besiegt erklären"
+            }
+          ],
+          "explanation": "Ruhige Absage an die Dramatik.",
+          "id": "de-c2-tone-1",
+          "target": [
+            3,
+            "bewusst unspektakulär"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Střízlivé vyznění je vědomé: autor pokládá trvalé pozorování, opravování úsudků a včasné jednání za důležitější než dramatická gesta.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Medien sollten der Versuchung widerstehen, jede neue Schätzung in Panik oder Spott zu übersetzen. Die vernünftige Schlussfolgerung klingt bewusst unspektakulär: Wir schützen die Erde nicht, indem wir den Zufall für besiegt erklären, sondern indem wir schwache Signale erkennen, Urteile offen korrigieren und genügend Zeit für besonnenes Handeln gewinnen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Výrok není výsměchem nedostatku ambicí vědců. Autor naopak oceňuje odpovědné budování systémů.",
+              "tip": "Ověř, zda kritika směřuje k lidem, nebo k typu veřejných tvrzení."
+            },
+            "1": {
+              "whyWrong": "Autor netvrdí, že skutečný závěr je ve skutečnosti velkolepý. Okolní věty přímo potvrzují přednost nenápadné práce.",
+              "tip": "Hledej důkaz pro ironický rozpor, ne jen neobvyklé slovní spojení."
+            },
+            "2": {
+              "whyWrong": "Střízlivost neznamená, že autor hodnotí téma jako nudné. Odmítá dramatizaci, nikoli zájem o vědeckou práci.",
+              "tip": "Rozliš nízkou efektnost závěru a nízkou hodnotu tématu."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuzuj tón společně s vysvětlením, jak podle autora skutečně chráníme Zemi."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Welchen Ton hat „klingt bewusst unspektakulär“?",
+          "choices": [
+            "Resigniert: Er hält wirksamen Schutz weiterhin für unerreichbar.",
+            "Vorsichtig beruhigend: Er deutet Fortschritte als Zeichen sinkender Gefahr.",
+            "Ungeduldig: Er sieht im langsamen Forschungstempo ein Hindernis.",
+            "Besonnen und bestimmt: Er schätzt systematische Vorsorge mehr als Dramatik."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Wir schützen die Erde nicht, indem wir den Zufall für besiegt erklären"
+            }
+          ],
+          "explanation": "Die bewusst nüchterne Schlussfolgerung bejaht den Wert systematischer Vorsorge, statt Resignation auszudrücken.",
+          "id": "de-c2-tone-1",
+          "target": [
+            3,
+            "bewusst unspektakulär"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor záměrně volí střízlivý, ale nikoli rezignovaný závěr. Nenápadnou soustavnou práci představuje jako účinnou a odpovědnou, nikoli jako nedostatek ambicí.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Medien sollten der Versuchung widerstehen, jede neue Schätzung in Panik oder Spott zu übersetzen. Die vernünftige Schlussfolgerung klingt bewusst unspektakulär: Wir schützen die Erde nicht, indem wir den Zufall für besiegt erklären, sondern indem wir schwache Signale erkennen, Urteile offen korrigieren und genügend Zeit für besonnenes Handeln gewinnen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor nekapituluje před nejistotou. Vysvětluje, jak je možné připravit účinnou reakci.",
+              "tip": "Ověř, zda autor popisuje možnost jednat, nebo její absenci."
+            },
+            "1": {
+              "whyWrong": "Závěr netvrdí, že nebezpečí samo klesá díky vědeckému pokroku. Hodnotí způsob přípravy a rozhodování.",
+              "tip": "Rozliš hodnocení přístupu a tvrzení o změně samotného rizika."
+            },
+            "2": {
+              "whyWrong": "Autor nevnímá pomalou práci jako překážku, kterou je nutné překonat rychlejším postupem. Považuje ji za podstatnou.",
+              "tip": "Hledej, jak autor hodnotí činnost popsanou v navazující větě."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči tón podle toho, jak navazující věta vysvětluje volbu závěru."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-tone-2",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Wie stellt der Text den „Kampf der Menschheit gegen ein feindseliges Universum“ dar?",
+          "choices": [
+            "Zustimmend: ein nützlicher Weg, Unterstützung zu gewinnen",
+            "Zustimmend: eine treffende Zusammenfassung der planetaren Verteidigung",
+            "Kritisch: schädlich, weil Filme Asteroiden zu groß zeigen",
+            "Kritisch: unterhaltsam, aber irreführend über die echte Arbeit"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit"
+            }
+          ],
+          "explanation": "Gutes Kino, schlechte Beschreibung.",
+          "id": "de-c2-tone-2",
+          "target": [
+            0,
+            "Kampf der Menschheit gegen ein feindseliges Universum"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Metafora nepřátelského vesmíru může zaujmout publikum, ale podle autora skrývá pomalou práci s poznáním, na níž zásah závisí. Postoj je tedy kritický, nikoli odmítnutí její zábavnosti.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetare Verteidigung wird häufig als Kampf der Menschheit gegen ein feindseliges Universum inszeniert. Diese Metapher funktioniert im Kino, verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit, von der jeder realistische Eingriff abhängt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor neříká, že metafora je vhodným způsobem získávání podpory. Její schopnost upoutat nestačí k tomu, aby byla odpovědná.",
+              "tip": "Rozliš schopnost získat pozornost a legitimitu komunikační metody."
+            },
+            "1": {
+              "whyWrong": "Autor metaforu nepokládá za přesné shrnutí obrany. Právě její bojový rámec je zavádějící.",
+              "tip": "Rozliš uznání poutavosti obrazu a souhlas s jeho přesností."
+            },
+            "2": {
+              "whyWrong": "Text nekritizuje film proto, že zvětšuje asteroidy. Kritika se týká zastírání vědecké práce, nikoli fyzických rozměrů.",
+              "tip": "Urči konkrétní předmět autorovy kritiky."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi hodnotící protiklad mezi působivostí metafory a tím, co zastírá."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Wie stellt der Text den „Kampf der Menschheit gegen ein feindseliges Universum“ dar?",
+          "choices": [
+            "Pragmatische Zustimmung: Der Reiz ist ein notwendiger Ausgangspunkt der Risikoaufklärung.",
+            "Abwertung: Die Metapher ist für öffentliche Entscheidungen ohne Bedeutung.",
+            "Vorsichtige Zustimmung: Das Bild hilft, tatsächliche Bedrohung von bloßer Nähe zu unterscheiden.",
+            "Differenzierte Kritik: Er erkennt den Reiz an, bezweifelt aber den Erklärungswert."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit"
+            }
+          ],
+          "explanation": "Der Text erkennt den Reiz der Metapher an, kritisiert jedoch, was sie verdeckt und wie sie das Risikoverständnis beeinflusst.",
+          "id": "de-c2-tone-2",
+          "target": [
+            0,
+            "Kampf der Menschheit gegen ein feindseliges Universum"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor uznává schopnost metafory zaujmout, ale zpochybňuje její výstižnost. Kritika je zaměřena na to, jak obraz boje zastírá skutečnou povahu práce a ovlivňuje porozumění riziku.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetare Verteidigung wird häufig als Kampf der Menschheit gegen ein feindseliges Universum inszeniert. Diese Metapher funktioniert im Kino, verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit, von der jeder realistische Eingriff abhängt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Poutavost obrazu autor připouští, avšak nevyvozuje z ní, že jde o nezbytný výchozí bod odpovědné komunikace.",
+              "tip": "Odliš uznání jedné vlastnosti metafory od celkového souhlasu s ní."
+            },
+            "1": {
+              "whyWrong": "Text přisuzuje způsobu komunikace důsledky pro veřejnou debatu; nepovažuje metaforu za bezvýznamnou.",
+              "tip": "Sleduj vztah obrazného vyjádření k důsledkům pro veřejnost."
+            },
+            "2": {
+              "whyWrong": "Obraz boje podle autora nepomáhá rozlišit pouhou blízkost tělesa a skutečnou hrozbu. Právě směšování kategorií kritizuje.",
+              "tip": "Ověř, zda se hodnocení metafory shoduje s argumentem o pojmech."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, jaké vlastnosti autor metaforě přiznává a jaké důsledky jí přisuzuje."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-gist-2",
+      "reason": "Function of paragraph: replace off-topic film/discovery distractors with plausible but incomplete readings of the actual subject; avoid identifying a key by length.",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Que fait surtout le premier paragraphe ?",
+          "choices": [
+            "Il commente un film catastrophe récent.",
+            "Il décrit la découverte d’un astéroïde hostile.",
+            "Il explique en détail le fonctionnement des relevés infrarouges.",
+            "Il remet en cause une façon répandue de présenter le risque."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Cette métaphore captive le public, mais elle occulte le travail intellectuel"
+            }
+          ],
+          "explanation": "Il rejette l’image d’un affrontement avec l’univers.",
+          "id": "fr-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Úvod kriticky rozebírá populární metaforu boje s nepřátelským vesmírem. Vysvětluje, proč poutavý obraz zastírá skutečnou práci s důkazy a rozdíl mezi blízkostí a hrozbou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La défense planétaire est souvent racontée comme un affrontement entre l’humanité et un univers hostile. Cette métaphore captive le public, mais elle occulte le travail intellectuel beaucoup plus lent dont dépend toute intervention réaliste."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Zmínka o filmu je ilustrací přitažlivosti metafory, nikoli recenzí konkrétního filmu.",
+              "tip": "Odliš příklad použitý v argumentaci od jejího předmětu."
+            },
+            "1": {
+              "whyWrong": "Autor výslovně odmítá chápat asteroid jako nepřítele. Nevypráví zde o objevu konkrétního tělesa.",
+              "tip": "Ověř, zda možnost nepřijímá právě tu představu, kterou text zpochybňuje."
+            },
+            "2": {
+              "whyWrong": "Infračervené pozorování se řeší až ve druhém odstavci. Úvod zpochybňuje rámec, v němž veřejnost chápe riziko.",
+              "tip": "Funkci odstavce určuj podle jeho hlavního argumentu."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi protiklad mezi přitažlivostí metafory a tím, co zamlžuje."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Que fait surtout le premier paragraphe ?",
+          "choices": [
+            "Il expose comment les données orbitales servent à calculer le risque.",
+            "Il établit une définition scientifique des objets proches de la Terre.",
+            "Il fixe les critères permettant de justifier une intervention.",
+            "Il remet en cause une façon courante de présenter le risque."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Cette métaphore captive le public, mais elle occulte le travail intellectuel"
+            }
+          ],
+          "explanation": "L’ouverture remet en cause la présentation du risque ; les termes et les décisions publiques illustrent cet argument plus large.",
+          "id": "fr-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Úvod zpochybňuje způsob, jakým se riziko předkládá veřejnosti. Terminologické rozdíly a důsledky pro rozhodování jsou součástí tohoto širšího argumentu, nikoli jeho náhradou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La défense planétaire est souvent racontée comme un affrontement entre l’humanité et un univers hostile. Cette métaphore captive le public, mais elle occulte le travail intellectuel beaucoup plus lent dont dépend toute intervention réaliste."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Odhad rizika na základě měření patří do dalšího odstavce; úvod se soustředí na rámování problému.",
+              "tip": "Zaměř se na to, co odstavec jako celek dělá, nikoli na téma celého článku."
+            },
+            "1": {
+              "whyWrong": "Definice blízkosti je jen dílčí příklad uvnitř argumentu; nevystihuje jeho hlavní funkci.",
+              "tip": "Odliš definici jednoho pojmu od účelu celého odstavce."
+            },
+            "2": {
+              "whyWrong": "Úvod upozorňuje na důsledky pro veřejné rozhodování, ale nestanovuje konkrétní podmínky zásahu.",
+              "tip": "Zkontroluj, zda odstavec skutečně stanovuje kritéria, nebo vysvětluje problém."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuď funkci úvodní metafory a vztah následujících vět k ní."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-inference-1",
+      "reason": "Precision versus representativeness: avoid verbatim stem echo and extreme claims; distractors target coverage/measurement confusion and unjustified inference.",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Que veut dire l’auteur par « Une mesure précise ne garantit pas un inventaire complet » ?",
+          "choices": [
+            "Un chiffre exact peut laisser de côté des objets non détectés.",
+            "Les calculs précis sont moins fiables que les calculs approximatifs.",
+            "Les chercheurs préfèrent un inventaire complet à une orbite précise.",
+            "Les instruments infrarouges sont toujours plus précis."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Il faut aussi se demander quels objets les instruments risquent de ne pas détecter."
+            }
+          ],
+          "explanation": "Une mesure précise peut cacher ce qui n’a pas été vu.",
+          "id": "fr-c2-inference-1",
+          "target": [
+            1,
+            "Une mesure précise ne garantit pas un inventaire complet"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Přesnost vypočteného údaje se může týkat jen zachycených objektů. Pokud detekce některé objekty vynechá, i přesně vypadající statistika zůstane neúplná.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Il faut aussi se demander quels objets les instruments risquent de ne pas détecter. Une mesure précise ne garantit pas un inventaire complet."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Text neříká, že přesný výpočet je obvykle méně spolehlivý než hrubý. Upozorňuje, že přesnost neřeší výběrové zkreslení.",
+              "tip": "Odděl přesnost měření a reprezentativnost souboru dat."
+            },
+            "2": {
+              "whyWrong": "Autor nestaví úplné katalogy jako alternativu, jíž vědci dávají přednost před přesnými drahami. Oba parametry jsou odlišné a důležité.",
+              "tip": "Nevytvářej falešnou volbu z pojmů, které autor rozlišuje."
+            },
+            "3": {
+              "whyWrong": "Z doplňujícího přínosu infračervených přístrojů neplyne, že jsou vždy přesnější než optické. Omezení detekce přetrvávají.",
+              "tip": "Pozor na neoprávněnou hierarchii dvou metod z jedné jejich vlastnosti."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš kvalitu odhadu pro zachycenou množinu a úplnost této množiny."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Que veut dire l’auteur par « Une mesure précise ne garantit pas un inventaire complet » ?",
+          "choices": [
+            "Des estimations fiables peuvent néanmoins exclure des corps non détectés.",
+            "Un catalogue étendu peut compenser l’incertitude des trajectoires individuelles.",
+            "Les différences entre instruments concernent surtout la précision des trajectoires.",
+            "Combiner les deux méthodes résout l’essentiel des incertitudes sur la couverture."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Il faut aussi se demander quels objets les instruments risquent de ne pas détecter."
+            }
+          ],
+          "explanation": "La fiabilité des mesures ne garantit pas que l’ensemble observé soit complet.",
+          "id": "fr-c2-inference-1",
+          "target": [
+            1,
+            "Une mesure précise ne garantit pas un inventaire complet"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Spolehlivost údajů o pozorovaných tělesech sama o sobě nezajišťuje úplnost přehledu. Podmínky detekce určují, které objekty vůbec vstoupí do souboru dat.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Il faut aussi se demander quels objets les instruments risquent de ne pas détecter. Une mesure précise ne garantit pas un inventaire complet."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Rozsáhlý katalog nenahrazuje nejistotu výpočtu dráhy jednotlivého objektu. Text tyto dva problémy rozlišuje.",
+              "tip": "Urči, ke které veličině se každá z uvedených vlastností vztahuje."
+            },
+            "2": {
+              "whyWrong": "Text řeší také výběr zachycených objektů; rozdíly přístrojů nelze zúžit na přesnost vypočtených drah.",
+              "tip": "Sleduj, v jaké fázi pozorování vzniká popisované omezení."
+            },
+            "3": {
+              "whyWrong": "Doplňující se metody mohou pomoci, ale text neprokazuje, že by odstranily většinu neúplnosti katalogu.",
+              "tip": "Rozliš možný přínos metody a rozsah, který je skutečně doložen."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, co lze zjistit o pozorovaných objektech, a co z pozorování samotného neplyne."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-tone-1",
+      "reason": "Interpretation of tone: remove paired label shortcut, introduce nuanced but distinguishable readings, maintain exact evidence and key.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Quel ton a « délibérément peu spectaculaire » ?",
+          "choices": [
+            "Ironique : il laisse entendre que la vraie conclusion est spectaculaire.",
+            "Mesuré : il préfère le travail patient au drame.",
+            "Mesuré : il avoue que le sujet est assez ennuyeux.",
+            "Ironique : il se moque du manque d’ambition des chercheurs."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Nous protégeons la Terre non en prétendant avoir vaincu le hasard"
+            }
+          ],
+          "explanation": "Un refus calme du spectaculaire.",
+          "id": "fr-c2-tone-1",
+          "target": [
+            3,
+            "délibérément peu spectaculaire"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Střízlivé vyznění je vědomé: autor pokládá trvalé pozorování, opravování úsudků a včasné jednání za důležitější než dramatická gesta.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "La conclusion raisonnable est délibérément peu spectaculaire. Nous protégeons la Terre non en prétendant avoir vaincu le hasard, mais en construisant des systèmes capables de détecter les signaux faibles, de réviser ouvertement leurs jugements et de laisser du temps à des décisions réfléchies."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor netvrdí, že skutečný závěr je ve skutečnosti velkolepý. Okolní věty přímo potvrzují přednost nenápadné práce.",
+              "tip": "Hledej důkaz pro ironický rozpor, ne jen neobvyklé slovní spojení."
+            },
+            "2": {
+              "whyWrong": "Střízlivost neznamená, že autor hodnotí téma jako nudné. Odmítá dramatizaci, nikoli zájem o vědeckou práci.",
+              "tip": "Rozliš nízkou efektnost závěru a nízkou hodnotu tématu."
+            },
+            "3": {
+              "whyWrong": "Výrok není výsměchem nedostatku ambicí vědců. Autor naopak oceňuje odpovědné budování systémů.",
+              "tip": "Ověř, zda kritika směřuje k lidem, nebo k typu veřejných tvrzení."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuzuj tón společně s vysvětlením, jak podle autora skutečně chráníme Zemi."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Quel ton a « délibérément peu spectaculaire » ?",
+          "choices": [
+            "Résigné : il admet qu’une protection efficace reste hors de portée.",
+            "Mesuré et ferme : il privilégie la préparation méthodique plutôt que le spectacle.",
+            "Prudemment rassurant : il voit dans les progrès le signe d’un danger décroissant.",
+            "Impatient : il considère la lenteur de la recherche comme un obstacle à surmonter."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Nous protégeons la Terre non en prétendant avoir vaincu le hasard"
+            }
+          ],
+          "explanation": "La sobriété de la conclusion est volontaire et affirme la valeur d’une préparation méthodique, sans résignation.",
+          "id": "fr-c2-tone-1",
+          "target": [
+            3,
+            "délibérément peu spectaculaire"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor záměrně volí střízlivý, ale nikoli rezignovaný závěr. Nenápadnou soustavnou práci představuje jako účinnou a odpovědnou, nikoli jako nedostatek ambicí.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "La conclusion raisonnable est délibérément peu spectaculaire. Nous protégeons la Terre non en prétendant avoir vaincu le hasard, mais en construisant des systèmes capables de détecter les signaux faibles, de réviser ouvertement leurs jugements et de laisser du temps à des décisions réfléchies."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor nekapituluje před nejistotou. Vysvětluje, jak je možné připravit účinnou reakci.",
+              "tip": "Ověř, zda autor popisuje možnost jednat, nebo její absenci."
+            },
+            "2": {
+              "whyWrong": "Závěr netvrdí, že nebezpečí samo klesá díky vědeckému pokroku. Hodnotí způsob přípravy a rozhodování.",
+              "tip": "Rozliš hodnocení přístupu a tvrzení o změně samotného rizika."
+            },
+            "3": {
+              "whyWrong": "Autor nevnímá pomalou práci jako překážku, kterou je nutné překonat rychlejším postupem. Považuje ji za podstatnou.",
+              "tip": "Hledej, jak autor hodnotí činnost popsanou v navazující větě."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči tón podle toho, jak navazující věta vysvětluje volbu závěru."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-tone-2",
+      "reason": "Qualified criticism: make distractors competing evaluations of the metaphor's communication role rather than irrelevant physical-size errors.",
+      "before": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Comment l’auteur présente-t-il « un affrontement entre l’humanité et un univers hostile » ?",
+          "choices": [
+            "De façon favorable : un bon moyen d’obtenir du soutien",
+            "De façon critique : nuisible, car les films grossissent les astéroïdes",
+            "De façon favorable : un résumé exact de la défense planétaire",
+            "De façon critique : captivant, mais trompeur sur le vrai travail"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "elle occulte le travail intellectuel beaucoup plus lent"
+            }
+          ],
+          "explanation": "Bon cinéma, mauvaise description.",
+          "id": "fr-c2-tone-2",
+          "target": [
+            0,
+            "un affrontement entre l’humanité et un univers hostile"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Metafora nepřátelského vesmíru může zaujmout publikum, ale podle autora skrývá pomalou práci s poznáním, na níž zásah závisí. Postoj je tedy kritický, nikoli odmítnutí její zábavnosti.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La défense planétaire est souvent racontée comme un affrontement entre l’humanité et un univers hostile. Cette métaphore captive le public, mais elle occulte le travail intellectuel beaucoup plus lent dont dépend toute intervention réaliste."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor neříká, že metafora je vhodným způsobem získávání podpory. Její schopnost upoutat nestačí k tomu, aby byla odpovědná.",
+              "tip": "Rozliš schopnost získat pozornost a legitimitu komunikační metody."
+            },
+            "1": {
+              "whyWrong": "Text nekritizuje film proto, že zvětšuje asteroidy. Kritika se týká zastírání vědecké práce, nikoli fyzických rozměrů.",
+              "tip": "Urči konkrétní předmět autorovy kritiky."
+            },
+            "2": {
+              "whyWrong": "Autor metaforu nepokládá za přesné shrnutí obrany. Právě její bojový rámec je zavádějící.",
+              "tip": "Rozliš uznání poutavosti obrazu a souhlas s jeho přesností."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi hodnotící protiklad mezi působivostí metafory a tím, co zastírá."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "tone",
+          "kind": "mc",
+          "q": "Comment l’auteur présente-t-il « un affrontement entre l’humanité et un univers hostile » ?",
+          "choices": [
+            "Approbation pragmatique : son attrait constitue un point de départ nécessaire pour expliquer le risque.",
+            "Rejet pour insignifiance : la métaphore n’influe pas sur les décisions publiques.",
+            "Approbation prudente : cette image aide à distinguer menace réelle et simple proximité.",
+            "Critique nuancée : il reconnaît son attrait mais conteste sa valeur explicative."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "elle occulte le travail intellectuel beaucoup plus lent"
+            }
+          ],
+          "explanation": "L’auteur reconnaît l’attrait de la métaphore mais critique ce qu’elle occulte et ses effets sur la compréhension du risque.",
+          "id": "fr-c2-tone-2",
+          "target": [
+            0,
+            "un affrontement entre l’humanité et un univers hostile"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor uznává schopnost metafory zaujmout, ale zpochybňuje její výstižnost. Kritika je zaměřena na to, jak obraz boje zastírá skutečnou povahu práce a ovlivňuje porozumění riziku.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "La défense planétaire est souvent racontée comme un affrontement entre l’humanité et un univers hostile. Cette métaphore captive le public, mais elle occulte le travail intellectuel beaucoup plus lent dont dépend toute intervention réaliste."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Poutavost obrazu autor připouští, avšak nevyvozuje z ní, že jde o nezbytný výchozí bod odpovědné komunikace.",
+              "tip": "Odliš uznání jedné vlastnosti metafory od celkového souhlasu s ní."
+            },
+            "1": {
+              "whyWrong": "Text přisuzuje způsobu komunikace důsledky pro veřejnou debatu; nepovažuje metaforu za bezvýznamnou.",
+              "tip": "Sleduj vztah obrazného vyjádření k důsledkům pro veřejnost."
+            },
+            "2": {
+              "whyWrong": "Obraz boje podle autora nepomáhá rozlišit pouhou blízkost tělesa a skutečnou hrozbu. Právě směšování kategorií kritizuje.",
+              "tip": "Ověř, zda se hodnocení metafory shoduje s argumentem o pojmech."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, jaké vlastnosti autor metaforě přiznává a jaké důsledky jí přisuzuje."
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "No browser, PDF or psychometric evidence for these new proposals; independent or native review not claimed.",
+    "Full bank of 1329 visible tips remains open.",
+    "Do not overwrite RA06A checkpoint; no production action."
+  ]
+}
