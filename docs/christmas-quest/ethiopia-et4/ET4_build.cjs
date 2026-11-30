@@ -88,13 +88,14 @@ replace("$('boardTag').textContent=['ARCHIVE / I','ECHOES / II','VAULT / III'][i
 replace("s.textContent=names[k];","s.textContent=T4(names[k]);");
 replace("$('dlgKicker').textContent=k;$('dlgTitle').textContent=title;$('dlgBody').innerHTML=body;","$('dlgKicker').textContent=T4(k);$('dlgTitle').textContent=T4(title);$('dlgBody').innerHTML=body;translateTree($('dlgBody'));");
 replace("b.textContent=t;b.onclick=f;","b.textContent=T4(t);b.onclick=f;");
-replace("update()}}\nfunction brief(back)","update()}chooseLocale()}\nfunction brief(back)");
+replace("update()}}\nfunction brief(back)","update()};chooseLocale()}\nfunction brief(back)");
 replace("'FIELD BRIEF · ENGLISH B1'","'FIELD BRIEF · '+(locale==='en'?'ENGLISH ':'')+level");
 replace("z.clue+'</div><p>Arm light on a clear tile. It travels two tiles in four directions, stopping at stone or the first seal. Escape around a corner. Shield absorbs a hit; surge extends your next pulse to three tiles; freeze stops the shades.</p>'","lesson().clues[i]+'</div>'+briefingRules()");
 replace("'<p>Read silently. Describe the route without showing this screen. The explorer can request the briefing again from pause.</p>'","'<p>Read silently. Describe the route without showing this screen. The explorer can request the briefing again from pause.</p><p class=\"et4-pair\">'+lesson().pair+'</p>'");
 replace("z.culture+'</p><p>'","lesson().culture[i]+'</p><p>'");
 replace("text('CLEAR',cx,cy+18,8","text(T4('CLEAR'),cx,cy+18,8");
 replace("reset(0);arrival();requestAnimationFrame(frame);","captureStaticLocale();applyLocale();reset(0);arrival();requestAnimationFrame(frame);");
+replace("button:not(:disabled),input:not(:disabled)","button:not(:disabled),input:not(:disabled),select:not(:disabled)");
 replace("</style>",`
 /* ET4: compact configuration and language-aware learning scaffold. */
 .et4-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
