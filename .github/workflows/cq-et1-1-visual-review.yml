@@ -1,0 +1,48 @@
+name: CQ ET1.1 isolated visual review (NO DEPLOY)
+on:
+  pull_request:
+    branches: ['cq/ethiopia-et1']
+    paths:
+      - 'docs/christmas-quest/ethiopia-et1-1/**'
+      - '.github/workflows/cq-et1-1-visual-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-et1-1-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  visual:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.event.pull_request.head.ref == 'cq/ethiopia-et1-1' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Playwright
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Exact source and visual gameplay regression
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+        run: |
+          node --check docs/christmas-quest/ethiopia-et1-1/ET1_1_visual_regression.cjs
+          node docs/christmas-quest/ethiopia-et1-1/ET1_1_visual_regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-et1-1-${{ matrix.engine }}-review
+          path: cq-et1-1-evidence/
+          if-no-files-found: warn
+          retention-days: 30
