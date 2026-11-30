@@ -1,0 +1,48 @@
+name: CQ ET2.0 three-area redesign (NO DEPLOY)
+on:
+  pull_request:
+    branches: ['cq/ethiopia-et1-1']
+    paths:
+      - 'docs/christmas-quest/ethiopia-et2/**'
+      - '.github/workflows/cq-et2-redesign-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-et2-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  gameplay:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.event.pull_request.head.ref == 'cq/ethiopia-et2-redesign' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Playwright
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Actual three-area browser playthrough
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+        run: |
+          node --check docs/christmas-quest/ethiopia-et2/ET2_browser_regression.cjs
+          node docs/christmas-quest/ethiopia-et2/ET2_browser_regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-et2-${{ matrix.engine }}-review
+          path: cq-et2-evidence/
+          if-no-files-found: warn
+          retention-days: 30
