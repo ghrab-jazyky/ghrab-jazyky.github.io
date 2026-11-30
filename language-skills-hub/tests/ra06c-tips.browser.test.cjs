@@ -66,7 +66,7 @@ test('RA06C '+engineName+' '+mode+': all 184 revised tips, correct selection, di
       await page.locator('#readingSkillTabs [data-skill="'+control.tab+'"]').click();await page.locator('input[name="'+control.id+'"]').nth(control.answer).check();answers[control.id]=control.answer;
       for(const tab of new Set(round.map(e=>questions.get(e.id).tab))){
        await page.locator('#readingSkillTabs [data-skill="'+tab+'"]').click();
-       for(const e of round.filter(e=>questions.get(e.id).tab===tab)){const q=questions.get(e.id),i=selected(e),inputs=page.locator('input[name="'+q.id+'"]');assert.equal(await inputs.count(),q.choices.length,q.id);if(i!==null){assert.notEqual(i,q.answer);await inputs.nth(i).check();answers[q.id]=i;}else assert.equal(await inputs.locator(':checked').count(),0);}
+       for(const e of round.filter(e=>questions.get(e.id).tab===tab)){const q=questions.get(e.id),i=selected(e),inputs=page.locator('input[name="'+q.id+'"]');assert.equal(await inputs.count(),q.choices.length,q.id);if(i!==null){assert.notEqual(i,q.answer);await inputs.nth(i).check();answers[q.id]=i;}else assert.equal(await page.locator('input[name="'+q.id+'"]:checked').count(),0);}
       }
       const expected=core.score(v,answers);
       assert.equal(await page.locator('#resultDetails .sf-card').count(),0);
