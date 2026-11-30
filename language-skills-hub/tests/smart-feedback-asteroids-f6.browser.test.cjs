@@ -172,8 +172,26 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
        const gap=v.questions.find(q=>q.kind==='gap');
        if(gap){
         const panel=card(gap).locator('.sf-practice');
-        assert.match(await panel.innerText(),/věta.*(?:textu|v textu)/,tag+' gap disclosure exception explained');
-        assert.equal(await panel.locator('.sf-practice-answer').isVisible(),false);
+        const para=page.locator('#paragraph-'+v.gap.p);
+        const hidden=async()=>{assert.equal((await para.textContent()).includes(v.gap.sentence),false,tag+' gap concealed');};
+        const shown=async()=>{await page.waitForFunction(([p,s])=>document.getElementById('paragraph-'+p).textContent.includes(s),[v.gap.p,v.gap.sentence]);};
+        assert.match(await panel.innerText(),/Vynechaná věta zůstává skrytá/i,tag+' gap policy explained');
+        await hidden();assert.equal(await panel.locator('.sf-practice-answer').isVisible(),false);
+        const other=v.questions.find(q=>q.tab==='structure'&&q.id!==gap.id);
+        await card(other).locator('.evidence-button').click();await hidden();
+        const firstGap=await page.locator('#result .first-try').textContent();
+        await card(gap).locator('input[type="radio"]').nth((gap.answer+1)%gap.choices.length).check();
+        await hidden();await page.locator('#check').click();await panel.waitFor();
+        await hidden();assert.equal(await panel.locator('.sf-practice-answer').isVisible(),false);
+        await panel.locator('summary').click();await shown();
+        await page.waitForFunction(id=>document.querySelector('[data-question="'+id+'"] .sf-practice details')?.open===true,gap.id);
+        assert.equal(await panel.locator('.sf-practice-answer').isVisible(),true);
+        assert.ok((await panel.locator('.sf-practice-quote p').allTextContents()).some(t=>t.includes(v.gap.sentence)));
+        await panel.locator('summary').click();await shown();
+        await card(gap).locator('input[type="radio"]').nth(gap.answer).check();await hidden();
+        await page.locator('#check').click();await shown();
+        assert.equal(await page.locator('#result .first-try').textContent(),firstGap,tag+' gap first attempt immutable');
+        await page.locator('#clear').click();await hidden();
        }
       }
      }
@@ -218,6 +236,20 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await page.locator('.sf-practice').count(),0);
    assert.ok(await page.locator('.verdict:not([hidden]) .evidence-button').count());
    assert.equal(await page.locator('.verdict:not([hidden]) > div').first().isVisible(),true,'invalid bank retains ordinary visible answer');
+   await page.locator('#skillTabs [data-skill="structure"]').click();
+   await page.locator('#check').click();
+   const badVariant=core.variantFromData(data,'fr','C2');
+   const badGap=badVariant.questions.find(q=>q.kind==='gap');
+   const gapPara=page.locator('#paragraph-'+badVariant.gap.p);
+   const gapSentence=badGap.choices[badGap.answer];
+   const fallback=page.locator('[data-question="'+badGap.id+'"] .gap-legacy-solution');
+   assert.equal((await gapPara.textContent()).includes(gapSentence),false);
+   assert.equal(await fallback.locator('div').isVisible(),false);
+   await fallback.locator('summary').click();
+   await page.waitForFunction(([p,s])=>document.getElementById('paragraph-'+p).textContent.includes(s),[badVariant.gap.p,gapSentence]);
+   assert.equal(await fallback.locator('div').isVisible(),true);
+   await page.reload({waitUntil:'load'});await ready(page,'fr','C2','fallback');
+   assert.equal((await gapPara.textContent()).includes(gapSentence),true,'explicit disclosure survives reload');
    await page.unrouteAll();
    await page.goto(base+'self-check/reading/index.html?topic=rl-asteroids&lang=en&level=B2',{waitUntil:'load'});
    await page.locator('#workspace:not([hidden])').waitFor();

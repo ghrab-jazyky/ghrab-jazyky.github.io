@@ -508,8 +508,15 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
     assert.equal(gap.source.slice(rec[0].start,rec[0].end),quote);
     const painted=()=>page.evaluate(()=>[...CSS.highlights.get('lsh-anno-yellow')].map(r=>r.toString()));
     assert.deepEqual(await painted(),[quote]);
-    await page.locator('#checkAll').click();assert.deepEqual(await painted(),[quote],lang+'/'+level+' reveal');
-    await page.locator('#skillTabs [data-skill="structure"]').click();await page.locator('#clear').click();
+    await page.locator('#checkAll').click();
+    assert.ok((await page.locator(gap.selector).textContent()).startsWith('[…] '),lang+'/'+level+' hidden after blank check');
+    assert.deepEqual(await painted(),[quote],lang+'/'+level+' hidden after check');
+    await page.locator('#skillTabs [data-skill="structure"]').click();
+    const gapId=await page.evaluate(()=>curr().questions.find(q=>q.kind==='gap').id);
+    await page.locator('[data-question="'+gapId+'"] .evidence-button').click();
+    assert.equal(await page.locator(gap.selector).textContent(),gap.source,lang+'/'+level+' explicit reveal');
+    assert.deepEqual(await painted(),[quote],lang+'/'+level+' reveal');
+    await page.locator('#clear').click();
     assert.deepEqual(await painted(),[quote],lang+'/'+level+' re-hide');
    }
   }finally{await browser.close()}
