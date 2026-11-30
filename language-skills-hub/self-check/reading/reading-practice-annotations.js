@@ -425,7 +425,7 @@ function installPracticeSmartFeedback(core){
   // Existing verdict direct children are known: strong, answer div, reason p,
   // evidence button and our panel. Leave evidence navigation explicit and live.
   // No DOM movement/deletion of the original fallback; no :has => legacy visible.
-  '@media screen{#questions .verdict:has(>.sf-practice)>strong,#questions .verdict:has(>.sf-practice)>div,#questions .verdict:has(>.sf-practice)>.reason,#questions .verdict:has(>.sf-practice)>.gap-legacy-solution{display:none!important}}',
+  '@media screen{#questions .verdict[data-sf-practice-ready="1"]>strong,#questions .verdict[data-sf-practice-ready="1"]>div,#questions .verdict[data-sf-practice-ready="1"]>.reason,#questions .verdict[data-sf-practice-ready="1"]>.gap-legacy-solution{display:none!important}}',
   '#questions .sf-practice-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}',
   '#questions .sf-practice-title{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:850}',
   '#questions .sf-practice-state{font-size:.75rem;color:var(--muted);font-weight:750}',
@@ -518,6 +518,10 @@ function installPracticeSmartFeedback(core){
   // The evidence button is a separate explicit opt-in to source evidence.
   verdict.insertBefore(panel,verdict.querySelector('.evidence-button'));
  }
+ function markReady(verdict,ready){
+  if(ready)verdict.setAttribute('data-sf-practice-ready','1');
+  else verdict.removeAttribute('data-sf-practice-ready');
+ }
  function sync(){
   const id=identity(),rec=record(),v=curr();
   root.dataset.sfPracticeVariant=id;root.dataset.sfPracticeStatus=rec.status;
@@ -525,24 +529,24 @@ function installPracticeSmartFeedback(core){
    const verdict=card.querySelector('.verdict');if(!verdict)continue;
    const panel=verdict.querySelector('.sf-practice'),fallback=verdict.querySelector('.sf-practice-fallback');
    const q=v.questions.find(item=>item.id===card.dataset.question);
-   if(!q||verdict.hidden||!checked(q.tab)||rec.status==='pending'){panel?.remove();fallback?.remove();continue;}
+   if(!q||verdict.hidden||!checked(q.tab)||rec.status==='pending'){markReady(verdict,false);panel?.remove();fallback?.remove();continue;}
    if(rec.status!=='ready'||!own(rec.bank.questions,q.id)){
-    panel?.remove();
+    markReady(verdict,false);panel?.remove();
     if(!fallback){const notice=element('small','sf-practice-fallback','Rozšířená zpětná vazba není dostupná. Původní vysvětlení zůstává k dispozici.');notice.lang='cs';verdict.append(notice);}
     continue;
    }
    fallback?.remove();
    const input=card.querySelector('.choices input:checked');
    const selected=input?Number(input.value):null;
-   if(input&&(!/^\d+$/.test(input.value)||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)){panel?.remove();continue;}
+   if(input&&(!/^\d+$/.test(input.value)||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)){markReady(verdict,false);panel?.remove();continue;}
    const prefix=id+':'+q.id+':'+selected+':';
    const signature=prefix+String(gapRevealed());
-   if(panel?.dataset.signature===signature)continue;
+   if(panel?.dataset.signature===signature){markReady(verdict,true);continue;}
    const same=panel?.dataset.signature?.startsWith(prefix);
    const wasOpen=same&&panel.querySelector('details')?.open;
    const hadFocus=same&&panel.contains(document.activeElement);
-   panel?.remove();addFeedback(card,verdict,q,selected,rec.bank,signature);
-   const next=verdict.querySelector('.sf-practice details');
+   markReady(verdict,false);panel?.remove();addFeedback(card,verdict,q,selected,rec.bank,signature);
+   const next=verdict.querySelector('.sf-practice details');markReady(verdict,!!next);
    if(wasOpen&&next)next.open=true;
    if(hadFocus&&next)next.querySelector('summary')?.focus({preventScroll:true});
   }
