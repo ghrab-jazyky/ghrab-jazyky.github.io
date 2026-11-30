@@ -1,0 +1,67 @@
+name: CQ ET8 materialize and certify release branch (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/ethiopia-et8-release']
+    paths:
+      - 'docs/christmas-quest/ethiopia-et8/**'
+      - '.github/workflows/cq-et8-release-stage.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cq-et8-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact green ET6 and ET7 and isolated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/cq/ethiopia-et8-release
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = 4f2b25863632216e1d215bc09f71753429146e4f
+          for spec in '46498697748 6fd0a4580b911e22ef1b92ce0e4b48a9b0a495a6' '46500022556 a7e17d861ce0ddac4099f78c255488f5317ec4bf'; do
+            read -r run sha <<< "$spec"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .head_sha)" = "$sha"
+          done
+      - name: Materialize certified runtime and proposed release metadata
+        run: node docs/christmas-quest/ethiopia-et8/ET8_prepare_release.cjs
+      - name: Run existing static regressions and exact release contract
+        run: |
+          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*browser*.test.cjs' -print0 | xargs -0 node --test
+          node tools/build-lsh-pages-preview.cjs
+          test "$(git hash-object release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html)" = 55824cfbb6c39f189961b456a6500bb94c0a44ab
+          test "$(git hash-object release-preview/site/language-skills-hub/version.json)" = d611bbb7b720941b9a9adef20299b0f33a424152
+      - name: Commit only reviewed release files to isolated candidate branch
+        run: |
+          test "$GITHUB_REF" = refs/heads/cq/ethiopia-et8-release
+          git fetch origin main cq/ethiopia-et8-release
+          test "$(git rev-parse origin/main)" = 4f2b25863632216e1d215bc09f71753429146e4f
+          test "$(git rev-parse origin/cq/ethiopia-et8-release)" = "$GITHUB_SHA"
+          git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json language-skills-hub/data/teacher-changelog.json language-skills-hub/docs/christmas-quest-et7-changelog-draft.json language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs .github/workflows/cq-au6-integration.yml
+          git diff --exit-code
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'ET8: materialize certified Christmas Quest 0.11.0 release candidate'
+          git push origin HEAD:refs/heads/cq/ethiopia-et8-release
+          echo "ET8_RELEASE_HEAD=$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: et8-publication-evidence
+          path: release-preview/evidence/
+          if-no-files-found: warn
