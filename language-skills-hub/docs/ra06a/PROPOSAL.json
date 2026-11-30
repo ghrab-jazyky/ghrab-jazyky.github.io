@@ -1,6 +1,6 @@
 {
   "schema": "LSH_RA06A_EDITORIAL_PROPOSAL_V1",
-  "status": "REVIEW_CANDIDATE_NOT_APPLIED",
+  "status": "APPLIED_ISOLATED_CANDIDATE_NOT_RELEASED",
   "baseCommit": "4f2b25863632216e1d215bc09f71753429146e4f",
   "baseSourceBlob": "0940f772f5690f0129badf6c5906d013e3981470",
   "baseSourceSHA256": "b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1",
@@ -1322,7 +1322,7 @@
           "choices": [
             "A finer reconstruction of the original deflection.",
             "A survey detecting more previously unrecorded near-Earth objects.",
-            "Comparable deflections in solid rock and loose aggregates.",
+            "Comparable deflections of compact rocks and loose aggregates.",
             "A more detailed accounting of the resources used by the mission."
           ],
           "answer": 2,
@@ -1803,7 +1803,7 @@
             "Accept the delay: invest once the forecast has a sufficiently narrow margin of error.",
             "Reject the delay: the object's proximity alone warrants urgent political action.",
             "Accept the delay: later measurements are likely to remove the need for precautionary measures.",
-            "Reject the delay: extend observation to reduce uncertainty and keep decisions revisable."
+            "Reject the delay: continue monitoring to reduce uncertainty and keep decisions revisable."
           ],
           "answer": 3,
           "evidence": [
@@ -2403,7 +2403,7 @@
             "Der erste bietet mehr Sicherheit, weil die Größe der anfänglichen Bahnänderung mehr zählt als die verbleibende Zeit.",
             "Beide sind vergleichbar, wenn sie das Ziel erreichen; sein Aufbau ist nur für die Ortung relevant.",
             "Der zweite garantiert den Erfolg, weil ein frühzeitiger Eingriff Zweifel an der Zusammensetzung des Körpers ausräumt.",
-            "Eine frühe kleine Bahnkorrektur kann wirksamer sein, wenn Beschaffenheit und Bahn des Ziels bekannt sind."
+            "Eine frühzeitige, moderate Kurskorrektur kann bei guter Kenntnis von Material und Flugweg wirksamer sein."
           ],
           "answer": 3,
           "evidence": [
@@ -2639,7 +2639,7 @@
             "Changes in the range of objects represented in the observational catalogue",
             "Changes in the accuracy of instruments used to collect orbital measurements",
             "Changes in the public interpretation of an otherwise unchanged risk figure",
-            "Changes in the risk estimate as later measurements narrow the possible orbits"
+            "Changes in impact probability estimates as fresh data narrow plausible trajectories"
           ],
           "answer": 3,
           "evidence": [
@@ -3088,9 +3088,9 @@
           "kind": "gap",
           "q": "Which sentence fits the gap best?",
           "choices": [
-            "This leaves the mechanics of deflection unexplained.",
+            "Another issue is the physics of impact.",
             "There is also a question of priorities.",
-            "The next step is to quantify the debris.",
+            "Further debris measurements are needed.",
             "Another distinction concerns orbital geometry."
           ],
           "answer": 1,
@@ -3448,8 +3448,8 @@
           "kind": "gap",
           "q": "Quelle phrase complète le mieux le texte ?",
           "choices": [
-            "Ce constat appelle une nouvelle mesure de la déviation.",
-            "Il faut encore distinguer les types de cibles.",
+            "Reste à mesurer la déviation.",
+            "Il faut comparer les cibles.",
             "Une autre difficulté tient à la direction du choc.",
             "Reste la question des priorités."
           ],
@@ -4432,7 +4432,7 @@
         "lengths": [
           50,
           65,
-          58,
+          61,
           64
         ],
         "overlap": [
@@ -4592,12 +4592,12 @@
         "longest": false,
         "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
           85,
           80,
           94,
-          88
+          89
         ],
         "overlap": [
           4,
@@ -4797,7 +4797,7 @@
         "longest": false,
         "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
           116,
           98,
@@ -4806,9 +4806,9 @@
         ],
         "overlap": [
           1,
-          3,
           1,
-          3
+          1,
+          1
         ],
         "rank": 2
       }
@@ -4878,19 +4878,19 @@
       "after": {
         "longest": true,
         "shortest": false,
-        "convergent": true,
+        "convergent": false,
         "stemEcho": false,
         "lengths": [
           74,
           75,
           74,
-          77
+          83
         ],
         "overlap": [
           3,
-          4,
-          4,
-          5
+          3,
+          3,
+          3
         ],
         "rank": 4
       }
@@ -5041,20 +5041,20 @@
       },
       "after": {
         "longest": false,
-        "shortest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          52,
           39,
-          40,
+          39,
+          39,
           46
         ],
         "overlap": [
+          1,
           0,
           0,
-          0,
-          0
+          1
         ],
         "rank": 1
       }
@@ -5164,22 +5164,22 @@
       },
       "after": {
         "longest": false,
-        "shortest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          55,
-          46,
+          29,
+          28,
           50,
           32
         ],
         "overlap": [
+          1,
           0,
           0,
-          0,
-          0
+          1
         ],
-        "rank": 1
+        "rank": 3
       }
     },
     {
@@ -5306,5 +5306,3810 @@
       }
     }
   ],
-  "scope": "Targeted C2 distractor revision and C1 cohesion / tip. Full C2 and full-bank visible-tip desk review still required before closure."
+  "scope": "34 edited questions: 30 C2, four C1 gap. All original key indices and 24 original texts retained. Remaining 54 C2 questions require editorial review of flagged items; full-bank manual visible-tip review and PDF regeneration remain pending.",
+  "fingerprints": {
+    "en/C2": "fc4e73df209cb4b91ab629773b26cee484a44c7ea6784296a975df2a7670107f",
+    "es/C2": "1251dac65637e0ff350a210e3954d37a207ce03fc79d6f8eadf376bdf3bd9b92",
+    "de/C2": "b574bbf61de10664f2c58278f62ceba8b78ffb30062a8f281e2b616e7251e277",
+    "fr/C2": "1c271d44861b0ec8e979aa00bed76ea43d91b58fac562b13d7bf42e5b9a7b0b1",
+    "en/C1": "2672c4d27829e1019c30d2fd18df55467061077881ba8f46fd51c9a7e234ffbb",
+    "es/C1": "4a945bc5f1aa266c7e5cd1d6e317abe6c93e22807ba375d22a5c5d0e7344911f",
+    "de/C1": "1953d2fda1e828314d247adfe51fa4a3f4fa41429bc3847df7f5acbfaa1e2348",
+    "fr/C1": "218c9817e44ad6861d003f145aa0246f4fca0f05cc1db250f05af58e2e171083"
+  },
+  "candidateSourceSHA256": "e7d61832dc897e2a514828955944c0fb9ad912d41bac56c5076560e238ed0058",
+  "allC2": [
+    {
+      "id": "en-c2-gist-1",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          77,
+          76,
+          105,
+          91
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          77,
+          76,
+          105,
+          91
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-gist-2",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          53,
+          50,
+          49,
+          49
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          53,
+          50,
+          49,
+          49
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-gist-3",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          76,
+          57,
+          70,
+          60
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          76,
+          57,
+          70,
+          60
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-scan-1",
+      "lang": "en",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          51,
+          51,
+          60,
+          52
+        ],
+        "overlap": [
+          4,
+          3,
+          5,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          46,
+          45,
+          48,
+          61
+        ],
+        "overlap": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-scan-2",
+      "lang": "en",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          32,
+          40,
+          26,
+          46
+        ],
+        "overlap": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          33,
+          30,
+          38,
+          43
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-scan-3",
+      "lang": "en",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          57,
+          46,
+          51,
+          52
+        ],
+        "overlap": [
+          2,
+          5,
+          2,
+          3
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          62,
+          71,
+          55,
+          75
+        ],
+        "overlap": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-inference-1",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          68,
+          63,
+          75,
+          73
+        ],
+        "overlap": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          68,
+          63,
+          75,
+          73
+        ],
+        "overlap": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-inference-2",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          64,
+          71,
+          57,
+          53
+        ],
+        "overlap": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          64,
+          71,
+          57,
+          53
+        ],
+        "overlap": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-inference-3",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          58,
+          75,
+          67,
+          74
+        ],
+        "overlap": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          58,
+          75,
+          67,
+          74
+        ],
+        "overlap": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-tone-1",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          42,
+          49,
+          57
+        ],
+        "overlap": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          42,
+          49,
+          57
+        ],
+        "overlap": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-tone-2",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          60,
+          53,
+          59,
+          47
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          60,
+          53,
+          59,
+          47
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-tone-3",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          53,
+          39,
+          40,
+          48
+        ],
+        "overlap": [
+          1,
+          0,
+          2,
+          1
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          53,
+          39,
+          40,
+          48
+        ],
+        "overlap": [
+          1,
+          0,
+          2,
+          1
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-critical-1",
+      "lang": "en",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          57,
+          60,
+          77,
+          57
+        ],
+        "overlap": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          50,
+          65,
+          61,
+          64
+        ],
+        "overlap": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-critical-2",
+      "lang": "en",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          84,
+          77,
+          79,
+          101
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          85,
+          80,
+          94,
+          89
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-critical-3",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          58,
+          67,
+          66,
+          60
+        ],
+        "overlap": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          58,
+          67,
+          66,
+          60
+        ],
+        "overlap": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-matching-1",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          19,
+          20,
+          19,
+          20,
+          19
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          19,
+          20,
+          19,
+          20,
+          19
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-matching-2",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          19,
+          20,
+          19,
+          20,
+          19
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          19,
+          20,
+          19,
+          20,
+          19
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-matching-3",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          19,
+          20,
+          19,
+          20,
+          19
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          19,
+          20,
+          19,
+          20,
+          19
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-structure-1",
+      "lang": "en",
+      "priorGroup": "RA05_REVISED",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          194,
+          190,
+          216,
+          160
+        ],
+        "overlap": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          194,
+          190,
+          216,
+          160
+        ],
+        "overlap": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "rank": 2
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-structure-2",
+      "lang": "en",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          66,
+          72,
+          67,
+          79
+        ],
+        "overlap": [
+          3,
+          3,
+          5,
+          5
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          74,
+          75,
+          74,
+          83
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 4
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "en-c2-structure-3",
+      "lang": "en",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          54,
+          36,
+          34,
+          45
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          54,
+          36,
+          34,
+          45
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-gist-1",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          112,
+          81,
+          102,
+          80
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          112,
+          81,
+          102,
+          80
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-gist-2",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          50,
+          45,
+          48,
+          51
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          50,
+          45,
+          48,
+          51
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-gist-3",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          85,
+          83,
+          65
+        ],
+        "overlap": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          85,
+          83,
+          65
+        ],
+        "overlap": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-scan-1",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          57,
+          60,
+          48,
+          71
+        ],
+        "overlap": [
+          7,
+          6,
+          0,
+          7
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          53,
+          55,
+          64
+        ],
+        "overlap": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "rank": 4
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-scan-2",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          43,
+          32,
+          25,
+          54
+        ],
+        "overlap": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          36,
+          38,
+          35,
+          47
+        ],
+        "overlap": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-scan-3",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          56,
+          70,
+          70,
+          60
+        ],
+        "overlap": [
+          5,
+          2,
+          2,
+          3
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          74,
+          73,
+          72,
+          74
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-inference-1",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          54,
+          67,
+          60,
+          65
+        ],
+        "overlap": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          54,
+          67,
+          60,
+          65
+        ],
+        "overlap": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-inference-2",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          64,
+          73,
+          65,
+          73
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          64,
+          73,
+          65,
+          73
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-inference-3",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          65,
+          40,
+          74,
+          57
+        ],
+        "overlap": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          65,
+          40,
+          74,
+          57
+        ],
+        "overlap": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-tone-1",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          56,
+          50,
+          53,
+          54
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          56,
+          50,
+          53,
+          54
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-tone-2",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          52,
+          66,
+          57,
+          53
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          52,
+          66,
+          57,
+          53
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-tone-3",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          58,
+          49,
+          50,
+          65
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          58,
+          49,
+          50,
+          65
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-critical-1",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          48,
+          65,
+          84,
+          58
+        ],
+        "overlap": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          63,
+          64,
+          65
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-critical-2",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          98,
+          122,
+          98,
+          98
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          77,
+          90,
+          84,
+          109
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-critical-3",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          104,
+          118,
+          110,
+          107
+        ],
+        "overlap": [
+          4,
+          2,
+          6,
+          6
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          105,
+          92,
+          108,
+          96
+        ],
+        "overlap": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-matching-1",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          17,
+          18,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          17,
+          18,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-matching-2",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          17,
+          18,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          17,
+          18,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-matching-3",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          17,
+          18,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          17,
+          18,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-structure-1",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          153,
+          200,
+          182,
+          176
+        ],
+        "overlap": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          193,
+          200,
+          207,
+          212
+        ],
+        "overlap": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-structure-2",
+      "lang": "es",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          113,
+          93,
+          87,
+          91
+        ],
+        "overlap": [
+          5,
+          3,
+          3,
+          5
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          83,
+          81,
+          83,
+          84
+        ],
+        "overlap": [
+          4,
+          3,
+          4,
+          3
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "es-c2-structure-3",
+      "lang": "es",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          39,
+          44,
+          29,
+          39
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          39,
+          44,
+          29,
+          39
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-gist-1",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          102,
+          83,
+          78,
+          113
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          102,
+          83,
+          78,
+          113
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-gist-2",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          46,
+          58,
+          60,
+          55
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          46,
+          58,
+          60,
+          55
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-gist-3",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          64,
+          54,
+          71,
+          86
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          64,
+          54,
+          71,
+          86
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-scan-1",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          53,
+          61,
+          71,
+          43
+        ],
+        "overlap": [
+          6,
+          6,
+          4,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          50,
+          60,
+          56,
+          52
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 4
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-scan-2",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          45,
+          30,
+          42,
+          29
+        ],
+        "overlap": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          30,
+          47,
+          40,
+          37
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-scan-3",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          58,
+          62,
+          54,
+          69
+        ],
+        "overlap": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          68,
+          60,
+          68,
+          75
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-inference-1",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          51,
+          39,
+          57,
+          53
+        ],
+        "overlap": [
+          2,
+          1,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          51,
+          39,
+          57,
+          53
+        ],
+        "overlap": [
+          2,
+          1,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-inference-2",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          72,
+          72,
+          59
+        ],
+        "overlap": [
+          2,
+          1,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          72,
+          72,
+          59
+        ],
+        "overlap": [
+          2,
+          1,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-inference-3",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          70,
+          41,
+          70,
+          47
+        ],
+        "overlap": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          70,
+          41,
+          70,
+          47
+        ],
+        "overlap": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-tone-1",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          59,
+          63,
+          57,
+          51
+        ],
+        "overlap": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          59,
+          63,
+          57,
+          51
+        ],
+        "overlap": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-tone-2",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          57,
+          70,
+          57,
+          62
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          57,
+          70,
+          57,
+          62
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-tone-3",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          56,
+          36,
+          52
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          56,
+          36,
+          52
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-critical-1",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          88,
+          54,
+          58,
+          57
+        ],
+        "overlap": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          70,
+          72,
+          68
+        ],
+        "overlap": [
+          0,
+          3,
+          2,
+          3
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-critical-2",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          105,
+          108,
+          86,
+          92
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          103,
+          91,
+          85,
+          94
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-critical-3",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          113,
+          116,
+          109,
+          118
+        ],
+        "overlap": [
+          4,
+          3,
+          5,
+          8
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          116,
+          98,
+          117,
+          105
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-matching-1",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          16,
+          17,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          16,
+          17,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 2
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-matching-2",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          16,
+          17,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          16,
+          17,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-matching-3",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          16,
+          17,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          16,
+          17,
+          17,
+          17
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 2
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-structure-1",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          153,
+          155,
+          137,
+          162
+        ],
+        "overlap": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          153,
+          173,
+          174,
+          162
+        ],
+        "overlap": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-structure-2",
+      "lang": "de",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          72,
+          83,
+          62,
+          71
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          96,
+          85,
+          77,
+          78
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "de-c2-structure-3",
+      "lang": "de",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          63,
+          68,
+          57,
+          60
+        ],
+        "overlap": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          63,
+          68,
+          57,
+          60
+        ],
+        "overlap": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-gist-1",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          73,
+          106,
+          72,
+          112
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          73,
+          106,
+          72,
+          112
+        ],
+        "overlap": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-gist-2",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          39,
+          47,
+          64,
+          60
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          39,
+          47,
+          64,
+          60
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-gist-3",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          85,
+          61,
+          85,
+          66
+        ],
+        "overlap": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          85,
+          61,
+          85,
+          66
+        ],
+        "overlap": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-scan-1",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          59,
+          55,
+          73,
+          57
+        ],
+        "overlap": [
+          10,
+          10,
+          8,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          52,
+          51,
+          56,
+          60
+        ],
+        "overlap": [
+          0,
+          2,
+          1,
+          1
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-scan-2",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          42,
+          25,
+          33,
+          52
+        ],
+        "overlap": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          35,
+          41,
+          36,
+          48
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-scan-3",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          65,
+          63,
+          59,
+          52
+        ],
+        "overlap": [
+          2,
+          2,
+          3,
+          5
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          66,
+          67,
+          85,
+          71
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-inference-1",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          62,
+          68,
+          68,
+          54
+        ],
+        "overlap": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          62,
+          68,
+          68,
+          54
+        ],
+        "overlap": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "rank": 2
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-inference-2",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          70,
+          70,
+          69,
+          64
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          70,
+          70,
+          69,
+          64
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 2
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-inference-3",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          93,
+          95,
+          47
+        ],
+        "overlap": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          93,
+          95,
+          47
+        ],
+        "overlap": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-tone-1",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          72,
+          48,
+          50,
+          59
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          72,
+          48,
+          50,
+          59
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-tone-2",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          54,
+          70,
+          61,
+          64
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          54,
+          70,
+          61,
+          64
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-tone-3",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          57,
+          49,
+          49,
+          57
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          57,
+          49,
+          49,
+          57
+        ],
+        "overlap": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-critical-1",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          54,
+          68,
+          97,
+          57
+        ],
+        "overlap": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          66,
+          67,
+          64
+        ],
+        "overlap": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "rank": 3
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-critical-2",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          93,
+          90,
+          90,
+          119
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          100,
+          96,
+          101,
+          97
+        ],
+        "overlap": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-critical-3",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": true,
+        "stemEcho": false,
+        "lengths": [
+          108,
+          116,
+          119,
+          96
+        ],
+        "overlap": [
+          6,
+          3,
+          2,
+          3
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          96,
+          107,
+          104,
+          94
+        ],
+        "overlap": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "rank": 2
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-matching-1",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          21,
+          22,
+          23,
+          21
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 3
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          21,
+          22,
+          23,
+          21
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 3
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-matching-2",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          21,
+          22,
+          23,
+          21
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          21,
+          22,
+          23,
+          21
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 1
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-matching-3",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          21,
+          22,
+          23,
+          21
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          21,
+          22,
+          23,
+          21
+        ],
+        "overlap": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rank": 4
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-structure-1",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          154,
+          186,
+          191,
+          227
+        ],
+        "overlap": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          200,
+          221,
+          218,
+          227
+        ],
+        "overlap": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "rank": 4
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-structure-2",
+      "lang": "fr",
+      "priorGroup": "RA05_REVISED",
+      "changed": true,
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          78,
+          112,
+          83,
+          90
+        ],
+        "overlap": [
+          4,
+          5,
+          3,
+          6
+        ],
+        "rank": 4
+      },
+      "after": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          87,
+          84,
+          86,
+          87
+        ],
+        "overlap": [
+          4,
+          4,
+          3,
+          5
+        ],
+        "rank": 1
+      },
+      "disposition": "REVISED_DESK_REVIEW"
+    },
+    {
+      "id": "fr-c2-structure-3",
+      "lang": "fr",
+      "priorGroup": "RA05_OTHER",
+      "changed": false,
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          7,
+          7,
+          6,
+          7
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 2
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          7,
+          7,
+          6,
+          7
+        ],
+        "overlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 2
+      },
+      "disposition": "PENDING_INDEPENDENT_DESK_REVIEW"
+    }
+  ]
 }
