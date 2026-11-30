@@ -99,6 +99,12 @@ body{margin:0;background:#e9eef2;color:#1c2b36;font-family:Arial,Helvetica,sans-
  .paper[data-level="B1"][data-format="all"] .writing-lines{height:70pt}
  /* F08: recover 42pt across 21 C1 tasks, not by reducing text or answer-line height. */
  html:is([lang="es"],[lang="fr"]) .paper[data-level="C1"][data-format="all"] .exercise-question{margin-bottom:10pt}
+ /* RA04F B02: recover space for the longer revised German C2 worksheet.
+    Keep the 11pt reading, 10.5pt exercises, line heights, 20pt answer spaces,
+    and three full reflection rules. Apply only to DE C2 full worksheets. */
+ html[lang="de"] .paper[data-level="C2"][data-format="all"] .exercise-question{margin-bottom:8pt}
+ html[lang="de"] .paper[data-level="C2"][data-format="all"] .exercise-options li{margin:2pt 0}
+ html[lang="de"] .paper[data-level="C2"][data-format="all"] .exercise-group{margin-bottom:12px}
  /* Dense but readable EN C1/C2 text-only sheets. Retain 11pt Georgia and
     avoid a nearly empty second page; other languages/levels remain untouched. */
  html[lang="en"] .paper[data-format="text"][data-level="C1"] .paper-header,

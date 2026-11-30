@@ -49,30 +49,81 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
    }
   }finally{await browser.close()}
  });
- test('RA04F '+name+' C2 TEST shares revised source, scoring and feedback without practice runtime',{timeout:150000},async()=>{
+ test('RA04F '+name+' C2 TEST shares revised source, scoring and feedback without practice runtime',{timeout:240000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
    for(const lang of core.LANGUAGES){
-    const page=await browser.newPage({viewport:{width:1280,height:900}});
+    const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
     try{
-     const errors=[];page.on('pageerror',e=>errors.push(e.message));
+     const page=await context.newPage(),errors=[],dialogs=[],traffic=[];
+     page.on('pageerror',e=>errors.push(e.message));
+     // Playwright otherwise dismisses confirmation dialogs automatically.
+     // Accept only the explicit submit confirmation; reject unexpected alerts.
+     page.on('dialog',async d=>{
+      const record={type:d.type(),message:d.message()};dialogs.push(record);
+      if(record.type==='confirm')await d.accept();else await d.dismiss();
+     });
+     const v=core.variantFromData(data,lang,'C2'),edits=proposal.edits.filter(e=>e.lang===lang);
+     const answers={},correct=v.questions.find(q=>q.tab==='gist');
      await page.goto(base+'self-check/reading/index.html?topic=rl-asteroids&lang='+lang+'&level=C2',{waitUntil:'load'});
      await page.locator('#workspace:not([hidden])').waitFor();
+     context.on('request',r=>{if(/^https?:/.test(r.url()))traffic.push(r.url())});
+     await context.setOffline(true);
      assert.equal(await page.locator('.sf-practice').count(),0);
      assert.equal(await page.locator('.gap-marker').count(),1);
-     // The actual test submits an entirely blank attempt. Validate the real
-     // post-submit Smart Feedback path separately from model scoring.
+     assert.equal(await page.locator('#resultDetails .sf-card').count(),0);
+     await page.locator('#readingSkillTabs [data-skill="gist"]').click();
+     await page.locator('input[name="'+correct.id+'"]').nth(correct.answer).check();
+     answers[correct.id]=correct.answer;
+     // Actual UI: every revised item is checked against the exact revised prompt
+     // and options. Alternate wrong and blank so both diagnostics are exercised.
+     for(const [i,e] of edits.entries()){
+      const q=e.after.question;
+      await page.locator('#readingSkillTabs [data-skill="'+q.tab+'"]').click();
+      const inputs=page.locator('input[name="'+q.id+'"]'),card=page.locator('fieldset.question').filter({has:inputs.first()});
+      assert.equal(await card.count(),1,q.id);
+      assert.ok((await card.locator('legend').textContent()).endsWith('. '+q.q),q.id);
+      assert.deepEqual(await card.locator('label.choice span').allTextContents(),q.choices,q.id);
+      if(i%2===0){const wrong=(q.answer+1)%q.choices.length;await inputs.nth(wrong).check();answers[q.id]=wrong;}
+      else assert.equal(await card.locator('input:checked').count(),0,q.id);
+     }
+     assert.deepEqual(dialogs,[],'no dialog before submit');
+     const expected=core.score(v,answers);
      await page.locator('#submitButton').click();
      await page.locator('#sfAccept').waitFor();
+     assert.equal(await page.locator('#results').isVisible(),true);
+     assert.equal(dialogs.length,1,JSON.stringify(dialogs));
+     assert.equal(dialogs[0].type,'confirm');
+     assert.ok(dialogs[0].message.includes(String(expected.unanswered)),JSON.stringify(dialogs));
+     assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'SUMMARY');
+     assert.equal(await page.locator('#resultDetails article').count(),0);
+     const tiles=await page.locator('#scoreSummary .score-value strong').allTextContents();
+     assert.equal(tiles[0],expected.points+' / '+expected.maxPoints);
+     assert.equal(tiles[2],expected.answered+' / '+expected.total);
+     assert.equal(await page.locator('#submitButton').isDisabled(),true);
      await page.locator('#sfAccept').click();
      await page.locator('#resultDetails .sf-card').first().waitFor();
-     const reportText=await page.locator('#resultDetails').textContent();
-     // Every revised item has grounded unanswered guidance; the test's
-     // visible phase may paginate cards, so inspect actual runtime in this page.
-     assert.ok(reportText.trim().length>0);
+     assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'FEEDBACK');
+     assert.equal(await page.locator('#resultDetails .sf-card').count(),expected.total-expected.correct);
+     assert.equal(await page.locator('#resultDetails .sf-unavailable').count(),0,'validated feedback bank required');
+     assert.equal(await page.locator('#resultDetails .sf-card[data-question-id="'+correct.id+'"]').count(),0);
+     for(const e of edits){
+      const q=e.after.question,f=e.after.feedback,selection=answers[q.id],card=page.locator('#resultDetails .sf-card[data-question-id="'+q.id+'"]');
+      assert.equal(await card.count(),1,q.id);
+      assert.equal(await card.locator('.sf-prompt').textContent(),q.q,q.id);
+      assert.equal(await card.locator('.feedback-answer.expected dd').textContent(),q.choices[q.answer],q.id);
+      assert.equal(await card.locator('.feedback-answer.submitted dd').textContent(),selection===undefined?'Bez odpovědi':q.choices[selection],q.id);
+      const content=await card.innerText();
+      assert.ok(content.includes(f.correctWhy),q.id+' correct reasoning');
+      assert.ok((await card.locator('.sf-tip p').textContent()).includes(selection===undefined?f.unanswered.tip:f.distractors[String(selection)].tip),q.id+' exact tip');
+      if(selection!==undefined)assert.ok(content.includes(f.distractors[String(selection)].whyWrong),q.id+' exact distractor diagnosis');
+      assert.deepEqual(await card.locator('.sf-quote p').allTextContents(),f.evidence.map(e=>e.text),q.id+' exact evidence');
+     }
      assert.equal(await page.locator('.sf-practice').count(),0);
-     assert.deepEqual(errors,[]);
-    }finally{await page.close()}
+     await page.locator('#sfDone').click();
+     assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'DONE');
+     assert.deepEqual(errors,[]);assert.deepEqual(traffic,[]);
+    }finally{await context.close()}
    }
   }finally{await browser.close()}
  });

@@ -72,8 +72,17 @@ const copy=x=>JSON.parse(JSON.stringify(x));
  assert.equal(sha(preview),'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1');
  assert.equal(applied,preview,'live candidate must equal the exact reviewed preview');
  assert.equal(JSON.parse(read('version.json')).contentHashes['rl-asteroids'],sha(applied));
- for(const p of ['self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/reading/reading.js','self-check/reading/reading-core.js','self-check/reading/reading-annotations.js','self-check/reading/reading-practice-annotations.js','scripts/smart-feedback-practice-runtime.js','self-check/reading/print-core.js','self-check/reading/print-page.js','self-check/reading/print-page.css','self-check/reading/print-page.html']){
+ for(const p of ['self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/reading/reading.js','self-check/reading/reading-core.js','self-check/reading/reading-annotations.js','self-check/reading/reading-practice-annotations.js','scripts/smart-feedback-practice-runtime.js','self-check/reading/print-core.js','self-check/reading/print-page.js']){
   assert.equal(read(p),execFileSync('git',['show','e9aeeec712d26793af6fbd70285b6228e2dee5e2:language-skills-hub/'+p],{cwd:repo,maxBuffer:16000000}).toString('utf8'),p);
  }
- console.log(JSON.stringify({status:'PASS: exact reviewed content applied; runtime and print engine unchanged',variants,questions,states,revised,samePrint,changedPrint,tally:proposal.tally,fingerprints,previewSHA256:sha(preview)},null,2));
+ // B02 is a narrowly authorized stylesheet/cache change, not a weakened content or runtime gate.
+ const basePrint=p=>execFileSync('git',['show','e9aeeec712d26793af6fbd70285b6228e2dee5e2:language-skills-hub/'+p],{cwd:repo,maxBuffer:16000000}).toString('utf8');
+ const cssAnchor=" /* Dense but readable EN C1/C2 text-only sheets. Retain 11pt Georgia and",cssInsertion=" /* RA04F B02: recover space for the longer revised German C2 worksheet.\n    Keep the 11pt reading, 10.5pt exercises, line heights, 20pt answer spaces,\n    and three full reflection rules. Apply only to DE C2 full worksheets. */\n html[lang=\"de\"] .paper[data-level=\"C2\"][data-format=\"all\"] .exercise-question{margin-bottom:8pt}\n html[lang=\"de\"] .paper[data-level=\"C2\"][data-format=\"all\"] .exercise-options li{margin:2pt 0}\n html[lang=\"de\"] .paper[data-level=\"C2\"][data-format=\"all\"] .exercise-group{margin-bottom:12px}\n";
+ const baseCss=basePrint('self-check/reading/print-page.css');
+ assert.equal(baseCss.split(cssAnchor).length,2);
+ assert.equal(read('self-check/reading/print-page.css'),baseCss.replace(cssAnchor,()=>cssInsertion+cssAnchor));
+ const baseHtml=basePrint('self-check/reading/print-page.html');
+ assert.equal(baseHtml.split('href="print-page.css?v=ra04e-lines-1"').length,2);
+ assert.equal(read('self-check/reading/print-page.html'),baseHtml.replace('href="print-page.css?v=ra04e-lines-1"','href="print-page.css?v=ra04f-de-c2-1"'));
+ console.log(JSON.stringify({status:'PASS: exact reviewed content applied; assessment runtime unchanged; only scoped DE C2 print spacing and CSS cache key changed',variants,questions,states,revised,samePrint,changedPrint,tally:proposal.tally,fingerprints,previewSHA256:sha(preview)},null,2));
 })().catch(err=>{console.error(err);process.exitCode=1});

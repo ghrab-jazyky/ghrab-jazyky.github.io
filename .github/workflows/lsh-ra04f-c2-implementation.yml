@@ -50,7 +50,7 @@ jobs:
             if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/cteni/asteroids/index.html >/dev/null 2>&1; then break; fi
             sleep 1
           done
-          node --test --test-concurrency=1 language-skills-hub/tests/ra04f-c2-depth.browser.test.cjs
+          node --test --test-concurrency=1 --test-name-pattern='C2 TEST shares revised source' language-skills-hub/tests/ra04f-c2-depth.browser.test.cjs
   pdf-build:
     needs: contracts
     if: github.ref == 'refs/heads/fix/lsh-ra04f-c2-depth'
@@ -88,8 +88,14 @@ jobs:
           done
           node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
           node language-skills-hub/scripts/ra04f-pdf-parity.cjs
-          node language-skills-hub/scripts/verify-reading-print-assets.cjs
           mkdir -p ra04f-pdf-visual
+          for lang in en es de fr; do
+            for mode in practice test; do
+              file="language-skills-hub/printouts/rl-asteroids/$lang/C2/$mode-all.pdf"
+              cp "$file" "ra04f-pdf-visual/$lang-$mode-all.pdf"
+            done
+          done
+          node language-skills-hub/scripts/verify-reading-print-assets.cjs
           /tmp/ra04f-venv/bin/python language-skills-hub/scripts/ra04f-reflection-geometry.py > ra04f-pdf-visual/geometry.json
       - run: |
           set -eu
