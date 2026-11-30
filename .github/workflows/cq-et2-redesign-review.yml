@@ -1,18 +1,18 @@
-name: CQ ET2.0 three-area redesign (NO DEPLOY)
+name: CQ ET3 ET2.1 exact-source strict gameplay certification (NO DEPLOY)
 on:
   pull_request:
-    branches: ['cq/ethiopia-et1-1']
+    branches: ['cq/ethiopia-et2-redesign']
     paths:
       - 'docs/christmas-quest/ethiopia-et2/**'
       - '.github/workflows/cq-et2-redesign-review.yml'
 permissions:
   contents: read
 concurrency:
-  group: cq-et2-review-${{ github.event.pull_request.number }}
+  group: cq-et3-cert-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
   gameplay:
-    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.event.pull_request.head.ref == 'cq/ethiopia-et2-redesign' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.event.pull_request.head.ref == 'cq/ethiopia-et2-1-checkpoint' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.56.1-noble
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cq-et2-${{ matrix.engine }}-review
+          name: cq-et3-${{ matrix.engine }}-evidence
           path: cq-et2-evidence/
           if-no-files-found: warn
           retention-days: 30
