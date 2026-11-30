@@ -1,0 +1,33 @@
+name: RA05 independent audit handoff (read only, NO DEPLOY)
+on:
+  push:
+    branches: [review/lsh-asteroids-ra05-claude-handoff]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Save review-only instructions
+        run: |
+          mkdir -p /tmp/review-instructions
+          cp review-handoff/ra05/{README.md,MASTER_PROMPT_CLAUDE.md,REPRODUKCE.md,verify_bundle.py} /tmp/review-instructions/
+          cp review-handoff/ra05/build-review.py /tmp/build-ra05-review.py
+          git checkout --detach 4f2b25863632216e1d215bc09f71753429146e4f
+      - name: Package exact published revision, baseline and audit evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 /tmp/build-ra05-review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ra05-claude-review
+          path: /tmp/LSH_ASTEROIDS_RA05_CLAUDE_REVIEW.zip
+          if-no-files-found: error
+          retention-days: 7
