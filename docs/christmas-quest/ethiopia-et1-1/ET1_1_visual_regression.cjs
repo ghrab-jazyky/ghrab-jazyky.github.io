@@ -13,12 +13,13 @@ check('Simulation frame loop unchanged',a.slice(a.indexOf('function frame(t){'))
 check('Candidate script and CSS hashes match CSP',candidate.includes('sha256-'+b64(b))&&candidate.includes('sha256-'+b64(style(candidate))));
 check('No connect, inline or eval exception',candidate.includes("connect-src 'none'")&&!candidate.includes('unsafe-inline')&&!candidate.includes('unsafe-eval'));
 fs.mkdirSync(output,{recursive:true});
+fs.copyFileSync(path.join(root,'ET_The_Lost_Calendar_ET1_1.html'),path.join(output,'ET_The_Lost_Calendar_ET1_1.html'));
 const engine=process.env.CQ_ENGINE||'chromium';
 const errors=[],requests=[],csp=[];
-const server=http.createServer((req,res)=>{if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(candidate)}else if(req.url==='/favicon.ico'){res.writeHead(204);res.end()}else{res.writeHead(404);res.end()}});
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const server=http.createServer((req,res)=>{if(req.url==='/'||req.url==='/baseline'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(req.url==='/baseline'?baseline:candidate)}else if(req.url==='/favicon.ico'){res.writeHead(204);res.end()}else{res.writeHead(404);res.end()}});
+
 async function monitor(p,origin){
- p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(!r.url().startsWith(origin+'/')||!['/','/favicon.ico'].includes(new URL(r.url()).pathname))requests.push(r.url())});
+ p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(!r.url().startsWith(origin+'/')||!['/','/baseline','/favicon.ico'].includes(new URL(r.url()).pathname))requests.push(r.url())});
  p.on('console',m=>{if(/Content Security Policy|violat.*policy/i.test(m.text()))csp.push(m.text())});
  await p.addInitScript(()=>{window.__cqCsp=[];document.addEventListener('securitypolicyviolation',e=>window.__cqCsp.push(e.violatedDirective))});
 }
@@ -28,6 +29,7 @@ async function main(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await playwright[engine].launch({headless:true});
  try{
+ const before=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'});await monitor(before,origin);await before.goto(origin+'/baseline');await before.locator('#stepChoice').check();await before.getByRole('button',{name:'Read the briefing'}).click();await before.getByRole('button',{name:'Enter the archive'}).click();await before.waitForTimeout(150);await shot(before,'00-baseline-archive');csp.push(...await before.evaluate(()=>window.__cqCsp||[]));await before.close();
  const page=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'});await monitor(page,origin);await page.goto(origin+'/');await page.locator('#soloChoice').waitFor();
  check('Intro visible',(await page.locator('#dlgTitle').innerText())==='The Lost Calendar');await shot(page,'01-intro');
  await page.locator('#stepChoice').check();await page.getByRole('button',{name:'Read the briefing'}).click();await page.getByRole('button',{name:'Enter the archive'}).click();await page.waitForTimeout(150);
@@ -39,11 +41,12 @@ async function main(){
  await keys(page,'LUUR');check('Moon fragment earned',await page.locator('#frag-m').getAttribute('class').then(x=>x.includes('found')));check('Score positive',Number(await page.locator('#score').innerText())>0);
  await keys(page,'RPDDL');await keys(page,'RUURRRRUUPDDL');await keys(page,'RUURR');
  check('Two fragments, star second',await page.locator('#count').innerText()==='2 / 3');await shot(page,'05-fragments');
- await keys(page,'RRDDDDDDP UUL'.replace(/ /g,''));await keys(page,'RDDLL');
+ await keys(page,'RRDDDDDDPUUL');await keys(page,'RDDLL');
  check('Sun earned third',await page.locator('#count').innerText()==='3 / 3');
  await keys(page,'RRUUU');await page.getByRole('heading',{name:'A different Christmas date'}).waitFor();check('Cultural reveal includes Genna and date',await page.locator('#dlgBody').innerText().then(s=>s.includes('Genna')&&s.includes('7 January')));await shot(page,'06-cultural-reveal');
  await page.getByRole('button',{name:'Collect the archive page'}).click();check('Prototype reward displayed',await page.getByRole('heading',{name:'The first page is restored'}).isVisible());await shot(page,'07-reward');
  csp.push(...await page.evaluate(()=>window.__cqCsp||[]));await page.close();
+ const realtime=await browser.newPage({viewport:{width:1280,height:720},reducedMotion:'reduce'});await monitor(realtime,origin);await realtime.goto(origin+'/');await realtime.getByRole('button',{name:'Read the briefing'}).click();await realtime.getByRole('button',{name:'Enter the archive'}).click();await realtime.keyboard.press('Space');check('Real-time fuse armed',/^\d\.\ds$/.test(await realtime.locator('#fuse').innerText()));await realtime.locator('#pause').click();const frozen=await realtime.locator('#fuse').innerText();await realtime.waitForTimeout(650);check('Real-time pause freezes fuse',await realtime.locator('#fuse').innerText()===frozen);await realtime.getByRole('button',{name:'Resume'}).click();await realtime.waitForFunction(()=>document.getElementById('fuse').textContent==='Ready',null,{timeout:5000});check('Real-time fuse discharges',await realtime.locator('#fuse').innerText()==='Ready');csp.push(...await realtime.evaluate(()=>window.__cqCsp||[]));await realtime.close();
  for(const [w,h] of [[320,568],[390,844],[768,1024],[844,390]]){
  const p=await browser.newPage({viewport:{width:w,height:h},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});await monitor(p,origin);await p.goto(origin+'/');
  await p.locator('#pairChoice').tap();await p.locator('#stepChoice').check();await p.getByRole('button',{name:'Read the briefing'}).tap();check('PAIR private instructions '+w,await p.locator('#dlgKicker').innerText()==='PRIVATE · ARCHIVIST ONLY');await p.getByRole('button',{name:'Conceal briefing'}).tap();check('PAIR handoff hides briefing '+w,!(await p.locator('#dlgBody').innerText()).includes('western wing'));await p.getByRole('button',{name:'Explorer ready'}).tap();
