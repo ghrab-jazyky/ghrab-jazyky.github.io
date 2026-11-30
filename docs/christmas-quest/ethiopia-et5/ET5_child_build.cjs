@@ -87,7 +87,7 @@ function transform(html,bridge){
 function build(source){
  if(hash(source)!==SOURCE_SHA)throw Error('ET4.1 SHA-256 mismatch; stop');
  let html=transform(source,childBridge.toString());
- const old=source.match(/<script>([\\s\\S]*?)<\\/script>/),now=html.match(/<script>([\\s\\S]*?)<\\/script>/),style=html.match(/<style>([\\s\\S]*?)<\\/style>/);
+ const old=source.match(/<script>([\s\S]*?)<\/script>/),now=html.match(/<script>([\s\S]*?)<\/script>/),style=html.match(/<style>([\s\S]*?)<\/style>/);
  if(!old||!now||!style)throw Error('ET4.1 script/style anchor missing');
  const previous=hash(old[1],'base64'),scriptHash=hash(now[1],'base64'),styleHash=hash(style[1],'base64');
  const pin="'sha256-"+previous+"'";if(html.split(pin).length!==2)throw Error('ET4.1 CSP anchor missing');
