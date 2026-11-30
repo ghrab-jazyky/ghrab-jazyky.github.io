@@ -66,16 +66,18 @@ function childBridge(){
     const job=pending;earned=d.earned===true;clear();if(job.type==='start')startedRound=i;else startedRound=-1;job.done();refreshNav();
   }
   function init(){
-    const top=document.querySelector('.topright');for(const [id,v,n] of [['etAtlas','atlas',0],['etPassport','passport',1]]){const b=document.createElement('button');b.id=id;b.textContent=w(n);b.onclick=()=>nav(v);top.prepend(b)}
+    const top=document.querySelector('.topright');for(const [id,v,n] of [['etPassport','passport',1],['etAtlas','atlas',0]]){const b=document.createElement('button');b.id=id;b.textContent=w(n);b.onclick=()=>nav(v);top.prepend(b)}
     refreshNav();window.addEventListener('message',receive);show('connecting','ETHIOPIA',w(10),'<p>'+w(10)+'</p>',[]);send('ready');
   }
   return {init,dialogNav,start,finish,replay,word:w};
 }
+const ET6_RESPONSIVE_CSS="\n/* ET6-B01: embedded navigation must reflow, not widen the document.\n   Keep every action accessible and preserve the original board/simulation. */\n.top,.topright,.brand,.brand>div:last-child,.hero>div:first-child,.layout,.side,.panel{min-width:0}\n.topright button[hidden]{display:none}\n#etAtlas,#etPassport{max-width:100%;white-space:normal;overflow-wrap:anywhere}\n.topright #audio,.topright #full,.topright #pause{flex:0 0 44px}\n@media(max-width:680px){\n  .top{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:7px 12px}\n  .brand{gap:8px}.brandmark{flex:none}\n  .brandname{white-space:normal;overflow-wrap:anywhere}\n  .topright{display:grid;grid-template-columns:minmax(44px,1fr) minmax(44px,1fr) repeat(3,44px);gap:6px;max-width:100%;width:100%;align-items:stretch}\n  .topright button{min-width:44px;min-height:44px;max-width:100%;padding:5px 4px;font-size:.81rem}\n  #etAtlas{grid-column:1;grid-row:1}\n  #etPassport{grid-column:2;grid-row:1}\n  .topright:has(#etPassport[hidden]) #etAtlas{grid-column:1/3}\n  #audio{grid-column:3;grid-row:1}#full{grid-column:4;grid-row:1}#pause{grid-column:5;grid-row:1}\n  .tag{display:none}\n  .hero{min-width:0}.hero h1,.sub{overflow-wrap:anywhere}.route{flex:none}\n  .controls{grid-template-columns:minmax(140px,1fr) minmax(0,1fr)}\n  .act,.act button,.meters>div{min-width:0}.act button{min-width:44px;overflow-wrap:anywhere}\n  .meters{flex-wrap:wrap;gap:6px 10px}.meters small,.fragment span,.boardtop span{overflow-wrap:anywhere}\n  .footer{flex-wrap:wrap}\n  .overlay{grid-template-columns:minmax(0,1fr)}\n  .dialog{min-width:0;max-width:100%;overflow-wrap:anywhere}\n  .dialog .cta button{min-width:44px;min-height:44px;max-width:100%;overflow-wrap:anywhere}\n  .resultcard{max-width:100%}\n  .finalsteps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;width:100%;max-width:280px;margin-inline:auto;justify-items:center}\n  .finalsteps span{width:min(29px,100%);height:29px}\n}\n@media(max-width:300px){\n  .topright{grid-template-columns:repeat(3,minmax(44px,1fr))}\n  #etAtlas{grid-column:1/3;grid-row:1}#etPassport{grid-column:3;grid-row:1}\n  .topright:has(#etPassport[hidden]) #etAtlas{grid-column:1/-1}\n  #audio{grid-column:1;grid-row:2}#full{grid-column:2;grid-row:2}#pause{grid-column:3;grid-row:2}\n  .controls{grid-template-columns:minmax(0,1fr)}\n}\n";
 function transform(html,bridge){
  const edit=(from,to)=>{const a=html.indexOf(from);if(a<0||html.indexOf(from,a+from.length)>=0)throw Error('ET5 anchor not unique: '+from.slice(0,120));html=html.slice(0,a)+to+html.slice(a+from.length)};
  const line=(prefix,edits)=>{const rows=html.split('\n'),matches=rows.map((r,j)=>r.startsWith(prefix)?j:-1).filter(j=>j>=0);if(matches.length!==1)throw Error('ET5 line anchor: '+prefix);const j=matches[0];for(const [from,to] of edits){if(rows[j].split(from).length!==2)throw Error('ET5 inner anchor: '+from);rows[j]=rows[j].replace(from,to)}html=rows.join('\n')};
  edit(",reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;",";let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;");
  edit('<span class="tag">ET4 · 48 VARIANTS</span>','<span class="tag">CHAPTER 08</span>');
+ edit('</style></head><body data-zone="0">',ET6_RESPONSIVE_CSS+'</style></head><body data-zone="0">');
  line('function show(', [["$('overlay').hidden=false;requestAnimationFrame","$('overlay').hidden=false;ET_BRIDGE.dialogNav();requestAnimationFrame"]]);
  edit("function play(){phase='play';","function play(){ET_BRIDGE.start(playNow)}\nfunction playNow(){phase='play';");
  line('function arrival(', [["};chooseLocale()}","};chooseLocale();$('dlgBody').querySelector('.choice')?.remove();$('dlgBody').querySelector('.et4-options')?.remove()}"],["T4('Fictional setting · isolated owner preview')","'Christmas Quest · Ethiopia'"]]);
@@ -87,12 +89,13 @@ function transform(html,bridge){
 function build(source){
  if(hash(source)!==SOURCE_SHA)throw Error('ET4.1 SHA-256 mismatch; stop');
  let html=transform(source,childBridge.toString());
- const old=source.match(/<script>([\s\S]*?)<\/script>/),now=html.match(/<script>([\s\S]*?)<\/script>/),style=html.match(/<style>([\s\S]*?)<\/style>/);
- if(!old||!now||!style)throw Error('ET4.1 script/style anchor missing');
+ const old=source.match(/<script>([\s\S]*?)<\/script>/),now=html.match(/<script>([\s\S]*?)<\/script>/),oldStyle=source.match(/<style>([\s\S]*?)<\/style>/),style=html.match(/<style>([\s\S]*?)<\/style>/);
+ if(!old||!now||!oldStyle||!style)throw Error('ET4.1 script/style anchor missing');
  const previous=hash(old[1],'base64'),scriptHash=hash(now[1],'base64'),styleHash=hash(style[1],'base64');
  const pin="'sha256-"+previous+"'";if(html.split(pin).length!==2)throw Error('ET4.1 CSP anchor missing');
  html=html.replace(pin,"'sha256-"+scriptHash+"'");
- if(!html.includes("'sha256-"+styleHash+"'"))throw Error('ET4.1 style CSP mismatch');
+ const stylePin="'sha256-"+hash(oldStyle[1],'base64')+"'";if(html.split(stylePin).length!==2)throw Error('ET4.1 style CSP mismatch');
+ html=html.replace(stylePin,"'sha256-"+styleHash+"'");
  new vm.Script(now[1],{filename:'ET5-child.js'});
  return {html,sha256:hash(html),scriptHash,styleHash};
 }

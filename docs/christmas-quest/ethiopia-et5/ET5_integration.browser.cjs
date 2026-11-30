@@ -83,6 +83,21 @@ async function run(){
     a.ok(info.styles.length>0,label+' styles');for(const style of info.styles){const hash=crypto.createHash('sha256').update(style.text).digest('base64');a.ok(style.sheet&&style.rules>0&&info.policy.includes("'sha256-"+hash+"'"),label+' stylesheet '+style.id)}
    }await sleep(120);a.deepEqual(result.errors,[],label+' JS');a.deepEqual(result.csp,[],label+' CSP')
   }
+  async function checkLayout(f,label,width,height){
+   await page.setViewportSize({width,height});
+   await f.waitForFunction(w=>innerWidth===w,width,{timeout:10000});
+   const layout=await f.evaluate(()=>{
+    const selectors=['.topright button','#dlgActions button','.dpad button','.act button','.actions button'];
+    const rects=[...document.querySelectorAll(selectors.join(','))].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.textContent.trim(),left:r.left,right:r.right,width:r.width,height:r.height}});
+    const board=document.querySelector('#board').getBoundingClientRect(),vw=document.documentElement.clientWidth;
+    return {width:innerWidth,clientWidth:vw,scroll:document.documentElement.scrollWidth,board:{left:board.left,right:board.right,width:board.width,height:board.height},controls:rects};
+   });
+   a.ok(layout.scroll<=layout.width+3&&layout.board.width>0&&layout.board.height>0&&layout.board.left>=-1&&layout.board.right<=layout.width+1,label+' document/board: '+JSON.stringify(layout));
+   for(const r of layout.controls){a.ok(r.left>=-1&&r.right<=layout.width+1,label+' clipped control: '+JSON.stringify(r));a.ok(r.width>=43&&r.height>=43,label+' undersized control: '+JSON.stringify(r))}
+   const shell=await page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));
+   a.ok(shell.scroll<=shell.w+3,label+' shell overflow '+JSON.stringify(shell));
+   record('responsive '+label+' '+width+'x'+height,{width:layout.width,scroll:layout.scroll,controlCount:layout.controls.length});
+  }
   async function start(f){
    await f.locator('#stepChoice').check();await primary(f).click();
    await f.locator('.brief').waitFor({state:'visible'});
@@ -136,9 +151,11 @@ async function run(){
    if(r<2){await page.reload();await loaded();f=await openET();a.equal((await state(f)).round,r+2,'reopen resumes next room')}
   }
   s=await storage();a.deepEqual(s.completed,[...prefix,'ET']);a.equal(s.artifacts.find(x=>x.countryId==='ET').artifactId,'et-lost-calendar');
-  const summary=await campaign();a.equal(summary.chapters.filter(c=>c.status==='completed').length,8,'all campaign chapters complete');result.campaign=summary;
+  const summary=await campaign();a.equal(summary.chapters.filter(c=>c.status==='completed').length,8,'all campaign chapters complete');a.equal(summary.complete,true);a.equal(summary.next,null);result.campaign=summary;
   await primary(f).click();await f.waitForFunction(()=>document.body.dataset.phase==='final');
   a.equal(await f.locator('.et4-reflection').count(),1);await capture('final.png');
+  for(const [w,h] of [[320,700],[390,844],[844,390]])await checkLayout(f,'final dialog',w,h);
+  await page.setViewportSize({width:1366,height:820});
   const passportName=lang==='fr'?'Passeport':'Passport';
   await f.locator('#dlgActions button').filter({hasText:passportName}).last().click();
   await page.locator('#passportArtifactName').waitFor({state:'visible'});
@@ -151,12 +168,15 @@ async function run(){
   await page.locator('#travel').click();await dialog.waitFor({state:'visible'});await dialog.locator('#confirmYes').click();await dialog.waitFor({state:'hidden'});
   f=await getFrame();s=await storage();a.deepEqual(s.completed,beforeReplay.completed);a.deepEqual(s.artifacts,beforeReplay.artifacts);a.equal(s.checkpoints.ET.rounds.length,0);
   record('confirmed replay preserves earned artifact');
-  for(const [width,height] of [[390,844],[844,390],[768,1024]]){
-   await page.setViewportSize({width,height});const layout=await f.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,canvas:!!document.querySelector('#board')?.getClientRects().length}));
-   a.ok(layout.canvas&&layout.scroll<=layout.width+3,JSON.stringify(layout));await capture('viewport-'+width+'x'+height+'.png')
+  for(const [width,height] of [[320,700],[360,780],[390,844],[844,390],[768,1024]]){
+   await checkLayout(f,'replay arrival',width,height);await capture('viewport-'+width+'x'+height+'.png')
   }
   await page.setViewportSize({width:390,height:844});await start(f);
-  const direction=f.locator('[data-dir="1,0"]');await direction.tap();record('touch input on mobile viewport');
+  for(const [width,height] of [[320,700],[390,844],[844,390],[768,1024]])await checkLayout(f,'active game',width,height);
+  await page.setViewportSize({width:390,height:844});
+  const beforeTouch=await state(f),direction=f.locator('[data-dir="1,0"]');await direction.tap();
+  const afterTouch=await state(f);a.equal(afterTouch.phase,'play');a.deepEqual(afterTouch.pos,[beforeTouch.pos[0]+1,beforeTouch.pos[1]],'touch direction moves exactly one tile');
+  record('touch input on mobile viewport',{from:beforeTouch.pos,to:afterTouch.pos});
   await checkStyles('mobile',[page.mainFrame(),f]);
   await sleep(400);
   const outside=result.requests.filter(u=>!u.startsWith(origin+'/')&&!/^(about|data):/.test(u));
