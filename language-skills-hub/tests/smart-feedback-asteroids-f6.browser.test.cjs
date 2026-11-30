@@ -188,6 +188,8 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
         assert.equal(await panel.locator('.sf-practice-answer').isVisible(),true);
         assert.ok((await panel.locator('.sf-practice-quote p').allTextContents()).some(t=>t.includes(v.gap.sentence)));
         await panel.locator('summary').click();await shown();
+        assert.match(await panel.innerText(),/Řešení mezery je nyní v textu/);
+        assert.doesNotMatch(await panel.innerText(),/Vynechaná věta zůstává skrytá/);
         await card(gap).locator('input[type="radio"]').nth(gap.answer).check();await hidden();
         await page.locator('#check').click();await shown();
         assert.equal(await page.locator('#result .first-try').textContent(),firstGap,tag+' gap first attempt immutable');

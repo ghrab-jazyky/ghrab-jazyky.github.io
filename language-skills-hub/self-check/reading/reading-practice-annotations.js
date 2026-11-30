@@ -472,8 +472,8 @@ function installPracticeSmartFeedback(core){
   head.append(element('strong','sf-practice-title','Smart Feedback · strategie'),
    element('span','sf-practice-state',correct?'Správná odpověď':selected===null?'Nezodpovězeno':'Můžeš odpověď opravit'));
   panel.append(head);
-  if(rich.status==='wrong')section(panel,'První krok · zkus to znovu',q.kind==='gap'?'Vynechaná věta zůstává skrytá. Porovnej svou volbu s kontextem a zkus to znovu.':'Tato volba zatím není správná. Než odkryješ řešení, využij strategii a zkus odpovědět znovu.');
-  if(rich.status==='unanswered')section(panel,'První krok · dokonči otázku',q.kind==='gap'?'Odpověď zatím chybí. Vynechaná věta zůstává skrytá, dokud ji nedoplníš správně nebo neodkryješ řešení.':'Odpověď zatím chybí. Využij radu a vrať se k úloze, než odkryješ řešení.');
+  if(rich.status==='wrong')section(panel,'První krok · zkus to znovu',q.kind==='gap'?(gapRevealed()?'Řešení mezery je nyní v textu. Porovnej svou volbu s řešením a s kontextem.':'Vynechaná věta zůstává skrytá. Porovnej svou volbu s kontextem a zkus to znovu.'):'Tato volba zatím není správná. Než odkryješ řešení, využij strategii a zkus odpovědět znovu.');
+  if(rich.status==='unanswered')section(panel,'První krok · dokonči otázku',q.kind==='gap'?(gapRevealed()?'Odpověď zatím chybí. Řešení mezery je nyní v textu. Porovnej jednotlivé možnosti s kontextem.':'Odpověď zatím chybí. Vynechaná věta zůstává skrytá, dokud ji nedoplníš správně nebo neodkryješ řešení.'):'Odpověď zatím chybí. Využij radu a vrať se k úloze, než odkryješ řešení.');
   if(!correct){
    section(panel,'Strategie pro další pokus',rich.tip,'sf-practice-tip');
    const retry=element('button','sf-practice-retry','Vrátit se k odpovědím');retry.type='button';
