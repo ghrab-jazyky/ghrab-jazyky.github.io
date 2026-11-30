@@ -40,6 +40,32 @@
   ensure(plain(data),'Nesprávný formát čtecí karty.');
   return data;
  }
+ // RA07 F07: explicit malformed parameters are never treated as missing defaults.
+ // Keep legacy links with omitted parameters; reject ambiguous variant identity
+ // before fetching content or mounting a timed local attempt.
+ function readingUrl(query,surface='test'){
+  ensure(surface==='test'||surface==='print','Unknown Reading URL surface');
+  const params=new URLSearchParams(query),issues=[];
+  function one(name,fallback,valid){
+   const values=params.getAll(name);
+   if(!values.length)return fallback;
+   if(values.length!==1||!valid(values[0])){issues.push(name);return fallback;}
+   return values[0];
+  }
+  const topic=one('topic','rl-asteroids',v=>TOPIC.test(v));
+  const lang=one('lang','en',v=>LANGUAGES.includes(v));
+  const level=one('level','B2',v=>LEVELS.includes(v));
+  const selection={topic,lang,level};
+  if(surface==='print'){
+   selection.mode=one('mode','practice',v=>['practice','test'].includes(v));
+   selection.format=one('format','text',v=>['text','all'].includes(v));
+  }else if(params.has('timer')){
+   one('timer',null,v=>/^[1-9][0-9]{0,2}$/.test(v)&&Number(v)>=5&&Number(v)<=120);
+   one('attempt',null,v=>/^[a-z0-9_-]{6,40}$/i.test(v));
+   one('p',null,v=>v.length>0&&v.length<=80);
+  }
+  return {selection,locale:lang,valid:issues.length===0,issues};
+ }
  function readingEntry(catalog,topicId){
   ensure(plain(catalog)&&Array.isArray(catalog.entries),'Katalog není dostupný.');
   ensure(typeof topicId==='string'&&TOPIC.test(topicId),'Nesprávné téma.');
@@ -206,7 +232,7 @@
   const d=f.distractors[String(i)];
   return {...shared,status:'wrong',whyWrong:d.whyWrong,tip:d.tip};
  }
- const api={LANGUAGES,LEVELS,KINDS,parseReadingData,readingEntry,
+ const api={LANGUAGES,LEVELS,KINDS,parseReadingData,readingEntry,readingUrl,
   variantFromData,validateVariant,readingParagraphParts,score,
   parseSmartFeedback,smartFeedbackFingerprint,validateSmartFeedback,resolveSmartFeedback};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
