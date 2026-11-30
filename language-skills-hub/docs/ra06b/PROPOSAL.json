@@ -1905,7 +1905,7 @@
           "kind": "mc",
           "q": "Que veut dire l’auteur par « Une mesure précise ne garantit pas un inventaire complet » ?",
           "choices": [
-            "Des estimations fiables peuvent exclure des corps restés hors du champ observé.",
+            "Des estimations fiables peuvent omettre certains corps restés hors du champ observé.",
             "Un catalogue étendu peut compenser l’incertitude des trajectoires individuelles.",
             "Les différences entre instruments concernent surtout la précision des trajectoires.",
             "Combiner les deux méthodes résout l’essentiel des incertitudes sur la couverture."
@@ -2791,7 +2791,7 @@
           "choices": [
             "A close flyby is a useful independent indicator of the original probability of impact.",
             "Radar observations establish a comparable horizon of safety for other near-Earth objects.",
-            "Further measurements may eliminate an impact scenario that once appeared scientifically credible.",
+            "Further observations may eliminate an impact scenario that once appeared well founded.",
             "A revised near-term estimate generally settles longer-term uncertainties at the same time."
           ],
           "answer": 2,
@@ -2904,7 +2904,7 @@
             "A rejection of the preceding claim about the value of early action.",
             "An explanation of the measured outcome of the engineering experiment.",
             "A comparison of two competing technical approaches to deflection.",
-            "A qualification of the practical value of a successful deflection."
+            "A qualification concerning the operational relevance of the result."
           ],
           "answer": 3,
           "evidence": [
@@ -3232,7 +3232,7 @@
             "Conviene publicar estimaciones cuando las incertidumbres principales apenas puedan alterar las cifras.",
             "La fiabilidad de un método se juzga mejor por la escasa frecuencia de sus revisiones.",
             "Los cambios frecuentes de estimación reflejan sobre todo una pérdida de confianza pública.",
-            "Modificar un cálculo puede ser una muestra de rigor, no de falta de criterio."
+            "Modificar un cálculo al aparecer nuevos datos puede ser una muestra de rigor, no de debilidad."
           ],
           "answer": 3,
           "evidence": [
@@ -3779,7 +3779,7 @@
           "choices": [
             "Fachbegriffe sollten in der öffentlichen Debatte grundsätzlich durch Alltagssprache ersetzt werden.",
             "Eine sachlichere Wortwahl ist die wichtigste Voraussetzung für eine genaue Berichterstattung.",
-            "Räumliche Nähe, mögliche Gefährdung und berechnete Einschlagswahrscheinlichkeit sind verschiedene Größen.",
+            "Räumliche Nähe, Gefährdungspotenzial und berechnete Einschlagswahrscheinlichkeit sind zu trennen.",
             "Ein gemeinsamer Risikoindikator sollte Meldungen über verschiedene Asteroiden vergleichbar machen."
           ],
           "answer": 2,
@@ -5074,12 +5074,12 @@
         ]
       },
       "after": {
-        "longest": false,
-        "shortest": true,
+        "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          79,
+          84,
           80,
           83,
           81
@@ -5290,14 +5290,14 @@
         ]
       },
       "after": {
-        "longest": true,
+        "longest": false,
         "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           86,
           89,
-          97,
+          86,
           90
         ]
       }
@@ -5319,13 +5319,13 @@
       "after": {
         "longest": false,
         "shortest": false,
-        "convergent": true,
+        "convergent": false,
         "stemEcho": false,
         "lengths": [
           67,
           69,
           65,
-          66
+          67
         ]
       }
     },
@@ -5399,14 +5399,14 @@
       },
       "after": {
         "longest": false,
-        "shortest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           102,
           85,
           90,
-          77
+          94
         ]
       }
     },
@@ -5533,14 +5533,14 @@
         ]
       },
       "after": {
-        "longest": true,
+        "longest": false,
         "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           99,
           93,
-          105,
+          97,
           98
         ]
       }
@@ -5770,9 +5770,9 @@
       "stemEcho": 2
     },
     "after": {
-      "longest": 3,
-      "shortest": 2,
-      "convergent": 1,
+      "longest": 2,
+      "shortest": 0,
+      "convergent": 0,
       "stemEcho": 0
     },
     "note": "Heuristic review flags, not psychometric validation; inspect both length extremes and semantic plausibility."
