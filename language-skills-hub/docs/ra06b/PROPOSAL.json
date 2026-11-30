@@ -477,7 +477,7 @@
           "kind": "mc",
           "q": "What does the opening paragraph mainly do?",
           "choices": [
-            "It challenges the way asteroid risk is commonly framed for the public.",
+            "It challenges a familiar public perception of asteroid risk.",
             "It outlines how orbital evidence is used to calculate risk.",
             "It establishes a scientific definition of near-Earth objects.",
             "It sets out the criteria for deciding when intervention is justified."
@@ -1905,7 +1905,7 @@
           "kind": "mc",
           "q": "Que veut dire l’auteur par « Une mesure précise ne garantit pas un inventaire complet » ?",
           "choices": [
-            "Des estimations fiables peuvent exclure des corps passés inaperçus lors des relevés.",
+            "Des estimations fiables peuvent exclure des corps restés hors du champ observé.",
             "Un catalogue étendu peut compenser l’incertitude des trajectoires individuelles.",
             "Les différences entre instruments concernent surtout la précision des trajectoires.",
             "Combiner les deux méthodes résout l’essentiel des incertitudes sur la couverture."
@@ -2449,7 +2449,7 @@
           "kind": "mc",
           "q": "What does the writer suggest by contrasting “institutional indecision” with responsible reasoning?",
           "choices": [
-            "Revising an estimate can reflect methodological care rather than institutional weakness.",
+            "A recalculation can reflect care in handling new evidence rather than poor judgement.",
             "Estimates should be released once the main uncertainties are unlikely to affect the figures.",
             "The reliability of a method is better judged by how rarely its results need revision.",
             "Frequent changes in estimates are mainly evidence of declining public confidence."
@@ -2568,7 +2568,7 @@
             "The internal structure of a target is more decisive than the force applied to it.",
             "The measured orbital change makes it possible to establish the target’s internal structure.",
             "Classifying targets by structure is sufficient to predict their response to a comparable impact.",
-            "A demonstrated deflection does not establish how differently structured targets will respond."
+            "The success of one deflection cannot guarantee a comparable response from other targets."
           ],
           "answer": 3,
           "evidence": [
@@ -2682,7 +2682,7 @@
           "q": "What is the tone of the remark that “no headline of 2004 anticipated” the outcome?",
           "choices": [
             "Regretful: the change in risk has deprived the object of much of its public interest.",
-            "Wry: the later scientific opportunity confounds the framing of the early headlines.",
+            "Wry: the later scientific opportunity exposes the limits of the early headlines’ framing.",
             "Accusatory: the scientists failed to convey the full seriousness of the early estimates.",
             "Appreciative: the early coverage anticipated the eventual significance of the flyby."
           ],
@@ -2791,7 +2791,7 @@
           "choices": [
             "A close flyby is a useful independent indicator of the original probability of impact.",
             "Radar observations establish a comparable horizon of safety for other near-Earth objects.",
-            "Further measurements may eliminate an impact scenario that once appeared credible.",
+            "Further measurements may eliminate an impact scenario that once appeared scientifically credible.",
             "A revised near-term estimate generally settles longer-term uncertainties at the same time."
           ],
           "answer": 2,
@@ -2904,7 +2904,7 @@
             "A rejection of the preceding claim about the value of early action.",
             "An explanation of the measured outcome of the engineering experiment.",
             "A comparison of two competing technical approaches to deflection.",
-            "A qualification of the practical significance of successful deflection."
+            "A qualification of the practical value of a successful deflection."
           ],
           "answer": 3,
           "evidence": [
@@ -3232,7 +3232,7 @@
             "Conviene publicar estimaciones cuando las incertidumbres principales apenas puedan alterar las cifras.",
             "La fiabilidad de un método se juzga mejor por la escasa frecuencia de sus revisiones.",
             "Los cambios frecuentes de estimación reflejan sobre todo una pérdida de confianza pública.",
-            "Revisar una estimación puede reflejar rigor metodológico y no debilidad institucional."
+            "Modificar un cálculo puede ser una muestra de rigor, no de falta de criterio."
           ],
           "answer": 3,
           "evidence": [
@@ -3453,7 +3453,7 @@
           "kind": "mc",
           "q": "¿Qué actitud muestra el autor ante las «promesas tranquilizadoras»?",
           "choices": [
-            "Crítica: concede más valor a las decisiones revisables que a las garantías tranquilizadoras.",
+            "Crítica: valora más la capacidad de rectificar que transmitir una sensación de seguridad.",
             "Cautelosa: prefiere aplazar las comunicaciones hasta contar con datos más precisos.",
             "Favorable con reservas: ve en las garantías moderadas la base principal de la confianza pública.",
             "Desconfiada: interpreta las garantías como un indicio de los motivos ocultos de las instituciones."
@@ -3779,7 +3779,7 @@
           "choices": [
             "Fachbegriffe sollten in der öffentlichen Debatte grundsätzlich durch Alltagssprache ersetzt werden.",
             "Eine sachlichere Wortwahl ist die wichtigste Voraussetzung für eine genaue Berichterstattung.",
-            "Bahnnähe, potenzielle Gefahr und berechnete Wahrscheinlichkeit sind verschiedene Kategorien.",
+            "Räumliche Nähe, mögliche Gefährdung und berechnete Einschlagswahrscheinlichkeit sind verschiedene Größen.",
             "Ein gemeinsamer Risikoindikator sollte Meldungen über verschiedene Asteroiden vergleichbar machen."
           ],
           "answer": 2,
@@ -3999,7 +3999,7 @@
           "choices": [
             "Der innere Aufbau des Zielkörpers ist entscheidender als die auf ihn wirkende Kraft.",
             "Die gemessene Bahnänderung ermöglicht es, den inneren Aufbau des Zielkörpers zu bestimmen.",
-            "Eine nachgewiesene Ablenkung belegt nicht, wie anders aufgebaute Zielkörper reagieren.",
+            "Ein gelungener Eingriff lässt keine sicheren Schlüsse für anders aufgebaute Körper zu.",
             "Die Einteilung nach Aufbau genügt, um die Reaktion auf einen vergleichbaren Stoß vorherzusagen."
           ],
           "answer": 2,
@@ -4323,7 +4323,7 @@
           "choices": [
             "Il faudrait remplacer les termes techniques par des expressions courantes dans le débat public.",
             "Atténuer la charge émotionnelle des descriptions est la principale condition d’une information exacte.",
-            "La proximité orbitale, le danger potentiel et la probabilité calculée relèvent de catégories distinctes.",
+            "La proximité de la Terre, le danger potentiel et la probabilité d’impact sont des notions distinctes.",
             "Un indicateur commun du risque permettrait de comparer les informations sur les astéroïdes."
           ],
           "answer": 2,
@@ -4653,7 +4653,7 @@
           "kind": "mc",
           "q": "Quelle attitude l’auteur a-t-il envers une institution qui « promet l’impossible » ?",
           "choices": [
-            "Critique : il privilégie les décisions révisables par rapport aux assurances rassurantes.",
+            "Critique : il privilégie la capacité à rectifier une décision plutôt que des propos rassurants.",
             "Prudent : il préfère différer la communication jusqu’à l’obtention de données plus précises.",
             "Favorable sous réserve : il voit dans des garanties mesurées le principal fondement de la confiance.",
             "Méfiant : il interprète les garanties comme un indice des intentions cachées des institutions."
@@ -4723,12 +4723,12 @@
         ]
       },
       "after": {
-        "longest": true,
+        "longest": false,
         "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          70,
+          60,
           59,
           61,
           69
@@ -5074,12 +5074,12 @@
         ]
       },
       "after": {
-        "longest": true,
-        "shortest": false,
+        "longest": false,
+        "shortest": true,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          84,
+          79,
           80,
           83,
           81
@@ -5212,9 +5212,9 @@
         "longest": false,
         "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
-          88,
+          85,
           92,
           85,
           81
@@ -5239,12 +5239,12 @@
         "longest": false,
         "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
           81,
           91,
           96,
-          93
+          88
         ]
       }
     },
@@ -5263,13 +5263,13 @@
         ]
       },
       "after": {
-        "longest": false,
-        "shortest": true,
+        "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           85,
-          83,
+          89,
           88,
           84
         ]
@@ -5290,14 +5290,14 @@
         ]
       },
       "after": {
-        "longest": false,
-        "shortest": true,
+        "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           86,
           89,
-          82,
+          97,
           90
         ]
       }
@@ -5317,15 +5317,15 @@
         ]
       },
       "after": {
-        "longest": true,
+        "longest": false,
         "shortest": false,
-        "convergent": false,
+        "convergent": true,
         "stemEcho": false,
         "lengths": [
           67,
           69,
           65,
-          71
+          66
         ]
       }
     },
@@ -5399,14 +5399,14 @@
       },
       "after": {
         "longest": false,
-        "shortest": false,
+        "shortest": true,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
           102,
           85,
           90,
-          86
+          77
         ]
       }
     },
@@ -5455,9 +5455,9 @@
         "longest": false,
         "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
-          92,
+          89,
           83,
           96,
           98
@@ -5533,14 +5533,14 @@
         ]
       },
       "after": {
-        "longest": false,
-        "shortest": true,
+        "longest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           99,
           93,
-          92,
+          105,
           98
         ]
       }
@@ -5590,7 +5590,7 @@
         "longest": false,
         "shortest": false,
         "convergent": false,
-        "stemEcho": true,
+        "stemEcho": false,
         "lengths": [
           84,
           90,
@@ -5668,14 +5668,14 @@
         ]
       },
       "after": {
-        "longest": true,
+        "longest": false,
         "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
           95,
           102,
-          104,
+          101,
           91
         ]
       }
@@ -5750,11 +5750,11 @@
       },
       "after": {
         "longest": false,
-        "shortest": true,
+        "shortest": false,
         "convergent": false,
         "stemEcho": false,
         "lengths": [
-          89,
+          95,
           92,
           100,
           94
@@ -5770,10 +5770,10 @@
       "stemEcho": 2
     },
     "after": {
-      "longest": 4,
-      "shortest": 4,
-      "convergent": 0,
-      "stemEcho": 5
+      "longest": 3,
+      "shortest": 2,
+      "convergent": 1,
+      "stemEcho": 0
     },
     "note": "Heuristic review flags, not psychometric validation; inspect both length extremes and semantic plausibility."
   }
