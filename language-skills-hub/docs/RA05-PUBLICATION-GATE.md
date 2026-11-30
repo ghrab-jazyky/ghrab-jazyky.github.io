@@ -1,0 +1,7 @@
+# RA05 — production package gate repair (no deployment)
+
+Owner-authorized Pages run 46406128439 at bf17b2f1de26c5f4cef713366968bf4ad6d00bbe failed in the package builder on the exact historical F4.2 SHA-1 blob pin. Authorization, checkout, and Node setup passed; no deployment took place.
+
+The fully certified RA05 card is the only accepted current card: Git blob 0940f772f5690f0129badf6c5906d013e3981470, SHA-256 b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1. CI 46375398337 and 80 successful PR checks on 69618bc97c091af6cf803c32c48ff06c38f2869d; main has the identical tree. Historical F4.2 SHA-256, Git blob and reverse-to-R12 proof remain mandatory on immutable commit 4d8cc333e02c65bcd83d6a5304d6d389eeccf608. Use full history checkout for this proof in publication and preflight.
+
+No application source, catalog, PDF, game, version manifest or allowlist changes. Keep the same explicit owner approval and exact main SHA publication guard, same deployment environment and permissions. Add a read-only preflight of the actual package builder, all allowlisted file hashes, negative card tamper test even with a matching altered version manifest, and independently recomputed nine-input PDF provenance. An updated publication SHA requires explicit confirmation through the existing workflow. No automatic publishing. The teacher changelog remains a draft until actual publication.
