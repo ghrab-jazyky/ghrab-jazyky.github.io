@@ -29,7 +29,7 @@ async function main(){
  const browser=await playwright[engine].launch({headless:true});
  try{
  const page=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'});await monitor(page,origin);await page.goto(origin+'/');await page.locator('#soloChoice').waitFor();
- check('Intro visible',await page.getByRole('heading',{name:'The Lost Calendar',exact:true}).count()===2);await shot(page,'01-intro');
+ check('Intro visible',(await page.locator('#dlgTitle').innerText())==='The Lost Calendar');await shot(page,'01-intro');
  await page.locator('#stepChoice').check();await page.getByRole('button',{name:'Read the briefing'}).click();await page.getByRole('button',{name:'Enter the archive'}).click();await page.waitForTimeout(150);
  check('Canvas has rendered opaque, varied colors',await page.locator('#board').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,s=new Set();for(let i=0;i<d.length;i+=3204){if(d[i+3]!==255)return false;s.add(d[i]+','+d[i+1]+','+d[i+2])}return s.size>30}));
  check('Premium CSS active',await page.locator('.stage').evaluate(x=>getComputedStyle(x).borderTopColor)==='rgb(213, 182, 123)');
