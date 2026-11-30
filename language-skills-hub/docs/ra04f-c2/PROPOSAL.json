@@ -1,0 +1,2514 @@
+{
+  "schema": "LSH_RA04F_C2_DEPTH_PROPOSAL_V1",
+  "status": "REVIEW_CANDIDATE_NOT_APPLIED",
+  "baseCommit": "fdb4aca18f06ea914c23b12a4ae87ef15f8f0161",
+  "baseSourceSHA256": "c581203e8ad942f8b54afaa51f5f38219be12aa7f7b5741382b6e7b72c67e643",
+  "tally": {
+    "en": [
+      5,
+      5,
+      5,
+      6
+    ],
+    "es": [
+      5,
+      6,
+      5,
+      5
+    ],
+    "de": [
+      5,
+      5,
+      5,
+      6
+    ],
+    "fr": [
+      5,
+      5,
+      5,
+      6
+    ]
+  },
+  "edits": [
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-scan-1",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Which adjective does the writer use for observation itself?",
+          "choices": [
+            "Selective",
+            "Limited",
+            "Imperfect",
+            "Biased"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Observation itself is selective."
+            }
+          ],
+          "explanation": "The second paragraph begins: “Observation itself is selective.”",
+          "id": "en-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Autor výslovně označuje samotné pozorování za selektivní: optické průzkumy zvýhodňují jasné, vhodně umístěné objekty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Observation itself is selective."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Omezenost pozorování sice souvisí s tématem, ale jde o jiné slovo než doslovný přívlastek ve výchozí větě.",
+              "tip": "U otázky na konkrétní výraz nestačí blízký význam."
+            },
+            "2": {
+              "whyWrong": "Nedokonalost či neúplnost je možným důsledkem výběrového zkreslení. Autor zde však použil výraz pro selektivitu.",
+              "tip": "Rozliš příčinu výběru a důsledek v úplnosti výsledků."
+            },
+            "3": {
+              "whyWrong": "Jednostrannost či zkreslení může významově souviset, ale autorovo znění výslovně popisuje selektivní pozorování.",
+              "tip": "Ověř přesné slovo v textu, nikoli volné synonymum."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi první větu druhého odstavce a zkontroluj přesné přídavné jméno."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Under what combination of conditions are objects most readily picked up by optical surveys?",
+          "choices": [
+            "They are dark but favourably positioned in the sky.",
+            "They are bright but in a difficult part of the sky.",
+            "They are bright enough and favourably positioned in the sky.",
+            "Their orbits have already been determined precisely."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Optical surveys tend to favour objects that are sufficiently bright and conveniently placed in the sky, whereas darker bodies can be harder to detect."
+            }
+          ],
+          "explanation": "Both sufficient brightness and a favourable position are stated; a precise orbit is not a detection criterion.",
+          "id": "en-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Optická pozorování upřednostňují objekty, které jsou dostatečně jasné a zároveň se nacházejí na vhodném místě oblohy. Jde o výběrovost pozorování, nikoli o přesnost výpočtu dráhy.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Optical surveys tend to favour objects that are sufficiently bright and conveniently placed in the sky, whereas darker bodies can be harder to detect."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost zachovává vhodnou polohu, ale zaměňuje jasné a tmavé objekty. Text uvádí, že tmavé objekty se odhalují obtížněji.",
+              "tip": "Porovnej podmínku polohy s podmínkou viditelnosti."
+            },
+            "1": {
+              "whyWrong": "Samotný jas nestačí: text uvádí i příznivou polohu. Tato možnost mění druhou podmínku.",
+              "tip": "Zkontroluj, zda obě vlastnosti odpovídají jednomu popisu."
+            },
+            "3": {
+              "whyWrong": "Přesnost vypočtené dráhy není kritériem, podle kterého text popisuje výhodu optického pozorování. Jde o jinou fázi práce s údaji.",
+              "tip": "Rozliš, co umožňuje objekt objevit a co lze zjistit až po jeho objevení."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej pasáž o optických pozorováních a porovnej obě současně uvedené podmínky."
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-scan-2",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Which adjective does the writer use for the disaster scenarios to which DART offered a counterpoint?",
+          "choices": [
+            "Theatrical",
+            "Apocalyptic",
+            "Sensational",
+            "Hollywood-style"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "an instructive counterpoint to theatrical disaster scenarios"
+            }
+          ],
+          "explanation": "DART offered an instructive counterpoint to theatrical disaster scenarios.",
+          "id": "en-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Před výrazem disaster scenarios stojí theatrical, tedy teatrální, efektní či přehnaně dramatické. Otázka žádá doslovně použité přídavné jméno.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "an instructive counterpoint to theatrical disaster scenarios"
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Apocalyptic je významově blízké katastrofě, ale není přívlastkem použitým v hledané větě.",
+              "tip": "Při skenování přesného výrazu nepřijímej významové asociace."
+            },
+            "2": {
+              "whyWrong": "Sensational vystihuje senzaci, ale autor konkrétně volí theatrical.",
+              "tip": "Ověř, zda se nabízené slovo skutečně vyskytuje v příslušné větě."
+            },
+            "3": {
+              "whyWrong": "Hollywood-style by odkazovalo na hollywoodský styl. Autor používá jiné označení pro teatrální scénáře.",
+              "tip": "Nenech obecnou zmínku o filmu nahradit přesný výraz."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej counterpoint a přečti přídavné jméno přímo před disaster scenarios."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Which quantity does the article identify as having been measurably altered by DART?",
+          "choices": [
+            "The orbital period of Dimorphos.",
+            "The rotation of Didymos on its own axis.",
+            "The diameter of Dimorphos.",
+            "The orbital period of the pair around the Sun."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "the spacecraft measurably changed the moon’s orbital period."
+            }
+          ],
+          "explanation": "The measured change concerned Dimorphos’s orbital period, not the size or axial rotation of either object or their joint orbit around the Sun.",
+          "id": "en-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "DART měřitelně změnil oběžnou dobu Dimorphosu, měsíce Didymosu. Článek nezaměňuje oběžnou dobu s rotací kolem vlastní osy, velikostí tělesa ani oběhem soustavy kolem Slunce.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "the spacecraft measurably changed the moon’s orbital period."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Článek neuvádí měřenou změnu rotace Didymosu kolem vlastní osy. Zaměňuješ těleso i druh pohybu.",
+              "tip": "Ověř, ke kterému tělesu se měřený údaj vztahuje."
+            },
+            "2": {
+              "whyWrong": "Rozměr Dimorphosu není výsledkem měření popsaným v této větě. Text se zaměřuje na změnu pohybu, nikoli velikosti.",
+              "tip": "Urči, zda autor popisuje rozměr, nebo časovou veličinu."
+            },
+            "3": {
+              "whyWrong": "Text popisuje změnu oběhu jednoho měsíce, nikoli společný oběh dvojice kolem Slunce.",
+              "tip": "Rozliš místní oběh měsíce a pohyb celé soustavy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi konkrétní popis výsledku DART a ověř současně těleso i měřenou veličinu."
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-scan-3",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Which noun does the writer use for what infrared instruments do NOT offer?",
+          "choices": [
+            "Certainty",
+            "Omniscience",
+            "Instant results",
+            "Accuracy"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrared instruments offer complementary information, but not omniscience."
+            }
+          ],
+          "explanation": "Infrared instruments offer complementary information, but not omniscience.",
+          "id": "en-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Infračervené přístroje dávají doplňující informace, nikoli vševědoucnost. Právě výraz pro vševědoucnost je v textu přímo negován.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrared instruments offer complementary information, but not omniscience."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Jistota je související téma, ale hledaný výraz je konkrétně vševědoucnost, nikoli prostá jistota.",
+              "tip": "Při doslovném vyhledávání rozliš příbuzná abstraktní podstatná jména."
+            },
+            "2": {
+              "whyWrong": "Rychlost či okamžité výsledky nejsou tím, co autor v této větě výslovně popírá. Jde o hranici poznání.",
+              "tip": "Rozliš časovou vlastnost měření a rozsah dostupných znalostí."
+            },
+            "3": {
+              "whyWrong": "Přesnost text nepopírá obecně. Přístroj může být přesný a přitom nezachytit všechny objekty.",
+              "tip": "Ověř, zda se zápor týká přesnosti, nebo úplného poznání."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi větu o infračervených přístrojích a podstatné jméno po spojce vyjadřující omezení."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Which three pieces of context does the writer explicitly require for interpreting an impact-risk percentage?",
+          "choices": [
+            "The measurement method, instrument type and time horizon.",
+            "The assumptions, time horizon and uncertainty.",
+            "The uncertainty, catalogue size and discovery date.",
+            "The assumptions, target composition and uncertainty."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "A percentage quoted without its assumptions, time horizon or uncertainty can suggest a level of certainty the calculation never claimed."
+            }
+          ],
+          "explanation": "The passage names the assumptions, time horizon and uncertainty together.",
+          "id": "en-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Při interpretaci procentního odhadu text výslovně vyžaduje zohlednit předpoklady výpočtu, časový horizont a nejistotu. Bez nich může údaj vyvolat neoprávněný dojem jistoty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "A percentage quoted without its assumptions, time horizon or uncertainty can suggest a level of certainty the calculation never claimed."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Druh přístroje a metoda měření mohou být užitečné, ale nepatří do konkrétní trojice, kterou autor uvádí u procentního údaje.",
+              "tip": "Vyhledej trojici ve větě o procentním odhadu, ne obecný popis přístrojů."
+            },
+            "2": {
+              "whyWrong": "Nejistota patří do správné pasáže, ale počet evidovaných objektů ani datum objevu v uvedené trojici nejsou.",
+              "tip": "Rozliš údaje k interpretaci jednoho odhadu od informací o evidenci objektů."
+            },
+            "3": {
+              "whyWrong": "Předpoklady a nejistota odpovídají textu, složení cílového tělesa však patří k jiné části argumentace o technickém zásahu.",
+              "tip": "Zkontroluj třetí prvek trojice; nespokoj se se dvěma shodami."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej větu o procentním odhadu a přiřaď všechny tři druhy doprovodné informace."
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-critical-1",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Which conclusion about DART goes BEYOND what the article’s evidence supports?",
+          "choices": [
+            "Kinetic deflection has been demonstrated in a real test.",
+            "Any future impact could now be prevented in time.",
+            "A spacecraft measurably changed the orbital period of a small moon.",
+            "Hitting a small asteroid with a spacecraft is technically possible."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "not proof that humanity possesses an all-purpose shield"
+            }
+          ],
+          "explanation": "DART was a demonstration, not proof of an all-purpose shield; claiming that any impact can now be prevented goes beyond the evidence.",
+          "id": "en-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Otázka hledá NEPODLOŽENÉ rozšíření závěru. DART ukázal možnost kinetického odklonu, nikoli existenci univerzální ochrany. Nelze zaručit včasné zabránění každému budoucímu dopadu.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "This was a demonstration of kinetic deflection, not proof that humanity possesses an all-purpose shield."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Demonstrovaný kinetický odklon je přímo popsaný výsledek testu. Proto tato možnost nepřekračuje důkazy, jak otázka vyžaduje.",
+              "tip": "Při hledání nepodloženého tvrzení vyřaď výsledky, které text výslovně potvrzuje."
+            },
+            "2": {
+              "whyWrong": "Měřitelná změna oběžné doby Dimorphosu je přímo uvedena. Tvrzení tedy patří mezi doložené, nikoli mezi nepodložené závěry.",
+              "tip": "Ověř, zda je tvrzení výslovně uvedeno jako naměřený účinek."
+            },
+            "3": {
+              "whyWrong": "Text popisuje, že sonda Dimorphos zasáhla. Samotná technická možnost takového zásahu je doložená; nezaručuje však úspěch všech dalších misí.",
+              "tip": "Rozliš existenci prokázaného dílčího výsledku a jeho univerzální platnost."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si výraz nad rámec důkazu a vyhledej tvrzení, které nepodloženě zobecňuje jeden experiment."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Which additional evidence would most directly support extending DART’s result to bodies with different internal structures?",
+          "choices": [
+            "A more precise measurement of the same deflection result.",
+            "Improved optical detection of additional near-Earth objects.",
+            "Comparable deflection results for targets with different internal structures.",
+            "A more detailed estimate of the cost of the same mission."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "An intact rocky body and a loosely bound collection of fragments need not behave identically."
+            },
+            {
+              "p": 3,
+              "text": "an observed result provides evidence, not exemption from further testing."
+            }
+          ],
+          "explanation": "The limitation concerns whether different structures respond similarly. Comparative observations address that limitation directly; refining the original result, detection or costs does not.",
+          "id": "en-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Jednotlivý úspěšný pokus potvrzuje konkrétní výsledek, nikoli obecnou účinnost. Protože text upozorňuje na různou reakci kompaktních a nesoudržných těles, srovnatelné výsledky u odlišných struktur jsou nejpřímější oporou pro zobecnění.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "An intact rocky body and a loosely bound collection of fragments need not behave identically."
+            },
+            {
+              "p": 3,
+              "text": "an observed result provides evidence, not exemption from further testing."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Přesnější změření téhož výsledku sníží nejistotu měření, ale samo neověří, zda se jiné struktury chovají podobně.",
+              "tip": "Rozliš přesnost jednoho měření od platnosti závěru pro jiná tělesa."
+            },
+            "1": {
+              "whyWrong": "Lepší detekce je důležitá pro praktickou obranu, ale neověřuje mechanickou reakci rozdílných cílových těles.",
+              "tip": "Urči, zda jde o podmínku nalezení cíle, nebo o důkaz přenositelnosti výsledku."
+            },
+            "3": {
+              "whyWrong": "Znalost nákladů pomáhá s plánováním, neprokazuje však obdobnou reakci jiných struktur na zásah.",
+              "tip": "Rozliš rozpočtové rozhodnutí od empirického důkazu."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči, jaké omezení má jediný provedený experiment a jaký nový typ důkazu by právě toto omezení odstranil."
+          }
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "level": "C2",
+      "id": "en-c2-critical-2",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Which statement about observation is NOT supported by the article?",
+          "choices": [
+            "Optical surveys tend to favour bright, conveniently placed objects.",
+            "A short observed arc may leave several orbits possible.",
+            "Optical surveys detect dark bodies just as easily as bright ones.",
+            "Infrared instruments add complementary information."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "whereas darker bodies can be harder to detect"
+            }
+          ],
+          "explanation": "The text says darker bodies can be harder to detect, so the claim that they are found just as easily is not supported.",
+          "id": "en-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Otázka hledá tvrzení, které text NEPODPORUJE. Optické průzkumy zvýhodňují jasnější objekty, zatímco tmavší lze přehlédnout. Stejná snadnost jejich detekce je proto v rozporu s textem.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Optical surveys tend to favour objects that are sufficiently bright and conveniently placed in the sky, whereas darker bodies can be harder to detect."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Zvýhodnění jasných a vhodně umístěných objektů text přímo uvádí. Proto nejde o nepodložené tvrzení.",
+              "tip": "V otázce s negací si nejprve vyřaď doslovně potvrzená tvrzení."
+            },
+            "1": {
+              "whyWrong": "Při krátkém pozorovaném úseku může více drah odpovídat údajům. Tento výrok je podložený a není hledanou výjimkou.",
+              "tip": "Ověř, zda text připouští právě tuto možnost, místo abys posuzoval jen její pravděpodobnost."
+            },
+            "3": {
+              "whyWrong": "Doplňující informace infračervených přístrojů text výslovně uznává, i když tyto přístroje nejsou neomylné. Jde o podložené tvrzení.",
+              "tip": "Odliš potvrzený přínos nástroje od tvrzení, že nemá žádné omezení."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si zápor v zadání a vyber možnost, jejíž obsah je v přímém rozporu s popsanou selektivitou."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "A committee proposes postponing investment in observation until the impact-risk percentage is nearly certain. Which response best follows the author’s argument?",
+          "choices": [
+            "Accept the delay: investment is justified once the estimate is sufficiently certain.",
+            "Reject the delay: proximity to Earth establishes political urgency in itself.",
+            "Accept the delay: further measurements tend to remove the need for preparation.",
+            "Reject the delay: observation should help reduce uncertainty while decisions remain open to revision."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "A percentage quoted without its assumptions, time horizon or uncertainty can suggest a level of certainty the calculation never claimed."
+            },
+            {
+              "p": 4,
+              "text": "it would be equally unwise to demand perfect predictions before investing in observation."
+            }
+          ],
+          "explanation": "The author rejects the demand for perfect forecasts before investing. Uncertainty must be made explicit and decisions should be revisable, rather than postponed until certainty is achieved.",
+          "id": "en-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor odmítá čekání na dokonalé předpovědi před investicí do pozorování. Procentní údaj vyžaduje znalost předpokladů, časového horizontu a nejistoty; rozhodování proto musí umět pracovat s nejistotou a reagovat na nové údaje.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "A percentage quoted without its assumptions, time horizon or uncertainty can suggest a level of certainty the calculation never claimed."
+            },
+            {
+              "p": 4,
+              "text": "it would be equally unwise to demand perfect predictions before investing in observation."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost přijímá jako podmínku investice téměř jistou předpověď, právě tu však autor pokládá za nerozumný předpoklad.",
+              "tip": "Najdi, jaký vztah autor stanovuje mezi přesností předpovědi a zahájením pozorování."
+            },
+            "1": {
+              "whyWrong": "Blízkost tělesa sama neznamená nebezpečí ani naléhavost politického zásahu. Tato úvaha směšuje pojmy oddělené v úvodu.",
+              "tip": "Rozliš kritéria pro vědecké sledování a pro politické rozhodování."
+            },
+            "2": {
+              "whyWrong": "Nové údaje mohou odhad zvýšit i snížit. Článek neopravňuje předpokládat, že další měření vždy odstraní důvod k přípravě.",
+              "tip": "Ověř, jakým směrem se podle textu může odhad měnit."
+            }
+          },
+          "unanswered": {
+            "tip": "Propoj pasáž o nejistotě číselných odhadů s tím, co autor říká o načasování investic do pozorování."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-scan-1",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "¿Qué dos adjetivos niega el autor a la observación?",
+          "choices": [
+            "Neutral y completa",
+            "Precisa y rápida",
+            "Objetiva y rigurosa",
+            "Fiable y barata"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "La observación tampoco es neutral ni completa."
+            }
+          ],
+          "explanation": "El texto dice que la observación no es neutral ni completa.",
+          "id": "es-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "První věta druhého odstavce výslovně neguje neutralitu i úplnost pozorování. Obě vlastnosti musí být v odpovědi současně.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "La observación tampoco es neutral ni completa."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Přesnost a rychlost nejsou dvojicí, kterou autor popírá. Později dokonce rozlišuje přesnost údaje a úplnost soupisu.",
+              "tip": "Nepřenášej pozdější argument o přesnosti do otázky na první větu."
+            },
+            "2": {
+              "whyWrong": "Objektivita a důslednost jsou příbuzné vědecké vlastnosti, ale text výslovně uvádí neutralitu a úplnost.",
+              "tip": "U dvojice výrazů ověř každé slovo zvlášť."
+            },
+            "3": {
+              "whyWrong": "Spolehlivost a cena pozorování nejsou v této větě předmětem záporu. Rozhodující je výběr objektů a úplnost jejich zachycení.",
+              "tip": "Odděl vlastnosti metody od nákladů na ni."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi konstrukci tampoco es neutral ni completa: neutral stojí za tampoco es, completa za ni. Ověř obě negované vlastnosti."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "¿En qué condiciones tienen los objetos más probabilidades de ser detectados mediante estudios ópticos?",
+          "choices": [
+            "Si son oscuros, pero están en zonas accesibles del cielo.",
+            "Si son luminosos, pero están en zonas difíciles de observar.",
+            "Si su órbita ya se ha determinado con precisión.",
+            "Si son suficientemente luminosos y están en zonas accesibles del cielo."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los estudios ópticos favorecen los objetos suficientemente brillantes y situados en zonas accesibles del cielo, mientras que los cuerpos oscuros pueden pasar desapercibidos con más facilidad."
+            }
+          ],
+          "explanation": "El texto menciona conjuntamente el brillo suficiente y la posición favorable; no exige conocer de antemano la órbita.",
+          "id": "es-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Optická pozorování upřednostňují objekty, které jsou dostatečně jasné a zároveň se nacházejí na vhodném místě oblohy. Jde o výběrovost pozorování, nikoli o přesnost výpočtu dráhy.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los estudios ópticos favorecen los objetos suficientemente brillantes y situados en zonas accesibles del cielo, mientras que los cuerpos oscuros pueden pasar desapercibidos con más facilidad."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost zachovává vhodnou polohu, ale zaměňuje jasné a tmavé objekty. Text uvádí, že tmavé objekty se odhalují obtížněji.",
+              "tip": "Porovnej podmínku polohy s podmínkou viditelnosti."
+            },
+            "1": {
+              "whyWrong": "Samotný jas nestačí: text uvádí i příznivou polohu. Tato možnost mění druhou podmínku.",
+              "tip": "Zkontroluj, zda obě vlastnosti odpovídají jednomu popisu."
+            },
+            "2": {
+              "whyWrong": "Přesnost vypočtené dráhy není kritériem, podle kterého text popisuje výhodu optického pozorování. Jde o jinou fázi práce s údaji.",
+              "tip": "Rozliš, co umožňuje objekt objevit a co lze zjistit až po jeho objevení."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej pasáž o optických pozorováních a porovnej obě současně uvedené podmínky."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-scan-2",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "¿Qué adjetivo usa el autor para el contrapunto que ofreció el experimento DART?",
+          "choices": [
+            "Instructivo",
+            "Necesario",
+            "Esperanzador",
+            "Inesperado"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "ofreció un contrapunto instructivo"
+            }
+          ],
+          "explanation": "El experimento DART ofreció un contrapunto instructivo a los relatos de desastre.",
+          "id": "es-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Kontrapunkt k dramatickým příběhům autor označuje jako poučný, protože experiment DART ukazuje reálný, měřitelný a omezený účinek.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "ofreció un contrapunto instructivo"
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Nezbytný není hledaným přívlastkem, přestože experiment mohl být důležitý. Autor zdůrazňuje poučnost kontrastu.",
+              "tip": "Rozliš přesnou formulaci od obecného hodnocení významu mise."
+            },
+            "2": {
+              "whyWrong": "Nadějný či uklidňující je možný dojem z výsledku, nikoli výraz použitý pro kontrapunkt.",
+              "tip": "Ověř, zda autor skutečně hodnotí emocionální účinek, nebo informační přínos."
+            },
+            "3": {
+              "whyWrong": "Neočekávaný by označoval překvapení; text zde říká, že kontrast je poučný či objasňující.",
+              "tip": "Při otázce na přívlastek odliš jeho významové odstíny."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi výraz pro contrapunto nebo contrepoint a přečti jeho přívlastek."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "¿Qué magnitud identifica el artículo como modificada de forma medible por DART?",
+          "choices": [
+            "La rotación de Didymos sobre su propio eje.",
+            "El periodo orbital de Dimorphos.",
+            "El diámetro de Dimorphos.",
+            "El periodo orbital de ambos cuerpos alrededor del Sol."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "modificó de forma medible el periodo orbital de Dimorphos."
+            }
+          ],
+          "explanation": "Se midió un cambio en el periodo orbital de Dimorphos, no en el tamaño ni en la rotación de los cuerpos o en su órbita conjunta alrededor del Sol.",
+          "id": "es-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "DART měřitelně změnil oběžnou dobu Dimorphosu, měsíce Didymosu. Článek nezaměňuje oběžnou dobu s rotací kolem vlastní osy, velikostí tělesa ani oběhem soustavy kolem Slunce.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "modificó de forma medible el periodo orbital de Dimorphos."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Článek neuvádí měřenou změnu rotace Didymosu kolem vlastní osy. Zaměňuješ těleso i druh pohybu.",
+              "tip": "Ověř, ke kterému tělesu se měřený údaj vztahuje."
+            },
+            "2": {
+              "whyWrong": "Rozměr Dimorphosu není výsledkem měření popsaným v této větě. Text se zaměřuje na změnu pohybu, nikoli velikosti.",
+              "tip": "Urči, zda autor popisuje rozměr, nebo časovou veličinu."
+            },
+            "3": {
+              "whyWrong": "Text popisuje změnu oběhu jednoho měsíce, nikoli společný oběh dvojice kolem Slunce.",
+              "tip": "Rozliš místní oběh měsíce a pohyb celé soustavy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi konkrétní popis výsledku DART a ověř současně těleso i měřenou veličinu."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-scan-3",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "¿Qué sustantivo usa el autor para lo que no aportan los instrumentos infrarrojos?",
+          "choices": [
+            "Certeza",
+            "Omnisciencia",
+            "Resultados inmediatos",
+            "Exactitud"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los instrumentos infrarrojos aportan información complementaria, pero no omnisciencia."
+            }
+          ],
+          "explanation": "Aportan información complementaria, pero no omnisciencia.",
+          "id": "es-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Infračervené přístroje dávají doplňující informace, nikoli vševědoucnost. Právě výraz pro vševědoucnost je v textu přímo negován.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los instrumentos infrarrojos aportan información complementaria, pero no omnisciencia."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Jistota je související téma, ale hledaný výraz je konkrétně vševědoucnost, nikoli prostá jistota.",
+              "tip": "Při doslovném vyhledávání rozliš příbuzná abstraktní podstatná jména."
+            },
+            "2": {
+              "whyWrong": "Rychlost či okamžité výsledky nejsou tím, co autor v této větě výslovně popírá. Jde o hranici poznání.",
+              "tip": "Rozliš časovou vlastnost měření a rozsah dostupných znalostí."
+            },
+            "3": {
+              "whyWrong": "Přesnost text nepopírá obecně. Přístroj může být přesný a přitom nezachytit všechny objekty.",
+              "tip": "Ověř, zda se zápor týká přesnosti, nebo úplného poznání."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi větu o infračervených přístrojích a podstatné jméno po spojce vyjadřující omezení."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "¿Qué tres elementos exige el autor para interpretar adecuadamente un porcentaje de riesgo de impacto?",
+          "choices": [
+            "Los supuestos, el horizonte temporal y la incertidumbre.",
+            "El método de medición, el tipo de instrumento y el horizonte temporal.",
+            "La incertidumbre, el tamaño del catálogo y la fecha de descubrimiento.",
+            "Los supuestos, la composición del cuerpo y la incertidumbre."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un porcentaje sin supuestos, horizonte temporal ni incertidumbre sugiere una certeza que los cálculos nunca prometieron."
+            }
+          ],
+          "explanation": "El pasaje reúne explícitamente los supuestos, el horizonte temporal y la incertidumbre.",
+          "id": "es-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Při interpretaci procentního odhadu text výslovně vyžaduje zohlednit předpoklady výpočtu, časový horizont a nejistotu. Bez nich může údaj vyvolat neoprávněný dojem jistoty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un porcentaje sin supuestos, horizonte temporal ni incertidumbre sugiere una certeza que los cálculos nunca prometieron."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Druh přístroje a metoda měření mohou být užitečné, ale nepatří do konkrétní trojice, kterou autor uvádí u procentního údaje.",
+              "tip": "Vyhledej trojici ve větě o procentním odhadu, ne obecný popis přístrojů."
+            },
+            "2": {
+              "whyWrong": "Nejistota patří do správné pasáže, ale počet evidovaných objektů ani datum objevu v uvedené trojici nejsou.",
+              "tip": "Rozliš údaje k interpretaci jednoho odhadu od informací o evidenci objektů."
+            },
+            "3": {
+              "whyWrong": "Předpoklady a nejistota odpovídají textu, složení cílového tělesa však patří k jiné části argumentace o technickém zásahu.",
+              "tip": "Zkontroluj třetí prvek trojice; nespokoj se se dvěma shodami."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej větu o procentním odhadu a přiřaď všechny tři druhy doprovodné informace."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-critical-1",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "¿Qué conclusión sobre DART va más allá de lo que permiten afirmar los datos del texto?",
+          "choices": [
+            "Que la desviación cinética se ha demostrado en una prueba real",
+            "Que una nave modificó de forma medible el periodo orbital de una luna",
+            "Que ya se podría evitar a tiempo cualquier impacto futuro",
+            "Que golpear un asteroide pequeño con una nave es técnicamente posible"
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "no una prueba de que poseamos un escudo universal"
+            }
+          ],
+          "explanation": "DART fue una demostración, no la prueba de un escudo universal; decir que ya se puede evitar cualquier impacto va más allá de los datos.",
+          "id": "es-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Otázka hledá NEPODLOŽENÉ rozšíření závěru. DART ukázal možnost kinetického odklonu, nikoli existenci univerzální ochrany. Nelze zaručit včasné zabránění každému budoucímu dopadu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Fue una demostración de desviación cinética, no una prueba de que poseamos un escudo universal."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Demonstrovaný kinetický odklon je přímo popsaný výsledek testu. Proto tato možnost nepřekračuje důkazy, jak otázka vyžaduje.",
+              "tip": "Při hledání nepodloženého tvrzení vyřaď výsledky, které text výslovně potvrzuje."
+            },
+            "1": {
+              "whyWrong": "Měřitelná změna oběžné doby Dimorphosu je přímo uvedena. Tvrzení tedy patří mezi doložené, nikoli mezi nepodložené závěry.",
+              "tip": "Ověř, zda je tvrzení výslovně uvedeno jako naměřený účinek."
+            },
+            "3": {
+              "whyWrong": "Text popisuje, že sonda Dimorphos zasáhla. Samotná technická možnost takového zásahu je doložená; nezaručuje však úspěch všech dalších misí.",
+              "tip": "Rozliš existenci prokázaného dílčího výsledku a jeho univerzální platnost."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si výraz nad rámec důkazu a vyhledej tvrzení, které nepodloženě zobecňuje jeden experiment."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "¿Qué prueba adicional respaldaría más directamente la extensión del resultado de DART a cuerpos con estructuras internas distintas?",
+          "choices": [
+            "Una medición más precisa de la misma desviación.",
+            "Una mejor detección óptica de otros objetos cercanos a la Tierra.",
+            "Resultados comparables de desviación en cuerpos con estructuras internas diferentes.",
+            "Una estimación más detallada del coste de la misma misión."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Fue una demostración de desviación cinética, no una prueba de que poseamos un escudo universal."
+            },
+            {
+              "p": 2,
+              "text": "una roca compacta y un conjunto de fragmentos podrían reaccionar de manera diferente al mismo impulso."
+            }
+          ],
+          "explanation": "La limitación se refiere a la respuesta de cuerpos de distinta estructura. Comparar sus resultados aporta una prueba más directa que afinar la medición, mejorar la detección o precisar los costes.",
+          "id": "es-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Jednotlivý úspěšný pokus potvrzuje konkrétní výsledek, nikoli obecnou účinnost. Protože text upozorňuje na různou reakci kompaktních a nesoudržných těles, srovnatelné výsledky u odlišných struktur jsou nejpřímější oporou pro zobecnění.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Fue una demostración de desviación cinética, no una prueba de que poseamos un escudo universal."
+            },
+            {
+              "p": 2,
+              "text": "una roca compacta y un conjunto de fragmentos podrían reaccionar de manera diferente al mismo impulso."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Přesnější změření téhož výsledku sníží nejistotu měření, ale samo neověří, zda se jiné struktury chovají podobně.",
+              "tip": "Rozliš přesnost jednoho měření od platnosti závěru pro jiná tělesa."
+            },
+            "1": {
+              "whyWrong": "Lepší detekce je důležitá pro praktickou obranu, ale neověřuje mechanickou reakci rozdílných cílových těles.",
+              "tip": "Urči, zda jde o podmínku nalezení cíle, nebo o důkaz přenositelnosti výsledku."
+            },
+            "3": {
+              "whyWrong": "Znalost nákladů pomáhá s plánováním, neprokazuje však obdobnou reakci jiných struktur na zásah.",
+              "tip": "Rozliš rozpočtové rozhodnutí od empirického důkazu."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči, jaké omezení má jediný provedený experiment a jaký nový typ důkazu by právě toto omezení odstranil."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-critical-2",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "¿Qué afirmación sobre la observación NO está respaldada por el texto?",
+          "choices": [
+            "Que los estudios ópticos favorecen los objetos brillantes y bien situados",
+            "Que con un arco orbital corto varias trayectorias distintas pueden ajustarse a las mediciones",
+            "Que los instrumentos infrarrojos aportan información complementaria",
+            "Que los estudios ópticos detectan los cuerpos oscuros tan fácilmente como los brillantes"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "los cuerpos oscuros pueden pasar desapercibidos con más facilidad"
+            }
+          ],
+          "explanation": "El texto dice que los cuerpos oscuros pasan desapercibidos con más facilidad; por eso esa afirmación no está respaldada.",
+          "id": "es-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Otázka hledá tvrzení, které text NEPODPORUJE. Optické průzkumy zvýhodňují jasnější objekty, zatímco tmavší lze přehlédnout. Stejná snadnost jejich detekce je proto v rozporu s textem.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Los estudios ópticos favorecen los objetos suficientemente brillantes y situados en zonas accesibles del cielo, mientras que los cuerpos oscuros pueden pasar desapercibidos con más facilidad."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Zvýhodnění jasných a vhodně umístěných objektů text přímo uvádí. Proto nejde o nepodložené tvrzení.",
+              "tip": "V otázce s negací si nejprve vyřaď doslovně potvrzená tvrzení."
+            },
+            "1": {
+              "whyWrong": "Při krátkém pozorovaném úseku může více drah odpovídat údajům. Tento výrok je podložený a není hledanou výjimkou.",
+              "tip": "Ověř, zda text připouští právě tuto možnost, místo abys posuzoval jen její pravděpodobnost."
+            },
+            "2": {
+              "whyWrong": "Doplňující informace infračervených přístrojů text výslovně uznává, i když tyto přístroje nejsou neomylné. Jde o podložené tvrzení.",
+              "tip": "Odliš potvrzený přínos nástroje od tvrzení, že nemá žádné omezení."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si zápor v zadání a vyber možnost, jejíž obsah je v přímém rozporu s popsanou selektivitou."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Un comité propone aplazar la inversión en observación hasta disponer de un porcentaje de riesgo casi seguro. ¿Qué respuesta se ajusta mejor al argumento del autor?",
+          "choices": [
+            "Aceptar el aplazamiento: la inversión se justifica cuando la estimación es suficientemente segura.",
+            "Rechazar el aplazamiento: la observación debe reducir la incertidumbre mientras las decisiones siguen abiertas a revisión.",
+            "Rechazar el aplazamiento: la proximidad a la Tierra constituye por sí misma una urgencia política.",
+            "Aceptar el aplazamiento: las mediciones posteriores tienden a eliminar la necesidad de prepararse."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un porcentaje sin supuestos, horizonte temporal ni incertidumbre sugiere una certeza que los cálculos nunca prometieron."
+            },
+            {
+              "p": 3,
+              "text": "sería igualmente imprudente exigir predicciones perfectas antes de invertir en observación."
+            }
+          ],
+          "explanation": "El autor considera imprudente exigir predicciones perfectas antes de invertir; es necesario reconocer la incertidumbre y revisar las decisiones cuando cambian los datos.",
+          "id": "es-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor odmítá čekání na dokonalé předpovědi před investicí do pozorování. Procentní údaj vyžaduje znalost předpokladů, časového horizontu a nejistoty; rozhodování proto musí umět pracovat s nejistotou a reagovat na nové údaje.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un porcentaje sin supuestos, horizonte temporal ni incertidumbre sugiere una certeza que los cálculos nunca prometieron."
+            },
+            {
+              "p": 3,
+              "text": "sería igualmente imprudente exigir predicciones perfectas antes de invertir en observación."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost přijímá jako podmínku investice téměř jistou předpověď, právě tu však autor pokládá za nerozumný předpoklad.",
+              "tip": "Najdi, jaký vztah autor stanovuje mezi přesností předpovědi a zahájením pozorování."
+            },
+            "2": {
+              "whyWrong": "Blízkost tělesa sama neznamená nebezpečí ani naléhavost politického zásahu. Tato úvaha směšuje pojmy oddělené v úvodu.",
+              "tip": "Rozliš kritéria pro vědecké sledování a pro politické rozhodování."
+            },
+            "3": {
+              "whyWrong": "Nové údaje mohou odhad zvýšit i snížit. Článek neopravňuje předpokládat, že další měření vždy odstraní důvod k přípravě.",
+              "tip": "Ověř, jakým směrem se podle textu může odhad měnit."
+            }
+          },
+          "unanswered": {
+            "tip": "Propoj pasáž o nejistotě číselných odhadů s tím, co autor říká o načasování investic do pozorování."
+          }
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "level": "C2",
+      "id": "es-c2-critical-3",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Según el autor, ¿qué condición adicional es decisiva para que una desviación sea eficaz, más allá de acertar en el asteroide?",
+          "choices": [
+            "Si se puede golpear el asteroide con la precisión necesaria y en el lugar correcto",
+            "Si los medios evitarán convertir cada estimación en pánico",
+            "Si los estudios ópticos favorecen los objetos brillantes",
+            "Si conocemos su estructura y su trayectoria lo bastante pronto para moverlo"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "que «¿podemos cambiar suficientemente pronto su posición futura"
+            }
+          ],
+          "explanation": "Según el autor, no basta con golpear el asteroide: hay que poder cambiar su posición a tiempo, conociendo su estructura y su trayectoria.",
+          "id": "es-c2-critical-3"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Schopnost zasáhnout asteroid je v zadání už daná. Autor zdůrazňuje další podmínku: dostatečně včas znát strukturu a dráhu tělesa, aby bylo možné změnit jeho budoucí polohu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Ante una amenaza real, la pregunta relevante sería menos «¿podemos golpear el asteroide?» que «¿podemos cambiar suficientemente pronto su posición futura, conociendo su estructura y trayectoria?»."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Přesný zásah je technicky významný, ale otázka se výslovně ptá, co je potřeba navíc. Samotný kontakt nezaručuje včasnou a dostatečnou změnu budoucí polohy.",
+              "tip": "V zadání si označ, která podmínka už platí, a v textu vyhledej další podmínku."
+            },
+            "1": {
+              "whyWrong": "Mediální zpracování je důležité pro komunikaci, ale neříká, zda konkrétní impuls změnil dráhu dostatečně brzy.",
+              "tip": "Odděl společenské podmínky rozhodování a fyzikální podmínky odklonu."
+            },
+            "2": {
+              "whyWrong": "Zvýhodnění jasných objektů při optické detekci je v textu již popsaný obecný jev. Nenahrazuje znalost dráhy a struktury konkrétní hrozby.",
+              "tip": "Rozliš obecné omezení detekce a chybějící parametry konkrétního zásahu."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej dvě otázky v odstavci o DART. První se týká zásahu, druhá včasné změny budoucí polohy; zadání vyžaduje druhou."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Dos propuestas difieren en el momento del desvío: una apuesta por un cambio grande de última hora y otra por un cambio menor, con años de antelación y con datos sobre estructura y trayectoria. ¿Qué valoración concuerda mejor con el texto?",
+          "choices": [
+            "La primera ofrece más garantías porque la magnitud inicial del desvío pesa más que el tiempo disponible.",
+            "Son comparables si ambas pueden alcanzar el asteroide, pues los datos sobre su estructura solo afectan a la detección.",
+            "La segunda garantiza el resultado porque actuar antes elimina la incertidumbre sobre la estructura del cuerpo.",
+            "La segunda puede ser más eficaz porque importan tanto el tiempo disponible como el conocimiento del cuerpo."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "que «¿podemos cambiar suficientemente pronto su posición futura, conociendo su estructura y trayectoria?»."
+            },
+            {
+              "p": 2,
+              "text": "Una desviación modesta mantenida durante años podría ser más decisiva que una maniobra violenta de última hora."
+            }
+          ],
+          "explanation": "Un desvío pequeño y temprano puede tener mayor efecto si se conocen la estructura y la trayectoria; el texto formula una posibilidad, no una garantía.",
+          "id": "es-c2-critical-3"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor hodnotí účinek podle toho, zda lze budoucí polohu změnit dostatečně včas s ohledem na strukturu a dráhu. Menší odchylka působící po dlouhou dobu může být účinnější než velký zásah na poslední chvíli. Nejde ale o záruku výsledku.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "que «¿podemos cambiar suficientemente pronto su posición futura, conociendo su estructura y trayectoria?»."
+            },
+            {
+              "p": 2,
+              "text": "Una desviación modesta mantenida durante años podría ser más decisiva que una maniobra violenta de última hora."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato úvaha upřednostňuje velikost samotného zásahu bez ohledu na dobu, po kterou změna působí. Text upozorňuje na význam dlouhého předstihu.",
+              "tip": "Porovnej velikost odchylky s dobou, po kterou se její účinek kumuluje."
+            },
+            "1": {
+              "whyWrong": "Schopnost dosáhnout cíle sama nestačí. Struktura a dráha ovlivňují, jak se jeho budoucí poloha může změnit.",
+              "tip": "Odděl technickou možnost trefit těleso od podmínek účinné změny jeho polohy."
+            },
+            "2": {
+              "whyWrong": "Včasnost neodstraňuje všechny neznámé vlastnosti tělesa. Článek zdůrazňuje podmíněnost výsledku, nikoli záruku danou časem.",
+              "tip": "Hledej podmíněnou, nikoli zaručenou výhodu dřívějšího zásahu."
+            }
+          },
+          "unanswered": {
+            "tip": "Srovnej oba návrhy z hlediska předstihu, znalosti dráhy a struktury; nevybírej jen podle velikosti zásahu."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-scan-1",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Welches Adjektiv verwendet der Autor für die Beobachtung selbst?",
+          "choices": [
+            "Selektiv",
+            "Begrenzt",
+            "Unvollständig",
+            "Einseitig"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Bereits die Beobachtung ist selektiv."
+            }
+          ],
+          "explanation": "Der zweite Absatz beginnt mit: „Bereits die Beobachtung ist selektiv.“",
+          "id": "de-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Autor výslovně označuje samotné pozorování za selektivní: optické průzkumy zvýhodňují jasné, vhodně umístěné objekty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Bereits die Beobachtung ist selektiv."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Omezenost pozorování sice souvisí s tématem, ale jde o jiné slovo než doslovný přívlastek ve výchozí větě.",
+              "tip": "U otázky na konkrétní výraz nestačí blízký význam."
+            },
+            "2": {
+              "whyWrong": "Nedokonalost či neúplnost je možným důsledkem výběrového zkreslení. Autor zde však použil výraz pro selektivitu.",
+              "tip": "Rozliš příčinu výběru a důsledek v úplnosti výsledků."
+            },
+            "3": {
+              "whyWrong": "Jednostrannost či zkreslení může významově souviset, ale autorovo znění výslovně popisuje selektivní pozorování.",
+              "tip": "Ověř přesné slovo v textu, nikoli volné synonymum."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi první větu druhého odstavce a zkontroluj přesné přídavné jméno."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Unter welcher Kombination von Bedingungen werden Objekte bei optischen Himmelsdurchmusterungen bevorzugt erfasst?",
+          "choices": [
+            "Sie sind dunkel, aber günstig am Himmel positioniert.",
+            "Sie sind ausreichend hell und günstig am Himmel positioniert.",
+            "Sie sind hell, liegen aber in einem schwer zugänglichen Himmelsbereich.",
+            "Ihre Umlaufbahn ist bereits genau bestimmt."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Optische Himmelsdurchmusterungen erfassen bevorzugt Objekte, die hell genug und günstig positioniert sind."
+            }
+          ],
+          "explanation": "Der Text nennt ausreichende Helligkeit und günstige Position gemeinsam; eine bereits präzise bestimmte Bahn ist keine Voraussetzung.",
+          "id": "de-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Optická pozorování upřednostňují objekty, které jsou dostatečně jasné a zároveň se nacházejí na vhodném místě oblohy. Jde o výběrovost pozorování, nikoli o přesnost výpočtu dráhy.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Optische Himmelsdurchmusterungen erfassen bevorzugt Objekte, die hell genug und günstig positioniert sind."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost zachovává vhodnou polohu, ale zaměňuje jasné a tmavé objekty. Text uvádí, že tmavé objekty se odhalují obtížněji.",
+              "tip": "Porovnej podmínku polohy s podmínkou viditelnosti."
+            },
+            "2": {
+              "whyWrong": "Samotný jas nestačí: text uvádí i příznivou polohu. Tato možnost mění druhou podmínku.",
+              "tip": "Zkontroluj, zda obě vlastnosti odpovídají jednomu popisu."
+            },
+            "3": {
+              "whyWrong": "Přesnost vypočtené dráhy není kritériem, podle kterého text popisuje výhodu optického pozorování. Jde o jinou fázi práce s údaji.",
+              "tip": "Rozliš, co umožňuje objekt objevit a co lze zjistit až po jeho objevení."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej pasáž o optických pozorováních a porovnej obě současně uvedené podmínky."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-scan-2",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Welches Adjektiv verwendet der Autor für die Weltuntergangsszenarien, zu denen DART einen Gegenpol bildete?",
+          "choices": [
+            "Filmreif",
+            "Düster",
+            "Übertrieben",
+            "Reißerisch"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "zu filmreifen Weltuntergangsszenarien"
+            }
+          ],
+          "explanation": "DART bildete einen aufschlussreichen Gegenpol zu filmreifen Weltuntergangsszenarien.",
+          "id": "de-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Text používá filmreif, tedy jako stvořené pro film. Ve spojení s katastrofickými scénáři stojí skloňovaný tvar filmreifen.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "zu filmreifen Weltuntergangsszenarien"
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Düster označuje ponurý tón, ale ve větě se neobjevuje.",
+              "tip": "Rozliš atmosféru scénáře a jeho filmovou efektnost."
+            },
+            "2": {
+              "whyWrong": "Übertrieben je možná interpretace, nikoli doslovný výraz hledaný v textu.",
+              "tip": "Při otázce na přesný výraz rozliš výklad a citát."
+            },
+            "3": {
+              "whyWrong": "Reißerisch se hodí k popisu senzace, autor zde však používá filmreif.",
+              "tip": "Zkontroluj slovní základ použitého skloňovaného přídavného jména."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi Gegenpol a přívlastek u Weltuntergangsszenarien; počítej se skloňováním."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Welche Größe wurde dem Artikel zufolge durch DART nachweisbar verändert?",
+          "choices": [
+            "Die Rotation von Didymos um die eigene Achse.",
+            "Der Durchmesser von Dimorphos.",
+            "Die Umlaufzeit beider Körper um die Sonne.",
+            "Die Umlaufzeit von Dimorphos."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "änderte nachweisbar die Umlaufzeit von Dimorphos."
+            }
+          ],
+          "explanation": "Die Messung betrifft die Umlaufzeit von Dimorphos, nicht Größe, Eigenrotation oder die gemeinsame Sonnenumlaufbahn.",
+          "id": "de-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "DART měřitelně změnil oběžnou dobu Dimorphosu, měsíce Didymosu. Článek nezaměňuje oběžnou dobu s rotací kolem vlastní osy, velikostí tělesa ani oběhem soustavy kolem Slunce.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "änderte nachweisbar die Umlaufzeit von Dimorphos."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Článek neuvádí měřenou změnu rotace Didymosu kolem vlastní osy. Zaměňuješ těleso i druh pohybu.",
+              "tip": "Ověř, ke kterému tělesu se měřený údaj vztahuje."
+            },
+            "1": {
+              "whyWrong": "Rozměr Dimorphosu není výsledkem měření popsaným v této větě. Text se zaměřuje na změnu pohybu, nikoli velikosti.",
+              "tip": "Urči, zda autor popisuje rozměr, nebo časovou veličinu."
+            },
+            "2": {
+              "whyWrong": "Text popisuje změnu oběhu jednoho měsíce, nikoli společný oběh dvojice kolem Slunce.",
+              "tip": "Rozliš místní oběh měsíce a pohyb celé soustavy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi konkrétní popis výsledku DART a ověř současně těleso i měřenou veličinu."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-scan-3",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Mit welchem Substantiv beschreibt der Autor, was Infrarotinstrumente nicht liefern?",
+          "choices": [
+            "Gewissheit",
+            "Allwissenheit",
+            "Geschwindigkeit",
+            "Genauigkeit"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrarotinstrumente liefern ergänzende Daten, jedoch keine Allwissenheit."
+            }
+          ],
+          "explanation": "Infrarotinstrumente liefern ergänzende Daten, jedoch keine Allwissenheit.",
+          "id": "de-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Infračervené přístroje dávají doplňující informace, nikoli vševědoucnost. Právě výraz pro vševědoucnost je v textu přímo negován.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrarotinstrumente liefern ergänzende Daten, jedoch keine Allwissenheit."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Jistota je související téma, ale hledaný výraz je konkrétně vševědoucnost, nikoli prostá jistota.",
+              "tip": "Při doslovném vyhledávání rozliš příbuzná abstraktní podstatná jména."
+            },
+            "2": {
+              "whyWrong": "Rychlost či okamžité výsledky nejsou tím, co autor v této větě výslovně popírá. Jde o hranici poznání.",
+              "tip": "Rozliš časovou vlastnost měření a rozsah dostupných znalostí."
+            },
+            "3": {
+              "whyWrong": "Přesnost text nepopírá obecně. Přístroj může být přesný a přitom nezachytit všechny objekty.",
+              "tip": "Ověř, zda se zápor týká přesnosti, nebo úplného poznání."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi větu o infračervených přístrojích a podstatné jméno po spojce vyjadřující omezení."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Welche drei Angaben verlangt der Autor ausdrücklich für die Einordnung eines Prozentwerts zum Einschlagsrisiko?",
+          "choices": [
+            "Die Messmethode, den Instrumententyp und den Zeithorizont.",
+            "Die Unsicherheiten, die Kataloggröße und das Entdeckungsdatum.",
+            "Die Annahmen, den Zeithorizont und die Unsicherheiten.",
+            "Die Annahmen, die Zusammensetzung des Körpers und die Unsicherheiten."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            }
+          ],
+          "explanation": "Genannt werden ausdrücklich Annahmen, Zeithorizont und Unsicherheiten.",
+          "id": "de-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Při interpretaci procentního odhadu text výslovně vyžaduje zohlednit předpoklady výpočtu, časový horizont a nejistotu. Bez nich může údaj vyvolat neoprávněný dojem jistoty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Druh přístroje a metoda měření mohou být užitečné, ale nepatří do konkrétní trojice, kterou autor uvádí u procentního údaje.",
+              "tip": "Vyhledej trojici ve větě o procentním odhadu, ne obecný popis přístrojů."
+            },
+            "1": {
+              "whyWrong": "Nejistota patří do správné pasáže, ale počet evidovaných objektů ani datum objevu v uvedené trojici nejsou.",
+              "tip": "Rozliš údaje k interpretaci jednoho odhadu od informací o evidenci objektů."
+            },
+            "3": {
+              "whyWrong": "Předpoklady a nejistota odpovídají textu, složení cílového tělesa však patří k jiné části argumentace o technickém zásahu.",
+              "tip": "Zkontroluj třetí prvek trojice; nespokoj se se dvěma shodami."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej větu o procentním odhadu a přiřaď všechny tři druhy doprovodné informace."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-critical-1",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Welche Schlussfolgerung über DART geht ÜBER das hinaus, was der Text belegt?",
+          "choices": [
+            "Dass eine kinetische Ablenkung in einem echten Test nachgewiesen wurde",
+            "Dass sich jeder künftige Einschlag nun rechtzeitig verhindern ließe",
+            "Dass eine Raumsonde die Umlaufzeit eines kleinen Mondes messbar verändert hat",
+            "Dass es technisch möglich ist, einen kleinen Asteroiden zu treffen"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "nicht um einen universellen Schutzschild."
+            }
+          ],
+          "explanation": "DART war ein Nachweis, kein universeller Schutzschild; zu behaupten, jeder Einschlag ließe sich nun verhindern, geht über die Belege hinaus.",
+          "id": "de-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Otázka hledá NEPODLOŽENÉ rozšíření závěru. DART ukázal možnost kinetického odklonu, nikoli existenci univerzální ochrany. Nelze zaručit včasné zabránění každému budoucímu dopadu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Es handelte sich um den Nachweis einer kinetischen Ablenkung, nicht um einen universellen Schutzschild."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Demonstrovaný kinetický odklon je přímo popsaný výsledek testu. Proto tato možnost nepřekračuje důkazy, jak otázka vyžaduje.",
+              "tip": "Při hledání nepodloženého tvrzení vyřaď výsledky, které text výslovně potvrzuje."
+            },
+            "2": {
+              "whyWrong": "Měřitelná změna oběžné doby Dimorphosu je přímo uvedena. Tvrzení tedy patří mezi doložené, nikoli mezi nepodložené závěry.",
+              "tip": "Ověř, zda je tvrzení výslovně uvedeno jako naměřený účinek."
+            },
+            "3": {
+              "whyWrong": "Text popisuje, že sonda Dimorphos zasáhla. Samotná technická možnost takového zásahu je doložená; nezaručuje však úspěch všech dalších misí.",
+              "tip": "Rozliš existenci prokázaného dílčího výsledku a jeho univerzální platnost."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si výraz nad rámec důkazu a vyhledej tvrzení, které nepodloženě zobecňuje jeden experiment."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Welcher zusätzliche Beleg würde die Übertragbarkeit des DART-Ergebnisses auf Körper mit unterschiedlichem innerem Aufbau am unmittelbarsten stützen?",
+          "choices": [
+            "Vergleichbare Ablenkungsergebnisse bei Zielkörpern mit unterschiedlichem innerem Aufbau.",
+            "Eine genauere Messung desselben Ablenkungsergebnisses.",
+            "Eine bessere optische Erfassung weiterer erdnaher Objekte.",
+            "Eine detailliertere Kostenschätzung für dieselbe Mission."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Es handelte sich um den Nachweis einer kinetischen Ablenkung, nicht um einen universellen Schutzschild."
+            },
+            {
+              "p": 2,
+              "text": "Ein kompakter Fels und eine locker zusammengehaltene Ansammlung von Fragmenten können auf denselben Impuls unterschiedlich reagieren."
+            }
+          ],
+          "explanation": "Die offene Frage betrifft die Reaktion verschieden aufgebauter Körper. Vergleichsdaten zu diesen Körpern sind dafür unmittelbarer relevant als genauere Messung, Erfassung oder Kosten derselben Mission.",
+          "id": "de-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Jednotlivý úspěšný pokus potvrzuje konkrétní výsledek, nikoli obecnou účinnost. Protože text upozorňuje na různou reakci kompaktních a nesoudržných těles, srovnatelné výsledky u odlišných struktur jsou nejpřímější oporou pro zobecnění.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Es handelte sich um den Nachweis einer kinetischen Ablenkung, nicht um einen universellen Schutzschild."
+            },
+            {
+              "p": 2,
+              "text": "Ein kompakter Fels und eine locker zusammengehaltene Ansammlung von Fragmenten können auf denselben Impuls unterschiedlich reagieren."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Přesnější změření téhož výsledku sníží nejistotu měření, ale samo neověří, zda se jiné struktury chovají podobně.",
+              "tip": "Rozliš přesnost jednoho měření od platnosti závěru pro jiná tělesa."
+            },
+            "2": {
+              "whyWrong": "Lepší detekce je důležitá pro praktickou obranu, ale neověřuje mechanickou reakci rozdílných cílových těles.",
+              "tip": "Urči, zda jde o podmínku nalezení cíle, nebo o důkaz přenositelnosti výsledku."
+            },
+            "3": {
+              "whyWrong": "Znalost nákladů pomáhá s plánováním, neprokazuje však obdobnou reakci jiných struktur na zásah.",
+              "tip": "Rozliš rozpočtové rozhodnutí od empirického důkazu."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči, jaké omezení má jediný provedený experiment a jaký nový typ důkazu by právě toto omezení odstranil."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-critical-2",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Welche Aussage über die Beobachtung wird vom Text NICHT gestützt?",
+          "choices": [
+            "Dass optische Durchmusterungen helle, günstig positionierte Objekte bevorzugen",
+            "Dass bei einem kurzen Bahnbogen mehrere Umlaufbahnen möglich bleiben",
+            "Dass Infrarotinstrumente ergänzende Daten liefern",
+            "Dass optische Durchmusterungen dunkle Körper genauso leicht finden wie helle"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Dunklere Körper werden leichter übersehen."
+            }
+          ],
+          "explanation": "Laut Text werden dunklere Körper leichter übersehen; diese Aussage wird daher nicht gestützt.",
+          "id": "de-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Otázka hledá tvrzení, které text NEPODPORUJE. Optické průzkumy zvýhodňují jasnější objekty, zatímco tmavší lze přehlédnout. Stejná snadnost jejich detekce je proto v rozporu s textem.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Optische Himmelsdurchmusterungen erfassen bevorzugt Objekte, die hell genug und günstig positioniert sind. Dunklere Körper werden leichter übersehen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Zvýhodnění jasných a vhodně umístěných objektů text přímo uvádí. Proto nejde o nepodložené tvrzení.",
+              "tip": "V otázce s negací si nejprve vyřaď doslovně potvrzená tvrzení."
+            },
+            "1": {
+              "whyWrong": "Při krátkém pozorovaném úseku může více drah odpovídat údajům. Tento výrok je podložený a není hledanou výjimkou.",
+              "tip": "Ověř, zda text připouští právě tuto možnost, místo abys posuzoval jen její pravděpodobnost."
+            },
+            "2": {
+              "whyWrong": "Doplňující informace infračervených přístrojů text výslovně uznává, i když tyto přístroje nejsou neomylné. Jde o podložené tvrzení.",
+              "tip": "Odliš potvrzený přínos nástroje od tvrzení, že nemá žádné omezení."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si zápor v zadání a vyber možnost, jejíž obsah je v přímém rozporu s popsanou selektivitou."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Ein Ausschuss will Investitionen in die Beobachtung aufschieben, bis die prozentuale Risikoschätzung nahezu sicher ist. Welche Antwort folgt am ehesten der Argumentation des Autors?",
+          "choices": [
+            "Den Aufschub akzeptieren: Investitionen sind gerechtfertigt, sobald die Schätzung hinreichend sicher ist.",
+            "Den Aufschub ablehnen: Beobachtung soll Unsicherheit verringern, während Entscheidungen revidierbar bleiben.",
+            "Den Aufschub ablehnen: Erdnähe begründet für sich genommen politischen Handlungsdruck.",
+            "Den Aufschub akzeptieren: Weitere Messungen lassen den Vorsorgebedarf tendenziell entfallen."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            },
+            {
+              "p": 3,
+              "text": "perfekte Vorhersagen abzuwarten, bevor in Beobachtung investiert wird, wäre ebenso unklug."
+            }
+          ],
+          "explanation": "Der Autor warnt davor, vor Investitionen perfekte Vorhersagen abzuwarten. Unsicherheit muss offengelegt werden, und Entscheidungen müssen korrigierbar bleiben.",
+          "id": "de-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor odmítá čekání na dokonalé předpovědi před investicí do pozorování. Procentní údaj vyžaduje znalost předpokladů, časového horizontu a nejistoty; rozhodování proto musí umět pracovat s nejistotou a reagovat na nové údaje.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            },
+            {
+              "p": 3,
+              "text": "perfekte Vorhersagen abzuwarten, bevor in Beobachtung investiert wird, wäre ebenso unklug."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost přijímá jako podmínku investice téměř jistou předpověď, právě tu však autor pokládá za nerozumný předpoklad.",
+              "tip": "Najdi, jaký vztah autor stanovuje mezi přesností předpovědi a zahájením pozorování."
+            },
+            "2": {
+              "whyWrong": "Blízkost tělesa sama neznamená nebezpečí ani naléhavost politického zásahu. Tato úvaha směšuje pojmy oddělené v úvodu.",
+              "tip": "Rozliš kritéria pro vědecké sledování a pro politické rozhodování."
+            },
+            "3": {
+              "whyWrong": "Nové údaje mohou odhad zvýšit i snížit. Článek neopravňuje předpokládat, že další měření vždy odstraní důvod k přípravě.",
+              "tip": "Ověř, jakým směrem se podle textu může odhad měnit."
+            }
+          },
+          "unanswered": {
+            "tip": "Propoj pasáž o nejistotě číselných odhadů s tím, co autor říká o načasování investic do pozorování."
+          }
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "level": "C2",
+      "id": "de-c2-critical-3",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Welche zusätzliche Voraussetzung ist laut Text für eine wirksame Ablenkung entscheidend, über das bloße Treffen des Asteroiden hinaus?",
+          "choices": [
+            "Ob man den Asteroiden genau treffen kann",
+            "Ob die Medien neue Schätzungen ohne Panik oder Spott darstellen",
+            "Ob man Aufbau und Bahn früh genug kennt, um die Position zu verschieben",
+            "Ob optische Durchmusterungen helle und günstig gelegene Objekte bevorzugen"
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Können wir seine zukünftige Position früh genug und ausreichend verändern"
+            }
+          ],
+          "explanation": "Laut Text genügt es nicht, den Asteroiden zu treffen: Man muss Aufbau und Bahn früh genug kennen, um seine Position zu verändern.",
+          "id": "de-c2-critical-3"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Schopnost zasáhnout asteroid je v zadání už daná. Autor zdůrazňuje další podmínku: dostatečně včas znát strukturu a dráhu tělesa, aby bylo možné změnit jeho budoucí polohu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Bei einer echten Bedrohung wäre die entscheidende Frage weniger „Können wir den Asteroiden treffen?“ als vielmehr „Können wir seine zukünftige Position früh genug und ausreichend verändern, wenn wir seinen Aufbau und seinen Weg kennen?“ Eine kleine Ablenkung, die über Jahre wirkt, könnte bedeutsamer sein als ein gewaltsames Manöver kurz vor dem Einschlag."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Přesný zásah je technicky významný, ale otázka se výslovně ptá, co je potřeba navíc. Samotný kontakt nezaručuje včasnou a dostatečnou změnu budoucí polohy.",
+              "tip": "V zadání si označ, která podmínka už platí, a v textu vyhledej další podmínku."
+            },
+            "1": {
+              "whyWrong": "Mediální zpracování je důležité pro komunikaci, ale neříká, zda konkrétní impuls změnil dráhu dostatečně brzy.",
+              "tip": "Odděl společenské podmínky rozhodování a fyzikální podmínky odklonu."
+            },
+            "3": {
+              "whyWrong": "Zvýhodnění jasných objektů při optické detekci je v textu již popsaný obecný jev. Nenahrazuje znalost dráhy a struktury konkrétní hrozby.",
+              "tip": "Rozliš obecné omezení detekce a chybějící parametry konkrétního zásahu."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej dvě otázky v odstavci o DART. První se týká zásahu, druhá včasné změny budoucí polohy; zadání vyžaduje druhou."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Zwei Vorschläge unterscheiden sich im Zeitpunkt der Ablenkung: ein großer Eingriff in letzter Minute oder eine kleinere Ablenkung Jahre im Voraus bei bekanntem Aufbau und bekannter Bahn. Welche Bewertung entspricht dem Text am ehesten?",
+          "choices": [
+            "Der erste bietet mehr Sicherheit, weil die Größe der anfänglichen Ablenkung mehr zählt als der zeitliche Vorlauf.",
+            "Beide sind vergleichbar, wenn sie den Asteroiden treffen können, da sein Aufbau nur für die Entdeckung relevant ist.",
+            "Der zweite garantiert den Erfolg, weil frühes Handeln die Unsicherheit über den Aufbau des Körpers beseitigt.",
+            "Der zweite kann wirksamer sein, weil sowohl der zeitliche Vorlauf als auch die Kenntnis des Körpers entscheidend sind."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Können wir seine zukünftige Position früh genug und ausreichend verändern, wenn wir seinen Aufbau und seinen Weg kennen?“"
+            },
+            {
+              "p": 2,
+              "text": "Eine kleine Ablenkung, die über Jahre wirkt, könnte bedeutsamer sein als ein gewaltsames Manöver kurz vor dem Einschlag."
+            }
+          ],
+          "explanation": "Eine kleine, frühzeitige Ablenkung kann bei Kenntnis von Aufbau und Bahn wirksamer sein; der Text stellt dies als Möglichkeit dar, nicht als Garantie.",
+          "id": "de-c2-critical-3"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor hodnotí účinek podle toho, zda lze budoucí polohu změnit dostatečně včas s ohledem na strukturu a dráhu. Menší odchylka působící po dlouhou dobu může být účinnější než velký zásah na poslední chvíli. Nejde ale o záruku výsledku.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Können wir seine zukünftige Position früh genug und ausreichend verändern, wenn wir seinen Aufbau und seinen Weg kennen?“"
+            },
+            {
+              "p": 2,
+              "text": "Eine kleine Ablenkung, die über Jahre wirkt, könnte bedeutsamer sein als ein gewaltsames Manöver kurz vor dem Einschlag."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato úvaha upřednostňuje velikost samotného zásahu bez ohledu na dobu, po kterou změna působí. Text upozorňuje na význam dlouhého předstihu.",
+              "tip": "Porovnej velikost odchylky s dobou, po kterou se její účinek kumuluje."
+            },
+            "1": {
+              "whyWrong": "Schopnost dosáhnout cíle sama nestačí. Struktura a dráha ovlivňují, jak se jeho budoucí poloha může změnit.",
+              "tip": "Odděl technickou možnost trefit těleso od podmínek účinné změny jeho polohy."
+            },
+            "2": {
+              "whyWrong": "Včasnost neodstraňuje všechny neznámé vlastnosti tělesa. Článek zdůrazňuje podmíněnost výsledku, nikoli záruku danou časem.",
+              "tip": "Hledej podmíněnou, nikoli zaručenou výhodu dřívějšího zásahu."
+            }
+          },
+          "unanswered": {
+            "tip": "Srovnej oba návrhy z hlediska předstihu, znalosti dráhy a struktury; nevybírej jen podle velikosti zásahu."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-scan-1",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Quel adjectif l’auteur emploie-t-il pour l’observation elle-même ?",
+          "choices": [
+            "Sélective",
+            "Limitée",
+            "Imparfaite",
+            "Partiale"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "L’observation elle-même est sélective."
+            }
+          ],
+          "explanation": "Le deuxième paragraphe commence par : « L’observation elle-même est sélective. »",
+          "id": "fr-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Autor výslovně označuje samotné pozorování za selektivní: optické průzkumy zvýhodňují jasné, vhodně umístěné objekty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "L’observation elle-même est sélective."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Omezenost pozorování sice souvisí s tématem, ale jde o jiné slovo než doslovný přívlastek ve výchozí větě.",
+              "tip": "U otázky na konkrétní výraz nestačí blízký význam."
+            },
+            "2": {
+              "whyWrong": "Nedokonalost či neúplnost je možným důsledkem výběrového zkreslení. Autor zde však použil výraz pro selektivitu.",
+              "tip": "Rozliš příčinu výběru a důsledek v úplnosti výsledků."
+            },
+            "3": {
+              "whyWrong": "Jednostrannost či zkreslení může významově souviset, ale autorovo znění výslovně popisuje selektivní pozorování.",
+              "tip": "Ověř přesné slovo v textu, nikoli volné synonymum."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi první větu druhého odstavce a zkontroluj přesné přídavné jméno."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Dans quelles conditions les objets sont-ils repérés de préférence lors des relevés optiques ?",
+          "choices": [
+            "Lorsqu’ils sont assez lumineux et bien placés dans le ciel.",
+            "Lorsqu’ils sont sombres, mais bien placés dans le ciel.",
+            "Lorsqu’ils sont lumineux, mais situés dans une zone difficile à observer.",
+            "Lorsque leur orbite a déjà été déterminée avec précision."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Les relevés optiques favorisent les corps assez lumineux et bien placés dans le ciel ; les objets sombres sont plus difficiles à déceler."
+            }
+          ],
+          "explanation": "Le texte associe une luminosité suffisante à une position favorable, sans exiger une orbite déjà connue.",
+          "id": "fr-c2-scan-1"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Optická pozorování upřednostňují objekty, které jsou dostatečně jasné a zároveň se nacházejí na vhodném místě oblohy. Jde o výběrovost pozorování, nikoli o přesnost výpočtu dráhy.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Les relevés optiques favorisent les corps assez lumineux et bien placés dans le ciel ; les objets sombres sont plus difficiles à déceler."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Tato možnost zachovává vhodnou polohu, ale zaměňuje jasné a tmavé objekty. Text uvádí, že tmavé objekty se odhalují obtížněji.",
+              "tip": "Porovnej podmínku polohy s podmínkou viditelnosti."
+            },
+            "2": {
+              "whyWrong": "Samotný jas nestačí: text uvádí i příznivou polohu. Tato možnost mění druhou podmínku.",
+              "tip": "Zkontroluj, zda obě vlastnosti odpovídají jednomu popisu."
+            },
+            "3": {
+              "whyWrong": "Přesnost vypočtené dráhy není kritériem, podle kterého text popisuje výhodu optického pozorování. Jde o jinou fázi práce s údaji.",
+              "tip": "Rozliš, co umožňuje objekt objevit a co lze zjistit až po jeho objevení."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej pasáž o optických pozorováních a porovnej obě současně uvedené podmínky."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-scan-2",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Quel adjectif l’auteur emploie-t-il pour le contrepoint qu’apporte DART aux récits de catastrophe ?",
+          "choices": [
+            "Éclairant",
+            "Nécessaire",
+            "Rassurant",
+            "Inattendu"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "apporte un contrepoint éclairant aux récits de catastrophe"
+            }
+          ],
+          "explanation": "L’expérience DART apporte un contrepoint éclairant aux récits de catastrophe.",
+          "id": "fr-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Kontrapunkt k dramatickým příběhům autor označuje jako poučný, protože experiment DART ukazuje reálný, měřitelný a omezený účinek.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "apporte un contrepoint éclairant aux récits de catastrophe"
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Nezbytný není hledaným přívlastkem, přestože experiment mohl být důležitý. Autor zdůrazňuje poučnost kontrastu.",
+              "tip": "Rozliš přesnou formulaci od obecného hodnocení významu mise."
+            },
+            "2": {
+              "whyWrong": "Nadějný či uklidňující je možný dojem z výsledku, nikoli výraz použitý pro kontrapunkt.",
+              "tip": "Ověř, zda autor skutečně hodnotí emocionální účinek, nebo informační přínos."
+            },
+            "3": {
+              "whyWrong": "Neočekávaný by označoval překvapení; text zde říká, že kontrast je poučný či objasňující.",
+              "tip": "Při otázce na přívlastek odliš jeho významové odstíny."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi výraz pro contrapunto nebo contrepoint a přečti jeho přívlastek."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Quelle grandeur l’article présente-t-il comme ayant été modifiée de façon mesurable par DART ?",
+          "choices": [
+            "La rotation de Didymos sur son propre axe.",
+            "Le diamètre de Dimorphos.",
+            "La période orbitale de Dimorphos.",
+            "La période orbitale des deux corps autour du Soleil."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "la sonde a modifié de façon mesurable la période orbitale de Dimorphos."
+            }
+          ],
+          "explanation": "La grandeur modifiée est la période orbitale de Dimorphos, non la taille, la rotation propre des corps ou leur orbite commune autour du Soleil.",
+          "id": "fr-c2-scan-2"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "DART měřitelně změnil oběžnou dobu Dimorphosu, měsíce Didymosu. Článek nezaměňuje oběžnou dobu s rotací kolem vlastní osy, velikostí tělesa ani oběhem soustavy kolem Slunce.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "la sonde a modifié de façon mesurable la période orbitale de Dimorphos."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Článek neuvádí měřenou změnu rotace Didymosu kolem vlastní osy. Zaměňuješ těleso i druh pohybu.",
+              "tip": "Ověř, ke kterému tělesu se měřený údaj vztahuje."
+            },
+            "1": {
+              "whyWrong": "Rozměr Dimorphosu není výsledkem měření popsaným v této větě. Text se zaměřuje na změnu pohybu, nikoli velikosti.",
+              "tip": "Urči, zda autor popisuje rozměr, nebo časovou veličinu."
+            },
+            "3": {
+              "whyWrong": "Text popisuje změnu oběhu jednoho měsíce, nikoli společný oběh dvojice kolem Slunce.",
+              "tip": "Rozliš místní oběh měsíce a pohyb celé soustavy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi konkrétní popis výsledku DART a ověř současně těleso i měřenou veličinu."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-scan-3",
+      "construct": "precise paraphrase retrieval",
+      "before": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Quel adjectif l’auteur emploie-t-il pour dire ce que les instruments infrarouges ne sont pas ?",
+          "choices": [
+            "Indispensables",
+            "Infaillibles",
+            "Coûteux",
+            "Récents"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "sans être infaillibles pour autant"
+            }
+          ],
+          "explanation": "Les instruments infrarouges fournissent des indices complémentaires, sans être infaillibles pour autant.",
+          "id": "fr-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor uvádí sans être infaillibles: přístroje přinášejí další důkazy, nejsou však neomylné.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "sans être infaillibles pour autant"
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Indispensables označuje nezbytnost, ale text popírá neomylnost, ne potřebnost nástroje.",
+              "tip": "Rozliš význam nezbytný a bezchybný."
+            },
+            "2": {
+              "whyWrong": "Coûteux se týká ceny; věta nehodnotí finanční náklady infračervených přístrojů.",
+              "tip": "Ověř, která vlastnost přístrojů je v dané větě opravdu negována."
+            },
+            "3": {
+              "whyWrong": "Récents označuje stáří či novost přístrojů, nikoli omezení jejich spolehlivosti.",
+              "tip": "Hledej zápor v konkrétní větě, ne vlastnost z obecného tématu."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi vazbu sans être a přesné přídavné jméno za ní."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "scan",
+          "kind": "mc",
+          "q": "Quels trois éléments l’auteur juge-t-il explicitement nécessaires pour interpréter un pourcentage de risque d’impact ?",
+          "choices": [
+            "La méthode de mesure, le type d’instrument et l’horizon temporel.",
+            "L’incertitude, la taille du catalogue et la date de découverte.",
+            "Les hypothèses, la composition de l’objet et l’incertitude.",
+            "Les hypothèses, l’horizon temporel et l’incertitude."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un pourcentage cité sans ses hypothèses, son horizon temporel ou son incertitude laisse imaginer une certitude que le calcul n’a jamais prétendu offrir."
+            }
+          ],
+          "explanation": "Le passage réunit explicitement les hypothèses, l’horizon temporel et l’incertitude.",
+          "id": "fr-c2-scan-3"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Při interpretaci procentního odhadu text výslovně vyžaduje zohlednit předpoklady výpočtu, časový horizont a nejistotu. Bez nich může údaj vyvolat neoprávněný dojem jistoty.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un pourcentage cité sans ses hypothèses, son horizon temporel ou son incertitude laisse imaginer une certitude que le calcul n’a jamais prétendu offrir."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Druh přístroje a metoda měření mohou být užitečné, ale nepatří do konkrétní trojice, kterou autor uvádí u procentního údaje.",
+              "tip": "Vyhledej trojici ve větě o procentním odhadu, ne obecný popis přístrojů."
+            },
+            "1": {
+              "whyWrong": "Nejistota patří do správné pasáže, ale počet evidovaných objektů ani datum objevu v uvedené trojici nejsou.",
+              "tip": "Rozliš údaje k interpretaci jednoho odhadu od informací o evidenci objektů."
+            },
+            "2": {
+              "whyWrong": "Předpoklady a nejistota odpovídají textu, složení cílového tělesa však patří k jiné části argumentace o technickém zásahu.",
+              "tip": "Zkontroluj třetí prvek trojice; nespokoj se se dvěma shodami."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej větu o procentním odhadu a přiřaď všechny tři druhy doprovodné informace."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-critical-1",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Quelle conclusion sur DART va AU-DELÀ de ce que permettent les données du texte ?",
+          "choices": [
+            "Qu’une déviation cinétique a été démontrée lors d’un vrai test",
+            "Qu’une sonde a modifié de façon mesurable la période orbitale d’une lune",
+            "Qu’on pourrait désormais empêcher à temps tout impact futur",
+            "Qu’il est techniquement possible d’atteindre un petit astéroïde"
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "non de la preuve que l’humanité possède un bouclier universel."
+            }
+          ],
+          "explanation": "DART était une démonstration, non la preuve d’un bouclier universel ; affirmer qu’on peut empêcher tout impact va au-delà des données.",
+          "id": "fr-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Otázka hledá NEPODLOŽENÉ rozšíření závěru. DART ukázal možnost kinetického odklonu, nikoli existenci univerzální ochrany. Nelze zaručit včasné zabránění každému budoucímu dopadu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Il s’agissait d’une démonstration de déviation cinétique, non de la preuve que l’humanité possède un bouclier universel."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Demonstrovaný kinetický odklon je přímo popsaný výsledek testu. Proto tato možnost nepřekračuje důkazy, jak otázka vyžaduje.",
+              "tip": "Při hledání nepodloženého tvrzení vyřaď výsledky, které text výslovně potvrzuje."
+            },
+            "1": {
+              "whyWrong": "Měřitelná změna oběžné doby Dimorphosu je přímo uvedena. Tvrzení tedy patří mezi doložené, nikoli mezi nepodložené závěry.",
+              "tip": "Ověř, zda je tvrzení výslovně uvedeno jako naměřený účinek."
+            },
+            "3": {
+              "whyWrong": "Text popisuje, že sonda Dimorphos zasáhla. Samotná technická možnost takového zásahu je doložená; nezaručuje však úspěch všech dalších misí.",
+              "tip": "Rozliš existenci prokázaného dílčího výsledku a jeho univerzální platnost."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si výraz nad rámec důkazu a vyhledej tvrzení, které nepodloženě zobecňuje jeden experiment."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Quel élément de preuve supplémentaire appuierait le plus directement la transposition du résultat de DART à des corps de structures internes différentes ?",
+          "choices": [
+            "Une mesure plus précise du même résultat de déviation.",
+            "Une meilleure détection optique d’autres objets proches de la Terre.",
+            "Des résultats de déviation comparables obtenus sur des cibles de structures internes différentes.",
+            "Une estimation plus détaillée du coût de la même mission."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "non de la preuve que l’humanité possède un bouclier universel."
+            },
+            {
+              "p": 2,
+              "text": "Une roche compacte et un ensemble de fragments ne réagissent pas forcément de la même manière à un choc."
+            }
+          ],
+          "explanation": "L’incertitude concerne la réaction de cibles de structures différentes. Des résultats comparatifs répondent plus directement à cette question que la précision d’une seule mesure, la détection ou le coût.",
+          "id": "fr-c2-critical-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Jednotlivý úspěšný pokus potvrzuje konkrétní výsledek, nikoli obecnou účinnost. Protože text upozorňuje na různou reakci kompaktních a nesoudržných těles, srovnatelné výsledky u odlišných struktur jsou nejpřímější oporou pro zobecnění.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "non de la preuve que l’humanité possède un bouclier universel."
+            },
+            {
+              "p": 2,
+              "text": "Une roche compacte et un ensemble de fragments ne réagissent pas forcément de la même manière à un choc."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Přesnější změření téhož výsledku sníží nejistotu měření, ale samo neověří, zda se jiné struktury chovají podobně.",
+              "tip": "Rozliš přesnost jednoho měření od platnosti závěru pro jiná tělesa."
+            },
+            "1": {
+              "whyWrong": "Lepší detekce je důležitá pro praktickou obranu, ale neověřuje mechanickou reakci rozdílných cílových těles.",
+              "tip": "Urči, zda jde o podmínku nalezení cíle, nebo o důkaz přenositelnosti výsledku."
+            },
+            "3": {
+              "whyWrong": "Znalost nákladů pomáhá s plánováním, neprokazuje však obdobnou reakci jiných struktur na zásah.",
+              "tip": "Rozliš rozpočtové rozhodnutí od empirického důkazu."
+            }
+          },
+          "unanswered": {
+            "tip": "Urči, jaké omezení má jediný provedený experiment a jaký nový typ důkazu by právě toto omezení odstranil."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-critical-2",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Quelle affirmation sur l’observation n’est PAS confirmée par le texte ?",
+          "choices": [
+            "Que les relevés optiques favorisent les corps lumineux et bien placés",
+            "Qu’avec un arc orbital très court, plusieurs trajectoires différentes restent possibles",
+            "Que les relevés optiques repèrent les corps sombres aussi facilement que les lumineux",
+            "Que les instruments infrarouges fournissent des indices complémentaires"
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "les objets sombres sont plus difficiles à déceler."
+            }
+          ],
+          "explanation": "Le texte dit que les objets sombres sont plus difficiles à déceler ; cette affirmation n’est donc pas confirmée.",
+          "id": "fr-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Otázka hledá tvrzení, které text NEPODPORUJE. Optické průzkumy zvýhodňují jasnější objekty, zatímco tmavší lze přehlédnout. Stejná snadnost jejich detekce je proto v rozporu s textem.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Les relevés optiques favorisent les corps assez lumineux et bien placés dans le ciel ; les objets sombres sont plus difficiles à déceler."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Zvýhodnění jasných a vhodně umístěných objektů text přímo uvádí. Proto nejde o nepodložené tvrzení.",
+              "tip": "V otázce s negací si nejprve vyřaď doslovně potvrzená tvrzení."
+            },
+            "1": {
+              "whyWrong": "Při krátkém pozorovaném úseku může více drah odpovídat údajům. Tento výrok je podložený a není hledanou výjimkou.",
+              "tip": "Ověř, zda text připouští právě tuto možnost, místo abys posuzoval jen její pravděpodobnost."
+            },
+            "3": {
+              "whyWrong": "Doplňující informace infračervených přístrojů text výslovně uznává, i když tyto přístroje nejsou neomylné. Jde o podložené tvrzení.",
+              "tip": "Odliš potvrzený přínos nástroje od tvrzení, že nemá žádné omezení."
+            }
+          },
+          "unanswered": {
+            "tip": "Označ si zápor v zadání a vyber možnost, jejíž obsah je v přímém rozporu s popsanou selektivitou."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Un comité propose de reporter les investissements dans l’observation jusqu’à ce que le pourcentage de risque soit presque certain. Quelle réponse suit le mieux l’argumentation de l’auteur ?",
+          "choices": [
+            "Accepter le report : l’investissement se justifie dès que l’estimation est suffisamment sûre.",
+            "Refuser le report : la proximité de la Terre constitue en elle-même une urgence politique.",
+            "Accepter le report : les mesures ultérieures tendent à supprimer le besoin de préparation.",
+            "Refuser le report : l’observation doit contribuer à réduire l’incertitude, tandis que les décisions restent révisables."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un pourcentage cité sans ses hypothèses, son horizon temporel ou son incertitude laisse imaginer une certitude que le calcul n’a jamais prétendu offrir."
+            },
+            {
+              "p": 3,
+              "text": "exiger des prévisions parfaites avant d’investir dans l’observation le serait tout autant."
+            }
+          ],
+          "explanation": "L’auteur refuse de subordonner l’investissement à des prévisions parfaites : l’incertitude doit être reconnue et les décisions doivent pouvoir être révisées.",
+          "id": "fr-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Autor odmítá čekání na dokonalé předpovědi před investicí do pozorování. Procentní údaj vyžaduje znalost předpokladů, časového horizontu a nejistoty; rozhodování proto musí umět pracovat s nejistotou a reagovat na nové údaje.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Un pourcentage cité sans ses hypothèses, son horizon temporel ou son incertitude laisse imaginer une certitude que le calcul n’a jamais prétendu offrir."
+            },
+            {
+              "p": 3,
+              "text": "exiger des prévisions parfaites avant d’investir dans l’observation le serait tout autant."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost přijímá jako podmínku investice téměř jistou předpověď, právě tu však autor pokládá za nerozumný předpoklad.",
+              "tip": "Najdi, jaký vztah autor stanovuje mezi přesností předpovědi a zahájením pozorování."
+            },
+            "1": {
+              "whyWrong": "Blízkost tělesa sama neznamená nebezpečí ani naléhavost politického zásahu. Tato úvaha směšuje pojmy oddělené v úvodu.",
+              "tip": "Rozliš kritéria pro vědecké sledování a pro politické rozhodování."
+            },
+            "2": {
+              "whyWrong": "Nové údaje mohou odhad zvýšit i snížit. Článek neopravňuje předpokládat, že další měření vždy odstraní důvod k přípravě.",
+              "tip": "Ověř, jakým směrem se podle textu může odhad měnit."
+            }
+          },
+          "unanswered": {
+            "tip": "Propoj pasáž o nejistotě číselných odhadů s tím, co autor říká o načasování investic do pozorování."
+          }
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "level": "C2",
+      "id": "fr-c2-critical-3",
+      "construct": "critical appraisal and evidence transfer",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Selon le texte, quelle condition supplémentaire est décisive pour une déviation efficace, au-delà de la capacité à atteindre l’astéroïde ?",
+          "choices": [
+            "Si l’on peut atteindre l’astéroïde avec précision",
+            "Si les médias éviteront de transformer chaque estimation en panique",
+            "Si les relevés optiques favorisent vraiment les corps lumineux et bien placés",
+            "Si l’on connaît assez tôt sa structure et sa trajectoire pour le déplacer"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Pouvons-nous modifier suffisamment tôt sa position future"
+            }
+          ],
+          "explanation": "Selon l’auteur, atteindre l’astéroïde ne suffit pas : il faut pouvoir modifier assez tôt sa position, en connaissant sa structure et sa trajectoire.",
+          "id": "fr-c2-critical-3"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Schopnost zasáhnout asteroid je v zadání už daná. Autor zdůrazňuje další podmínku: dostatečně včas znát strukturu a dráhu tělesa, aby bylo možné změnit jeho budoucí polohu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Face à une menace réelle, la bonne question serait moins « Pouvons-nous atteindre l’astéroïde ? » que « Pouvons-nous modifier suffisamment tôt sa position future compte tenu de sa structure et de sa trajectoire ? »."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Přesný zásah je technicky významný, ale otázka se výslovně ptá, co je potřeba navíc. Samotný kontakt nezaručuje včasnou a dostatečnou změnu budoucí polohy.",
+              "tip": "V zadání si označ, která podmínka už platí, a v textu vyhledej další podmínku."
+            },
+            "1": {
+              "whyWrong": "Mediální zpracování je důležité pro komunikaci, ale neříká, zda konkrétní impuls změnil dráhu dostatečně brzy.",
+              "tip": "Odděl společenské podmínky rozhodování a fyzikální podmínky odklonu."
+            },
+            "2": {
+              "whyWrong": "Zvýhodnění jasných objektů při optické detekci je v textu již popsaný obecný jev. Nenahrazuje znalost dráhy a struktury konkrétní hrozby.",
+              "tip": "Rozliš obecné omezení detekce a chybějící parametry konkrétního zásahu."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej dvě otázky v odstavci o DART. První se týká zásahu, druhá včasné změny budoucí polohy; zadání vyžaduje druhou."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Deux projets diffèrent par le moment de la déviation : un changement important à la dernière minute ou un changement plus faible, des années à l’avance, avec des données sur la structure et la trajectoire. Quelle appréciation correspond le mieux au texte ?",
+          "choices": [
+            "Le second peut être plus efficace, car le délai disponible et la connaissance de l’objet comptent tous deux.",
+            "Le premier offre davantage de garanties, car l’ampleur initiale de la déviation compte plus que le délai disponible.",
+            "Les deux sont comparables s’ils peuvent atteindre l’astéroïde, puisque sa structure n’intervient que dans la détection.",
+            "Le second garantit le résultat, car agir tôt supprime l’incertitude sur la structure de l’objet."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Pouvons-nous modifier suffisamment tôt sa position future compte tenu de sa structure et de sa trajectoire ?"
+            },
+            {
+              "p": 2,
+              "text": "Une légère déviation agissant durant des années pourrait compter davantage qu’une manœuvre violente à la dernière minute."
+            }
+          ],
+          "explanation": "Une déviation modeste et précoce peut être plus efficace si l’on connaît la structure et la trajectoire ; le texte décrit une possibilité, non une garantie.",
+          "id": "fr-c2-critical-3"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Autor hodnotí účinek podle toho, zda lze budoucí polohu změnit dostatečně včas s ohledem na strukturu a dráhu. Menší odchylka působící po dlouhou dobu může být účinnější než velký zásah na poslední chvíli. Nejde ale o záruku výsledku.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Pouvons-nous modifier suffisamment tôt sa position future compte tenu de sa structure et de sa trajectoire ?"
+            },
+            {
+              "p": 2,
+              "text": "Une légère déviation agissant durant des années pourrait compter davantage qu’une manœuvre violente à la dernière minute."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Tato úvaha upřednostňuje velikost samotného zásahu bez ohledu na dobu, po kterou změna působí. Text upozorňuje na význam dlouhého předstihu.",
+              "tip": "Porovnej velikost odchylky s dobou, po kterou se její účinek kumuluje."
+            },
+            "2": {
+              "whyWrong": "Schopnost dosáhnout cíle sama nestačí. Struktura a dráha ovlivňují, jak se jeho budoucí poloha může změnit.",
+              "tip": "Odděl technickou možnost trefit těleso od podmínek účinné změny jeho polohy."
+            },
+            "3": {
+              "whyWrong": "Včasnost neodstraňuje všechny neznámé vlastnosti tělesa. Článek zdůrazňuje podmíněnost výsledku, nikoli záruku danou časem.",
+              "tip": "Hledej podmíněnou, nikoli zaručenou výhodu dřívějšího zásahu."
+            }
+          },
+          "unanswered": {
+            "tip": "Srovnej oba návrhy z hlediska předstihu, znalosti dráhy a struktury; nevybírej jen podle velikosti zásahu."
+          }
+        }
+      }
+    }
+  ]
+}
