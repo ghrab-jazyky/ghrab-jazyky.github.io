@@ -17,7 +17,7 @@ const welcome=byId('welcome'),chooser=byId('skillChooser'),catalog=byId('catalog
 let qrUrl='', qrTitle='', shareEntry=null, toastTimeout=null;
 const qrDialog=byId('qrDialog'),qrMount=byId('qrMount');
 const materialsDialog=byId('materialsDialog');
-let materialsEntry=null,materialsManifest=null,materialsManifestState='idle';
+let materialsEntry=null,materialsManifest=null,materialsManifestState='idle',materialsRequest=0;
 const howtoDialog=byId('howto'),howtoOpen=byId('howtoOpen'),howtoClose=byId('howtoClose');
 function toast(message){
  const el=byId('toast');
@@ -259,27 +259,40 @@ async function openMaterials(e){
  opt(byId('materialsLevel'),e.levels.map(level=>[level,level]),
   e.levels.includes(level)?level:e.levels.includes('B2')?'B2':e.levels[0]);
  byId('materialsTitle').textContent='Materiály PDF · '+localized(e,'all').title;
- const needManifest=!materialsManifest;
- if(needManifest)materialsManifestState='loading';
+ // Refresh once per explicit opening. A closed/reopened dialog must not
+ // inherit either an old manifest or a late response from an earlier request.
+ const request=++materialsRequest;
+ materialsManifest=null;materialsManifestState='loading';
  updateMaterials();materialsDialog.showModal();
- if(needManifest){
-  try{
-   const response=await fetch('printouts/rl-asteroids/manifest-all.json',
-    {credentials:'omit',cache:'no-store',redirect:'error'});
-   if(!response.ok)throw new Error('Manifest HTTP '+response.status);
-   const manifest=await response.json();
-   if(manifest.schema!=='RL_PDF_PRINT_ASSET_V1'||manifest.topic!==e.id||
-      !Array.isArray(manifest.files))throw new Error('Invalid PDF manifest');
-   materialsManifest=manifest;
-   materialsManifestState='ready';
-  }catch(_){materialsManifestState='error'}
+ const current=()=>request===materialsRequest&&materialsEntry===e&&materialsDialog.open;
+ try{
+  const response=await fetch('printouts/rl-asteroids/manifest-all.json',
+   {credentials:'omit',cache:'no-store',redirect:'error'});
+  if(!response.ok)throw new Error('Manifest HTTP '+response.status);
+  const manifest=await response.json();
+  if(manifest.schema!=='RL_PDF_PRINT_ASSET_V1'||manifest.topic!==e.id||
+     !/^[a-f0-9]{64}$/.test(manifest.sourceSha256)||!Array.isArray(manifest.files))
+   throw new Error('Invalid PDF manifest');
+  const seen=new Set();
+  for(const file of manifest.files){
+   if(!file||typeof file.path!=='string'||seen.has(file.path))throw new Error('Ambiguous PDF manifest');
+   seen.add(file.path);
+  }
+  if(!current())return;
+  materialsManifest=manifest;materialsManifestState='ready';
+ }catch(_){
+  if(!current())return;
+  materialsManifest=null;materialsManifestState='error';
  }
- if(materialsEntry===e)updateMaterials();
+ if(current())updateMaterials();
 }
 byId('materialsLanguage').addEventListener('change',updateMaterials);
 byId('materialsLevel').addEventListener('change',updateMaterials);
 byId('materialsClose').addEventListener('click',()=>materialsDialog.close());
-materialsDialog.addEventListener('close',()=>{materialsEntry=null});
+materialsDialog.addEventListener('close',()=>{
+ if(materialsDialog.open)return;
+ ++materialsRequest;materialsEntry=null;materialsManifest=null;materialsManifestState='idle';
+});
 
 function render(){
  if(!skill)return;

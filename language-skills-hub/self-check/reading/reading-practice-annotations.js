@@ -450,7 +450,7 @@ function installPracticeSmartFeedback(core){
   '#questions .sf-practice[data-state="unanswered"]{border-left-color:var(--warn)}',
   // Existing verdict direct children are known: strong, answer div, reason p,
   // evidence button and our panel. Leave evidence navigation explicit and live.
-  // No DOM movement/deletion of the original fallback; no :has => legacy visible.
+  // The explicit ready marker is removed on fallback; no relational selector is required.
   '@media screen{#questions .verdict[data-sf-practice-ready="1"]>strong,#questions .verdict[data-sf-practice-ready="1"]>div,#questions .verdict[data-sf-practice-ready="1"]>.reason,#questions .verdict[data-sf-practice-ready="1"]>.gap-legacy-solution{display:none!important}}',
   '#questions .sf-practice-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}',
   '#questions .sf-practice-title{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:850}',

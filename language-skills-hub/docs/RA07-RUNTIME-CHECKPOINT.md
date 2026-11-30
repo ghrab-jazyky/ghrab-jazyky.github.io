@@ -9,3 +9,10 @@ F08 initial patch: replace the Smart Feedback legacy-disclosure CSS :has() depen
 F09: investigate stale manifest cache path; do not assume the network-only service worker is its cause. Compare fresh/update/invalid/offline behavior without adding runtime requests after initial load or trusting stale content pins. Exact independent audit report was not available in this turn; findings recovered from the prior checkpoint and F07/F08 confirmed in actual source. F09 not yet reproduced.
 
 No release claim. F08 is a code candidate, not runtime-certified. F07 and F09 remain open.
+
+## F07/F09 implementation checkpoint
+- RA06C run 46499368195: model and all four browser jobs success.
+- Shared Reading TEST/print parser distinguishes missing legacy defaults from explicitly invalid or duplicate parameters. Invalid TEST variant rejected before content fetch/session mount; language-specific invalid-link feedback, generic loading failure without raw internal diagnostic. Print controls deliberately remain Czech for teacher use. Timed links preserve the existing gesture parser and validate timer/attempt ambiguity before initialization. Practice retains its pre-existing single-value optional preset bridge; broader practice/teacher URL contract remains a separate verification item.
+- F09 reproduced by inspection: cache:no-store applied only on the first opening, followed by indefinite in-memory reuse. Replace with one refresh per explicit PDF modal opening, clear old links while loading, ignore late responses after closing/reopening, validate schema/topic/source digest and duplicate paths, fallback to print preview on failure. No periodic fetches or fetch on filter changes. Existing static PDF URL content hash retained.
+- Cache-bust changed catalog, TEST and print scripts. Reading core embedded practice bundle kept in exact parity. Historical PDF provenance must be regenerated/verified at RA08; this commit does not claim updated PDFs.
+- Exact independent audit report still unavailable; acceptance based on recovered finding categories and current source. No claim of independent closure before targeted retests.
