@@ -17,7 +17,19 @@ for(const p of new Set([...b.keys(),...m.keys(),...a.keys(),...h.keys()])){
 const v=JSON.parse(read('language-skills-hub/version.json')),expected=JSON.parse(git('show',main+':language-skills-hub/version.json'));
 expected.contentHashes['rl-asteroids']='b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1';assert.deepEqual(v,expected);
 const manifest=JSON.parse(read('language-skills-hub/printouts/rl-asteroids/manifest-all.json'));
-assert.equal(manifest.files.length,96);assert.equal(manifest.sourceSha256,v.contentHashes['rl-asteroids']);
+assert.equal(manifest.files.length,96);
+// The PDF manifest binds all nine generator inputs, not just the card HTML.
+const inputDigest=createHash('sha256');
+for(const filename of [
+ 'data/cards.json','cteni/asteroids/index.html','assets/school-logo.png',
+ 'self-check/reading/reading-core.js','self-check/reading/print-core.js',
+ 'self-check/reading/print-page.html','self-check/reading/print-page.js',
+ 'self-check/reading/print-page.css','scripts/build-reading-print-pdfs.cjs'
+]){
+ const bytes=read('language-skills-hub/'+filename);
+ inputDigest.update(filename+'\0'+bytes.length+'\0');inputDigest.update(bytes);
+}
+assert.equal(manifest.sourceSha256,inputDigest.digest('hex'),'complete PDF generator input digest');
 const sha=x=>createHash('sha256').update(x).digest('hex');
 assert.equal(sha(read('language-skills-hub/cteni/asteroids/index.html')),v.contentHashes['rl-asteroids']);
 for(const f of manifest.files){const raw=read('language-skills-hub/'+f.path);assert.equal(raw.length,f.bytes,f.path);assert.equal(sha(raw),f.sha256,f.path);}
