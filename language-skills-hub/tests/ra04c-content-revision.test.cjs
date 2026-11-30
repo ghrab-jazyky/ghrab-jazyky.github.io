@@ -27,7 +27,7 @@ function preview(){
  }
  for(const lang of core.LANGUAGES)bank.variants[lang+'/C2'].sourceFingerprint=proposal.fingerprints[lang].after;
  const updated=(original.slice(0,start)+JSON.stringify(bank).replace(/</g,'\\u003c')+original.slice(end))
-  .replace(/\bconst DATA=(\{[^\n]+\});/,'const DATA='+JSON.stringify(data)+';');
+  .replace(/\bconst DATA=(\{[^\n]+\});/,()=> 'const DATA='+JSON.stringify(data)+';');
  assert.equal(sha(updated),proposal.previewSourceSHA256);
  return updated;
 }
@@ -60,6 +60,18 @@ test('unknown, contradictory or unreadable revision state fails closed',()=>{
  assert.deepEqual(pinned,{...old,contentRevision:LEGACY});
  assert.throws(()=>rev.pinRecord(pinned,CURRENT),/immutable/);
  assert.throws(()=>rev.pinRecord(old,'v99'));
+});
+test('pin copies preserve R30 fields and a ready legacy registration',()=>{
+ const registry={session:'123456789012345678901234',variant:'rl-asteroids|en|C2',limitMinutes:20,consumed:false};
+ const snapshot={kind:attempts.KIND,phase:'submitted',startedAt:1700000000000,deadlineAt:1700001200000,submittedAt:1700000300000,answers:{x:1},incidents:[{kind:'reload',at:1700000010000}],reviewMarks:[1]};
+ assert.equal(rev.selectTimedRevision(state(registry,null)),LEGACY);
+ const r=rev.pinRecord(registry,LEGACY),s=rev.pinRecord(snapshot,LEGACY);
+ assert.equal(rev.selectTimedRevision(state(r,s)),LEGACY);
+ assert.deepEqual({...r,contentRevision:undefined},{...registry,contentRevision:undefined});
+ assert.deepEqual({...s,contentRevision:undefined},{...snapshot,contentRevision:undefined});
+ assert.equal(Object.hasOwn(registry,'contentRevision'),false);
+ assert.equal(Object.hasOwn(snapshot,'contentRevision'),false);
+ assert.throws(()=>rev.selectTimedRevision({...state(null,null),registry:{}}));
 });
 for(const language of core.LANGUAGES){
  test(language+' C2: actual historical variant and Smart Feedback restored exactly',async()=>{
