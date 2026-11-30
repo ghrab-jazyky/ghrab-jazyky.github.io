@@ -4,9 +4,8 @@
  const $=id=>document.getElementById(id);
  const core=window.LSHReadingCore,printCore=window.LSHReadingPrintCore;
  const params=new URLSearchParams(location.search);
- const topic=params.get('topic')||'rl-asteroids';
- const lang=params.get('lang')||'en',level=params.get('level')||'B2';
- const mode=params.get('mode')||'practice',format=params.get('format')||'text';
+ const link=core.readingUrl(params,'print');
+ const {topic,lang,level,mode,format}=link.selection;
  const add=(tag,cls,value)=>{
   const el=document.createElement(tag);
   if(cls)el.className=cls;
@@ -95,10 +94,8 @@
  }
  async function start(){
   try{
+   if(!link.valid)throw new Error('Neplatné parametry tiskového materiálu.');
    if(topic!=='rl-asteroids')throw new Error('Pilot tisku je zatím dostupný pouze pro Asteroids.');
-   if(!core.LANGUAGES.includes(lang)||!core.LEVELS.includes(level)||
-      !printCore.MODES.includes(mode)||!printCore.FORMATS.includes(format))
-    throw new Error('Neplatné parametry tiskového materiálu.');
    const catalog=JSON.parse(await fetchText('../../data/cards.json'));
    const entry=core.readingEntry(catalog,topic);
    if(!entry.languages.includes(lang)||!entry.levels.includes(level))

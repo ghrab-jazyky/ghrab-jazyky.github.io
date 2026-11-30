@@ -110,12 +110,8 @@
   }
  };
  const search=new URLSearchParams(location.search);
- const selected={
-  topic:search.get('topic')||'rl-asteroids',
-  lang:search.get('lang')||'en',
-  level:search.get('level')||'B2'
- };
- const locale=core.LANGUAGES.includes(selected.lang)?selected.lang:'en';
+ const link=core.readingUrl(search,'test'),selected=link.selection,locale=link.locale;
+ function invalidLink(){const error=new Error('Invalid Reading link');error.code='invalid-link';return error;}
  const ui=T[locale];
  const exportsCopy={
   en:{"button":"Download detailed CSV (spreadsheet)","pdf":"Download complete test PDF","copy":"Copy complete test report","note":"PDF and copy include all questions, your answers, correct answers and mistakes. The document has no name; send it from your school email. Optional reflection, if written, is included but not scored.","done":"CSV downloaded.","pdfDone":"Complete PDF downloaded. Email it to your teacher.","copied":"Complete test copied. Send it to your teacher.","error":"Export failed."},
@@ -625,10 +621,12 @@
    }
   });
   try{
+   if(!link.valid)throw invalidLink();
    const catalog=await fetchJson('../../data/cards.json');
+   if(Array.isArray(catalog?.entries)&&!catalog.entries.some(e=>e.id===selected.topic&&e.skill==='cteni'))throw invalidLink();
    const entry=core.readingEntry(catalog,selected.topic);
    if(!entry.languages.includes(selected.lang)||!entry.levels.includes(selected.level))
-    throw new Error('Varianta není v katalogu dostupná.');
+    throw invalidLink();
    const url='../../'+entry.relative;
    const response=await fetch(url,{credentials:'omit',redirect:'error'});
    if(!response.ok)throw new Error('HTTP '+response.status);
@@ -769,7 +767,8 @@
     $('title').textContent=ui?.error||'Test unavailable';
     return;
    }
-   $('loading').textContent=ui.error+' ('+ui.loadingFailed+': '+String(error.message||error)+')';
+   $('workspace').hidden=true;
+   $('loading').textContent=ui.error+' ('+ui.loadingFailed+')';
    $('title').textContent=ui.error;
   }
  }

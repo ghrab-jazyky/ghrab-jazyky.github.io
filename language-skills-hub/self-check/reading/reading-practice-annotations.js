@@ -212,6 +212,32 @@
   ensure(plain(data),'Nesprávný formát čtecí karty.');
   return data;
  }
+ // RA07 F07: explicit malformed parameters are never treated as missing defaults.
+ // Keep legacy links with omitted parameters; reject ambiguous variant identity
+ // before fetching content or mounting a timed local attempt.
+ function readingUrl(query,surface='test'){
+  ensure(surface==='test'||surface==='print','Unknown Reading URL surface');
+  const params=new URLSearchParams(query),issues=[];
+  function one(name,fallback,valid){
+   const values=params.getAll(name);
+   if(!values.length)return fallback;
+   if(values.length!==1||!valid(values[0])){issues.push(name);return fallback;}
+   return values[0];
+  }
+  const topic=one('topic','rl-asteroids',v=>TOPIC.test(v));
+  const lang=one('lang','en',v=>LANGUAGES.includes(v));
+  const level=one('level','B2',v=>LEVELS.includes(v));
+  const selection={topic,lang,level};
+  if(surface==='print'){
+   selection.mode=one('mode','practice',v=>['practice','test'].includes(v));
+   selection.format=one('format','text',v=>['text','all'].includes(v));
+  }else if(params.has('timer')){
+   one('timer',null,v=>/^[1-9][0-9]{0,2}$/.test(v)&&Number(v)>=5&&Number(v)<=120);
+   one('attempt',null,v=>/^[a-z0-9_-]{6,40}$/i.test(v));
+   one('p',null,v=>v.length>0&&v.length<=80);
+  }
+  return {selection,locale:lang,valid:issues.length===0,issues};
+ }
  function readingEntry(catalog,topicId){
   ensure(plain(catalog)&&Array.isArray(catalog.entries),'Katalog není dostupný.');
   ensure(typeof topicId==='string'&&TOPIC.test(topicId),'Nesprávné téma.');
@@ -378,7 +404,7 @@
   const d=f.distractors[String(i)];
   return {...shared,status:'wrong',whyWrong:d.whyWrong,tip:d.tip};
  }
- const api={LANGUAGES,LEVELS,KINDS,parseReadingData,readingEntry,
+ const api={LANGUAGES,LEVELS,KINDS,parseReadingData,readingEntry,readingUrl,
   variantFromData,validateVariant,readingParagraphParts,score,
   parseSmartFeedback,smartFeedbackFingerprint,validateSmartFeedback,resolveSmartFeedback};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
@@ -424,8 +450,8 @@ function installPracticeSmartFeedback(core){
   '#questions .sf-practice[data-state="unanswered"]{border-left-color:var(--warn)}',
   // Existing verdict direct children are known: strong, answer div, reason p,
   // evidence button and our panel. Leave evidence navigation explicit and live.
-  // No DOM movement/deletion of the original fallback; no :has => legacy visible.
-  '@media screen{#questions .verdict:has(>.sf-practice)>strong,#questions .verdict:has(>.sf-practice)>div,#questions .verdict:has(>.sf-practice)>.reason,#questions .verdict:has(>.sf-practice)>.gap-legacy-solution{display:none!important}}',
+  // The explicit ready marker is removed on fallback; no relational selector is required.
+  '@media screen{#questions .verdict[data-sf-practice-ready="1"]>strong,#questions .verdict[data-sf-practice-ready="1"]>div,#questions .verdict[data-sf-practice-ready="1"]>.reason,#questions .verdict[data-sf-practice-ready="1"]>.gap-legacy-solution{display:none!important}}',
   '#questions .sf-practice-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}',
   '#questions .sf-practice-title{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:850}',
   '#questions .sf-practice-state{font-size:.75rem;color:var(--muted);font-weight:750}',
@@ -518,6 +544,10 @@ function installPracticeSmartFeedback(core){
   // The evidence button is a separate explicit opt-in to source evidence.
   verdict.insertBefore(panel,verdict.querySelector('.evidence-button'));
  }
+ function markReady(verdict,ready){
+  if(ready)verdict.setAttribute('data-sf-practice-ready','1');
+  else verdict.removeAttribute('data-sf-practice-ready');
+ }
  function sync(){
   const id=identity(),rec=record(),v=curr();
   root.dataset.sfPracticeVariant=id;root.dataset.sfPracticeStatus=rec.status;
@@ -525,24 +555,24 @@ function installPracticeSmartFeedback(core){
    const verdict=card.querySelector('.verdict');if(!verdict)continue;
    const panel=verdict.querySelector('.sf-practice'),fallback=verdict.querySelector('.sf-practice-fallback');
    const q=v.questions.find(item=>item.id===card.dataset.question);
-   if(!q||verdict.hidden||!checked(q.tab)||rec.status==='pending'){panel?.remove();fallback?.remove();continue;}
+   if(!q||verdict.hidden||!checked(q.tab)||rec.status==='pending'){markReady(verdict,false);panel?.remove();fallback?.remove();continue;}
    if(rec.status!=='ready'||!own(rec.bank.questions,q.id)){
-    panel?.remove();
+    markReady(verdict,false);panel?.remove();
     if(!fallback){const notice=element('small','sf-practice-fallback','Rozšířená zpětná vazba není dostupná. Původní vysvětlení zůstává k dispozici.');notice.lang='cs';verdict.append(notice);}
     continue;
    }
    fallback?.remove();
    const input=card.querySelector('.choices input:checked');
    const selected=input?Number(input.value):null;
-   if(input&&(!/^\d+$/.test(input.value)||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)){panel?.remove();continue;}
+   if(input&&(!/^\d+$/.test(input.value)||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)){markReady(verdict,false);panel?.remove();continue;}
    const prefix=id+':'+q.id+':'+selected+':';
    const signature=prefix+String(gapRevealed());
-   if(panel?.dataset.signature===signature)continue;
+   if(panel?.dataset.signature===signature){markReady(verdict,true);continue;}
    const same=panel?.dataset.signature?.startsWith(prefix);
    const wasOpen=same&&panel.querySelector('details')?.open;
    const hadFocus=same&&panel.contains(document.activeElement);
-   panel?.remove();addFeedback(card,verdict,q,selected,rec.bank,signature);
-   const next=verdict.querySelector('.sf-practice details');
+   markReady(verdict,false);panel?.remove();addFeedback(card,verdict,q,selected,rec.bank,signature);
+   const next=verdict.querySelector('.sf-practice details');markReady(verdict,!!next);
    if(wasOpen&&next)next.open=true;
    if(hadFocus&&next)next.querySelector('summary')?.focus({preventScroll:true});
   }
