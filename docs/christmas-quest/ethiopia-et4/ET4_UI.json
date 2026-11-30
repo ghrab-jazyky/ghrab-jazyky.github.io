@@ -132,7 +132,10 @@
     "/ arrows ·": "/ flechas ·",
     "pulse ·": "pulso ·",
     "freeze ·": "congelar ·",
-    "pause": "pausa"
+    "pause": "pausa",
+    "ET4 · 48 VARIANTS": "ET4 · 48 VARIANTES",
+    "Optional language challenge": "Reto lingüístico opcional",
+    "Discuss or write your response. This does not affect your score.": "Comenta o escribe tu respuesta. No afecta a tus puntos."
   },
   "de": {
     "FINAL DESTINATION · ETHIOPIA": "LETZTES REISEZIEL · ÄTHIOPIEN",
@@ -267,7 +270,10 @@
     "/ arrows ·": "/ Pfeile ·",
     "pulse ·": "Impuls ·",
     "freeze ·": "Frost ·",
-    "pause": "Pause"
+    "pause": "Pause",
+    "ET4 · 48 VARIANTS": "ET4 · 48 VARIANTEN",
+    "Optional language challenge": "Freiwillige Sprachaufgabe",
+    "Discuss or write your response. This does not affect your score.": "Besprich oder schreibe deine Antwort. Sie beeinflusst deine Punktzahl nicht."
   },
   "fr": {
     "FINAL DESTINATION · ETHIOPIA": "DESTINATION FINALE · ÉTHIOPIE",
@@ -402,6 +408,9 @@
     "/ arrows ·": "/ flèches ·",
     "pulse ·": "impulsion ·",
     "freeze ·": "gel ·",
-    "pause": "pause"
+    "pause": "pause",
+    "ET4 · 48 VARIANTS": "ET4 · 48 VARIANTES",
+    "Optional language challenge": "Défi linguistique facultatif",
+    "Discuss or write your response. This does not affect your score.": "Discute de ta réponse ou écris-la. Elle ne modifie pas ton score."
   }
 }

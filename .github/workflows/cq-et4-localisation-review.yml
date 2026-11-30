@@ -1,18 +1,18 @@
-name: CQ ET4 48-variant localisation certification (NO DEPLOY)
+name: CQ ET4.1 scoped didactic localisation retest (NO DEPLOY)
 on:
   pull_request:
-    branches: ['cq/ethiopia-et2-1-checkpoint']
+    branches: ['cq/ethiopia-et4-localisation']
     paths:
       - 'docs/christmas-quest/ethiopia-et4/**'
       - '.github/workflows/cq-et4-localisation-review.yml'
 permissions:
   contents: read
 concurrency:
-  group: cq-et4-${{ github.event.pull_request.number }}
+  group: cq-et4-1-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
   gameplay:
-    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.event.pull_request.head.ref == 'cq/ethiopia-et4-localisation' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.event.pull_request.head.ref == 'cq/ethiopia-et4-1-didactic' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.56.1-noble
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cq-et4-${{ matrix.engine }}-${{ matrix.lang }}-evidence
-          path: cq-et4-evidence/
+          name: cq-et4-1-${{ matrix.engine }}-${{ matrix.lang }}-evidence
+          path: cq-et4-1-evidence/
           if-no-files-found: warn
           retention-days: 30
