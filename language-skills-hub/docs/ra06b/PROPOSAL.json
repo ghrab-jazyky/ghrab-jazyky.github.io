@@ -477,7 +477,7 @@
           "kind": "mc",
           "q": "What does the opening paragraph mainly do?",
           "choices": [
-            "It challenges a familiar way of framing asteroid risk.",
+            "It challenges the way asteroid risk is commonly framed for the public.",
             "It outlines how orbital evidence is used to calculate risk.",
             "It establishes a scientific definition of near-Earth objects.",
             "It sets out the criteria for deciding when intervention is justified."
@@ -587,7 +587,7 @@
           "choices": [
             "An extensive catalogue can compensate for uncertain individual orbits.",
             "Differences between instruments mainly affect the precision of measured orbits.",
-            "Reliable estimates can still omit bodies that surveys missed.",
+            "Reliable estimates can still exclude objects that escaped initial detection.",
             "Combining both survey methods resolves most uncertainties about coverage."
           ],
           "answer": 2,
@@ -920,7 +920,7 @@
             "Expone cómo se calcula el riesgo a partir de datos orbitales.",
             "Establece una definición científica de los cuerpos cercanos a la Tierra.",
             "Fija los criterios para decidir cuándo se justifica una intervención.",
-            "Cuestiona una forma habitual de presentar el riesgo."
+            "Cuestiona cómo se suele presentar al público el riesgo de asteroides."
           ],
           "answer": 3,
           "evidence": [
@@ -1026,7 +1026,7 @@
           "q": "¿Qué implica que la precisión de una cifra no deba confundirse con la «capacidad de descubrir todos los cuerpos relevantes»?",
           "choices": [
             "Un catálogo amplio puede compensar la incertidumbre de las órbitas individuales.",
-            "Incluso una estimación fiable puede omitir cuerpos no detectados.",
+            "Una estimación fiable puede excluir objetos que pasaron inadvertidos al observar.",
             "Las diferencias entre instrumentos afectan sobre todo a la precisión orbital.",
             "Combinar ambos métodos resuelve la mayor parte de la incertidumbre sobre la cobertura."
           ],
@@ -1140,7 +1140,7 @@
             "Resignado: acepta que una protección eficaz sigue fuera de nuestro alcance.",
             "Tranquilizador: presenta los avances científicos como indicio de un peligro decreciente.",
             "Impaciente: considera la lentitud de la investigación un obstáculo que superar.",
-            "Mesurado y firme: valora la preparación metódica frente al espectáculo."
+            "Mesurado y firme: contrapone la preparación metódica a los gestos espectaculares."
           ],
           "answer": 3,
           "evidence": [
@@ -1359,7 +1359,7 @@
           "choices": [
             "Er skizziert, wie Bahndaten zur Risikoberechnung dienen.",
             "Er legt eine wissenschaftliche Definition erdnaher Objekte fest.",
-            "Er hinterfragt eine verbreitete Darstellung des Asteroidenrisikos.",
+            "Er hinterfragt eine verbreitete Sicht auf das Asteroidenrisiko.",
             "Er formuliert Kriterien für die Entscheidung über einen Eingriff."
           ],
           "answer": 2,
@@ -1468,7 +1468,7 @@
             "Ein umfangreicher Katalog kann unsichere Einzelbahnen ausgleichen.",
             "Unterschiede zwischen Instrumenten betreffen vor allem die Bahngenauigkeit.",
             "Die Kombination beider Methoden klärt die meisten Fragen zur Erfassungsbreite.",
-            "Auch verlässliche Schätzungen können übersehene Körper auslassen."
+            "Auch verlässliche Schätzungen können Körper auslassen, die unentdeckt blieben."
           ],
           "answer": 3,
           "evidence": [
@@ -1800,7 +1800,7 @@
             "Il expose comment les données orbitales servent à calculer le risque.",
             "Il établit une définition scientifique des objets proches de la Terre.",
             "Il fixe les critères permettant de justifier une intervention.",
-            "Il remet en cause une façon courante de présenter le risque."
+            "Il remet en cause la façon courante de présenter le risque au public."
           ],
           "answer": 3,
           "evidence": [
@@ -1905,7 +1905,7 @@
           "kind": "mc",
           "q": "Que veut dire l’auteur par « Une mesure précise ne garantit pas un inventaire complet » ?",
           "choices": [
-            "Des estimations fiables peuvent néanmoins exclure des corps non détectés.",
+            "Des estimations fiables peuvent exclure des corps passés inaperçus lors des relevés.",
             "Un catalogue étendu peut compenser l’incertitude des trajectoires individuelles.",
             "Les différences entre instruments concernent surtout la précision des trajectoires.",
             "Combiner les deux méthodes résout l’essentiel des incertitudes sur la couverture."
@@ -2132,7 +2132,7 @@
             "Approbation pragmatique : son attrait constitue un point de départ nécessaire pour expliquer le risque.",
             "Rejet pour insignifiance : la métaphore n’influe pas sur les décisions publiques.",
             "Approbation prudente : cette image aide à distinguer menace réelle et simple proximité.",
-            "Critique nuancée : il reconnaît son attrait mais conteste sa valeur explicative."
+            "Critique nuancée : il reconnaît l’attrait de l’image, mais conteste sa portée explicative."
           ],
           "answer": 3,
           "evidence": [
@@ -2182,5 +2182,454 @@
     "No browser, PDF or psychometric evidence for these new proposals; independent or native review not claimed.",
     "Full bank of 1329 visible tips remains open.",
     "Do not overwrite RA06A checkpoint; no production action."
-  ]
+  ],
+  "diagnostics": [
+    {
+      "id": "en-c2-gist-2",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          53,
+          50,
+          49,
+          49
+        ]
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          70,
+          59,
+          61,
+          69
+        ]
+      }
+    },
+    {
+      "id": "en-c2-inference-1",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          68,
+          63,
+          75,
+          73
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          70,
+          79,
+          76,
+          73
+        ]
+      }
+    },
+    {
+      "id": "en-c2-tone-1",
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          55,
+          42,
+          49,
+          57
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          68,
+          76,
+          87,
+          72
+        ]
+      }
+    },
+    {
+      "id": "en-c2-tone-2",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          60,
+          53,
+          59,
+          47
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          84,
+          85,
+          64,
+          83
+        ]
+      }
+    },
+    {
+      "id": "es-c2-gist-2",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          50,
+          45,
+          48,
+          51
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          61,
+          72,
+          69,
+          69
+        ]
+      }
+    },
+    {
+      "id": "es-c2-inference-1",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          54,
+          67,
+          60,
+          65
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          80,
+          81,
+          77,
+          86
+        ]
+      }
+    },
+    {
+      "id": "es-c2-tone-1",
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          56,
+          50,
+          53,
+          54
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          75,
+          88,
+          79,
+          81
+        ]
+      }
+    },
+    {
+      "id": "es-c2-tone-2",
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          52,
+          66,
+          57,
+          53
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          93,
+          76,
+          77,
+          88
+        ]
+      }
+    },
+    {
+      "id": "de-c2-gist-2",
+      "before": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          46,
+          58,
+          60,
+          55
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          56,
+          64,
+          63,
+          65
+        ]
+      }
+    },
+    {
+      "id": "de-c2-inference-1",
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": true,
+        "lengths": [
+          51,
+          39,
+          57,
+          53
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          66,
+          75,
+          78,
+          78
+        ]
+      }
+    },
+    {
+      "id": "de-c2-tone-1",
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          59,
+          63,
+          57,
+          51
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          64,
+          75,
+          64,
+          75
+        ]
+      }
+    },
+    {
+      "id": "de-c2-tone-2",
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          57,
+          70,
+          57,
+          62
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          89,
+          74,
+          96,
+          82
+        ]
+      }
+    },
+    {
+      "id": "fr-c2-gist-2",
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          39,
+          47,
+          64,
+          60
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          69,
+          70,
+          62,
+          69
+        ]
+      }
+    },
+    {
+      "id": "fr-c2-inference-1",
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          62,
+          68,
+          68,
+          54
+        ]
+      },
+      "after": {
+        "longest": true,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          84,
+          80,
+          83,
+          81
+        ]
+      }
+    },
+    {
+      "id": "fr-c2-tone-1",
+      "before": {
+        "longest": false,
+        "shortest": true,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          72,
+          48,
+          50,
+          59
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          67,
+          82,
+          81,
+          82
+        ]
+      }
+    },
+    {
+      "id": "fr-c2-tone-2",
+      "before": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          54,
+          70,
+          61,
+          64
+        ]
+      },
+      "after": {
+        "longest": false,
+        "shortest": false,
+        "convergent": false,
+        "stemEcho": false,
+        "lengths": [
+          103,
+          81,
+          87,
+          90
+        ]
+      }
+    }
+  ],
+  "diagnosticSummary": {
+    "before": {
+      "longest": 6,
+      "shortest": 3,
+      "convergent": 0,
+      "stemEcho": 2
+    },
+    "after": {
+      "longest": 2,
+      "shortest": 0,
+      "convergent": 0,
+      "stemEcho": 0
+    },
+    "note": "Heuristic review flags, not psychometric validation. Avoid systematically making keys longer or shorter; do not mechanically force equal lengths."
+  }
 }
