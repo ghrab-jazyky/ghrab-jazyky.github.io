@@ -1,0 +1,85 @@
+name: CQ R7-A integrated LSH preview and developer gate (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r7-integration']
+    paths:
+      - 'docs/christmas-quest/cq-r7/**'
+      - '.github/workflows/cq-r7-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '03520f1e8abd241b25eab46bf69af0972bb86edd'
+          path: integration
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Materialize isolated four-file overlay and original publication allowlist
+        run: node source/docs/christmas-quest/cq-r7/R7_prepare.cjs integration
+      - name: Exact integrated catalogue and vocabulary isolation
+        working-directory: integration
+        run: node --test language-skills-hub/tests/christmas-quest-r7-catalog.test.cjs language-skills-hub/tests/r49-unified-vocabulary.test.cjs language-skills-hub/tests/temporary-test-lock.test.cjs language-skills-hub/tests/ra09-catalog-capabilities.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r7-overlay-evidence
+          path: source/cq-r7-evidence/
+          if-no-files-found: warn
+  browser:
+    needs: integration
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '03520f1e8abd241b25eab46bf69af0972bb86edd'
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r7-overlay-evidence
+          path: r7-evidence
+      - name: Verify and apply exact overlay
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),a=require('node:assert/strict'),c=require('node:crypto');
+          const report=JSON.parse(fs.readFileSync('r7-evidence/overlay-report.json','utf8'));
+          a.equal(report.main,'03520f1e8abd241b25eab46bf69af0972bb86edd');
+          a.equal(report.forward,'63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00');
+          for(const f of report.modified){
+            const b=fs.readFileSync(path.join('r7-evidence/overlay',f.path));
+            a.equal(c.createHash('sha256').update(b).digest('hex'),f.sha256);
+            fs.writeFileSync(f.path,b);
+          }
+          fs.copyFileSync('r7-evidence/overlay/language-skills-hub/tests/christmas-quest-r7-developer-lock.browser.test.cjs','language-skills-hub/tests/christmas-quest-r7-developer-lock.browser.test.cjs');
+          NODE
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Real LSH catalog, developer opt-in/out, fresh protected namespace and City Quest QR
+        run: |
+          mkdir -p r7-browser
+          set -o pipefail
+          node --test language-skills-hub/tests/christmas-quest-r7-developer-lock.browser.test.cjs | tee r7-browser/results.tap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r7-browser-evidence
+          path: r7-browser/
+          if-no-files-found: warn

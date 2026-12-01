@@ -1,0 +1,33 @@
+{
+  "idSuffix": "christmas-quest-v012-audit",
+  "sequence": 16,
+  "contentRevision": 12,
+  "publishedAt": null,
+  "title": "Christmas Quest: revize celé expedice a nové finále",
+  "changes": [
+    {
+      "id": "conversation-cq-v012-didactics",
+      "area": "conversation",
+      "category": "methodology",
+      "title": "Přesnější jazykové zadání v Etiopii",
+      "description": "V misi Ztracený kalendář je pořadí úlomků proměnlivé; instrukce a reflexe jsou odstupňovány podle jazykové úrovně. Doplněny byly přesnější kulturní texty a lokalizace ve čtyřech jazycích.",
+      "teacherBenefit": "Jazykové porozumění má větší význam pro průchod hrou. Herní skóre není známka z jazyka."
+    },
+    {
+      "id": "conversation-cq-v012-interface",
+      "area": "conversation",
+      "category": "functionality",
+      "title": "Přehlednější ovládání a nové finále",
+      "description": "Upraveno rozložení herních dialogů, ovládání, pasu a slovníčku pro malé displeje. Závěr celé expedice nově zobrazuje všech osm získaných artefaktů a dobrovolnou jazykovou reflexi; animaci lze přeskočit.",
+      "teacherBenefit": "Přehlednější orientace při práci samostatně i ve dvojicích."
+    },
+    {
+      "id": "conversation-cq-v012-save",
+      "area": "conversation",
+      "category": "functionality",
+      "title": "Ochrana uloženého postupu",
+      "description": "Postup je migrován do chráněného lokálního úložiště, hra ověřuje zápisy a omezuje souběžné ukládání z více záložek. Připraven je kompatibilní návratový kandidát. Christmas Quest zůstává ve vývojářském náhledu; běžné spuštění ani sdílení se studenty zatím není povoleno.",
+      "teacherBenefit": "Menší riziko přepsání průběžných výsledků při změně verze nebo otevření více záložek."
+    }
+  ]
+}
