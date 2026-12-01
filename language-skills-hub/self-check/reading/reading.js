@@ -634,11 +634,12 @@
    const data=core.parseReadingData(html);
    variant=core.variantFromData(data,selected.lang,selected.level);
    // Scope is derived from the validated catalog entry and canonical variant.
-   smartPilot=entry.id==='rl-asteroids';
+   const profile=core.referenceProfileForCatalog(entry);
+   smartPilot=profile!==null;
    if(smartPilot){
     const [prepared,validated]=await Promise.all([
      Promise.resolve().then(()=>window.LSHPdfReport?.prepareLocalLogo(document,5000)).catch(()=>false),
-     Promise.resolve().then(()=>core.validateSmartFeedback(html,entry.id,selected.lang,selected.level,variant)).catch(()=>null)
+     Promise.resolve().then(()=>core.validateSmartFeedback(html,entry.id,selected.lang,selected.level,variant,profile)).catch(()=>null)
     ]);
     smartLogoReady=prepared===true;smartBank=validated;
    }

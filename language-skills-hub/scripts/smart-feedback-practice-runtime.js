@@ -1,16 +1,16 @@
-/* F6: Asteroids practice-only progressive feedback. The existing card owns
+/* F6 / RA09: profile-scoped practice-only progressive feedback. The card owns
  * selection, first-attempt tracking, checking, evidence navigation and storage.
  * This module is a read-only projection of the validated, already loaded bank.
  * RA04A: progressive disclosure. The original verdict is the fallback; its
  * duplicate answer/explanation is hidden only when the enhanced panel exists.
  */
-function installPracticeSmartFeedback(core){
+function installPracticeSmartFeedback(core,profile){
  'use strict';
  const tasks=document.getElementById('questions'),reader=document.getElementById('readingBody');
  if(!tasks||!reader||typeof DATA==='undefined'||typeof state==='undefined'||
     typeof checked!=='function'||typeof curr!=='function')return;
  const root=document.documentElement;
- const marker='lsh-smart-feedback-asteroids-v1';
+ const marker=profile.markerId;
  const nodes=document.querySelectorAll('script[id="'+marker+'"][type="application/json"]');
  const bankHtml=nodes.length===1?'<script type="application/json" id="'+marker+'">'+nodes[0].textContent+'</script>':'';
  const cache=new Map();
@@ -64,7 +64,7 @@ function installPracticeSmartFeedback(core){
   if(cache.has(id))return cache.get(id);
   const rec={status:'pending',bank:null};cache.set(id,rec);
   const language=state.language,level=state.level;
-  Promise.resolve().then(()=>core.validateSmartFeedback(bankHtml,'rl-asteroids',language,level,core.variantFromData(DATA,language,level)))
+  Promise.resolve().then(()=>core.validateSmartFeedback(bankHtml,profile.topicId,language,level,core.variantFromData(DATA,language,level),profile))
    .then(bank=>{rec.bank=bank;rec.status='ready';},()=>{rec.status='fallback';})
    .then(()=>{if(identity()===id)schedule()});
   return rec;

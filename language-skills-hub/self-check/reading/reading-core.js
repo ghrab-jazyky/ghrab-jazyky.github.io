@@ -161,8 +161,36 @@
  }
 
  // F1: presentation-only, no requests and no changes to source/scoring.
- const SF_ID='lsh-smart-feedback-asteroids-v1';
- const SF_TOPIC='rl-asteroids';
+ // RA09: an explicitly registered reference profile scopes feedback and storage.
+ // The factory is reusable for offline onboarding/canary certification; creating
+ // a profile does NOT register it or enable a card in the live application.
+ const validatedProfiles=new WeakSet();
+ function createReferenceProfile(config){
+  ensure(plain(config)&&typeof config.topicId==='string'&&typeof config.practiceTopicId==='string'&&TOPIC.test(config.topicId)&&/^[a-z0-9][a-z0-9-]{2,100}$/.test(config.practiceTopicId),'Invalid Reading reference identity');
+  function axis(values,allowed){
+   ensure(Array.isArray(values)&&values.length>0&&new Set(values).size===values.length&&values.every(x=>allowed.includes(x)),'Invalid Reading reference variants');
+   return Object.freeze(values.slice());
+  }
+  const languages=axis(config.languages,LANGUAGES),levels=axis(config.levels,LEVELS);
+  const topicId=config.topicId;
+  const profile=Object.freeze({topicId,practiceTopicId:config.practiceTopicId,
+   markerId:'lsh-smart-feedback-'+topicId.slice(3)+'-v1',
+   annotationStoragePrefix:'lsh-reading-practice-annotations-v1:'+topicId+':',
+   languages,levels,variantKeys:Object.freeze(languages.flatMap(l=>levels.map(v=>l+'/'+v)))});
+  validatedProfiles.add(profile);return profile;
+ }
+ const REFERENCE_PROFILES=Object.freeze([
+  createReferenceProfile({topicId:'rl-asteroids',practiceTopicId:'asteroids-planetary-defence',languages:LANGUAGES,levels:LEVELS})
+ ]);
+ function referenceProfile(topic){return REFERENCE_PROFILES.find(p=>p.topicId===topic)||null}
+ function practiceReferenceProfile(topic){return REFERENCE_PROFILES.find(p=>p.practiceTopicId===topic)||null}
+ function referenceProfileForCatalog(entry){
+  if(!plain(entry)||entry.skill!=='cteni')return null;
+  const p=referenceProfile(entry.id);
+  if(!p)return null;
+  const same=(actual,expected)=>Array.isArray(actual)&&actual.length===expected.length&&new Set(actual).size===expected.length&&expected.every(x=>actual.includes(x));
+  return same(entry.languages,p.languages)&&same(entry.levels,p.levels)?p:null;
+ }
  const sfKeys=(obj,keys)=>plain(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>own(obj,k));
  const sfText=(s,max)=>textOK(s,max)&&!/<[!/?a-z]/i.test(s)&&!/\b(?:TODO|TBD|FIXME|placeholder)\b/i.test(s);
  function sfCanonical(x){
@@ -177,22 +205,23 @@
   const digest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(payload));
   return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
  }
- function parseSmartFeedback(html){
+ function parseSmartFeedback(html,profile=referenceProfile('rl-asteroids')){
+  ensure(validatedProfiles.has(profile),'Invalid Smart Feedback reference profile');
   ensure(typeof html==='string'&&html.length<=2500000,'Invalid Smart Feedback source');
-  const marker='<script type="application/json" id="'+SF_ID+'">';
-  ensure(html.split(SF_ID).length===2&&html.split(marker).length===2,'Missing or repeated Smart Feedback marker');
+  const marker='<script type="application/json" id="'+profile.markerId+'">';
+  ensure(html.split(profile.markerId).length===2&&html.split(marker).length===2,'Missing or repeated Smart Feedback marker');
   const start=html.indexOf(marker)+marker.length,end=html.indexOf('</script>',start);
   ensure(end>start&&end-start<=650000,'Invalid Smart Feedback payload');
   const raw=html.slice(start,end),parsed=JSON.parse(raw);
   ensure(raw===JSON.stringify(parsed).replace(/</g,'\\u003c'),'Noncanonical Smart Feedback payload');
   return parsed;
  }
- async function validateSmartFeedback(html,topic,language,level,v){
-  ensure(topic===SF_TOPIC&&LANGUAGES.includes(language)&&LEVELS.includes(level),'Unsupported Smart Feedback variant');
+ async function validateSmartFeedback(html,topic,language,level,v,profile=referenceProfile(topic)){
+  ensure(validatedProfiles.has(profile)&&topic===profile.topicId&&profile.languages.includes(language)&&profile.levels.includes(level),'Unsupported Smart Feedback variant');
   validateVariant(v);
-  const bank=parseSmartFeedback(html);
+  const bank=parseSmartFeedback(html,profile);
   ensure(sfKeys(bank,['schemaVersion','topicId','feedbackLanguage','variants'])&&bank.schemaVersion===1&&
-   bank.topicId===topic&&bank.feedbackLanguage==='cs'&&sfKeys(bank.variants,LANGUAGES.flatMap(l=>LEVELS.map(v=>l+'/'+v))),'Invalid Smart Feedback bank');
+   bank.topicId===topic&&bank.feedbackLanguage==='cs'&&sfKeys(bank.variants,profile.variantKeys),'Invalid Smart Feedback bank');
   const selected=bank.variants[language+'/'+level];
   ensure(sfKeys(selected,['sourceFingerprint','questions'])&&/^[a-f0-9]{64}$/.test(selected.sourceFingerprint)&&
    selected.sourceFingerprint===await smartFeedbackFingerprint(topic,language,level,v),'Stale Smart Feedback bank');
@@ -234,6 +263,7 @@
  }
  const api={LANGUAGES,LEVELS,KINDS,parseReadingData,readingEntry,readingUrl,
   variantFromData,validateVariant,readingParagraphParts,score,
+  createReferenceProfile,referenceProfile,practiceReferenceProfile,referenceProfileForCatalog,
   parseSmartFeedback,smartFeedbackFingerprint,validateSmartFeedback,resolveSmartFeedback};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else root.LSHReadingCore=api;
