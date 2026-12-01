@@ -210,9 +210,27 @@ async function variant(browser,level,mode,seed,legacy=0){
  const c=await context(browser,raw(level,mode,seed,legacy)),p=await c.newPage();
  try{
   await p.goto(url(level));await owner(p);const f=await frame(p);
-  a.equal((await stored(p)).checkpoints.ET.rounds.length,legacy);
+  const initial=(await stored(p)).checkpoints.ET;
+  a.equal(initial.rounds.length,legacy);a.equal(initial.seed,seed);a.equal(initial.started,legacy>0,'fresh vs resume fixture');
+  await phase(f,'arrival');
   await resize(p,f,1366,820);await assertTitle(f,legacy);
-  if(!legacy)a.ok((await f.locator('#dlgBody').innerText()).includes(textExpected('Christmas Quest · Ethiopia')),'arrival footer');
+  if(!legacy){
+   // .small deliberately uses CSS text-transform:uppercase; innerText reports
+   // rendered uppercase, whereas textContent is the actual localized text.
+   const footer=f.locator('#dlgBody p.small');
+   a.equal(await footer.count(),1,'one fresh arrival footer');
+   const expected=lang.toUpperCase()+'/'+level+' · '+textExpected('Christmas Quest · Ethiopia');
+   const actual=await footer.evaluate(e=>({raw:e.textContent,rendered:e.innerText,transform:getComputedStyle(e).textTransform,display:getComputedStyle(e).display,visibility:getComputedStyle(e).visibility,rects:e.getClientRects().length}));
+   console.log('R4_ARRIVAL_FOOTER '+JSON.stringify({expected,...actual}));
+   a.equal(actual.raw,expected,'exact localized arrival footer');
+   a.equal(actual.transform,'uppercase','intentional typography unchanged');
+   a.equal(actual.rendered.toLocaleUpperCase(lang),expected.toLocaleUpperCase(lang),'rendered uppercase footer');
+   a.ok(actual.rects>0&&actual.display!=='none'&&actual.visibility==='visible','footer rendered');
+   pass('fresh arrival footer source text and rendered typography',{level,mode});
+  }else{
+   a.equal(await f.locator('#dlgBody p.small').count(),0,'resume screen intentionally uses a different message');
+   a.ok(await f.locator('#stepChoice').isVisible(),'resume can select step mode');
+  }
   a.equal(await p.locator('footer span').last().textContent(),'LSH · Christmas Quest · v0.12.0 · DEV');
   await checkDialog(p,f,level+' localized arrival',sampleViews);
   await resize(p,f,844,390);await readBrief(f,mode,level,seed,legacy);
