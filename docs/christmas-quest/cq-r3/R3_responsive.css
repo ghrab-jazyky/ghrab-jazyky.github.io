@@ -1,0 +1,94 @@
+/* CQ-R3: responsive expedition controls and persistent dialog actions.
+   All game elements and mechanics retain their existing IDs/handlers. */
+.dialog{
+ display:flex;flex-direction:column;min-width:0;
+ width:min(600px,100%);max-height:calc(100dvh - 24px);
+ overflow:hidden;gap:0;overflow-wrap:anywhere
+}
+.dialog>#dlgKicker,.dialog>#dlgTitle{flex:0 0 auto}
+.dialog>#dlgBody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-gutter:stable;padding-inline-end:4px}
+#dlgBody:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:4px}
+.dialog .cta{display:grid;flex:0 0 auto;
+ grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));
+ gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.dialog .cta button{min-width:0;max-width:100%;min-height:44px;
+ white-space:normal;overflow-wrap:anywhere;line-height:1.22;
+ padding:8px 9px;justify-content:center;text-align:center}
+.dialog .cta button.primary{font-weight:850}
+.brief ol{margin:8px 0;padding-inline-start:1.35em}
+.brief li+li{margin-block-start:5px}
+.et-touch-guide{border-left:2px solid var(--gold);padding-inline-start:9px}
+.side .actions button,.act button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+@media(max-width:430px){
+ .overlay{padding:8px}
+ .dialog{max-height:calc(100dvh - 16px);padding:16px}
+ .dialog h2{font-size:clamp(1.45rem,6.1vw,1.9rem);line-height:1.12}
+ .dialog .cta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;padding-top:8px}
+ .dialog .cta button{font-size:.84rem;padding:6px}
+ .brief{padding:10px 12px}
+ .dialog .introart{width:64px;height:64px;font-size:30px}
+}
+@media(max-width:280px){
+ .dialog .cta{grid-template-columns:minmax(0,1fr);max-height:50dvh;overflow-y:auto}
+}
+/* Short landscape is a self-contained play deck, not the tall portrait stack.
+   The controls are always above the scrollable dossier. The canvas retains
+   intrinsic aspect ratio via object-fit, matching the existing pointer mapper. */
+@media(max-height:500px) and (orientation:landscape) and (min-width:480px){
+ html,body{height:100%;min-height:0;overflow:hidden}
+ body{min-height:100dvh;height:100dvh}
+ .top{display:flex;flex:0 0 auto;min-height:48px;gap:6px;padding:2px 7px;align-items:center}
+ .brand{flex:1 1 0;min-width:0;gap:6px}
+ .brandmark{width:29px;height:29px;flex:none}
+ .brandname{font-size:clamp(.65rem,1.4vw,.84rem);white-space:normal;overflow-wrap:anywhere}
+ .brand small,.tag{display:none}
+ .topright{display:flex;flex:0 1 auto;width:auto;gap:4px;min-width:0;max-width:75%;align-items:center}
+ .topright button{flex:0 1 auto;min-width:44px;min-height:44px;
+  max-width:110px;padding:4px 6px;font-size:.78rem;line-height:1.12;white-space:normal;overflow-wrap:anywhere}
+ .topright #audio,.topright #full,.topright #pause{flex:0 0 44px}
+ main{width:100%;height:auto;flex:1 1 0;min-height:0;margin:0;padding:4px 6px;gap:0;overflow:hidden}
+ .hero,.footer{display:none}
+ .layout{flex:1 1 0;height:100%;min-height:0;
+  grid-template-columns:minmax(0,1fr) clamp(250px,36vw,326px);
+  grid-template-rows:minmax(0,1fr);gap:6px;align-items:stretch}
+ .stage{height:100%;min-height:0;padding:4px;display:flex}
+ .frame{height:100%;width:100%;min-width:0;min-height:0}
+ canvas{width:100%;height:100%;max-height:none;object-fit:contain}
+ .boardtop{inset:5px 5px auto;gap:3px}
+ .boardtop span{padding:4px 5px;font-size:.56rem;line-height:1.1;max-width:49%}
+ .side{height:100%;min-height:0;display:grid;gap:4px;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:stretch}
+ .side>.panel:nth-child(2){order:0;grid-row:1;grid-column:1;padding:5px 6px;min-height:0}
+ .side>.panel:nth-child(2)>.eyebrow{font-size:.61rem;line-height:1.1;margin-bottom:3px}
+ .controls{display:grid;grid-template-columns:140px minmax(0,1fr);gap:5px;align-items:center}
+ .dpad{grid-template-columns:repeat(3,minmax(44px,1fr));grid-template-rows:repeat(2,44px);gap:4px}
+ .dpad button{min-width:44px;min-height:44px;height:44px;padding:0}
+ .act{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+ .act button{font-size:.73rem;line-height:1.14;min-width:44px;min-height:44px;padding:3px 4px}
+ .actions{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .actions button{min-height:44px;padding:5px;font-size:.77rem}
+ .side>.panel:first-child{order:0;grid-column:1;grid-row:3;
+  min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;padding:5px 7px;scrollbar-gutter:stable}
+ .side>.panel:first-child .statusline{order:-4;flex:none;margin:0 0 3px}
+ .side>.panel:first-child .meters{order:-3;flex:none;gap:6px;margin:0;padding:3px 0}
+ .side>.panel:first-child .msg{order:-2;flex:none;font-size:.72rem;line-height:1.25;margin:3px 0}
+ .side>.panel:first-child .powers{order:-1;flex:none}
+ .side>.panel:first-child .objective,.side>.panel:first-child .fragments{flex:none}
+ .side>.panel:first-child>.eyebrow,.side>.panel:first-child h2,.legend,.keys{display:none}
+ .meters strong{font-size:1.05rem}
+ .meters small{font-size:.6rem;letter-spacing:0}
+ .overlay{padding:6px}
+ .dialog{width:min(650px,100%);max-height:calc(100dvh - 12px);padding:10px 14px;border-radius:14px}
+ .dialog h2{font-size:clamp(1.25rem,3.8vw,1.65rem);margin:3px 0 6px;line-height:1.13}
+ .dialog p{font-size:.85rem;line-height:1.35;margin:5px 0 9px}
+ .dialog .brief{padding:8px 11px;font-size:.85rem;line-height:1.4}
+ .dialog .introart{width:60px;height:60px;font-size:28px}
+ .dialog .cta{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px;padding-top:5px}
+ .dialog .cta button{padding:5px 6px;font-size:.79rem;min-height:44px}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:760px){
+ .act{grid-template-columns:repeat(2,minmax(44px,1fr))}
+ .act #pulse{grid-column:1/-1}
+}
