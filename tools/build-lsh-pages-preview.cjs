@@ -84,13 +84,13 @@ const referenceRuntime=[...new Set([...referenceInputs,
 // their historical bytes; this narrow metadata delta is NOT a PDF source edit.
 const cqPath=src+'konverzace/christmas-quest/index.html',cqSHA=sha(read(cqPath));
 const et8SHA='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
-const r7SHA='63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00';
+const r7SHA='e9828d143b57fe2f5069d513a21a566b53250d83a6313199636e99e60dbec31e';
 assert.ok([et8SHA,r7SHA].includes(cqSHA),'CQ exact certified runtime required');
 assert.equal(manifest.contentHashes['cl-christmas-quest'],cqSHA,'CQ runtime/manifest mismatch');
 const isR7=cqSHA===r7SHA;
 const cqCatalogSHA='228d549c96a519f322aabb8ea233a2a45a27f7da3ce9faf93ccf8cc41965f8d4';
 const cqI18nSHA='207aa2446197a8e3c1e1cbedfaf9ee588707cd1fdf4a56c8c1a83e78192e5ff4';
-const cqVersionSHA='76ee7b5cc5dba4b4751212e6ab4cc958748515e7a421a82d88ccc8693c5c2b13';
+const cqVersionSHA='98bfb8eb23ab635bb4d8102a575d3a2e4e4f1c5eb9ff23e4a7d0264587dc6042';
 for(const p of referenceRuntime){
  const expected=pinnedBytes(referenceRuntimeCommit,src+p),actual=read(src+p);
  if(p==='data/cards.json'&&isR7){
@@ -181,7 +181,7 @@ assert.ok(!fs.existsSync(path.join(output,src+'docs')));
 for(const f of ['index.html','404.html',src+'index.html',src+'manifest.webmanifest',src+'sw.js','zkusebni/index.html'])assert.ok(fs.existsSync(path.join(output,f)),f);
 fs.writeFileSync(path.join(output,'.nojekyll'),'');
 const report={schema:'lsh-pages-allowlist-v1',sha:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
- christmasQuest:{sha256:cqSHA,release:isR7?'CQ-R7':'ET8',catalogSha256:sha(read(src+'data/cards.json')),r6Certification:isR7?46704699256:null},
+ christmasQuest:{sha256:cqSHA,release:isR7?'CQ-R8-F01':'ET8',catalogSha256:sha(read(src+'data/cards.json')),r6Certification:isR7?46704699256:null,r8Build:isR7?46711475976:null,r8Certification:isR7?46711476249:null},
  asteroids:{sourceCommit:approvedAuditCommit,cardRevision:'RA06C-RA08-RA09',auditRunId:46591699319,referenceCertificationRunId:46624732212,referenceRuntimeCommit,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
  included:include.length,excluded:exclude.length,excludedPaths:exclude,files:include.map(p=>({path:p,sha256:sha(read(p))}))};
 fs.mkdirSync(evidence,{recursive:true});fs.writeFileSync(path.join(evidence,'publication-manifest.json'),JSON.stringify(report,null,2)+'\n');

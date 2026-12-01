@@ -10,7 +10,7 @@ Herní skript je ve výchozím stavu inertní. CSP povoluje přesné hashe půvo
 
 ## Ověření vydání
 
-Publikační allowlist pro Christmas Quest obsahuje jedinou cestu `language-skills-hub/konverzace/christmas-quest/index.html`. SHA-256 tohoto HTML je `63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00`. Původní neuzamčené HTML nepublikovat. Kompatibilní rollback je uložený jako artefakt CI mimo publikační allowlist.
+Publikační allowlist pro Christmas Quest obsahuje jedinou cestu `language-skills-hub/konverzace/christmas-quest/index.html`. SHA-256 tohoto HTML je `e9828d143b57fe2f5069d513a21a566b53250d83a6313199636e99e60dbec31e`. Původní neuzamčené HTML nepublikovat. Kompatibilní rollback je uložený jako artefakt CI mimo publikační allowlist.
 
 Omezené vydání vyžaduje ověřený changelog „Co je nového“ s potvrzeným datem, kontrolu migrace a rollbacku, prohlížečové regrese a nezávislou revizi konkrétního commitu. Publikaci z `main` provádí výhradně ruční workflow `lsh-pages-approved-publish.yml` po schválení přesného SHA vlastníkem. Studentský pilot do této etapy nepatří.
 
@@ -30,9 +30,14 @@ Austrálie jako sedmá hratelná destinace: Beach Lights Pop, tři kola (6/8/10 
 ## ET8 — kandidát 0.11.0
 Etiopie je osmá a poslední destinace; tři místnosti, 12 fragmentů, SOLO/PAIR, EN/ES/DE/FR, A1–C2. Ukládají se dokončené místnosti. Po osmi artefaktech je dostupné skutečné finále celé kampaně. Certifikace ET6: CI 46498697748; ET7: CI 46500022556. Při rollbacku na 0.10.0 nejdříve zálohovat postup v lsh.cq.progress.v2; starší verze nezná etiopské checkpointy. Datum 1. 12. 2026 je návrh vydání, nikoli doklad publikace. Vývojářský zámek, zákaz sdílení a schválení přesného main SHA zůstávají povinné.
 
-## CQ-R7 — kandidát 0.12.0 (NO DEPLOY)
+## CQ-R7 — historický předchozí kandidát 0.12.0 (nahrazen R8-F01)
 - Přesný certifikovaný herní soubor SHA-256 `63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00`, R6 CI 46704699528 a 46704699256 (8/8). Integrační preflight R7-A 46706986629 (36 karet, 96 PDF, pět negativních kontrol, 18 statických a 4 prohlížečové testy).
 - Ochrana lokálního postupu používá `lsh.cq.progress.v3`, marker `.initialized.v1`, původní migraci archivuje v `.migration-source.v1`. Původní klíče a archiv nemažte. Chráněná data se neslučují s novějšími změnami historické verze; při chybě hra zastaví relaci.
 - Kompatibilní návratový kandidát `a69b31257dec5732be6ac769c5978a7a365b3a1e0e35f7173716e3ec17f99a4b` (R6 build artefakt 15518535665, R7-A artefakt 15518119600) používá stejné herní jádro, ochranu a osm destinací, pouze předchozí vzhled finále. Nikdy nenasazovat neupravené starší verze. Skutečné vydání rollbacku musí mít vlastní přesnou integraci manifestu, nové kontrolní součty publikačního nástroje, regresi a schválení vlastníkem.
 - Centrální slovníček je oddělený; hra nemá dodatečné síťové požadavky ani externí skripty. Herní skóre není ověřená známka. Zámek a zákaz sdílení/QR zůstávají aktivní. Není schváleno studentské použití.
 - Changelog návrh `christmas-quest-r7-changelog-draft.json`, sekvence 16/revize 12, datum null; veřejná historie zůstává na sekvenci 15. Před publikací potvrdit datum, zkontrolovat aktuální main, navazující testy a přesný release SHA. CI tohoto kandidátu nesmí publikovat.
+
+## CQ-R8-F01 — finální integrační kandidát (NEPUBLIKOVÁNO)
+- Aktuální herní SHA-256 `e9828d143b57fe2f5069d513a21a566b53250d83a6313199636e99e60dbec31e`, opravená zpětná vazba při opětovném otevření pečetě; skóre a pravidla beze změny. Přesná reverzibilní změna jediného herního handleru a odpovídajících CSP hashů. CI 46711475976 (4096/4096 simulovaných stavů skutečné funkce) a 46711476249 (8/8 skutečné prohlížečové retesty).
+- Aktualizovaný kompatibilní rollback SHA-256 `e9918df82bc75cbcb1d54acbc49fb0df1c401b8619835b1cf72bdc6e6e56d850` v artefaktu 15521832265. Předchozí dvojice R7 zůstává historickým dokladem, nikoli novým schválením vydání. Pro skutečný rollback stále platí samostatná certifikace a schválení vlastníkem.
+- Nový integrační kandidát odvozen z přesného R7-B `ce8502627c762878dffd4c7b027a80e6e232fcb4`; datum vydání není schválené, nezávislá přejímka není uzavřena, žádná změna produkce ani vývojářského zámku.

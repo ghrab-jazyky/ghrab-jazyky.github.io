@@ -9,7 +9,7 @@ const base='4d8cc333e02c65bcd83d6a5304d6d389eeccf608',pin='2a4387c10e0154f33198d
 const live=fs.readFileSync(path.join(root,rel));
 const livePin=crypto.createHash('sha256').update(live).digest('hex');
 // Reproduce AU6 only against exact historical AU bytes, not a later campaign.
-const bytes=['4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142','63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00'].includes(livePin)?cp.execFileSync('git',['show','4f2b25863632216e1d215bc09f71753429146e4f:'+rel],{cwd:root,maxBuffer:40*1024*1024}):live,oldBytes=cp.execFileSync('git',['show',base+':'+rel],{cwd:root,maxBuffer:40*1024*1024});
+const bytes=['4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142','e9828d143b57fe2f5069d513a21a566b53250d83a6313199636e99e60dbec31e'].includes(livePin)?cp.execFileSync('git',['show','4f2b25863632216e1d215bc09f71753429146e4f:'+rel],{cwd:root,maxBuffer:40*1024*1024}):live,oldBytes=cp.execFileSync('git',['show',base+':'+rel],{cwd:root,maxBuffer:40*1024*1024});
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 a.equal(sha(bytes),pin);a.equal(sha(oldBytes),oldPin);
 const name=process.env.CQ_ENGINE||'chromium',tls=process.env.CQ_TLS==='1';

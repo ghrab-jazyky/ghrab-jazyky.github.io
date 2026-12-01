@@ -1,14 +1,14 @@
 'use strict';
-// Exact successor of RA09. Historical verifier and reference pins unchanged.
+// Exact R8-F01 successor of RA09/R7. Historical verifier and reference pins unchanged.
 const fs=require('node:fs'),path=require('node:path'),a=require('node:assert/strict'),crypto=require('node:crypto'),cp=require('node:child_process');
 const historical=require('./certify-ra09-integration.cjs');
-const ROOT=path.resolve(__dirname,'../..'),MAIN='03520f1e8abd241b25eab46bf69af0972bb86edd',R7='63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00',ET8='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
-const R7_BLOB='aa6974102484641c3e72e250dced44f0cb8b2080',CATALOG_BLOB='9b439f16bfca804780dfb2bbe421bfc4ba1f5561',game='konverzace/christmas-quest/index.html';
+const ROOT=path.resolve(__dirname,'../..'),MAIN='03520f1e8abd241b25eab46bf69af0972bb86edd',R7='e9828d143b57fe2f5069d513a21a566b53250d83a6313199636e99e60dbec31e',ET8='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
+const R7_BLOB='b81841075bda2e083fcb81aec5558a5a2be40e77',CATALOG_BLOB='9b439f16bfca804780dfb2bbe421bfc4ba1f5561',game='konverzace/christmas-quest/index.html';
 const tuple={
   "language-skills-hub/konverzace/christmas-quest/index.html": [
     "55824cfbb6c39f189961b456a6500bb94c0a44ab",
-    "aa6974102484641c3e72e250dced44f0cb8b2080",
-    "63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00",
+    "b81841075bda2e083fcb81aec5558a5a2be40e77",
+    "e9828d143b57fe2f5069d513a21a566b53250d83a6313199636e99e60dbec31e",
     "overlay/language-skills-hub/konverzace/christmas-quest/index.html"
   ],
   "language-skills-hub/data/cards.json": [
@@ -25,14 +25,14 @@ const tuple={
   ],
   "language-skills-hub/version.json": [
     "cbe584a0cd8a01c678e26eded67d7d4fdc3b1d1f",
-    "f366ef8d982015cd3f3352b8893546bf37d7ca71",
-    "76ee7b5cc5dba4b4751212e6ab4cc958748515e7a421a82d88ccc8693c5c2b13",
+    "49627fe8f60a41f7215d9fc9da183f95be6e8528",
+    "98bfb8eb23ab635bb4d8102a575d3a2e4e4f1c5eb9ff23e4a7d0264587dc6042",
     "overlay/language-skills-hub/version.json"
   ],
   "tools/build-lsh-pages-preview.cjs": [
     "63dcf0e5c6d9c72fad305d04abfc6cb499b70012",
-    "f1fe798487c4c4c00e4d3da5459904e95c7f5d1a",
-    "a7e6bd92c4ec0b585997a7ae0531dd07406494d186a93b593c7e3709385c0569",
+    "e8ce368d1514d99f200da032e054a63242a0c5a2",
+    "8e0e9ae7ff27481dd6d40fd7479ae11601e76f0a71f14efde651a2859e73b318",
     "proposed-tools/build-lsh-pages-preview.cjs"
   ]
 };
@@ -70,9 +70,9 @@ function assertCurrentPayloads(){
  const rt=html.match(/<script type="application\/x-cq-gated" id="cqGatedRuntime">([\s\S]*?)<\/script>/)[1];
  if(current===R7){
   const payloads=Object.fromEntries([...rt.matchAll(/window\.(CQ_[A-Z]+_DOCUMENT)="([^"]+)";/g)].map(m=>[m[1],sha(m[2])]));
-  a.deepEqual(payloads,{CQ_CO_DOCUMENT:'c39c3166ccf9a89e8dbb37cce2178e23a6f72387174078dcc74e573e02704524',CQ_JP_DOCUMENT:'25bab273b9eedf8e44b39dbba2120f09c2b823a34535240899f5987d12c212c6',CQ_AU_DOCUMENT:'e25a9729dc5cc6691db0d823fbd6c18dd91d088b10d34e984c9b61c9bf63d024',CQ_ET_DOCUMENT:'e99f1318aeef2643d3f87aa861224459538841607c2f3b88fefecffdfe159377'});
+  a.deepEqual(payloads,{CQ_CO_DOCUMENT:'c39c3166ccf9a89e8dbb37cce2178e23a6f72387174078dcc74e573e02704524',CQ_JP_DOCUMENT:'25bab273b9eedf8e44b39dbba2120f09c2b823a34535240899f5987d12c212c6',CQ_AU_DOCUMENT:'e25a9729dc5cc6691db0d823fbd6c18dd91d088b10d34e984c9b61c9bf63d024',CQ_ET_DOCUMENT:'9d0028501630ef52727b9944ef79249e5f1b9d1948020b035206f3dfcfba31dc'});
   const child=Buffer.from(rt.match(/window\.CQ_ET_DOCUMENT="([^"]+)";/)[1],'base64');
-  a.equal(sha(child),'efdc05e0bc60cf78fbce85f26da3df623abfaa11a95dcf3470ddfb951ba6b77c');
+  a.equal(sha(child),'0c87abb7414ab63a8b2c8d3bedfe99ef0fcbd6db9eae6cd45fabf54e72dd183f');
   const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   for(const s of [html,child.toString('utf8')])for(const m of s.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g)){
    const h="'sha256-"+crypto.createHash('sha256').update(m[1]).digest('base64')+"'";a.ok(policy.includes(h),'CSP pin missing');
