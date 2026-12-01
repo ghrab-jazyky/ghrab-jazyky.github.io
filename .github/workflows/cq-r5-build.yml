@@ -1,0 +1,26 @@
+name: CQ R5 exact grand finale candidate (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r5-finale']
+    paths:
+      - 'docs/christmas-quest/cq-r5/R5_build_candidate.cjs'
+      - 'docs/christmas-quest/cq-r5/R5_finale.*'
+      - '.github/workflows/cq-r5-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node docs/christmas-quest/cq-r5/R5_build_candidate.cjs
+      - run: git diff --exit-code -- language-skills-hub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r5-exact-candidate
+          path: cq-r5-evidence/
+          if-no-files-found: error
