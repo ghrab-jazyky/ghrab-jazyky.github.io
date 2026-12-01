@@ -21,10 +21,13 @@ test('ET8 actual release bytes and exact historical payloads',()=>{
 });
 test('ET8 proposed changelog, exact previous 13 announcements',()=>{
  const published=JSON.parse(read('language-skills-hub/data/teacher-changelog.json')),draft=JSON.parse(read('language-skills-hub/docs/christmas-quest-et7-changelog-draft.json'));
- const {valid}=require('../assets/whats-new-data.js');a.equal(valid(published),true);a.equal(published.latestAnnouncementSequence,14);a.equal(published.contentRevision,10);
- const previous={...published,latestAnnouncementSequence:13,contentRevision:9,releases:published.releases.slice(1)};
+ const {valid}=require('../assets/whats-new-data.js');a.equal(valid(published),true);
+ a.ok([14,15].includes(published.latestAnnouncementSequence));a.equal(published.contentRevision,published.latestAnnouncementSequence-4);
+ const throughET={...published,latestAnnouncementSequence:14,contentRevision:10,releases:published.releases.filter(r=>r.sequence<=14)};
+ a.equal(blob(JSON.stringify(throughET,null,2)+'\n'),'3fbbc174a92b7905f6216874397950027a13852d','immutable exact ET8 changelog');
+ const previous={...throughET,latestAnnouncementSequence:13,contentRevision:9,releases:throughET.releases.slice(1)};
  a.equal(blob(JSON.stringify(previous,null,2)+'\n'),'75f3565dffb7f2976d8d896d59bde21c33f8490d');
  a.equal(typeof draft.publishedAt,'string');a.ok(draft.publishedAt<=new Date().toISOString().slice(0,10));
- a.deepEqual(published.releases[0],{id:'lsh-'+draft.publishedAt+'-'+draft.idSuffix,sequence:draft.sequence,publishedAt:draft.publishedAt,title:draft.title,changes:draft.changes});
+ a.deepEqual(throughET.releases[0],{id:'lsh-'+draft.publishedAt+'-'+draft.idSuffix,sequence:draft.sequence,publishedAt:draft.publishedAt,title:draft.title,changes:draft.changes});
  a.match(draft.changes[0].description,/nelze ji sdílet se studenty/);
 });

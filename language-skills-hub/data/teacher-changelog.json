@@ -1,9 +1,49 @@
 {
   "kind": "LSH_TEACHER_CHANGELOG_V1",
   "schemaVersion": 1,
-  "latestAnnouncementSequence": 14,
-  "contentRevision": 10,
+  "latestAnnouncementSequence": 15,
+  "contentRevision": 11,
   "releases": [
+    {
+      "id": "lsh-2026-12-01-asteroids-reference-audit",
+      "sequence": 15,
+      "publishedAt": "2026-12-01",
+      "title": "Reading Lab: Asteroids po hloubkové revizi",
+      "changes": [
+        {
+          "id": "reading-asteroids-audit-content-20261201",
+          "area": "reading",
+          "category": "methodology",
+          "title": "Přesnější úlohy a nápovědy A1–C2",
+          "description": "Ve čtyřech jazycích bylo přepracováno 73 úloh (4 na C1 a 69 na C2) a zpřesněno 184 nápověd k chybám a nezodpovězeným otázkám. Náročnější úlohy vyžadují přesnější interpretaci textu a rozlišování věrohodných možností. Původních 24 čtecích textů i bodování zůstaly zachovány.",
+          "teacherBenefit": "Studenti se více soustředí na porozumění, argumentaci a práci s důkazy místo odhadování podle formy možností."
+        },
+        {
+          "id": "reading-asteroids-audit-feedback-20261201",
+          "area": "reading",
+          "category": "methodology",
+          "title": "Postupná zpětná vazba a samostatná oprava chyb",
+          "description": "Při procvičování student nejprve dostává strategii pro další pokus a může si následně otevřít podrobnější rozbor. Vynechaná věta se odkryje až po správné kontrole nebo výslovném odkrytí řešení. Po dokončení testu je k dispozici cílený rozbor chyb a nezodpovězených úloh. Výsledek prvního pokusu zůstává zachován.",
+          "teacherBenefit": "Zpětná vazba vede žáky k samostatné opravě a umožňuje diferencovat další práci podle konkrétních obtíží."
+        },
+        {
+          "id": "reading-asteroids-audit-interface-20261201",
+          "area": "reading",
+          "category": "functionality",
+          "title": "Spolehlivější testy, ovládání a anotace",
+          "description": "Zpřesněno chování odkazů na jazykové varianty, návaznost procvičování a testů i ochrana rozpracovaných poznámek při práci s textem. Revize zahrnula ovládání myší, klávesnicí a dotykem, časový limit a konzistenci výsledků. Testy nadále poskytují lokální návrh hodnocení, nikoli zabezpečenou zkoušku.",
+          "teacherBenefit": "Předvídatelnější ovládání a konzistentní výsledky usnadňují práci s kartou při výuce."
+        },
+        {
+          "id": "reading-asteroids-audit-pdf-20261201",
+          "area": "reading",
+          "category": "functionality",
+          "title": "Upravené PDF pracovní listy a materiály pro učitele",
+          "description": "Všech 96 PDF materiálů odpovídá aktuálním verzím úloh. Čtecí listy zachovávají vynechanou větu jako úlohu, pracovní listy mají prostor pro písemnou reflexi: C1 pět a C2 šest řádků. Nabídka PDF v katalogu lépe reaguje na dostupnost konkrétního materiálu.",
+          "teacherBenefit": "Materiály pro tisk a práci v hodině odpovídají interaktivní kartě a poskytují více místa pro náročnější písemnou reflexi."
+        }
+      ]
+    },
     {
       "id": "lsh-2026-12-01-christmas-quest-ethiopia-preview",
       "sequence": 14,

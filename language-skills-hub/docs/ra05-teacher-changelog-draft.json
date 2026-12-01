@@ -1,21 +1,42 @@
 {
-  "status": "DRAFT_NOT_PUBLISHED",
-  "publishedAt": null,
-  "title": "Reading Lab: referenční karta Asteroids po hloubkovém auditu",
+  "status": "OWNER_APPROVED_CANDIDATE_NOT_DEPLOYED",
+  "publishedAt": "2026-12-01",
+  "idSuffix": "asteroids-reference-audit",
+  "sequence": 15,
+  "contentRevision": 11,
+  "title": "Reading Lab: Asteroids po hloubkové revizi",
   "changes": [
     {
+      "id": "reading-asteroids-audit-content-20261201",
       "area": "reading",
       "category": "methodology",
-      "title": "Přesnější zpětná vazba a náročnější úlohy C2",
-      "description": "U chybné nebo nezodpovězené úlohy dostane student nejprve strategii pro další pokus. Vynechaná věta se v procvičování zobrazí až po správné kontrole nebo výslovném odkrytí řešení. V C2 bylo přepracováno 31 úloh ve čtyřech jazycích, včetně souvisejícího Smart Feedbacku.",
-      "teacherBenefit": "Studenti mohou pracovat s vlastní chybou a rozvíjet přesné vyhledávání a kritické čtení."
+      "title": "Přesnější úlohy a nápovědy A1–C2",
+      "description": "Ve čtyřech jazycích bylo přepracováno 73 úloh (4 na C1 a 69 na C2) a zpřesněno 184 nápověd k chybám a nezodpovězeným otázkám. Náročnější úlohy vyžadují přesnější interpretaci textu a rozlišování věrohodných možností. Původních 24 čtecích textů i bodování zůstaly zachovány.",
+      "teacherBenefit": "Studenti se více soustředí na porozumění, argumentaci a práci s důkazy místo odhadování podle formy možností."
     },
     {
+      "id": "reading-asteroids-audit-feedback-20261201",
+      "area": "reading",
+      "category": "methodology",
+      "title": "Postupná zpětná vazba a samostatná oprava chyb",
+      "description": "Při procvičování student nejprve dostává strategii pro další pokus a může si následně otevřít podrobnější rozbor. Vynechaná věta se odkryje až po správné kontrole nebo výslovném odkrytí řešení. Po dokončení testu je k dispozici cílený rozbor chyb a nezodpovězených úloh. Výsledek prvního pokusu zůstává zachován.",
+      "teacherBenefit": "Zpětná vazba vede žáky k samostatné opravě a umožňuje diferencovat další práci podle konkrétních obtíží."
+    },
+    {
+      "id": "reading-asteroids-audit-interface-20261201",
       "area": "reading",
       "category": "functionality",
-      "title": "Spolehlivější testy, anotace a tisk",
-      "description": "Opraveno ukládání odpovědí při vypršení časového limitu a návaznost výsledků. Zpřesněno rozhraní karty a práce s poznámkami při odhalování řešení. Čtecí PDF zachovává mezeru, pracovní listy mají skutečné linky pro písemnou reflexi. V ES/FR C1 je pět řádků.",
-      "teacherBenefit": "Materiály lépe odpovídají interaktivním úlohám, počet stran se nezvýšil. Test je nadále lokální návrh hodnocení, nikoli zabezpečená zkouška."
+      "title": "Spolehlivější testy, ovládání a anotace",
+      "description": "Zpřesněno chování odkazů na jazykové varianty, návaznost procvičování a testů i ochrana rozpracovaných poznámek při práci s textem. Revize zahrnula ovládání myší, klávesnicí a dotykem, časový limit a konzistenci výsledků. Testy nadále poskytují lokální návrh hodnocení, nikoli zabezpečenou zkoušku.",
+      "teacherBenefit": "Předvídatelnější ovládání a konzistentní výsledky usnadňují práci s kartou při výuce."
+    },
+    {
+      "id": "reading-asteroids-audit-pdf-20261201",
+      "area": "reading",
+      "category": "functionality",
+      "title": "Upravené PDF pracovní listy a materiály pro učitele",
+      "description": "Všech 96 PDF materiálů odpovídá aktuálním verzím úloh. Čtecí listy zachovávají vynechanou větu jako úlohu, pracovní listy mají prostor pro písemnou reflexi: C1 pět a C2 šest řádků. Nabídka PDF v katalogu lépe reaguje na dostupnost konkrétního materiálu.",
+      "teacherBenefit": "Materiály pro tisk a práci v hodině odpovídají interaktivní kartě a poskytují více místa pro náročnější písemnou reflexi."
     }
   ]
 }
