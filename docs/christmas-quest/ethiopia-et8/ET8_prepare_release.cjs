@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const {stage,PIN,root,rel}=require('../ethiopia-et7/ET7_release_preflight.cjs');
 const BASE='4f2b25863632216e1d215bc09f71753429146e4f',OLD='2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848';
 const ET_BLOB='55824cfbb6c39f189961b456a6500bb94c0a44ab',MANIFEST='d611bbb7b720941b9a9adef20299b0f33a424152',HISTORY='75f3565dffb7f2976d8d896d59bde21c33f8490d';
-const DATE='2026-11-30',draftPath='language-skills-hub/docs/christmas-quest-et7-changelog-draft.json',historyPath='language-skills-hub/data/teacher-changelog.json';
+const DATE='2026-12-01',draftPath='language-skills-hub/docs/christmas-quest-et7-changelog-draft.json',historyPath='language-skills-hub/data/teacher-changelog.json';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,x)=>fs.writeFileSync(path.join(root,p),x);
 const git=(...args)=>cp.execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024}).trim();
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -41,16 +41,15 @@ edit(tests+'teacher-changelog-stage-f.test.cjs',[['[12,13].includes(published.la
 edit(tests+'christmas-quest-au6-gameplay.e2e.cjs',[
  ["const bytes=fs.readFileSync(path.join(root,rel)),oldBytes=", "const live=fs.readFileSync(path.join(root,rel));\nconst livePin=crypto.createHash('sha256').update(live).digest('hex');\n// Reproduce AU6 only against exact historical AU bytes, not a later campaign.\nconst bytes=livePin==='"+PIN+"'?cp.execFileSync('git',['show','"+BASE+":'+rel],{cwd:root,maxBuffer:40*1024*1024}):live,oldBytes="]
 ]);
-edit('.github/workflows/cq-au6-integration.yml',[
- ['test "$(git hash-object release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f','test "$(git hash-object release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html)" = "$(git hash-object language-skills-hub/konverzace/christmas-quest/index.html)"\n          test "$(git rev-parse '+BASE+':language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f'],
- ['          node language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs','          if [ "$(sha256sum language-skills-hub/konverzace/christmas-quest/index.html | cut -d\' \' -f1)" = "'+PIN+'" ]; then\n            node --test language-skills-hub/tests/christmas-quest-et8-release.test.cjs\n          else\n            node language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs\n          fi']
-]);
+// The authorized repository connector precommits the historical AU6 workflow
+// compatibility update. GITHUB_TOKEN never modifies or commits workflow files.
+a.equal(git('hash-object','.github/workflows/cq-au6-integration.yml'),'535f159c8d8ab3bdbe5ddeb448072ceb75701712','exact reviewed AU6 compatibility workflow');
 const docs='language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md';
 let s=read(docs);
 s=replace(s,'# Christmas Quest 0.10.0 v Language Skills Hub (kandidát)','# Christmas Quest 0.11.0 v Language Skills Hub (kandidát)');
 s=replace(s,'sedm hratelných destinací (IS, MX, ES, PH, CO, JP, AU)','osm hratelných destinací (IS, MX, ES, PH, CO, JP, AU, ET)');
 s=replace(s,OLD,PIN);
-s+='\n## ET8 — kandidát 0.11.0\nEtiopie je osmá a poslední destinace; tři místnosti, 12 fragmentů, SOLO/PAIR, EN/ES/DE/FR, A1–C2. Ukládají se dokončené místnosti. Po osmi artefaktech je dostupné skutečné finále celé kampaně. Certifikace ET6: CI 46498697748; ET7: CI 46500022556. Při rollbacku na 0.10.0 nejdříve zálohovat postup v lsh.cq.progress.v2; starší verze nezná etiopské checkpointy. Datum 30. 11. 2026 je návrh vydání, nikoli doklad publikace. Vývojářský zámek, zákaz sdílení a schválení přesného main SHA zůstávají povinné.\n';
+s+='\n## ET8 — kandidát 0.11.0\nEtiopie je osmá a poslední destinace; tři místnosti, 12 fragmentů, SOLO/PAIR, EN/ES/DE/FR, A1–C2. Ukládají se dokončené místnosti. Po osmi artefaktech je dostupné skutečné finále celé kampaně. Certifikace ET6: CI 46498697748; ET7: CI 46500022556. Při rollbacku na 0.10.0 nejdříve zálohovat postup v lsh.cq.progress.v2; starší verze nezná etiopské checkpointy. Datum 1. 12. 2026 je návrh vydání, nikoli doklad publikace. Vývojářský zámek, zákaz sdílení a schválení přesného main SHA zůstávají povinné.\n';
 write(docs,s);
 a.equal(hash(read(rel)),PIN);a.equal(git('hash-object',rel),ET_BLOB);a.equal(git('hash-object','language-skills-hub/version.json'),MANIFEST);
 console.log('ET8_STAGED '+JSON.stringify({runtime:ET_BLOB,manifest:MANIFEST,history:git('hash-object',historyPath),proposedDate:DATE,priorHistory:HISTORY}));

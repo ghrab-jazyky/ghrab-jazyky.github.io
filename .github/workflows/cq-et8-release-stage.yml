@@ -51,8 +51,9 @@ jobs:
           git fetch origin main cq/ethiopia-et8-release
           test "$(git rev-parse origin/main)" = 4f2b25863632216e1d215bc09f71753429146e4f
           test "$(git rev-parse origin/cq/ethiopia-et8-release)" = "$GITHUB_SHA"
-          git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json language-skills-hub/data/teacher-changelog.json language-skills-hub/docs/christmas-quest-et7-changelog-draft.json language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs .github/workflows/cq-au6-integration.yml
+          git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json language-skills-hub/data/teacher-changelog.json language-skills-hub/docs/christmas-quest-et7-changelog-draft.json language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs
           git diff --exit-code
+          test -z "$(git diff --cached --name-only -- .github/workflows/)"
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
