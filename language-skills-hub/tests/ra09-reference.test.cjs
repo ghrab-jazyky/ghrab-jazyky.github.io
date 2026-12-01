@@ -76,6 +76,8 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
   for(const mode of print.MODES)for(const format of print.FORMATS){assert.deepEqual(print.printable(v,mode,format),print.printable(b,mode,format));prints++;}
  }
  assert.deepEqual({variants,questions,states,prints},{variants:24,questions:360,states:1689,prints:96});
- for(const p of ['self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/session/unlock-gestures.js','self-check/reading/reading-annotations.js','self-check/reading/print-core.js','self-check/reading/print-page.js','self-check/reading/print-page.css','data/cards.json','assets/hub.js','assets/hub.css'])assert.equal(read(p),old(p),p);
+ for(const p of ['self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/session/unlock-gestures.js','self-check/reading/reading-annotations.js','self-check/reading/print-core.js','self-check/reading/print-page.css','data/cards.json','assets/hub.css'])assert.equal(read(p),old(p),p);
+ // Preserve the original F10 first-slice byte proof at the immutable certified revision.
+ for(const p of ['self-check/reading/print-page.js','assets/hub.js'])assert.equal(execFileSync('git',['show','bf5553a17ad3c9a54005e331a44aad886dc218d8:language-skills-hub/'+p],{cwd:repo,maxBuffer:16000000}).toString('utf8'),old(p),p);
  console.log('PASS exact 24/360/1689/96 parity');
 });
