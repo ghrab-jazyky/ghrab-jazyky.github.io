@@ -1,0 +1,2977 @@
+{
+  "schema": "LSH_RA10C_EDITORIAL_LEDGER_V1",
+  "status": "REVIEW_CANDIDATE_NOT_APPLIED",
+  "baseCommit": "11459aa5e6c89abfe9831fed795ffd74d8f3fc14",
+  "baseSourceSHA256": "f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264",
+  "scope": {
+    "language": "de",
+    "levels": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1",
+      "C2"
+    ],
+    "rankedItemsScreened": 81,
+    "matchingItemsUnchanged": 9,
+    "reviewedFindings": [
+      "RA10-01",
+      "RA10-04 partial within-variant gap alignment"
+    ],
+    "gapComparison": {
+      "id": "de-c1-structure-1",
+      "oldCharacterLengths": [
+        79,
+        84,
+        90,
+        72
+      ],
+      "proposedCharacterLengths": [
+        68,
+        68,
+        76,
+        72
+      ],
+      "verbatimKeyUnchanged": true,
+      "crossLanguageAcceptance": "OPEN_PENDING_FR_AND_FINAL_COMPARISON"
+    }
+  },
+  "edits": [
+    {
+      "id": "de-a1-gist-1",
+      "lang": "de",
+      "level": "A1",
+      "reason": "Keep the exact two-part key about definition and observation; give the light-related distractor an ordinary complete A1 formulation, retaining its original meaning and feedback.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Worum geht es im Text vor allem?",
+          "choices": [
+            "Warum Sterne eigenes Licht haben",
+            "Was Asteroiden sind und wie man sie beobachtet",
+            "Wie man zu Hause mit der Familie ein Teleskop baut"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Ein Asteroid ist ein Stein im Weltall."
+            }
+          ],
+          "explanation": "Der Text erklärt Asteroiden und ihre Beobachtung.",
+          "id": "de-a1-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Text nejprve vysvětluje, co jsou asteroidy, a pak popisuje, jak je vědci sledují. Obě části patří k hlavnímu tématu.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Ein Asteroid ist ein Stein im Weltall."
+            },
+            {
+              "p": 1,
+              "text": "Wissenschaftler suchen Asteroiden mit großen Teleskopen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "V textu se píše, že asteroidy nejsou hvězdy a nemají vlastní světlo. Je to jen jedna informace, ne hlavní téma.",
+              "tip": "Vyber možnost, která vystihuje více než jedinou větu."
+            },
+            "2": {
+              "whyWrong": "Text říká, k čemu je dalekohled dobrý. Nedává ale návod, jak si ho doma postavit.",
+              "tip": "Rozliš popis přístroje a návod k jeho výrobě."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti první větu každého odstavce. Hledej téma, které se opakuje."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Worum geht es im Text vor allem?",
+          "choices": [
+            "Warum Sterne am Himmel ihr eigenes Licht haben",
+            "Was Asteroiden sind und wie man sie beobachtet",
+            "Wie man zu Hause mit der Familie ein Teleskop baut"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Ein Asteroid ist ein Stein im Weltall."
+            }
+          ],
+          "explanation": "Der Text erklärt Asteroiden und ihre Beobachtung.",
+          "id": "de-a1-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Text nejprve vysvětluje, co jsou asteroidy, a pak popisuje, jak je vědci sledují. Obě části patří k hlavnímu tématu.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Ein Asteroid ist ein Stein im Weltall."
+            },
+            {
+              "p": 1,
+              "text": "Wissenschaftler suchen Asteroiden mit großen Teleskopen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "V textu se píše, že asteroidy nejsou hvězdy a nemají vlastní světlo. Je to jen jedna informace, ne hlavní téma.",
+              "tip": "Vyber možnost, která vystihuje více než jedinou větu."
+            },
+            "2": {
+              "whyWrong": "Text říká, k čemu je dalekohled dobrý. Nedává ale návod, jak si ho doma postavit.",
+              "tip": "Rozliš popis přístroje a návod k jeho výrobě."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti první větu každého odstavce. Hledej téma, které se opakuje."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-a1-gist-3",
+      "lang": "de",
+      "level": "A1",
+      "reason": "Express the closing invitation to learn through an accessible adjective and infinitive; preserve the intended reader motivation and the contrast with a warning or instructions.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Wozu dient das Ende des Textes?",
+          "choices": [
+            "Es soll vor einem großen Einschlag warnen.",
+            "Es soll Lust machen, mehr über das Weltall zu lernen.",
+            "Es soll erklären, wie ein großes Teleskop funktioniert."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Auch du kannst etwas über das Weltall lernen."
+            },
+            {
+              "p": 2,
+              "text": "Schau in den Nachthimmel und stelle Fragen!"
+            }
+          ],
+          "explanation": "Das Ende lädt dazu ein, mehr über das Weltall zu lernen und Fragen zu stellen.",
+          "id": "de-a1-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Poslední věty oslovují přímo čtenáře a vybízejí ho, aby se díval na hvězdy a kladl otázky. Mají ho povzbudit k poznávání vesmíru.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Auch du kannst etwas über das Weltall lernen."
+            },
+            {
+              "p": 2,
+              "text": "Schau in den Nachthimmel und stelle Fragen!"
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text připouští možnost nárazu, ale neoznamuje blížící se velkou srážku. Závěrečné věty zvou k učení.",
+              "tip": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení."
+            },
+            "2": {
+              "whyWrong": "Dalekohled je popsaný ve druhém odstavci. Poslední věta není návod k jeho používání.",
+              "tip": "U otázky na účel konce čti hlavně poslední věty."
+            }
+          },
+          "unanswered": {
+            "tip": "Všimni si, co má čtenář podle poslední věty dělat."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Wozu dient das Ende des Textes?",
+          "choices": [
+            "Es soll vor einem großen Einschlag warnen.",
+            "Es soll neugierig aufs Weltall machen.",
+            "Es soll erklären, wie ein großes Teleskop funktioniert."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Auch du kannst etwas über das Weltall lernen."
+            },
+            {
+              "p": 2,
+              "text": "Schau in den Nachthimmel und stelle Fragen!"
+            }
+          ],
+          "explanation": "Das Ende lädt dazu ein, mehr über das Weltall zu lernen und Fragen zu stellen.",
+          "id": "de-a1-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Poslední věty oslovují přímo čtenáře a vybízejí ho, aby se díval na hvězdy a kladl otázky. Mají ho povzbudit k poznávání vesmíru.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Auch du kannst etwas über das Weltall lernen."
+            },
+            {
+              "p": 2,
+              "text": "Schau in den Nachthimmel und stelle Fragen!"
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text připouští možnost nárazu, ale neoznamuje blížící se velkou srážku. Závěrečné věty zvou k učení.",
+              "tip": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení."
+            },
+            "2": {
+              "whyWrong": "Dalekohled je popsaný ve druhém odstavci. Poslední věta není návod k jeho používání.",
+              "tip": "U otázky na účel konce čti hlavně poslední věty."
+            }
+          },
+          "unanswered": {
+            "tip": "Všimni si, co má čtenář podle poslední věty dělat."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-a2-gist-1",
+      "lang": "de",
+      "level": "A2",
+      "reason": "Remove the repeated club setting already established in the narrative; retain Nina's learning about asteroids as the whole-text focus.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Worum geht es im Text vor allem?",
+          "choices": [
+            "Wie Nina eine eigene Raumsonde baut",
+            "Ninas Reise zu einem großen Raumfahrtzentrum",
+            "Was Nina in der Weltraum-AG über Asteroiden lernt"
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Letzten Freitag besuchte Nina die Weltraum-AG ihrer Schule."
+            }
+          ],
+          "explanation": "Nina lernt etwas über Asteroiden und DART.",
+          "id": "de-a2-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Nina ve školním klubu poznává asteroidy, jejich pohyb, sledování a pokus DART. Text sleduje, co se při návštěvě naučila.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Letzten Freitag besuchte Nina die Weltraum-AG ihrer Schule."
+            },
+            {
+              "p": 0,
+              "text": "Die Schülerinnen und Schüler sahen Fotos von Asteroiden an."
+            },
+            {
+              "p": 2,
+              "text": "Sie wusste jetzt auch, dass die Beobachtung des Himmels der erste Schritt zum Schutz der Erde ist."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Nina sleduje film o sondě DART. Text neříká, že by sama postavila vlastní sondu.",
+              "tip": "Rozliš, co postava dělá, od toho, o čem se učí."
+            },
+            "1": {
+              "whyWrong": "Nina navštěvuje školní astronomický klub, nikoli velké vesmírné centrum. Celý příběh se odehrává kolem této návštěvy.",
+              "tip": "Ověř místo děje v první větě."
+            }
+          },
+          "unanswered": {
+            "tip": "Sleduj, co Nina postupně zjistí, od prvního do posledního odstavce."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Worum geht es im Text vor allem?",
+          "choices": [
+            "Wie Nina eine eigene Raumsonde baut",
+            "Ninas Reise zu einem großen Raumfahrtzentrum",
+            "Was Nina über Asteroiden lernt"
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Letzten Freitag besuchte Nina die Weltraum-AG ihrer Schule."
+            }
+          ],
+          "explanation": "Nina lernt etwas über Asteroiden und DART.",
+          "id": "de-a2-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Nina ve školním klubu poznává asteroidy, jejich pohyb, sledování a pokus DART. Text sleduje, co se při návštěvě naučila.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Letzten Freitag besuchte Nina die Weltraum-AG ihrer Schule."
+            },
+            {
+              "p": 0,
+              "text": "Die Schülerinnen und Schüler sahen Fotos von Asteroiden an."
+            },
+            {
+              "p": 2,
+              "text": "Sie wusste jetzt auch, dass die Beobachtung des Himmels der erste Schritt zum Schutz der Erde ist."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Nina sleduje film o sondě DART. Text neříká, že by sama postavila vlastní sondu.",
+              "tip": "Rozliš, co postava dělá, od toho, o čem se učí."
+            },
+            "1": {
+              "whyWrong": "Nina navštěvuje školní astronomický klub, nikoli velké vesmírné centrum. Celý příběh se odehrává kolem této návštěvy.",
+              "tip": "Ověř místo děje v první větě."
+            }
+          },
+          "unanswered": {
+            "tip": "Sleduj, co Nina postupně zjistí, od prvního do posledního odstavce."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-a2-detail-1",
+      "lang": "de",
+      "level": "A2",
+      "reason": "Use the concrete term Flugbahn for the path described in the text; preserve the reason for repeated observations and the improved calculation.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Warum beobachten Wissenschaftler ein neues Objekt immer wieder?",
+          "choices": [
+            "Um ihm einen passenden Namen zu geben",
+            "Um besser zu berechnen, wohin es fliegt",
+            "Um schöne Fotos zu machen"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Mit mehr Beobachtungen können sie besser berechnen, wohin es fliegt."
+            }
+          ],
+          "explanation": "Mehr Beobachtungen, bessere Berechnung.",
+          "id": "de-a2-detail-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Opakovaná pozorování pomáhají vědcům lépe zjistit, kam asteroid poletí. Zpřesňují výpočet jeho dráhy.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Mit mehr Beobachtungen können sie besser berechnen, wohin es fliegt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že opakované pozorování slouží k pojmenování asteroidu. Popisuje výpočet jeho dalšího pohybu.",
+              "tip": "U otázky proč najdi účel uvedený v následující větě."
+            },
+            "2": {
+              "whyWrong": "Vědci pořizují pozorování kvůli dráze tělesa, ne proto, aby získali pěkné fotografie.",
+              "tip": "Rozliš vzhled fotografie a informaci, kterou vědec potřebuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti větu o novém objektu i větu, která vysvětluje přínos dalších pozorování."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Warum beobachten Wissenschaftler ein neues Objekt immer wieder?",
+          "choices": [
+            "Um ihm einen passenden Namen zu geben",
+            "Um die Flugbahn besser zu berechnen",
+            "Um schöne Fotos zu machen"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Mit mehr Beobachtungen können sie besser berechnen, wohin es fliegt."
+            }
+          ],
+          "explanation": "Mehr Beobachtungen, bessere Berechnung.",
+          "id": "de-a2-detail-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Opakovaná pozorování pomáhají vědcům lépe zjistit, kam asteroid poletí. Zpřesňují výpočet jeho dráhy.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Mit mehr Beobachtungen können sie besser berechnen, wohin es fliegt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že opakované pozorování slouží k pojmenování asteroidu. Popisuje výpočet jeho dalšího pohybu.",
+              "tip": "U otázky proč najdi účel uvedený v následující větě."
+            },
+            "2": {
+              "whyWrong": "Vědci pořizují pozorování kvůli dráze tělesa, ne proto, aby získali pěkné fotografie.",
+              "tip": "Rozliš vzhled fotografie a informaci, kterou vědec potřebuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti větu o novém objektu i větu, která vysvětluje přínos dalších pozorování."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-a2-detail-2",
+      "lang": "de",
+      "level": "A2",
+      "reason": "Express the measured orbital period using the A2 word Runde rather than a technical nominal compound; retain the affected body and measured quantity.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was änderte sich nach dem DART-Test?",
+          "choices": [
+            "Die Farbe des kleinen Mondes Dimorphos",
+            "Die Zeit, die Dimorphos für eine Runde braucht",
+            "Die Größe des größeren der beiden Asteroiden"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "brauchte Dimorphos weniger Zeit für eine Runde"
+            }
+          ],
+          "explanation": "Dimorphos braucht weniger Zeit für eine Runde.",
+          "id": "de-a2-detail-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Po testu DART potřeboval Dimorphos méně času k jednomu oběhu kolem většího asteroidu. Změnila se doba oběhu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "brauchte Dimorphos weniger Zeit für eine Runde"
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neuvádí změnu barvy malé družice; popsaný výsledek se týká času jejího oběhu.",
+              "tip": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně."
+            },
+            "2": {
+              "whyWrong": "Větší asteroid je těleso, kolem kterého Dimorphos obíhá. Text neuvádí změnu jeho velikosti.",
+              "tip": "Ověř, čí vlastnost se změnila a o jakou vlastnost jde."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was änderte sich nach dem DART-Test?",
+          "choices": [
+            "Die Farbe des kleinen Mondes Dimorphos",
+            "Die Zeit pro Runde von Dimorphos",
+            "Die Größe des größeren der beiden Asteroiden"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "brauchte Dimorphos weniger Zeit für eine Runde"
+            }
+          ],
+          "explanation": "Dimorphos braucht weniger Zeit für eine Runde.",
+          "id": "de-a2-detail-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Po testu DART potřeboval Dimorphos méně času k jednomu oběhu kolem většího asteroidu. Změnila se doba oběhu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "brauchte Dimorphos weniger Zeit für eine Runde"
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neuvádí změnu barvy malé družice; popsaný výsledek se týká času jejího oběhu.",
+              "tip": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně."
+            },
+            "2": {
+              "whyWrong": "Větší asteroid je těleso, kolem kterého Dimorphos obíhá. Text neuvádí změnu jeho velikosti.",
+              "tip": "Ověř, čí vlastnost se změnila a o jakou vlastnost jde."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b1-gist-1",
+      "lang": "de",
+      "level": "B1",
+      "reason": "Use a concise headline-like infinitive phrase that retains both observation and preparation; Vorsorge is supported by the final paragraph and the existing explanation.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was ist das Hauptziel des Textes?",
+          "choices": [
+            "Das Leben eines berühmten Astronomen erzählen",
+            "Erklären, wie man Asteroiden beobachtet und warum Vorbereitung sinnvoll ist",
+            "Davor warnen, dass in wenigen Jahren ein großer Asteroid die Erde trifft"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Große Einschläge sind selten, doch gute Vorbereitung ist trotzdem sinnvoll."
+            }
+          ],
+          "explanation": "Beobachtung, DART und Vorbereitung.",
+          "id": "de-b1-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Text vysvětluje, proč vědci sledují asteroidy, jak upřesňují jejich dráhy a jak se připravují na možné nebezpečí. Závěr spojuje vzácnost velkých nárazů s rozumnou přípravou.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Große Einschläge sind selten, doch gute Vorbereitung ist trotzdem sinnvoll."
+            },
+            {
+              "p": 1,
+              "text": "Deshalb arbeiten Forscher zusammen und tauschen ihre Ergebnisse aus."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nevypráví životopis jednoho astronoma; popisuje práci vědců obecně, včetně společných měření a pokusu DART.",
+              "tip": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců."
+            },
+            "2": {
+              "whyWrong": "Článek neoznamuje jistý náraz v příštích letech. Naopak zdůrazňuje, že velké srážky jsou vzácné, přesto má příprava smysl.",
+              "tip": "Všímej si rozdílu mezi možným rizikem a potvrzenou událostí."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej téma pozorování ve druhém odstavci s ponaučením v závěru."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was ist das Hauptziel des Textes?",
+          "choices": [
+            "Das Leben eines berühmten Astronomen erzählen",
+            "Asteroidenbeobachtung und Vorsorge erklären",
+            "Davor warnen, dass in wenigen Jahren ein großer Asteroid die Erde trifft"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Große Einschläge sind selten, doch gute Vorbereitung ist trotzdem sinnvoll."
+            }
+          ],
+          "explanation": "Beobachtung, DART und Vorbereitung.",
+          "id": "de-b1-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Text vysvětluje, proč vědci sledují asteroidy, jak upřesňují jejich dráhy a jak se připravují na možné nebezpečí. Závěr spojuje vzácnost velkých nárazů s rozumnou přípravou.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Große Einschläge sind selten, doch gute Vorbereitung ist trotzdem sinnvoll."
+            },
+            {
+              "p": 1,
+              "text": "Deshalb arbeiten Forscher zusammen und tauschen ihre Ergebnisse aus."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nevypráví životopis jednoho astronoma; popisuje práci vědců obecně, včetně společných měření a pokusu DART.",
+              "tip": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců."
+            },
+            "2": {
+              "whyWrong": "Článek neoznamuje jistý náraz v příštích letech. Naopak zdůrazňuje, že velké srážky jsou vzácné, přesto má příprava smysl.",
+              "tip": "Všímej si rozdílu mezi možným rizikem a potvrzenou událostí."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej téma pozorování ve druhém odstavci s ponaučením v závěru."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b1-gist-3",
+      "lang": "de",
+      "level": "B1",
+      "reason": "Replace the abstract single-word distractor Gleichgültig with a transparent B1 paraphrase of indifference; the wrong attitude and existing feedback remain identical in meaning.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Haltung hat der Text zum Risiko?",
+          "choices": [
+            "Gleichgültig",
+            "Ruhig, aber vorsichtig",
+            "Ängstlich und pessimistisch"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Wir müssen uns also nicht vorstellen, dass ständig Asteroiden auf die Erde fallen."
+            }
+          ],
+          "explanation": "Keine Panik, aber Vorbereitung.",
+          "id": "de-b1-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor uklidňuje čtenáře, že velké nárazy jsou vzácné, ale považuje pozorování a přípravu za důležité. Jde o klidný, nikoli lhostejný postoj.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Wir müssen uns also nicht vorstellen, dass ständig Asteroiden auf die Erde fallen."
+            },
+            {
+              "p": 3,
+              "text": "Große Einschläge sind selten, doch gute Vorbereitung ist trotzdem sinnvoll."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor není lhostejný: doporučuje přesná měření, lepší dalekohledy a spolupráci, aby bylo více času na rozhodnutí.",
+              "tip": "Při určování postoje hledej, co autor považuje za užitečné."
+            },
+            "2": {
+              "whyWrong": "Text odmítá představu neustálého nebezpečí a označuje velké nárazy za vzácné. To není vystrašený ani pesimistický tón.",
+              "tip": "Rozliš uznání rizika od projevu paniky."
+            }
+          },
+          "unanswered": {
+            "tip": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Haltung hat der Text zum Risiko?",
+          "choices": [
+            "Ohne Interesse am Risiko",
+            "Ruhig, aber vorsichtig",
+            "Ängstlich und pessimistisch"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Wir müssen uns also nicht vorstellen, dass ständig Asteroiden auf die Erde fallen."
+            }
+          ],
+          "explanation": "Keine Panik, aber Vorbereitung.",
+          "id": "de-b1-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor uklidňuje čtenáře, že velké nárazy jsou vzácné, ale považuje pozorování a přípravu za důležité. Jde o klidný, nikoli lhostejný postoj.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Wir müssen uns also nicht vorstellen, dass ständig Asteroiden auf die Erde fallen."
+            },
+            {
+              "p": 3,
+              "text": "Große Einschläge sind selten, doch gute Vorbereitung ist trotzdem sinnvoll."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor není lhostejný: doporučuje přesná měření, lepší dalekohledy a spolupráci, aby bylo více času na rozhodnutí.",
+              "tip": "Při určování postoje hledej, co autor považuje za užitečné."
+            },
+            "2": {
+              "whyWrong": "Text odmítá představu neustálého nebezpečí a označuje velké nárazy za vzácné. To není vystrašený ani pesimistický tón.",
+              "tip": "Rozliš uznání rizika od projevu paniky."
+            }
+          },
+          "unanswered": {
+            "tip": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b1-detail-1",
+      "lang": "de",
+      "level": "B1",
+      "reason": "State the limitation directly: one image does not establish a reliable future trajectory. No new claim about image quality or data sharing.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Warum reicht ein einziges Foto nicht?",
+          "choices": [
+            "Es ist meistens zu dunkel.",
+            "Forscher dürfen es nicht an andere weitergeben.",
+            "Man kann damit den Weg nicht sicher vorhersagen."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein einziges Foto reicht nicht aus, um seinen zukünftigen Weg sicher vorherzusagen."
+            }
+          ],
+          "explanation": "Man braucht mehrere Beobachtungen.",
+          "id": "de-b1-detail-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Jedna fotografie ukáže objekt v jediném pozorování, ale nestačí k jistému určení jeho budoucí dráhy. Další měření mohou předpověď zpřesnit či změnit.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein einziges Foto reicht nicht aus, um seinen zukünftigen Weg sicher vorherzusagen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že jedna fotografie obvykle bývá příliš tmavá. Uvádí, že nestačí pro spolehlivou předpověď pohybu.",
+              "tip": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování."
+            },
+            "1": {
+              "whyWrong": "Text neuvádí zákaz sdílení jediné fotografie. Naopak popisuje spolupráci a sdílení měření; problémem je nedostatek údajů o dráze.",
+              "tip": "Rozliš technické omezení měření a zákaz sdílení."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti větu o jedné fotografii a následující větu o nových měřeních."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Warum reicht ein einziges Foto nicht?",
+          "choices": [
+            "Es ist meistens zu dunkel.",
+            "Forscher dürfen es nicht an andere weitergeben.",
+            "Die spätere Bahn bleibt unsicher."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein einziges Foto reicht nicht aus, um seinen zukünftigen Weg sicher vorherzusagen."
+            }
+          ],
+          "explanation": "Man braucht mehrere Beobachtungen.",
+          "id": "de-b1-detail-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Jedna fotografie ukáže objekt v jediném pozorování, ale nestačí k jistému určení jeho budoucí dráhy. Další měření mohou předpověď zpřesnit či změnit.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein einziges Foto reicht nicht aus, um seinen zukünftigen Weg sicher vorherzusagen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že jedna fotografie obvykle bývá příliš tmavá. Uvádí, že nestačí pro spolehlivou předpověď pohybu.",
+              "tip": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování."
+            },
+            "1": {
+              "whyWrong": "Text neuvádí zákaz sdílení jediné fotografie. Naopak popisuje spolupráci a sdílení měření; problémem je nedostatek údajů o dráze.",
+              "tip": "Rozliš technické omezení měření a zákaz sdílení."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti větu o jedné fotografii a následující větu o nových měřeních."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b1-detail-2",
+      "lang": "de",
+      "level": "B1",
+      "reason": "Retain the defining relationship between the trajectory and Earth's neighborhood, without implying either a future or past impact.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was ist ein „erdnaher Asteroid“?",
+          "choices": [
+            "Ein Objekt, das auf seiner Bahn in die Nähe der Erde kommt",
+            "Ein Objekt, das in wenigen Jahren die Erde trifft",
+            "Ein Objekt, das vor langer Zeit schon einmal auf die Erde gestürzt ist"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "dessen Bahn in die Nachbarschaft der Erde führt."
+            }
+          ],
+          "explanation": "Nah bedeutet nicht, dass er trifft.",
+          "id": "de-b1-detail-2",
+          "target": [
+            1,
+            "erdnaher Asteroid"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Označení blízkozemní popisuje dráhu vstupující do okolí Země, nikoli potvrzený nebo minulý náraz.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "dessen Bahn in die Nachbarschaft der Erde führt."
+            },
+            {
+              "p": 1,
+              "text": "Das heißt noch lange nicht, dass es unseren Planeten treffen wird."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Blízkost Země sama o sobě neznamená budoucí srážku. Text výslovně odmítá takovou jistotu.",
+              "tip": "Dávej pozor na rozdíl mezi blízkým průletem a nárazem."
+            },
+            "2": {
+              "whyWrong": "Definice nevyžaduje, aby asteroid v minulosti zasáhl Zemi. Rozhoduje poloha jeho oběžné dráhy.",
+              "tip": "Rozliš historii srážek a vlastnost současné dráhy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi definici blízkozemního asteroidu a přečti také omezení, které po ní následuje."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was ist ein „erdnaher Asteroid“?",
+          "choices": [
+            "Ein Objekt auf einer Bahn nahe der Erde",
+            "Ein Objekt, das in wenigen Jahren die Erde trifft",
+            "Ein Objekt, das vor langer Zeit schon einmal auf die Erde gestürzt ist"
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "dessen Bahn in die Nachbarschaft der Erde führt."
+            }
+          ],
+          "explanation": "Nah bedeutet nicht, dass er trifft.",
+          "id": "de-b1-detail-2",
+          "target": [
+            1,
+            "erdnaher Asteroid"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Označení blízkozemní popisuje dráhu vstupující do okolí Země, nikoli potvrzený nebo minulý náraz.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "dessen Bahn in die Nachbarschaft der Erde führt."
+            },
+            {
+              "p": 1,
+              "text": "Das heißt noch lange nicht, dass es unseren Planeten treffen wird."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Blízkost Země sama o sobě neznamená budoucí srážku. Text výslovně odmítá takovou jistotu.",
+              "tip": "Dávej pozor na rozdíl mezi blízkým průletem a nárazem."
+            },
+            "2": {
+              "whyWrong": "Definice nevyžaduje, aby asteroid v minulosti zasáhl Zemi. Rozhoduje poloha jeho oběžné dráhy.",
+              "tip": "Rozliš historii srážek a vlastnost současné dráhy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi definici blízkozemního asteroidu a přečti také omezení, které po ní následuje."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b1-detail-3",
+      "lang": "de",
+      "level": "B1",
+      "reason": "Retain the controlled experiment and its preparatory purpose; avoid redundant wording that made the key distinctive by length.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was war die DART-Mission?",
+          "choices": [
+            "Eine Rettung vor einer echten Gefahr",
+            "Ein kontrollierter Test für einen möglichen Notfall",
+            "Eine Reise, um Steine von Dimorphos zur Erde zu bringen"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Sie war ein kontrollierter Test"
+            }
+          ],
+          "explanation": "Sie rettete die Erde nicht vor einer echten Gefahr.",
+          "id": "de-b1-detail-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "DART byl kontrolovaný test budoucí obranné metody. Text výslovně říká, že nešlo o záchranu Země před skutečným nebezpečím.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Sie war ein kontrollierter Test"
+            },
+            {
+              "p": 2,
+              "text": "Die Mission rettete die Erde nicht vor einer echten Gefahr."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Článek říká pravý opak: mise Zemi nezachránila před skutečným ohrožením. Šlo o přípravu na možné budoucí riziko.",
+              "tip": "Všímej si negace v popisu cíle mise."
+            },
+            "2": {
+              "whyWrong": "DART měl záměrně narazit do Dimorphosu a ověřit změnu pohybu. Text neuvádí návrat hornin na Zemi.",
+              "tip": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi větu o účelu mise a porovnej ji s větou o tom, čím mise nebyla."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was war die DART-Mission?",
+          "choices": [
+            "Eine Rettung vor einer echten Gefahr",
+            "Ein kontrollierter Test zur Vorsorge",
+            "Eine Reise, um Steine von Dimorphos zur Erde zu bringen"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Sie war ein kontrollierter Test"
+            }
+          ],
+          "explanation": "Sie rettete die Erde nicht vor einer echten Gefahr.",
+          "id": "de-b1-detail-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "DART byl kontrolovaný test budoucí obranné metody. Text výslovně říká, že nešlo o záchranu Země před skutečným nebezpečím.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Sie war ein kontrollierter Test"
+            },
+            {
+              "p": 2,
+              "text": "Die Mission rettete die Erde nicht vor einer echten Gefahr."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Článek říká pravý opak: mise Zemi nezachránila před skutečným ohrožením. Šlo o přípravu na možné budoucí riziko.",
+              "tip": "Všímej si negace v popisu cíle mise."
+            },
+            "2": {
+              "whyWrong": "DART měl záměrně narazit do Dimorphosu a ověřit změnu pohybu. Text neuvádí návrat hornin na Zemi.",
+              "tip": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi větu o účelu mise a porovnej ji s větou o tom, čím mise nebyla."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b2-gist-1",
+      "lang": "de",
+      "level": "B2",
+      "reason": "Keep the balanced appraisal of asteroid risk, explicitly preserving careful assessment and the rejection of panic; use an idiomatic B2 infinitival construction.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was ist die Hauptaussage des Artikels?",
+          "choices": [
+            "Erdnahe Asteroiden stehen fast immer kurz davor, eine Katastrophe auszulösen.",
+            "DART hat die Beobachtung gefährlicher Asteroiden überflüssig gemacht.",
+            "Das Asteroidenrisiko sollte sorgfältig und ohne Panik eingeschätzt werden.",
+            "Teleskope am Boden können keine neuen Asteroiden mehr finden."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Daten, Vorbereitung und Zusammenarbeit können entscheidend sein."
+            }
+          ],
+          "explanation": "Daten, Vorbereitung und Zeit statt Alarm.",
+          "id": "de-b2-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Závěr odmítá oba extrémy: bezvýhradné uklidnění i představu nevyhnutelné katastrofy. Text spojuje pečlivé měření rizika s přípravou a spoluprací.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Daten, Vorbereitung und Zusammenarbeit können entscheidend sein."
+            },
+            {
+              "p": 0,
+              "text": "Eine Annäherung ist deshalb ein Anlass für genaue Messungen, aber nicht automatisch ein Grund zur Panik."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "První odstavec rozlišuje blízký průlet od skutečné kolize; většina známých objektů nepředstavuje bezprostřední nebezpečí. Tvrzení o téměř jisté katastrofě je příliš silné.",
+              "tip": "V prvním odstavci porovnej výrazy „den meisten“ a „treffen könnte“ s výrazem „fast immer“ v této odpovědi. Vyjadřují stejnou míru jistoty?"
+            },
+            "1": {
+              "whyWrong": "DART je pouze příklad možné obrany. Třetí odstavec výslovně omezuje závěr experimentu a text stále zdůrazňuje pozorování.",
+              "tip": "U hlavní myšlenky nezaměňuj jeden experiment za závěr celého článku."
+            },
+            "3": {
+              "whyWrong": "Druhý odstavec popisuje pozemské teleskopy jako nástroj objevování. Text neříká, že tuto funkci ztratily.",
+              "tip": "Rozliš popis existující metody od tvrzení, že už není použitelná."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej první odstavec se závěrem a vyber tvrzení, které vystihuje oba."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was ist die Hauptaussage des Artikels?",
+          "choices": [
+            "Erdnahe Asteroiden stehen fast immer kurz davor, eine Katastrophe auszulösen.",
+            "DART hat die Beobachtung gefährlicher Asteroiden überflüssig gemacht.",
+            "Asteroidenrisiken gilt es sorgfältig und ohne Panik zu beurteilen.",
+            "Teleskope am Boden können keine neuen Asteroiden mehr finden."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Daten, Vorbereitung und Zusammenarbeit können entscheidend sein."
+            }
+          ],
+          "explanation": "Daten, Vorbereitung und Zeit statt Alarm.",
+          "id": "de-b2-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Závěr odmítá oba extrémy: bezvýhradné uklidnění i představu nevyhnutelné katastrofy. Text spojuje pečlivé měření rizika s přípravou a spoluprací.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Daten, Vorbereitung und Zusammenarbeit können entscheidend sein."
+            },
+            {
+              "p": 0,
+              "text": "Eine Annäherung ist deshalb ein Anlass für genaue Messungen, aber nicht automatisch ein Grund zur Panik."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "První odstavec rozlišuje blízký průlet od skutečné kolize; většina známých objektů nepředstavuje bezprostřední nebezpečí. Tvrzení o téměř jisté katastrofě je příliš silné.",
+              "tip": "V prvním odstavci porovnej výrazy „den meisten“ a „treffen könnte“ s výrazem „fast immer“ v této odpovědi. Vyjadřují stejnou míru jistoty?"
+            },
+            "1": {
+              "whyWrong": "DART je pouze příklad možné obrany. Třetí odstavec výslovně omezuje závěr experimentu a text stále zdůrazňuje pozorování.",
+              "tip": "U hlavní myšlenky nezaměňuj jeden experiment za závěr celého článku."
+            },
+            "3": {
+              "whyWrong": "Druhý odstavec popisuje pozemské teleskopy jako nástroj objevování. Text neříká, že tuto funkci ztratily.",
+              "tip": "Rozliš popis existující metody od tvrzení, že už není použitelná."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej první odstavec se závěrem a vyber tvrzení, které vystihuje oba."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b2-gist-2",
+      "lang": "de",
+      "level": "B2",
+      "reason": "Name the misleading headlines explicitly; the first paragraph questions alarmist framing, rather than describing discovery history or DART engineering.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Funktion hat der erste Absatz?",
+          "choices": [
+            "Die größten erdnahen Asteroiden aufzählen",
+            "Eine irreführende Art, über Asteroiden zu sprechen, in Frage stellen",
+            "Die lange Geschichte der Entdeckung von Asteroiden ausführlich beschreiben",
+            "Erklären, wie DART geplant und gebaut wurde"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Solche Formulierungen können irreführend sein."
+            }
+          ],
+          "explanation": "Er kritisiert die Schlagzeile „rase auf die Erde zu“.",
+          "id": "de-b2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Úvod zpochybňuje dramatickou formulaci o asteroidu mířícím k Zemi: blízkost v astronomii sama o sobě neznamená srážku.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Manche Schlagzeilen erwecken den Eindruck, ein Asteroid „rase auf die Erde zu“ und werde bald eine Katastrophe auslösen. Solche Formulierungen können irreführend sein."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Úvod uvádí hrubý počet objektů, ale nejmenuje ani neporovnává největší asteroidy.",
+              "tip": "Ověř, zda odstavec skutečně obsahuje slíbený seznam, ne jen jeden číselný údaj."
+            },
+            "2": {
+              "whyWrong": "Zmínka, že asteroidy jsou staré kusy horniny a kovu, není historií jejich objevování. Úvod řeší současné vnímání rizika.",
+              "tip": "Rozliš krátkou definici jevu od chronologického výkladu."
+            },
+            "3": {
+              "whyWrong": "DART se objevuje až ve třetím odstavci; konstrukční detaily sondy nejsou tématem úvodu.",
+              "tip": "U otázky na funkci odstavce se drž konkrétní části, ne celého tématu."
+            }
+          },
+          "unanswered": {
+            "tip": "Popiš si funkci úvodu a ověř, která možnost ji vystihuje jako celek."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Funktion hat der erste Absatz?",
+          "choices": [
+            "Die größten erdnahen Asteroiden aufzählen",
+            "Irreführende Schlagzeilen hinterfragen",
+            "Die lange Geschichte der Entdeckung von Asteroiden ausführlich beschreiben",
+            "Erklären, wie DART geplant und gebaut wurde"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Solche Formulierungen können irreführend sein."
+            }
+          ],
+          "explanation": "Er kritisiert die Schlagzeile „rase auf die Erde zu“.",
+          "id": "de-b2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Úvod zpochybňuje dramatickou formulaci o asteroidu mířícím k Zemi: blízkost v astronomii sama o sobě neznamená srážku.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Manche Schlagzeilen erwecken den Eindruck, ein Asteroid „rase auf die Erde zu“ und werde bald eine Katastrophe auslösen. Solche Formulierungen können irreführend sein."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Úvod uvádí hrubý počet objektů, ale nejmenuje ani neporovnává největší asteroidy.",
+              "tip": "Ověř, zda odstavec skutečně obsahuje slíbený seznam, ne jen jeden číselný údaj."
+            },
+            "2": {
+              "whyWrong": "Zmínka, že asteroidy jsou staré kusy horniny a kovu, není historií jejich objevování. Úvod řeší současné vnímání rizika.",
+              "tip": "Rozliš krátkou definici jevu od chronologického výkladu."
+            },
+            "3": {
+              "whyWrong": "DART se objevuje až ve třetím odstavci; konstrukční detaily sondy nejsou tématem úvodu.",
+              "tip": "U otázky na funkci odstavce se drž konkrétní části, ne celého tématu."
+            }
+          },
+          "unanswered": {
+            "tip": "Popiš si funkci úvodu a ověř, která možnost ji vystihuje jako celek."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b2-detail-2",
+      "lang": "de",
+      "level": "B2",
+      "reason": "Express the demonstrated change of orbit in concise scientific language; the key does not claim that every impact can be prevented.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was bewies das DART-Experiment?",
+          "choices": [
+            "Die Bahn von Didymos wurde viel länger.",
+            "Eine Raumsonde kann die Bewegung eines Asteroiden verändern.",
+            "Der größere Asteroid Didymos veränderte dabei deutlich seine Größe.",
+            "Jeder mögliche Einschlag lässt sich von nun an verhindern."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "dass eine Raumsonde die Bewegung eines Asteroiden verändern kann."
+            }
+          ],
+          "explanation": "Nicht jeder Einschlag lässt sich verhindern.",
+          "id": "de-b2-detail-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Zkrácení oběžné doby Dimorphosu ukázalo, že srážka sondy může změnit pohyb asteroidu. Článek však z tohoto experimentu nedělá záruku obrany proti všem hrozbám.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "dass eine Raumsonde die Bewegung eines Asteroiden verändern kann."
+            },
+            {
+              "p": 2,
+              "text": "Der Test zeigte jedoch nicht, dass sich jeder mögliche Einschlag verhindern lässt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Změna se týká menšího Dimorphosu a jeho oběžná doba se zkrátila. Tato možnost zaměňuje těleso i směr změny.",
+              "tip": "U dvojice pojmenovaných objektů si označ, ke kterému se výsledek vztahuje."
+            },
+            "2": {
+              "whyWrong": "Didymos je větší těleso, které Dimorphos obíhá. Článek popisuje změnu pohybu, nikoli změnu velikosti Didymosu.",
+              "tip": "Ověř, zda otázka i odpověď popisují stejnou fyzikální veličinu."
+            },
+            "3": {
+              "whyWrong": "Odstavec výslovně říká, že experiment neprokázal možnost zabránit každému dopadu; záleží mimo jiné na velikosti objektu a čase.",
+              "tip": "Všímej si hranic vědeckého závěru, zejména výrazů pro každý a neprokázal."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, co experiment prokázal, od toho, co text výslovně neprohlašuje."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Was bewies das DART-Experiment?",
+          "choices": [
+            "Die Bahn von Didymos wurde viel länger.",
+            "Eine Sonde kann die Asteroidenbahn ändern.",
+            "Der größere Asteroid Didymos veränderte dabei deutlich seine Größe.",
+            "Jeder mögliche Einschlag lässt sich von nun an verhindern."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "dass eine Raumsonde die Bewegung eines Asteroiden verändern kann."
+            }
+          ],
+          "explanation": "Nicht jeder Einschlag lässt sich verhindern.",
+          "id": "de-b2-detail-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Zkrácení oběžné doby Dimorphosu ukázalo, že srážka sondy může změnit pohyb asteroidu. Článek však z tohoto experimentu nedělá záruku obrany proti všem hrozbám.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "dass eine Raumsonde die Bewegung eines Asteroiden verändern kann."
+            },
+            {
+              "p": 2,
+              "text": "Der Test zeigte jedoch nicht, dass sich jeder mögliche Einschlag verhindern lässt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Změna se týká menšího Dimorphosu a jeho oběžná doba se zkrátila. Tato možnost zaměňuje těleso i směr změny.",
+              "tip": "U dvojice pojmenovaných objektů si označ, ke kterému se výsledek vztahuje."
+            },
+            "2": {
+              "whyWrong": "Didymos je větší těleso, které Dimorphos obíhá. Článek popisuje změnu pohybu, nikoli změnu velikosti Didymosu.",
+              "tip": "Ověř, zda otázka i odpověď popisují stejnou fyzikální veličinu."
+            },
+            "3": {
+              "whyWrong": "Odstavec výslovně říká, že experiment neprokázal možnost zabránit každému dopadu; záleží mimo jiné na velikosti objektu a čase.",
+              "tip": "Všímej si hranic vědeckého závěru, zejména výrazů pro každý a neprokázal."
+            }
+          },
+          "unanswered": {
+            "tip": "Rozliš, co experiment prokázal, od toho, co text výslovně neprohlašuje."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-b2-inference-2",
+      "lang": "de",
+      "level": "B2",
+      "reason": "Preserve the distinction between a controlled non-collision target and a real protective intervention; the same limitation is explained by the existing feedback.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was lässt sich daraus schließen, dass DART ein Objekt traf, das nicht auf Kollisionskurs lag?",
+          "choices": [
+            "Forscher glaubten, Dimorphos bedrohe bald die Erde.",
+            "Künftige Missionen fliegen nur noch zu gefährlichen Asteroiden.",
+            "Die NASA wollte den wahren Zweck der Mission verbergen.",
+            "Es war ein gefahrloser Test, keine Abwehr einer echten Gefahr."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "DART traf ein Objekt, das gar nicht auf Kollisionskurs mit der Erde lag."
+            }
+          ],
+          "explanation": "Ein sicherer Test, keine Rettung.",
+          "id": "de-b2-inference-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Zkouška proběhla na cíli, který nebyl na kolizní dráze se Zemí; nešlo o odvracení skutečné hrozby. Výsledek proto nedokládá účinnost za všech podmínek reálného zásahu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "DART traf ein Objekt, das gar nicht auf Kollisionskurs mit der Erde lag."
+            },
+            {
+              "p": 2,
+              "text": "Der Test zeigte jedoch nicht, dass sich jeder mögliche Einschlag verhindern lässt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text výslovně vylučuje kolizní dráhu. Neříká, že vědci očekávali brzké ohrožení Země Dimorphosem.",
+              "tip": "Nezaměň cíl mimo kolizní dráhu za předpovězenou hrozbu."
+            },
+            "1": {
+              "whyWrong": "Z popisu jednoho testu nelze odvodit, že všechny budoucí mise budou mířit pouze k nebezpečným asteroidům.",
+              "tip": "Dávej pozor na výlučná tvrzení o budoucnosti, která text nedokládá."
+            },
+            "2": {
+              "whyWrong": "Autor vysvětluje účel a výsledek experimentu. Neuvádí žádný důkaz, že NASA chtěla skutečný účel skrýt.",
+              "tip": "Rozliš podložený záměr od domněnky o utajování."
+            }
+          },
+          "unanswered": {
+            "tip": "Zvaž, co z uvedené podmínky výběru cíle vyplývá o účelu mise; drž se tvrzení textu."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was lässt sich daraus schließen, dass DART ein Objekt traf, das nicht auf Kollisionskurs lag?",
+          "choices": [
+            "Forscher glaubten, Dimorphos bedrohe bald die Erde.",
+            "Künftige Missionen fliegen nur noch zu gefährlichen Asteroiden.",
+            "Die NASA wollte den wahren Zweck der Mission verbergen.",
+            "Ein gefahrloser Test, keine echte Gefahrenabwehr."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "DART traf ein Objekt, das gar nicht auf Kollisionskurs mit der Erde lag."
+            }
+          ],
+          "explanation": "Ein sicherer Test, keine Rettung.",
+          "id": "de-b2-inference-2"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Zkouška proběhla na cíli, který nebyl na kolizní dráze se Zemí; nešlo o odvracení skutečné hrozby. Výsledek proto nedokládá účinnost za všech podmínek reálného zásahu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "DART traf ein Objekt, das gar nicht auf Kollisionskurs mit der Erde lag."
+            },
+            {
+              "p": 2,
+              "text": "Der Test zeigte jedoch nicht, dass sich jeder mögliche Einschlag verhindern lässt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text výslovně vylučuje kolizní dráhu. Neříká, že vědci očekávali brzké ohrožení Země Dimorphosem.",
+              "tip": "Nezaměň cíl mimo kolizní dráhu za předpovězenou hrozbu."
+            },
+            "1": {
+              "whyWrong": "Z popisu jednoho testu nelze odvodit, že všechny budoucí mise budou mířit pouze k nebezpečným asteroidům.",
+              "tip": "Dávej pozor na výlučná tvrzení o budoucnosti, která text nedokládá."
+            },
+            "2": {
+              "whyWrong": "Autor vysvětluje účel a výsledek experimentu. Neuvádí žádný důkaz, že NASA chtěla skutečný účel skrýt.",
+              "tip": "Rozliš podložený záměr od domněnky o utajování."
+            }
+          },
+          "unanswered": {
+            "tip": "Zvaž, co z uvedené podmínky výběru cíle vyplývá o účelu mise; drž se tvrzení textu."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-gist-1",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Keep the central communicative obligation and both rejected extremes; the stem already establishes the article's subject, so the noun Risikokommunikation is not essential.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was fasst den Artikel am besten zusammen?",
+          "choices": [
+            "DART hat gezeigt, dass sich jeder gefährliche Asteroid kurzfristig ablenken ließe.",
+            "Nachrichten über Asteroiden sind meist genau, aber viel zu technisch.",
+            "Risikokommunikation sollte Unsicherheit verständlich machen, statt sie zu verbergen oder zu übertreiben.",
+            "Asteroidenforschung ist vor allem wegen ihrer Hinweise auf das sehr frühe Sonnensystem wirklich wertvoll."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            }
+          ],
+          "explanation": "Glaubwürdigkeit entsteht durch verständliche Unsicherheit.",
+          "id": "de-c1-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Závěr tvrdí, že důvěryhodná obrana nevzniká odstraněním nejistoty, nýbrž jejím srozumitelným vysvětlením. Úvod, vývoj odhadů i omezení DART dokládají, proč je takový přístup důležitý.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            },
+            {
+              "p": 0,
+              "text": "die viel mehr Gewissheit suggeriert, als die Daten rechtfertigen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "DART prokázal změnu dráhy, nikoli odklonění libovolného tělesa na poslední chvíli. Text výslovně podmiňuje obranu vlastnostmi objektu a časem.",
+              "tip": "Pozor na univerzální kvantifikátory a nepodložené rozšíření experimentálního výsledku."
+            },
+            "1": {
+              "whyWrong": "Autor nekritizuje přemíru odborného jazyka v jinak přesných zprávách. Kritizuje titulky, které sugerují větší jistotu, než údaje opravňují.",
+              "tip": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku."
+            },
+            "3": {
+              "whyWrong": "Výzkum minulosti soustavy je jen jedna z motivací. Závěr klade důraz na bezpečnost, práci s nejistotou a důvěru veřejnosti.",
+              "tip": "Nepovyšuj jednu motivaci z úvodu na ústřední tezi."
+            }
+          },
+          "unanswered": {
+            "tip": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was fasst den Artikel am besten zusammen?",
+          "choices": [
+            "DART hat gezeigt, dass sich jeder gefährliche Asteroid kurzfristig ablenken ließe.",
+            "Nachrichten über Asteroiden sind meist genau, aber viel zu technisch.",
+            "Unsicherheit verständlich machen, statt sie zu verschleiern oder zu übertreiben.",
+            "Asteroidenforschung ist vor allem wegen ihrer Hinweise auf das sehr frühe Sonnensystem wirklich wertvoll."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            }
+          ],
+          "explanation": "Glaubwürdigkeit entsteht durch verständliche Unsicherheit.",
+          "id": "de-c1-gist-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Závěr tvrdí, že důvěryhodná obrana nevzniká odstraněním nejistoty, nýbrž jejím srozumitelným vysvětlením. Úvod, vývoj odhadů i omezení DART dokládají, proč je takový přístup důležitý.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            },
+            {
+              "p": 0,
+              "text": "die viel mehr Gewissheit suggeriert, als die Daten rechtfertigen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "DART prokázal změnu dráhy, nikoli odklonění libovolného tělesa na poslední chvíli. Text výslovně podmiňuje obranu vlastnostmi objektu a časem.",
+              "tip": "Pozor na univerzální kvantifikátory a nepodložené rozšíření experimentálního výsledku."
+            },
+            "1": {
+              "whyWrong": "Autor nekritizuje přemíru odborného jazyka v jinak přesných zprávách. Kritizuje titulky, které sugerují větší jistotu, než údaje opravňují.",
+              "tip": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku."
+            },
+            "3": {
+              "whyWrong": "Výzkum minulosti soustavy je jen jedna z motivací. Závěr klade důraz na bezpečnost, práci s nejistotou a důvěru veřejnosti.",
+              "tip": "Nepovyšuj jednu motivaci z úvodu na ústřední tezi."
+            }
+          },
+          "unanswered": {
+            "tip": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-gist-3",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Use a concise nominal headline that preserves the three core concepts, avoiding a long correct heading compared with the competing headings.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Überschrift würde zum Artikel passen?",
+          "choices": [
+            "Warum jede Annäherung an die Erde ein echter Notfall ist",
+            "Wahrscheinlichkeiten, Belege und ehrliche Unsicherheit",
+            "Eine kurze Geschichte des frühen Sonnensystems",
+            "Technik allein schützt die Erde"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Doch jede liefert weitere Belege"
+            }
+          ],
+          "explanation": "Wahrscheinlichkeiten, Belege, ehrliche Erklärung.",
+          "id": "de-c1-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Nadpis o pravděpodobnosti, důkazech a poctivém přiznání nejistoty vystihuje vztah mezi měřením, interpretací rizika a omezenou platností výsledku DART.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Doch jede liefert weitere Belege"
+            },
+            {
+              "p": 3,
+              "text": "dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor výslovně varuje před tím, aby se každý blízký průlet měnil v mimořádnou událost. Takový nadpis obrací jeho tezi.",
+              "tip": "Ověř, zda nadpis nepopírá hlavní autorovo rozlišení."
+            },
+            "2": {
+              "whyWrong": "Vznik sluneční soustavy je zmíněn jako motivace výzkumu. Článek ale nevytváří historický přehled jejího vývoje.",
+              "tip": "Nenech se při volbě nadpisu omezit jedním úvodním údajem."
+            },
+            "3": {
+              "whyWrong": "Technika sama nestačí: text zdůrazňuje pozorování, sdílení dat a vysvětlování nejistoty jako podmínky účinné obrany.",
+              "tip": "Rozliš nezbytnou součást řešení a tvrzení, že tato součást stačí sama."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Überschrift würde zum Artikel passen?",
+          "choices": [
+            "Warum jede Annäherung an die Erde ein echter Notfall ist",
+            "Wahrscheinlichkeit, Belege, Ungewissheit",
+            "Eine kurze Geschichte des frühen Sonnensystems",
+            "Technik allein schützt die Erde"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Doch jede liefert weitere Belege"
+            }
+          ],
+          "explanation": "Wahrscheinlichkeiten, Belege, ehrliche Erklärung.",
+          "id": "de-c1-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Nadpis o pravděpodobnosti, důkazech a poctivém přiznání nejistoty vystihuje vztah mezi měřením, interpretací rizika a omezenou platností výsledku DART.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Doch jede liefert weitere Belege"
+            },
+            {
+              "p": 3,
+              "text": "dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Autor výslovně varuje před tím, aby se každý blízký průlet měnil v mimořádnou událost. Takový nadpis obrací jeho tezi.",
+              "tip": "Ověř, zda nadpis nepopírá hlavní autorovo rozlišení."
+            },
+            "2": {
+              "whyWrong": "Vznik sluneční soustavy je zmíněn jako motivace výzkumu. Článek ale nevytváří historický přehled jejího vývoje.",
+              "tip": "Nenech se při volbě nadpisu omezit jedním úvodním údajem."
+            },
+            "3": {
+              "whyWrong": "Technika sama nestačí: text zdůrazňuje pozorování, sdílení dat a vysvětlování nejistoty jako podmínky účinné obrany.",
+              "tip": "Rozliš nezbytnou součást řešení a tvrzení, že tato součást stačí sama."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-detail-1",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Retain the short observed orbital segment as the cause of multiple compatible trajectories; do not confuse it with later probability revisions.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Warum können zu einem neu entdeckten Asteroiden anfangs mehrere Flugbahnen passen?",
+          "choices": [
+            "Zusätzliche Beobachtungen lassen die Wahrscheinlichkeit manchmal steigen.",
+            "Infrarotgeräte ergänzen optische Teleskope.",
+            "Er ist nur auf wenigen Aufnahmen mit kurzem Bahnabschnitt zu sehen.",
+            "Eine Raumsonde veränderte die Bewegung von Dimorphos um Didymos."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "die einen kurzen Abschnitt seiner Umlaufbahn zeigen."
+            }
+          ],
+          "explanation": "Ein kurzer Abschnitt lässt mehrere Lösungen zu.",
+          "id": "de-c1-detail-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "První snímky zachycují jen malou část oběžné dráhy slabě viditelného tělesa. Stejnému omezenému souboru údajů proto může odpovídat několik budoucích trajektorií.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein lichtschwacher Asteroid ist anfangs möglicherweise nur auf wenigen Aufnahmen zu sehen, die einen kurzen Abschnitt seiner Umlaufbahn zeigen. Zu diesen Messungen können mehrere zukünftige Flugbahnen passen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Dočasný růst pravděpodobnosti je možným výsledkem pozdějších měření. Nevysvětluje, proč prvním údajům odpovídá více drah.",
+              "tip": "Rozliš výchozí příčinu nejistoty a její pozdější změny."
+            },
+            "1": {
+              "whyWrong": "Infračervená technika doplňuje optickou detekci, ale zde je příčinou více možných drah krátký pozorovaný úsek oběhu.",
+              "tip": "Při otázce proč spoj tvrzení s bezprostředně uvedenou příčinou."
+            },
+            "3": {
+              "whyWrong": "Změna pohybu Dimorphosu je výsledkem jiného experimentu. Neobjasňuje omezenost prvních údajů o nově objeveném asteroidu.",
+              "tip": "Odděl nejistotu měření a záměrnou změnu dráhy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi příčinu před větou o více možných drahách, ne výsledek pozdějšího zpřesňování."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "detail",
+          "kind": "mc",
+          "q": "Warum können zu einem neu entdeckten Asteroiden anfangs mehrere Flugbahnen passen?",
+          "choices": [
+            "Zusätzliche Beobachtungen lassen die Wahrscheinlichkeit manchmal steigen.",
+            "Infrarotgeräte ergänzen optische Teleskope.",
+            "Er wurde nur über einen kurzen Bahnabschnitt beobachtet.",
+            "Eine Raumsonde veränderte die Bewegung von Dimorphos um Didymos."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "die einen kurzen Abschnitt seiner Umlaufbahn zeigen."
+            }
+          ],
+          "explanation": "Ein kurzer Abschnitt lässt mehrere Lösungen zu.",
+          "id": "de-c1-detail-1"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "První snímky zachycují jen malou část oběžné dráhy slabě viditelného tělesa. Stejnému omezenému souboru údajů proto může odpovídat několik budoucích trajektorií.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein lichtschwacher Asteroid ist anfangs möglicherweise nur auf wenigen Aufnahmen zu sehen, die einen kurzen Abschnitt seiner Umlaufbahn zeigen. Zu diesen Messungen können mehrere zukünftige Flugbahnen passen."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Dočasný růst pravděpodobnosti je možným výsledkem pozdějších měření. Nevysvětluje, proč prvním údajům odpovídá více drah.",
+              "tip": "Rozliš výchozí příčinu nejistoty a její pozdější změny."
+            },
+            "1": {
+              "whyWrong": "Infračervená technika doplňuje optickou detekci, ale zde je příčinou více možných drah krátký pozorovaný úsek oběhu.",
+              "tip": "Při otázce proč spoj tvrzení s bezprostředně uvedenou příčinou."
+            },
+            "3": {
+              "whyWrong": "Změna pohybu Dimorphosu je výsledkem jiného experimentu. Neobjasňuje omezenost prvních údajů o nově objeveném asteroidu.",
+              "tip": "Odděl nejistotu měření a záměrnou změnu dráhy."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi příčinu před větou o více možných drahách, ne výsledek pozdějšího zpřesňování."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-inference-2",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Make the inferential limitation precise: a picture of the impact does not independently confirm the orbital change. The existing Czech explanation explicitly distinguishes contact and outcome.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was folgt daraus, dass die Bahnänderung „unabhängig überprüft“ werden muss?",
+          "choices": [
+            "Ein spektakuläres Ergebnis beweist sich nicht von selbst.",
+            "Die NASA veröffentlichte keine Bilder.",
+            "Spätere Beobachtungen sind weniger zuverlässig als Bilder.",
+            "Die Bilder des Einschlags waren unscharf."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "muss die tatsächliche Bahnänderung erneut beobachtet"
+            }
+          ],
+          "explanation": "Die Wirkung muss nachträglich gemessen werden.",
+          "id": "de-c1-inference-2",
+          "target": [
+            2,
+            "unabhängig überprüft"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Účinnost se musí potvrdit následnými nezávislými pozorováními skutečné změny dráhy. Samotný snímek nárazu dokládá kontakt, nikoli výsledek odklonu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Auch nach einer erfolgreichen Ablenkung muss die tatsächliche Bahnänderung erneut beobachtet und unabhängig überprüft werden."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Text neříká, že NASA snímky nezveřejnila. Požaduje ověření následku, které nelze nahradit snímky samotného nárazu.",
+              "tip": "Odliš dostupnost informace a její postačující důkazní sílu."
+            },
+            "2": {
+              "whyWrong": "Autor nepovažuje následná pozorování za méně spolehlivá. Naopak je uvádí jako nutná k potvrzení účinku.",
+              "tip": "Ověř, zda výklad nepřevrací vztah mezi důkazem a jeho kontrolou."
+            },
+            "3": {
+              "whyWrong": "Požadavek na další měření neznamená, že snímky byly rozmazané či nekvalitní. I ostrý obraz nárazu sám nedokazuje změnu oběžné dráhy.",
+              "tip": "Rozliš technickou kvalitu snímku a jeho důkazní hodnotu."
+            }
+          },
+          "unanswered": {
+            "tip": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was folgt daraus, dass die Bahnänderung „unabhängig überprüft“ werden muss?",
+          "choices": [
+            "Ein Bild allein beweist den Erfolg nicht.",
+            "Die NASA veröffentlichte keine Bilder.",
+            "Spätere Beobachtungen sind weniger zuverlässig als Bilder.",
+            "Die Bilder des Einschlags waren unscharf."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "muss die tatsächliche Bahnänderung erneut beobachtet"
+            }
+          ],
+          "explanation": "Die Wirkung muss nachträglich gemessen werden.",
+          "id": "de-c1-inference-2",
+          "target": [
+            2,
+            "unabhängig überprüft"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Účinnost se musí potvrdit následnými nezávislými pozorováními skutečné změny dráhy. Samotný snímek nárazu dokládá kontakt, nikoli výsledek odklonu.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Auch nach einer erfolgreichen Ablenkung muss die tatsächliche Bahnänderung erneut beobachtet und unabhängig überprüft werden."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Text neříká, že NASA snímky nezveřejnila. Požaduje ověření následku, které nelze nahradit snímky samotného nárazu.",
+              "tip": "Odliš dostupnost informace a její postačující důkazní sílu."
+            },
+            "2": {
+              "whyWrong": "Autor nepovažuje následná pozorování za méně spolehlivá. Naopak je uvádí jako nutná k potvrzení účinku.",
+              "tip": "Ověř, zda výklad nepřevrací vztah mezi důkazem a jeho kontrolou."
+            },
+            "3": {
+              "whyWrong": "Požadavek na další měření neznamená, že snímky byly rozmazané či nekvalitní. I ostrý obraz nárazu sám nedokazuje změnu oběžné dráhy.",
+              "tip": "Rozliš technickou kvalitu snímku a jeho důkazní hodnotu."
+            }
+          },
+          "unanswered": {
+            "tip": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-inference-3",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Preserve the conditional, probabilistic loss of trust rather than making it a certainty; wohl retains the original hedge wahrscheinlich.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was lässt sich über eine Institution schließen, die ihre Korrekturen verschweigt?",
+          "choices": [
+            "Sie würde wahrscheinlich Vertrauen verlieren.",
+            "Ihre Berechnungen würden dadurch genauer.",
+            "Sie würde damit öffentliche Panik sicher vermeiden.",
+            "Sie würde so ihre Unabhängigkeit beweisen."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Öffentliches Vertrauen entsteht vor allem dann, wenn Korrekturen nachvollziehbar"
+            }
+          ],
+          "explanation": "Wenn Vertrauen durch nachvollziehbar erklärte Korrekturen entsteht, gefährdet das Verschweigen von Korrekturen dieses Vertrauen.",
+          "id": "de-c1-inference-3"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Závěr spojuje důvěru s otevřeným vysvětlením změn odhadů. Pokud by instituce korekce skrývala, narušila by právě podmínku, která podle autora důvěru podporuje.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Öffentliches Vertrauen entsteht vor allem dann, wenn Korrekturen nachvollziehbar und begründet erklärt werden."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Zatajení změny odhadu nemění přesnost jeho výpočtu. Text mluví o veřejné důvěře, nikoli o zvýšení matematické přesnosti.",
+              "tip": "Rozliš kvalitu výpočtu a transparentnost jeho sdělení."
+            },
+            "2": {
+              "whyWrong": "Z otevřeného vysvětlování nejistoty text odvozuje důvěryhodnost; utajení nezaručuje vyloučení paniky. Možnost navíc nepodloženě slibuje jistý výsledek.",
+              "tip": "Všímej si nepřiměřených výrazů jistě a vždy."
+            },
+            "3": {
+              "whyWrong": "Skrývání revizí není podle textu důkaz nezávislosti instituce. Autor hodnotí její schopnost odůvodnit změny veřejnosti.",
+              "tip": "Rozliš institucionální nezávislost a odpovědnost za komunikaci."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was lässt sich über eine Institution schließen, die ihre Korrekturen verschweigt?",
+          "choices": [
+            "Sie würde wohl an Vertrauen verlieren.",
+            "Ihre Berechnungen würden dadurch genauer.",
+            "Sie würde damit öffentliche Panik sicher vermeiden.",
+            "Sie würde so ihre Unabhängigkeit beweisen."
+          ],
+          "answer": 0,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Öffentliches Vertrauen entsteht vor allem dann, wenn Korrekturen nachvollziehbar"
+            }
+          ],
+          "explanation": "Wenn Vertrauen durch nachvollziehbar erklärte Korrekturen entsteht, gefährdet das Verschweigen von Korrekturen dieses Vertrauen.",
+          "id": "de-c1-inference-3"
+        },
+        "feedback": {
+          "correctIndex": 0,
+          "correctWhy": "Závěr spojuje důvěru s otevřeným vysvětlením změn odhadů. Pokud by instituce korekce skrývala, narušila by právě podmínku, která podle autora důvěru podporuje.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Öffentliches Vertrauen entsteht vor allem dann, wenn Korrekturen nachvollziehbar und begründet erklärt werden."
+            }
+          ],
+          "distractors": {
+            "1": {
+              "whyWrong": "Zatajení změny odhadu nemění přesnost jeho výpočtu. Text mluví o veřejné důvěře, nikoli o zvýšení matematické přesnosti.",
+              "tip": "Rozliš kvalitu výpočtu a transparentnost jeho sdělení."
+            },
+            "2": {
+              "whyWrong": "Z otevřeného vysvětlování nejistoty text odvozuje důvěryhodnost; utajení nezaručuje vyloučení paniky. Možnost navíc nepodloženě slibuje jistý výsledek.",
+              "tip": "Všímej si nepřiměřených výrazů jistě a vždy."
+            },
+            "3": {
+              "whyWrong": "Skrývání revizí není podle textu důkaz nezávislosti instituce. Autor hodnotí její schopnost odůvodnit změny veřejnosti.",
+              "tip": "Rozliš institucionální nezávislost a odpovědnost za komunikaci."
+            }
+          },
+          "unanswered": {
+            "tip": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-vocab-2",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Use a contextual synonym for angemessen; the key remains proportionate to risk and not merely quick or collective.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "vocab",
+          "kind": "mc",
+          "q": "Was bedeutet „angemessene“ in „für angemessene Entscheidungen“?",
+          "choices": [
+            "In gleiche Teile geteilt",
+            "Der Größe des Risikos entsprechend",
+            "Von vielen Menschen gemeinsam getroffen",
+            "Möglichst schnell getroffen"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "für angemessene Entscheidungen"
+            }
+          ],
+          "explanation": "Passend zum Risiko.",
+          "id": "de-c1-vocab-2",
+          "target": [
+            3,
+            "angemessene"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Přídavné jméno znamená rozhodnutí odpovídající skutečné velikosti rizika. Závěr vybízí ke krokům, které nejsou ani přehnané, ani nedostatečné.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Gute Risikokommunikation muss zwei gegensätzliche Fehler vermeiden: jede Annäherung zur Krise zu erklären und seltene Gefahren als unwichtig abzutun."
+            },
+            {
+              "p": 3,
+              "text": "Planetare Verteidigung wird nicht dadurch glaubwürdig, dass alle Unsicherheit verschwindet, sondern dadurch, dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Rozdělení na stejné díly je jiný význam spojený s poměrem. V tomto kontextu nejde o aritmetické dělení, nýbrž o přiměřenost reakce.",
+              "tip": "U abstraktního pojmu ověř význam v konkrétním spojení s rozhodnutím."
+            },
+            "2": {
+              "whyWrong": "Společné rozhodnutí může být užitečné, ale tento výraz neurčuje počet rozhodujících osob. Označuje soulad rozsahu opatření s rizikem.",
+              "tip": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování."
+            },
+            "3": {
+              "whyWrong": "Rychlost není zde významem přídavného jména. Rozhodnutí má odpovídat zjištěnému nebezpečí bez ohledu na samotné tempo.",
+              "tip": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost."
+            }
+          },
+          "unanswered": {
+            "tip": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "vocab",
+          "kind": "mc",
+          "q": "Was bedeutet „angemessene“ in „für angemessene Entscheidungen“?",
+          "choices": [
+            "In gleiche Teile geteilt",
+            "Zum Risiko passend",
+            "Von vielen Menschen gemeinsam getroffen",
+            "Möglichst schnell getroffen"
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "für angemessene Entscheidungen"
+            }
+          ],
+          "explanation": "Passend zum Risiko.",
+          "id": "de-c1-vocab-2",
+          "target": [
+            3,
+            "angemessene"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Přídavné jméno znamená rozhodnutí odpovídající skutečné velikosti rizika. Závěr vybízí ke krokům, které nejsou ani přehnané, ani nedostatečné.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Gute Risikokommunikation muss zwei gegensätzliche Fehler vermeiden: jede Annäherung zur Krise zu erklären und seltene Gefahren als unwichtig abzutun."
+            },
+            {
+              "p": 3,
+              "text": "Planetare Verteidigung wird nicht dadurch glaubwürdig, dass alle Unsicherheit verschwindet, sondern dadurch, dass die Unsicherheit für angemessene Entscheidungen verständlich gemacht wird."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Rozdělení na stejné díly je jiný význam spojený s poměrem. V tomto kontextu nejde o aritmetické dělení, nýbrž o přiměřenost reakce.",
+              "tip": "U abstraktního pojmu ověř význam v konkrétním spojení s rozhodnutím."
+            },
+            "2": {
+              "whyWrong": "Společné rozhodnutí může být užitečné, ale tento výraz neurčuje počet rozhodujících osob. Označuje soulad rozsahu opatření s rizikem.",
+              "tip": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování."
+            },
+            "3": {
+              "whyWrong": "Rychlost není zde významem přídavného jména. Rozhodnutí má odpovídat zjištěnému nebezpečí bez ohledu na samotné tempo.",
+              "tip": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost."
+            }
+          },
+          "unanswered": {
+            "tip": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-vocab-3",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Use the core lexical sense of adding rather than replacing or competing; the explanation still specifies the complementary information supplied by infrared observations.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "vocab",
+          "kind": "mc",
+          "q": "Was bedeutet „ergänzen“ in „Infrarotgeräte ergänzen optische Teleskope“?",
+          "choices": [
+            "Ersetzen",
+            "Mit etwas direkt konkurrieren",
+            "Lobend erwähnen",
+            "Etwas Nützliches hinzufügen"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrarotgeräte ergänzen optische Teleskope"
+            }
+          ],
+          "explanation": "Sie liefern fehlende Informationen.",
+          "id": "de-c1-vocab-3",
+          "target": [
+            1,
+            "ergänzen"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Sloveso označuje doplnění o užitečnou schopnost: tepelné záření umožňuje zachytit tělesa, která jsou v odraženém světle obtížně viditelná. Metody se doplňují.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrarotgeräte ergänzen optische Teleskope, weil sie die Wärmestrahlung von Körpern erfassen können, die im reflektierten Sonnenlicht schwer zu erkennen sind."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Nahrazení by znamenalo, že optické přístroje už nejsou potřeba. Autor říká, že obě metody přinášejí důkazy.",
+              "tip": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje."
+            },
+            "1": {
+              "whyWrong": "Konkurence by označovala soupeření. Text popisuje užitečný příspěvek druhé metody k té první.",
+              "tip": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují."
+            },
+            "2": {
+              "whyWrong": "Tento význam patří k pochvale, nikoli k technickému vztahu dvou pozorovacích metod.",
+              "tip": "Dosaď vybraný význam a zkontroluj, zda se hodí k neživým podmětům a k vysvětlení vztahu obou metod."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "vocab",
+          "kind": "mc",
+          "q": "Was bedeutet „ergänzen“ in „Infrarotgeräte ergänzen optische Teleskope“?",
+          "choices": [
+            "Ersetzen",
+            "Mit etwas direkt konkurrieren",
+            "Lobend erwähnen",
+            "Hinzufügen"
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrarotgeräte ergänzen optische Teleskope"
+            }
+          ],
+          "explanation": "Sie liefern fehlende Informationen.",
+          "id": "de-c1-vocab-3",
+          "target": [
+            1,
+            "ergänzen"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Sloveso označuje doplnění o užitečnou schopnost: tepelné záření umožňuje zachytit tělesa, která jsou v odraženém světle obtížně viditelná. Metody se doplňují.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Infrarotgeräte ergänzen optische Teleskope, weil sie die Wärmestrahlung von Körpern erfassen können, die im reflektierten Sonnenlicht schwer zu erkennen sind."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Nahrazení by znamenalo, že optické přístroje už nejsou potřeba. Autor říká, že obě metody přinášejí důkazy.",
+              "tip": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje."
+            },
+            "1": {
+              "whyWrong": "Konkurence by označovala soupeření. Text popisuje užitečný příspěvek druhé metody k té první.",
+              "tip": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují."
+            },
+            "2": {
+              "whyWrong": "Tento význam patří k pochvale, nikoli k technickému vztahu dvou pozorovacích metod.",
+              "tip": "Dosaď vybraný význam a zkontroluj, zda se hodí k neživým podmětům a k vysvětlení vztahu obou metod."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c1-structure-1",
+      "lang": "de",
+      "level": "C1",
+      "reason": "Narrow the character-length spread while retaining three plausible but misplaced technical transitions about measurement, material and impact mechanics. The exact omitted sentence and the three existing explanations are unchanged.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Welcher Satz passt am besten in die Lücke?",
+          "choices": [
+            "Für die Auswertung bleibt zu klären, wie die Bahnänderung gemessen werden soll.",
+            "Eine weitere technische Frage betrifft das Material, aus dem der Zielkörper besteht.",
+            "Dabei ist zwischen dem Impuls der Sonde und der Reaktion des Zielkörpers zu unterscheiden.",
+            "Hinzu kommt die Frage, welche Aufgaben Aufmerksamkeit und Geld erhalten."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Hinzu kommt die Frage, welche Aufgaben Aufmerksamkeit und Geld erhalten."
+            },
+            {
+              "p": 3,
+              "text": "sind weniger eindrucksvoll als Bilder einer Raumfahrtmission"
+            }
+          ],
+          "explanation": "Der Absatz vergleicht Aufsehen und Notwendigkeit.",
+          "id": "de-c1-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Doplněná věta zavádí otázku priorit. Následující věta porovnává méně nápadné, nezbytné úkoly s výraznými snímky mise; právě rozdělení pozornosti a zdrojů je tématem odstavce.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Hinzu kommt die Frage, welche Aufgaben Aufmerksamkeit und Geld erhalten."
+            },
+            {
+              "p": 3,
+              "text": "sind weniger eindrucksvoll als Bilder einer Raumfahrtmission"
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Věta otevírá další měření výsledku zásahu. Navazující věty však neuvádějí postup ani výsledky takového měření; věnují se významu pozorování, spolupráce a komunikace.",
+              "tip": "Hledej, zda za mezerou skutečně následuje popis dalšího měření, nebo jiný typ argumentace."
+            },
+            "1": {
+              "whyWrong": "Možnost avizuje porovnání složení nebo druhů cílových těles. Následující věty takové porovnání neobsahují, ale uvažují o významu různých činností a komunikace.",
+              "tip": "Ověř, zda navazující věty opravdu rozvíjejí srovnání slíbené v této možnosti."
+            },
+            "2": {
+              "whyWrong": "Tato možnost slibuje další rozbor mechanismu samotného nárazu. Následující odstavec ale srovnává méně nápadné nezbytné úkoly s mediálně atraktivními snímky; mechanismus nárazu dál nerozebírá.",
+              "tip": "Po dosazení si ověř, zda věty za mezerou rozvíjejí právě technické vysvětlení, které tato možnost slibuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti poslední větu před mezerou a první dvě věty po ní. Vyber větu, jejíž tvrzení navazující odstavec skutečně rozvíjí."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "structure",
+          "kind": "gap",
+          "q": "Welcher Satz passt am besten in die Lücke?",
+          "choices": [
+            "Für die Auswertung bleibt zu klären, wie man die Bahnänderung misst.",
+            "Eine weitere technische Frage betrifft das Material des Zielkörpers.",
+            "Dabei gilt es, den Impuls der Sonde und die Reaktion des Körpers zu trennen.",
+            "Hinzu kommt die Frage, welche Aufgaben Aufmerksamkeit und Geld erhalten."
+          ],
+          "answer": 3,
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Hinzu kommt die Frage, welche Aufgaben Aufmerksamkeit und Geld erhalten."
+            },
+            {
+              "p": 3,
+              "text": "sind weniger eindrucksvoll als Bilder einer Raumfahrtmission"
+            }
+          ],
+          "explanation": "Der Absatz vergleicht Aufsehen und Notwendigkeit.",
+          "id": "de-c1-structure-1"
+        },
+        "feedback": {
+          "correctIndex": 3,
+          "correctWhy": "Doplněná věta zavádí otázku priorit. Následující věta porovnává méně nápadné, nezbytné úkoly s výraznými snímky mise; právě rozdělení pozornosti a zdrojů je tématem odstavce.",
+          "evidence": [
+            {
+              "p": 3,
+              "text": "Hinzu kommt die Frage, welche Aufgaben Aufmerksamkeit und Geld erhalten."
+            },
+            {
+              "p": 3,
+              "text": "sind weniger eindrucksvoll als Bilder einer Raumfahrtmission"
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Věta otevírá další měření výsledku zásahu. Navazující věty však neuvádějí postup ani výsledky takového měření; věnují se významu pozorování, spolupráce a komunikace.",
+              "tip": "Hledej, zda za mezerou skutečně následuje popis dalšího měření, nebo jiný typ argumentace."
+            },
+            "1": {
+              "whyWrong": "Možnost avizuje porovnání složení nebo druhů cílových těles. Následující věty takové porovnání neobsahují, ale uvažují o významu různých činností a komunikace.",
+              "tip": "Ověř, zda navazující věty opravdu rozvíjejí srovnání slíbené v této možnosti."
+            },
+            "2": {
+              "whyWrong": "Tato možnost slibuje další rozbor mechanismu samotného nárazu. Následující odstavec ale srovnává méně nápadné nezbytné úkoly s mediálně atraktivními snímky; mechanismus nárazu dál nerozebírá.",
+              "tip": "Po dosazení si ověř, zda věty za mezerou rozvíjejí právě technické vysvětlení, které tato možnost slibuje."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti poslední větu před mezerou a první dvě věty po ní. Vyber větu, jejíž tvrzení navazující odstavec skutečně rozvíjí."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c2-gist-2",
+      "lang": "de",
+      "level": "C2",
+      "reason": "Retain the rhetorical function of challenging the prevailing framing of asteroid risk, not merely defining terminology or giving intervention criteria.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was leistet vor allem der erste Absatz?",
+          "choices": [
+            "Er skizziert, wie Bahndaten zur Risikoberechnung dienen.",
+            "Er legt eine wissenschaftliche Definition erdnaher Objekte fest.",
+            "Er hinterfragt eine verbreitete Sicht auf das Asteroidenrisiko.",
+            "Er formuliert Kriterien für die Entscheidung über einen Eingriff."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Diese Metapher funktioniert im Kino, verstellt jedoch den Blick"
+            }
+          ],
+          "explanation": "Der Einstieg hinterfragt die Darstellung des Risikos; Begriffe und öffentliche Entscheidungen veranschaulichen dieses umfassendere Argument.",
+          "id": "de-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Úvod zpochybňuje způsob, jakým se riziko předkládá veřejnosti. Terminologické rozdíly a důsledky pro rozhodování jsou součástí tohoto širšího argumentu, nikoli jeho náhradou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetare Verteidigung wird häufig als Kampf der Menschheit gegen ein feindseliges Universum inszeniert. Diese Metapher funktioniert im Kino, verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit, von der jeder realistische Eingriff abhängt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Odhad rizika na základě měření patří do dalšího odstavce; úvod se soustředí na rámování problému.",
+              "tip": "Zaměř se na to, co odstavec jako celek dělá, nikoli na téma celého článku."
+            },
+            "1": {
+              "whyWrong": "Definice blízkosti je jen dílčí příklad uvnitř argumentu; nevystihuje jeho hlavní funkci.",
+              "tip": "Odliš definici jednoho pojmu od účelu celého odstavce."
+            },
+            "3": {
+              "whyWrong": "Úvod upozorňuje na důsledky pro veřejné rozhodování, ale nestanovuje konkrétní podmínky zásahu.",
+              "tip": "Zkontroluj, zda odstavec skutečně stanovuje kritéria, nebo vysvětluje problém."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuď funkci úvodní metafory a vztah následujících vět k ní."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Was leistet vor allem der erste Absatz?",
+          "choices": [
+            "Er skizziert, wie Bahndaten zur Risikoberechnung dienen.",
+            "Er legt eine wissenschaftliche Definition erdnaher Objekte fest.",
+            "Er hinterfragt gängige Deutungen des Asteroidenrisikos.",
+            "Er formuliert Kriterien für die Entscheidung über einen Eingriff."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Diese Metapher funktioniert im Kino, verstellt jedoch den Blick"
+            }
+          ],
+          "explanation": "Der Einstieg hinterfragt die Darstellung des Risikos; Begriffe und öffentliche Entscheidungen veranschaulichen dieses umfassendere Argument.",
+          "id": "de-c2-gist-2"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Úvod zpochybňuje způsob, jakým se riziko předkládá veřejnosti. Terminologické rozdíly a důsledky pro rozhodování jsou součástí tohoto širšího argumentu, nikoli jeho náhradou.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Planetare Verteidigung wird häufig als Kampf der Menschheit gegen ein feindseliges Universum inszeniert. Diese Metapher funktioniert im Kino, verstellt jedoch den Blick auf die mühsame Erkenntnisarbeit, von der jeder realistische Eingriff abhängt."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Odhad rizika na základě měření patří do dalšího odstavce; úvod se soustředí na rámování problému.",
+              "tip": "Zaměř se na to, co odstavec jako celek dělá, nikoli na téma celého článku."
+            },
+            "1": {
+              "whyWrong": "Definice blízkosti je jen dílčí příklad uvnitř argumentu; nevystihuje jeho hlavní funkci.",
+              "tip": "Odliš definici jednoho pojmu od účelu celého odstavce."
+            },
+            "3": {
+              "whyWrong": "Úvod upozorňuje na důsledky pro veřejné rozhodování, ale nestanovuje konkrétní podmínky zásahu.",
+              "tip": "Zkontroluj, zda odstavec skutečně stanovuje kritéria, nebo vysvětluje problém."
+            }
+          },
+          "unanswered": {
+            "tip": "Posuď funkci úvodní metafory a vztah následujících vět k ní."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c2-gist-3",
+      "lang": "de",
+      "level": "C2",
+      "reason": "Keep all three distinct conceptual categories, including calculated probability; the context establishes that Nähe is spatial proximity.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Hauptaussage trifft der Text über Begriffe?",
+          "choices": [
+            "Fachbegriffe sollten in der öffentlichen Debatte grundsätzlich durch Alltagssprache ersetzt werden.",
+            "Eine sachlichere Wortwahl ist die wichtigste Voraussetzung für eine genaue Berichterstattung.",
+            "Räumliche Nähe, Gefährdungspotenzial und berechnete Einschlagswahrscheinlichkeit sind zu trennen.",
+            "Ein gemeinsamer Risikoindikator sollte Meldungen über verschiedene Asteroiden vergleichbar machen."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Sie unter einer einzigen alarmierenden Überschrift zusammenzufassen"
+            }
+          ],
+          "explanation": "Das Problem liegt in der Vermischung verschiedener Begriffe, nicht bloß in komplizierter oder dramatischer Sprache.",
+          "id": "de-c2-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Autor rozlišuje tři různé kategorie a kritizuje, když je komunikace zaměňuje. Nejde pouze o obtížnost odborného jazyka ani o míru dramatičnosti.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Räumliche Nähe, potenzielle Gefährdung und eine berechnete Einschlagswahrscheinlichkeit sind unterschiedliche Kategorien. Sie unter einer einzigen alarmierenden Überschrift zusammenzufassen, ist zunächst ein Kommunikationsversagen und nicht unbedingt ein wissenschaftliches."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že by odborné termíny měly být nahrazeny výhradně běžnou řečí. Požaduje správné rozlišování jejich významů.",
+              "tip": "Odděl volbu slovní zásoby od přesnosti významových hranic."
+            },
+            "1": {
+              "whyWrong": "Samotné zmírnění tónu nezajistí správné porozumění, pokud se různé kategorie stále směšují.",
+              "tip": "Ověř, zda by méně emotivní formulace samy vyřešily problém popsaný autorem."
+            },
+            "3": {
+              "whyWrong": "Článek nepožaduje, aby se u veřejných informací používalo jediné společné měřítko. Takové zjednodušení může zakrýt významné rozdíly.",
+              "tip": "Zvaž, co by se při sjednocení různých údajů do jediného ukazatele ztratilo."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej definice v úvodu a posuď, jaké následky má způsob jejich použití."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "gist",
+          "kind": "mc",
+          "q": "Welche Hauptaussage trifft der Text über Begriffe?",
+          "choices": [
+            "Fachbegriffe sollten in der öffentlichen Debatte grundsätzlich durch Alltagssprache ersetzt werden.",
+            "Eine sachlichere Wortwahl ist die wichtigste Voraussetzung für eine genaue Berichterstattung.",
+            "Nähe, Gefährdungspotenzial und berechnete Einschlagswahrscheinlichkeit sind zu trennen.",
+            "Ein gemeinsamer Risikoindikator sollte Meldungen über verschiedene Asteroiden vergleichbar machen."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Sie unter einer einzigen alarmierenden Überschrift zusammenzufassen"
+            }
+          ],
+          "explanation": "Das Problem liegt in der Vermischung verschiedener Begriffe, nicht bloß in komplizierter oder dramatischer Sprache.",
+          "id": "de-c2-gist-3"
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Autor rozlišuje tři různé kategorie a kritizuje, když je komunikace zaměňuje. Nejde pouze o obtížnost odborného jazyka ani o míru dramatičnosti.",
+          "evidence": [
+            {
+              "p": 0,
+              "text": "Räumliche Nähe, potenzielle Gefährdung und eine berechnete Einschlagswahrscheinlichkeit sind unterschiedliche Kategorien. Sie unter einer einzigen alarmierenden Überschrift zusammenzufassen, ist zunächst ein Kommunikationsversagen und nicht unbedingt ein wissenschaftliches."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text neříká, že by odborné termíny měly být nahrazeny výhradně běžnou řečí. Požaduje správné rozlišování jejich významů.",
+              "tip": "Odděl volbu slovní zásoby od přesnosti významových hranic."
+            },
+            "1": {
+              "whyWrong": "Samotné zmírnění tónu nezajistí správné porozumění, pokud se různé kategorie stále směšují.",
+              "tip": "Ověř, zda by méně emotivní formulace samy vyřešily problém popsaný autorem."
+            },
+            "3": {
+              "whyWrong": "Článek nepožaduje, aby se u veřejných informací používalo jediné společné měřítko. Takové zjednodušení může zakrýt významné rozdíly.",
+              "tip": "Zvaž, co by se při sjednocení různých údajů do jediného ukazatele ztratilo."
+            }
+          },
+          "unanswered": {
+            "tip": "Vyhledej definice v úvodu a posuď, jaké následky má způsob jejich použití."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c2-inference-2",
+      "lang": "de",
+      "level": "C2",
+      "reason": "Preserve the modal contrast between evidence-based revision and perceived institutional weakness; avoid asserting that every correction proves rigor.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was deutet der Autor an, wenn er „institutionelle Unentschlossenheit“ sorgfältiger Arbeit gegenüberstellt?",
+          "choices": [
+            "Schätzungen sollten erst erscheinen, wenn wesentliche Unsicherheiten die Zahlen kaum noch beeinflussen.",
+            "Die Korrektur einer Schätzung kann methodische Sorgfalt statt institutioneller Schwäche ausdrücken.",
+            "Die Zuverlässigkeit einer Methode zeigt sich am besten darin, wie selten ihre Ergebnisse geändert werden.",
+            "Häufige Änderungen von Schätzungen zeugen vor allem von sinkendem Vertrauen der Öffentlichkeit."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "obwohl sie gerade Ausdruck sorgfältiger wissenschaftlicher Arbeit sein können."
+            }
+          ],
+          "explanation": "Korrekturen können einen sorgfältigen Umgang mit neuen Daten statt Schwäche zeigen.",
+          "id": "de-c2-inference-2",
+          "target": [
+            1,
+            "institutionelle Unentschlossenheit"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Změna odhadu může být důsledkem důsledné práce s novými údaji. Její samotná existence není důkazem chybného rozhodování; je třeba posuzovat důvody a postup.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Solche Korrekturen werden gern als institutionelle Unentschlossenheit ausgelegt, obwohl sie gerade Ausdruck sorgfältiger wissenschaftlicher Arbeit sein können."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nevyžaduje odklad zveřejnění odhadů do okamžiku jejich stability. Zdůrazňuje otevřenost ohledně nejistoty.",
+              "tip": "Rozliš načasování zveřejnění a způsob vysvětlení nejistého výsledku."
+            },
+            "2": {
+              "whyWrong": "Počet revizí ani jejich řídký výskyt sám o sobě nedokazuje kvalitu postupu.",
+              "tip": "Ověř, zda text dává spolehlivost metody do přímé souvislosti s počtem revizí."
+            },
+            "3": {
+              "whyWrong": "Text popisuje jednu možnou interpretaci veřejnosti, nikoli pravidlo, podle něhož se častá revize rovná ztrátě důvěry.",
+              "tip": "Odliš popis vnímání od hodnocení, které autor sám zastává."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej obě strany uvedeného kontrastu a vylož, na základě čeho autor posuzuje postup."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Was deutet der Autor an, wenn er „institutionelle Unentschlossenheit“ sorgfältiger Arbeit gegenüberstellt?",
+          "choices": [
+            "Schätzungen sollten erst erscheinen, wenn wesentliche Unsicherheiten die Zahlen kaum noch beeinflussen.",
+            "Korrekturen können methodische Sorgfalt statt institutioneller Schwäche zeigen.",
+            "Die Zuverlässigkeit einer Methode zeigt sich am besten darin, wie selten ihre Ergebnisse geändert werden.",
+            "Häufige Änderungen von Schätzungen zeugen vor allem von sinkendem Vertrauen der Öffentlichkeit."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "obwohl sie gerade Ausdruck sorgfältiger wissenschaftlicher Arbeit sein können."
+            }
+          ],
+          "explanation": "Korrekturen können einen sorgfältigen Umgang mit neuen Daten statt Schwäche zeigen.",
+          "id": "de-c2-inference-2",
+          "target": [
+            1,
+            "institutionelle Unentschlossenheit"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Změna odhadu může být důsledkem důsledné práce s novými údaji. Její samotná existence není důkazem chybného rozhodování; je třeba posuzovat důvody a postup.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Solche Korrekturen werden gern als institutionelle Unentschlossenheit ausgelegt, obwohl sie gerade Ausdruck sorgfältiger wissenschaftlicher Arbeit sein können."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nevyžaduje odklad zveřejnění odhadů do okamžiku jejich stability. Zdůrazňuje otevřenost ohledně nejistoty.",
+              "tip": "Rozliš načasování zveřejnění a způsob vysvětlení nejistého výsledku."
+            },
+            "2": {
+              "whyWrong": "Počet revizí ani jejich řídký výskyt sám o sobě nedokazuje kvalitu postupu.",
+              "tip": "Ověř, zda text dává spolehlivost metody do přímé souvislosti s počtem revizí."
+            },
+            "3": {
+              "whyWrong": "Text popisuje jednu možnou interpretaci veřejnosti, nikoli pravidlo, podle něhož se častá revize rovná ztrátě důvěry.",
+              "tip": "Odliš popis vnímání od hodnocení, které autor sám zastává."
+            }
+          },
+          "unanswered": {
+            "tip": "Porovnej obě strany uvedeného kontrastu a vylož, na základě čeho autor posuzuje postup."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c2-inference-3",
+      "lang": "de",
+      "level": "C2",
+      "reason": "Retain the limitation on generalizing DART to structurally different bodies; the hedge nicht ohne Weiteres preserves conditionality.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Warum betont der Text, dass ein kompakter Fels und ein Trümmerhaufen „unterschiedlich reagieren“ können?",
+          "choices": [
+            "Der innere Aufbau des Zielkörpers ist entscheidender als die auf ihn wirkende Kraft.",
+            "Die gemessene Bahnänderung ermöglicht es, den inneren Aufbau des Zielkörpers zu bestimmen.",
+            "Ein gelungener Eingriff lässt keine sicheren Schlüsse für anders aufgebaute Körper zu.",
+            "Die Einteilung nach Aufbau genügt, um die Reaktion auf einen vergleichbaren Stoß vorherzusagen."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Die Wirkung eines Zusammenstoßes hängt auch vom inneren Aufbau des Zielkörpers ab."
+            }
+          ],
+          "explanation": "Das Versuchsergebnis ist an Bedingungen geknüpft; die Reaktion kann mit dem Aufbau variieren.",
+          "id": "de-c2-inference-3",
+          "target": [
+            2,
+            "unterschiedlich reagieren"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Jediný výsledek odklonu neprokazuje stejnou reakci těles s odlišným vnitřním uspořádáním. Úspěch experimentu je důkazem proveditelnosti za konkrétních podmínek.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Die Wirkung eines Zusammenstoßes hängt auch vom inneren Aufbau des Zielkörpers ab. Ein kompakter Fels und eine locker zusammengehaltene Ansammlung von Fragmenten können auf denselben Impuls unterschiedlich reagieren."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nevylučuje vliv samotného nárazu; vnitřní stavba cíle představuje další faktor, nikoli náhradu ostatních proměnných.",
+              "tip": "Urči, zda autor nahrazuje jeden faktor druhým, nebo uvádí více souvisejících podmínek."
+            },
+            "1": {
+              "whyWrong": "Z úspěšného odklonu nelze bez dalšího odvodit, jaký typ struktury má konkrétní zasažené těleso.",
+              "tip": "Odděl pozorovaný výsledek experimentu od závěru o vlastnostech cíle."
+            },
+            "3": {
+              "whyWrong": "Text neprokazuje, že by pouhé rozdělení těles do dvou kategorií stačilo k předpovědi odklonu.",
+              "tip": "Ověř rozdíl mezi užitečnou informací o cíli a dostatečnou předpovědí jeho reakce."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti srovnání struktur jako součást argumentu o tom, co experiment skutečně dokládá."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "inference",
+          "kind": "mc",
+          "q": "Warum betont der Text, dass ein kompakter Fels und ein Trümmerhaufen „unterschiedlich reagieren“ können?",
+          "choices": [
+            "Der innere Aufbau des Zielkörpers ist entscheidender als die auf ihn wirkende Kraft.",
+            "Die gemessene Bahnänderung ermöglicht es, den inneren Aufbau des Zielkörpers zu bestimmen.",
+            "Ein erfolgreicher Eingriff ist nicht ohne Weiteres auf anders aufgebaute Körper übertragbar.",
+            "Die Einteilung nach Aufbau genügt, um die Reaktion auf einen vergleichbaren Stoß vorherzusagen."
+          ],
+          "answer": 2,
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Die Wirkung eines Zusammenstoßes hängt auch vom inneren Aufbau des Zielkörpers ab."
+            }
+          ],
+          "explanation": "Das Versuchsergebnis ist an Bedingungen geknüpft; die Reaktion kann mit dem Aufbau variieren.",
+          "id": "de-c2-inference-3",
+          "target": [
+            2,
+            "unterschiedlich reagieren"
+          ]
+        },
+        "feedback": {
+          "correctIndex": 2,
+          "correctWhy": "Jediný výsledek odklonu neprokazuje stejnou reakci těles s odlišným vnitřním uspořádáním. Úspěch experimentu je důkazem proveditelnosti za konkrétních podmínek.",
+          "evidence": [
+            {
+              "p": 2,
+              "text": "Die Wirkung eines Zusammenstoßes hängt auch vom inneren Aufbau des Zielkörpers ab. Ein kompakter Fels und eine locker zusammengehaltene Ansammlung von Fragmenten können auf denselben Impuls unterschiedlich reagieren."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Text nevylučuje vliv samotného nárazu; vnitřní stavba cíle představuje další faktor, nikoli náhradu ostatních proměnných.",
+              "tip": "Urči, zda autor nahrazuje jeden faktor druhým, nebo uvádí více souvisejících podmínek."
+            },
+            "1": {
+              "whyWrong": "Z úspěšného odklonu nelze bez dalšího odvodit, jaký typ struktury má konkrétní zasažené těleso.",
+              "tip": "Odděl pozorovaný výsledek experimentu od závěru o vlastnostech cíle."
+            },
+            "3": {
+              "whyWrong": "Text neprokazuje, že by pouhé rozdělení těles do dvou kategorií stačilo k předpovědi odklonu.",
+              "tip": "Ověř rozdíl mezi užitečnou informací o cíli a dostatečnou předpovědí jeho reakce."
+            }
+          },
+          "unanswered": {
+            "tip": "Přečti srovnání struktur jako součást argumentu o tom, co experiment skutečně dokládá."
+          }
+        }
+      }
+    },
+    {
+      "id": "de-c2-critical-2",
+      "lang": "de",
+      "level": "C2",
+      "reason": "Make the policy implication explicit: invest in the observational basis and retain revisability when new evidence arrives, as argued in the last paragraph.",
+      "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
+      "before": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Ein Ausschuss will Investitionen in die Beobachtung aufschieben, bis die prozentuale Risikoschätzung nahezu sicher ist. Welche Antwort folgt am ehesten der Argumentation des Autors?",
+          "choices": [
+            "Den Aufschub akzeptieren: Investitionen erst bei hinreichend kleiner Fehlerspanne der Prognose tätigen.",
+            "Den Aufschub ablehnen: Die Datengrundlage verbessern und Entscheidungen revidierbar halten.",
+            "Den Aufschub ablehnen: Schon die Erdnähe rechtfertigt dringendes politisches Handeln.",
+            "Den Aufschub akzeptieren: Spätere Messungen dürften vorsorgliche Maßnahmen überflüssig machen."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            },
+            {
+              "p": 3,
+              "text": "perfekte Vorhersagen abzuwarten, bevor in Beobachtung investiert wird, wäre ebenso unklug."
+            }
+          ],
+          "explanation": "Der Autor warnt davor, vor Investitionen perfekte Vorhersagen abzuwarten. Unsicherheit muss offengelegt werden, und Entscheidungen müssen korrigierbar bleiben.",
+          "id": "de-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor odmítá čekání na dokonalé předpovědi před investicí do pozorování. Procentní údaj vyžaduje znalost předpokladů, časového horizontu a nejistoty; rozhodování proto musí umět pracovat s nejistotou a reagovat na nové údaje.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            },
+            {
+              "p": 3,
+              "text": "perfekte Vorhersagen abzuwarten, bevor in Beobachtung investiert wird, wäre ebenso unklug."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost přijímá jako podmínku investice téměř jistou předpověď, právě tu však autor pokládá za nerozumný předpoklad.",
+              "tip": "Najdi, jaký vztah autor stanovuje mezi přesností předpovědi a zahájením pozorování."
+            },
+            "2": {
+              "whyWrong": "Blízkost tělesa sama neznamená nebezpečí ani naléhavost politického zásahu. Tato úvaha směšuje pojmy oddělené v úvodu.",
+              "tip": "Rozliš kritéria pro vědecké sledování a pro politické rozhodování."
+            },
+            "3": {
+              "whyWrong": "Nové údaje mohou odhad zvýšit i snížit. Článek neopravňuje předpokládat, že další měření vždy odstraní důvod k přípravě.",
+              "tip": "Ověř, jakým směrem se podle textu může odhad měnit."
+            }
+          },
+          "unanswered": {
+            "tip": "Propoj pasáž o nejistotě číselných odhadů s tím, co autor říká o načasování investic do pozorování."
+          }
+        }
+      },
+      "after": {
+        "question": {
+          "tab": "critical",
+          "kind": "mc",
+          "q": "Ein Ausschuss will Investitionen in die Beobachtung aufschieben, bis die prozentuale Risikoschätzung nahezu sicher ist. Welche Antwort folgt am ehesten der Argumentation des Autors?",
+          "choices": [
+            "Den Aufschub akzeptieren: Investitionen erst bei hinreichend kleiner Fehlerspanne der Prognose tätigen.",
+            "Den Aufschub ablehnen: Beobachtungsdaten verbessern und Entscheidungen bei neuen Befunden revidierbar halten.",
+            "Den Aufschub ablehnen: Schon die Erdnähe rechtfertigt dringendes politisches Handeln.",
+            "Den Aufschub akzeptieren: Spätere Messungen dürften vorsorgliche Maßnahmen überflüssig machen."
+          ],
+          "answer": 1,
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            },
+            {
+              "p": 3,
+              "text": "perfekte Vorhersagen abzuwarten, bevor in Beobachtung investiert wird, wäre ebenso unklug."
+            }
+          ],
+          "explanation": "Der Autor warnt davor, vor Investitionen perfekte Vorhersagen abzuwarten. Unsicherheit muss offengelegt werden, und Entscheidungen müssen korrigierbar bleiben.",
+          "id": "de-c2-critical-2"
+        },
+        "feedback": {
+          "correctIndex": 1,
+          "correctWhy": "Autor odmítá čekání na dokonalé předpovědi před investicí do pozorování. Procentní údaj vyžaduje znalost předpokladů, časového horizontu a nejistoty; rozhodování proto musí umět pracovat s nejistotou a reagovat na nové údaje.",
+          "evidence": [
+            {
+              "p": 1,
+              "text": "Ein Prozentwert ohne Annahmen, Zeithorizont und Unsicherheiten suggeriert eine Präzision, die seine Berechnung nie versprochen hat."
+            },
+            {
+              "p": 3,
+              "text": "perfekte Vorhersagen abzuwarten, bevor in Beobachtung investiert wird, wäre ebenso unklug."
+            }
+          ],
+          "distractors": {
+            "0": {
+              "whyWrong": "Tato možnost přijímá jako podmínku investice téměř jistou předpověď, právě tu však autor pokládá za nerozumný předpoklad.",
+              "tip": "Najdi, jaký vztah autor stanovuje mezi přesností předpovědi a zahájením pozorování."
+            },
+            "2": {
+              "whyWrong": "Blízkost tělesa sama neznamená nebezpečí ani naléhavost politického zásahu. Tato úvaha směšuje pojmy oddělené v úvodu.",
+              "tip": "Rozliš kritéria pro vědecké sledování a pro politické rozhodování."
+            },
+            "3": {
+              "whyWrong": "Nové údaje mohou odhad zvýšit i snížit. Článek neopravňuje předpokládat, že další měření vždy odstraní důvod k přípravě.",
+              "tip": "Ověř, jakým směrem se podle textu může odhad měnit."
+            }
+          },
+          "unanswered": {
+            "tip": "Propoj pasáž o nejistotě číselných odhadů s tím, co autor říká o načasování investic do pozorování."
+          }
+        }
+      }
+    }
+  ]
+}

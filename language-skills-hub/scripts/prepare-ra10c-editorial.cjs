@@ -103,11 +103,12 @@ async function compile(){
  fs.writeFileSync(path.join(out,'SEMANTIC_REPORT.json'),JSON.stringify(report,null,2)+'\n');
  const summary={status:'REVIEW_ONLY_NO_DEPLOY',sourceSHA256:sha(source),candidateSHA256:sha(candidate),ledgers:ledgerSummaries,variants,questions,states,actualChanges,feedbackChanged,variantsChanged,changedPrint,unchangedPrint:unchangedPrint.length,semanticStatus:report.status,referenceReady:report.referenceReady,semanticFailures:report.failures.length,remainingDebt:report.debt.length,quoteDebt:report.debt.filter(x=>x.code==='STEM_QUOTE_NOT_VERBATIM'),rankDebtByLanguage:Object.fromEntries(['en','es','de','fr','ALL'].map(l=>[l,report.debt.filter(x=>x.code==='LENGTH_RANK_DEBT'&&x.group.startsWith(l+'/')).length]))};
  fs.writeFileSync(path.join(out,'SUMMARY.json'),JSON.stringify(summary,null,2)+'\n');
- // C2 exit requires both EN and ES strata and all known exact quote
- // discrepancies clean. DE/FR and the remaining pooled strata are review work.
+ // C3 exit requires EN, ES and DE strata and all exact quotation findings clean.
+ // FR and remaining pooled strata are review work.
  assert.equal(summary.rankDebtByLanguage.en,0,'English rank strata not yet clean');
  assert.equal(summary.rankDebtByLanguage.es,0,'Spanish rank strata not yet clean');
- assert.ok(summary.remainingDebt<=22,'Editorial debt must not exceed the ES tranche checkpoint');
+ assert.equal(summary.rankDebtByLanguage.de,0,'German rank strata not yet clean');
+ assert.ok(summary.remainingDebt<=12,'Editorial debt must not exceed the DE tranche checkpoint');
  assert.deepEqual(summary.quoteDebt,[],'known citation discrepancies remain');
  console.log(JSON.stringify(summary,null,2));
 }
