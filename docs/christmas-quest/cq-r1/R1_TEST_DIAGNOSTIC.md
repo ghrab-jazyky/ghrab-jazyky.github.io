@@ -1,0 +1,7 @@
+# CQ-R1 retest diagnostic: R1-B01
+
+Run [46636889393](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/46636889393) on 21f9d29c1c22ad7bad3810d6cf3dc0d261c2af4f. Deterministic candidate passed. Chromium (job 142605634384) and WebKit (job 142605634653) each recorded 11 functional PASS checkpoints, including baseline loss reproduction (synthetic final award), actual final-room completion (152 keyboard inputs, 4510 score, one heart and five ordered fragments), 8/8 handover, setting save, finale, reload, explicit reset, simultaneous launch, navigation/back, external write conflict, revocation, unsupported API and independent profiles. Both failed the final zero-pageerror assertion on an opaque srcdoc frame serviceWorker SecurityError. No error is waived.
+
+Both ET6 and ET7 previously used serviceWorkers:allow. The retest restores that context setting; it separately records service worker creation and all external browser requests, still aborts external routes, and strictly asserts empty worker, request, pageerror and CSP arrays. This isolates the suspected test-harness shim issue without changing game bytes or sandbox policy. The retest must confirm the diagnosis. If errors persist, investigate runtime and do not certify.
+
+No changes to R1 candidate HTML, production main, Web Locks behavior, or child payloads. Expected SHA256 remains 58c7a661177866cf813c529b0fb8db55bfc085148dbe7de65b79106df48c5ba5. No deployment.

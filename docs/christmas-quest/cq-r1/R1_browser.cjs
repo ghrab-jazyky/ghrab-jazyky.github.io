@@ -14,7 +14,7 @@ const engine=process.env.CQ_ENGINE||'chromium',origin='https://cq-r1.example',KE
 const prefix=['IS','MX','ES','PH','CO','JP','AU'],all=[...prefix,'ET'],lang='en',level='B1',mode='solo';
 const orders=[['moon','star','sun'],['bell','moon','flame','star'],['flame','moon','sun','bell','star']];
 const out=path.join(ROOT,'cq-r1-evidence',engine);fs.mkdirSync(out,{recursive:true});
-const evidence={scope:'routed HTTPS; synthetic 7 chapters + 2 ET rounds; actual ET room 3 in candidate; no production writes',engine,oldSha:BASE,candidateSha:hash(candidate),checks:[],errors:[],csp:[],external:[]};
+const evidence={scope:'routed HTTPS; synthetic 7 chapters + 2 ET rounds; actual ET room 3 in candidate; no production writes',engine,oldSha:BASE,candidateSha:hash(candidate),checks:[],errors:[],csp:[],external:[],workers:[]};
 function pass(label,detail={}){evidence.checks.push({label,...detail});console.log('PASS '+label+' '+JSON.stringify(detail))}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,label,ms=20000){const limit=Date.now()+ms;while(Date.now()<limit){const v=await fn();if(v)return v;await sleep(75)}throw Error('Timeout: '+label)}
@@ -27,7 +27,12 @@ const waiting=async p=>{await p.waitForFunction(()=>document.documentElement.dat
 async function settings(p,v){await p.locator('[data-go="settings"]').first().click();await p.locator('#graphicsConfig button[data-setting="effects"][data-value="'+v+'"]').click();await p.waitForFunction(({k,v})=>JSON.parse(localStorage.getItem(k)).settings.effects===v,{k:KEY,v})}
 async function context(browser,{state=raw(false),gate=true,noLocks=false}={}){
  const localStorage=[...(state?[{name:KEY,value:JSON.stringify(state)}]:[]),...(gate?[{name:GATE,value:'enabled'}]:[])];
- const c=await browser.newContext({viewport:{width:1366,height:820},reducedMotion:'reduce',serviceWorkers:'block',storageState:{cookies:[],origins:[{origin,localStorage}]}});
+ const c=await browser.newContext({viewport:{width:1366,height:820},reducedMotion:'reduce',serviceWorkers:'allow',storageState:{cookies:[],origins:[{origin,localStorage}]}});
+ // Playwright's serviceWorkers:block shim reads navigator.serviceWorker inside opaque
+ // sandboxed srcdoc frames, which raises SecurityError in both engines. Use the same
+ // context setting as certified ET6/ET7; fail on actual service workers or external requests.
+ c.on('serviceworker',worker=>evidence.workers.push(worker.url()));
+ c.on('request',request=>{const u=new URL(request.url());if(u.origin!==origin&&!['about:','data:'].includes(u.protocol))evidence.external.push(u.href)});
  await c.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('R1_CSP '+e.effectiveDirective+' '+e.blockedURI)));
  if(noLocks)await c.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined}));
  c.on('page',p=>{p.on('pageerror',e=>evidence.errors.push(e.message));p.on('console',m=>{if(/R1_CSP|violates the following Content Security Policy/i.test(m.text()))evidence.csp.push(m.text())})});
@@ -129,7 +134,7 @@ async function run(){
   const ca=await context(browser,{state:raw(false)}),cb=await context(browser,{state:raw(true)});
   A=await ca.newPage();B=await cb.newPage();await Promise.all([A.goto(url()),B.goto(url())]);await Promise.all([owner(A),owner(B)]);
   a.equal((await stored(A)).completed.length,7);a.equal((await stored(B)).completed.length,8);pass('independent browser profiles retain independent progress');await ca.close();await cb.close();
-  a.deepEqual(evidence.external,[]);a.deepEqual(evidence.errors,[]);a.deepEqual(evidence.csp,[]);pass('zero external requests and JS/CSP violations');
+  a.deepEqual(evidence.external,[]);a.deepEqual(evidence.workers,[]);a.deepEqual(evidence.errors,[]);a.deepEqual(evidence.csp,[]);pass('zero external requests, service workers and JS/CSP violations');
  }catch(e){evidence.failure=String(e.stack||e);if(last&&!last.isClosed())await last.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e}
  finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(evidence,null,2));await browser.close()}
 }
