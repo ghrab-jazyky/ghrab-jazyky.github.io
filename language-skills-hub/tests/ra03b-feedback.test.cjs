@@ -16,16 +16,25 @@ test('RA03B exact three feedback changes and live source hash, no other source c
  assert.deepEqual(data,core.parseReadingData(prior));
  assert.deepEqual(core.parseSmartFeedback(source),ra.changeBank(core.parseSmartFeedback(prior)));
 });
+// The original fingerprint belongs to the immutable historical revision,
+// while live fingerprints are independently recomputed for the C6 content.
 test('RA03B target-language clues occur verbatim and resolve from valid banks',async()=>{
+ const liveData=core.parseReadingData(live),oldData=core.parseReadingData(source);
+ const expected=require('./ra09-certified-editorial.cjs');
+ assert.equal(expected.summary.ra10,94);
+ assert.equal(createHash('sha256').update(live).digest('hex'),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
  for(const e of ra.CHANGES){
-  const v=core.variantFromData(core.parseReadingData(live),e.lang,'B2'),q=v.questions.find(q=>q.id===e.id);
-  assert.ok(q);assert.notEqual(q.answer,Number(e.index));
-  for(const clue of e.textClues){assert.ok(v.paragraphs[0].includes(clue),clue);assert.ok(e.tip.includes(clue));}
-  assert.ok(q.choices[Number(e.index)].includes(e.choiceClue));assert.ok(e.tip.includes(e.choiceClue));
-  const b=await core.validateSmartFeedback(live,'rl-asteroids',e.lang,'B2',v);
-  const item=core.score(v,{[e.id]:Number(e.index)}).details.find(x=>x.id===e.id);
-  assert.equal(core.resolveSmartFeedback(item,b,v).tip,e.tip);
-  assert.equal(b.sourceFingerprint,core.parseSmartFeedback(prior).variants[e.lang+'/B2'].sourceFingerprint);
+  for(const [html,data,historical] of [[source,oldData,true],[live,liveData,false]]){
+   const v=core.variantFromData(data,e.lang,'B2'),q=v.questions.find(q=>q.id===e.id);
+   assert.ok(q);assert.notEqual(q.answer,Number(e.index));
+   for(const clue of e.textClues){assert.ok(v.paragraphs[0].includes(clue),clue);assert.ok(e.tip.includes(clue));}
+   assert.ok(q.choices[Number(e.index)].includes(e.choiceClue));assert.ok(e.tip.includes(e.choiceClue));
+   const bank=await core.validateSmartFeedback(html,'rl-asteroids',e.lang,'B2',v);
+   const item=core.score(v,{[e.id]:Number(e.index)}).details.find(x=>x.id===e.id);
+   assert.equal(core.resolveSmartFeedback(item,bank,v).tip,e.tip);
+   if(historical)assert.equal(bank.sourceFingerprint,core.parseSmartFeedback(prior).variants[e.lang+'/B2'].sourceFingerprint);
+   else assert.equal(bank.sourceFingerprint,await core.smartFeedbackFingerprint('rl-asteroids',e.lang,'B2',v));
+  }
  }
 });
 test('RA03B print model: exactly 16 companion text changes, 80 other projections unchanged',()=>{

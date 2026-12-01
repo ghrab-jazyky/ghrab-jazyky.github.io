@@ -12,7 +12,9 @@ const historical=require('node:child_process').execFileSync('git',['show','4d8cc
 const certifiedBytes=commit=>require('node:child_process').execFileSync('git',['show',commit+':language-skills-hub/cteni/asteroids/index.html'],{cwd:path.dirname(root),maxBuffer:6000000});
 const ra05=certifiedBytes('69618bc97c091af6cf803c32c48ff06c38f2869d');
 const ra08=certifiedBytes('0a7e3a53a57dfc511f946db1eac8b71ab1f3a53a');
-const currentApproved='f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264';
+const ra09=certifiedBytes('11459aa5e6c89abfe9831fed795ffd74d8f3fc14'),ra10=certifiedBytes('d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451');
+const historicalRA08Approved='f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264';
+const currentApproved='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const approved='6776eb422a143ed03a442abb057aa9e39d8175fdcbe9b01d4e126076630a8bc1';
 const originalApproved='59167c05eb80b492300b368fc0a1f45f19c1af6631d4a19c560dae98e0d45bac';
@@ -25,10 +27,13 @@ test('D3/F3: full candidate bytes, exact R12 bytes after reversing approved six 
  assert.equal(crypto.createHash('sha1').update('blob '+historical.length+'\0').update(historical).digest('hex'),'15b58830bdf6b4e774527bcd15c456beb9cb71d3');
  assert.equal(sha(ra05),'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1');
  assert.equal(crypto.createHash('sha1').update('blob '+ra05.length+'\0').update(ra05).digest('hex'),'0940f772f5690f0129badf6c5906d013e3981470');
- assert.equal(sha(ra08),currentApproved);
+ assert.equal(sha(ra08),historicalRA08Approved);
+ assert.deepEqual(ra09,ra08,'immutable RA09 retained RA08 card');
  assert.equal(crypto.createHash('sha1').update('blob '+ra08.length+'\0').update(ra08).digest('hex'),'73c90a1d2553c2d58e6a4be16a61083a1ce88f71');
  assert.equal(sha(raw),currentApproved);
- assert.deepEqual(raw,ra08,'live card must equal the exact RA08 certified source retained by RA09');
+ assert.equal(sha(ra10),currentApproved,'immutable E1 source');
+ assert.equal(crypto.createHash('sha1').update('blob '+ra10.length+'\0').update(ra10).digest('hex'),'604d012923e51362ac21a3b058de267b51640cec');
+ assert.deepEqual(raw,ra10,'live card must equal exact RA10 E1 certified source');
  assert.equal(sha(integrityContent('rl-asteroids',raw)),currentApproved);
  assert.equal(sha(integrityContent('rl-asteroids',raw.toString('utf8'))),currentApproved);
  assert.equal(manifest.contentHashes['rl-asteroids'],currentApproved);

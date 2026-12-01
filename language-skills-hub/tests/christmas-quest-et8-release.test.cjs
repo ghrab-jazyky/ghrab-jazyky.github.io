@@ -16,7 +16,16 @@ test('ET8 actual release bytes and exact historical payloads',()=>{
  a.equal(next.CQ_ET_DOCUMENT,'174af7d47cb8277872ee77aa805541d7a75cfa5cd7fe8baf50a499d31e35808d');
  const manifest=read('language-skills-hub/version.json');const integration=require('../scripts/certify-ra09-integration.cjs');
  a.equal(blob(integration.at(integration.MAIN,'version.json')),'d611bbb7b720941b9a9adef20299b0f33a424152','immutable ET8 release manifest');
- integration.assertCombinedVersion();a.equal(JSON.parse(manifest).contentHashes['cl-christmas-quest'],PIN);
+ // Preserve the complete historical ET8/RA09 manifest proof, then require
+ // the exact independently certified RA10 one-hash successor.
+ const ra09=integration.combinedVersion();
+ a.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','version.json'),ra09,'immutable combined RA09 manifest');
+ a.equal(ra09.split(integration.AST).length,2);
+ const expected=ra09.replace(integration.AST,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+ a.equal(integration.at('d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451','version.json'),expected,'immutable E1 manifest');
+ a.equal(manifest,expected,'only the certified Asteroids hash may change');
+ a.equal(sha(read('language-skills-hub/cteni/asteroids/index.html')),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+ a.equal(JSON.parse(manifest).contentHashes['cl-christmas-quest'],PIN);
  a.match(html,/data-cq-access="locked"/);a.match(html,/lsh:temporary-test-lock:developer:v1/);
 });
 test('ET8 proposed changelog, exact previous 13 announcements',()=>{

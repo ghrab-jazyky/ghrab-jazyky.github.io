@@ -13,6 +13,13 @@ const print=require('../self-check/reading/print-core.js');
 
 const source=fs.readFileSync(path.resolve(__dirname,'../cteni/asteroids/index.html'),'utf8');
 const data=core.parseReadingData(source);
+const historicalSource=require('node:child_process').execFileSync('git',['show','11459aa5e6c89abfe9831fed795ffd74d8f3fc14:language-skills-hub/cteni/asteroids/index.html'],{cwd:path.resolve(__dirname,'../..'),encoding:'utf8',maxBuffer:16000000});
+const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
+assert.equal(sha(historicalSource),'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');
+assert.equal(sha(source),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+const historicalData=core.parseReadingData(historicalSource);
+const reviewed=new Map(require('./ra09-certified-editorial.cjs').expectedEdits('RA10').map(e=>[e.id,e]));
+assert.equal(reviewed.size,94);
 const specs={
  es:[
   ['es-c1-scan-1','scan',0,'La estructura del objeto, la dirección del desvío y el tiempo de reacción disponible.',2],
@@ -37,7 +44,10 @@ for(const lang of ['es','fr']){
    assert.equal(v.questions.filter(q=>q.tab===section).length,3);
  });
  test('R-12 '+lang+'/C1: all revised keys, evidence and distractors valid',()=>{
-  const v=core.variantFromData(data,lang,'C1');
+  // Keep the original literals and evidence requirements on RA09, then
+  // repeat every assertion on the exact independently ledger-derived RA10 item.
+  const baseline=core.variantFromData(historicalData,lang,'C1');
+  for(const [v,historical] of [[baseline,true],[core.variantFromData(data,lang,'C1'),false]]){
   for(const [id,tab,answer,correct,evidenceParagraph] of specs[lang]){
    const q=v.questions.find(q=>q.id===id);
    assert.ok(q,id+' exists');
@@ -45,7 +55,12 @@ for(const lang of ['es','fr']){
    assert.equal(q.kind,'mc');
    assert.equal(q.choices.length,4);
    assert.equal(q.answer,answer);
-   assert.equal(q.choices[q.answer],correct);
+   const prior=baseline.questions.find(q=>q.id===id),edit=reviewed.get(id);
+   assert.equal(prior.choices[prior.answer],correct,'historical literal '+id);
+   if(edit)assert.deepEqual(prior,edit.before.question,'exact historical item '+id);
+   const expected=historical||!edit?prior:edit.after.question;
+   assert.deepEqual(q,expected,'exact reviewed item '+id);
+   assert.equal(q.choices[q.answer],expected.choices[answer]);
    assert.equal(new Set(q.choices.map(x=>x.normalize('NFC').toLowerCase().trim())).size,4);
    assert.ok(q.explanation.length>=55,id+' has explanatory feedback');
    assert.ok(q.evidence.length>=1,id+' provides in-text support');
@@ -56,6 +71,7 @@ for(const lang of ['es','fr']){
     assert.ok(!/(?:Con qué expresión|Con qué adjetivo|palabra completa|Quelle expression|Quel adjectif|Quel mot complète)/i.test(q.q),
      id+' should not be a verbatim word-search prompt');
    }
+  }
   }
  });
  test('R-12 '+lang+'/C1: local score agrees with the revised answer key',()=>{
