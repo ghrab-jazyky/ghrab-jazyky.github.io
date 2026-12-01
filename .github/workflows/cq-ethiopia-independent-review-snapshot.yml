@@ -1,0 +1,35 @@
+name: CQ Ethiopia independent review source snapshot (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/ethiopia-claude-independent-audit']
+    paths: ['.github/workflows/cq-ethiopia-independent-review-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  source-snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '91755b87dce440be79019958785f25b7bb58a6ee'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export pinned review sources only
+        run: |
+          test "$(git rev-parse HEAD)" = "91755b87dce440be79019958785f25b7bb58a6ee"
+          mkdir -p review-source
+          git archive "91755b87dce440be79019958785f25b7bb58a6ee" -- '.github/workflows/cq-au6-compat.yml' '.github/workflows/cq-au6-integration.yml' '.github/workflows/cq-et5-integration.yml' '.github/workflows/cq-et7-release-preflight.yml' '.github/workflows/cq-et8-release-stage.yml' '.github/workflows/lsh-live-site-smoke.yml' '.github/workflows/lsh-pages-approved-publish.yml' 'docs/christmas-quest/ethiopia-et5/ET4_1_CERTIFIED_SOURCE.html' 'docs/christmas-quest/ethiopia-et5/ET5_PREFLIGHT.md' 'docs/christmas-quest/ethiopia-et5/ET5_candidate_build.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_child_build.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_integration.browser.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_parent.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_parent.test.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_rules.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_rules.test.cjs' 'docs/christmas-quest/ethiopia-et7/ET7_finale.browser.cjs' 'docs/christmas-quest/ethiopia-et7/ET7_release_preflight.cjs' 'docs/christmas-quest/ethiopia-et8/ET8_RELEASE_PLAN.md' 'docs/christmas-quest/ethiopia-et8/ET8_prepare_release.cjs' 'language-skills-hub/assets/whats-new-data.js' 'language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md' 'language-skills-hub/docs/christmas-quest-au5-changelog-draft.json' 'language-skills-hub/docs/christmas-quest-et7-changelog-draft.json' 'language-skills-hub/docs/christmas-quest-jp5b-changelog-draft.json' 'language-skills-hub/tests/christmas-quest-au5-release.test.cjs' 'language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs' 'language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs' 'language-skills-hub/tests/christmas-quest-catalog-release.test.cjs' 'language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs' 'language-skills-hub/tests/christmas-quest-et8-release.test.cjs' 'language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs' 'language-skills-hub/tests/christmas-quest-jp5b-full-app.inspect.cjs' 'language-skills-hub/tests/christmas-quest-jp5b-gameplay.e2e.cjs' 'language-skills-hub/tests/smart-feedback-asteroids-f6.browser.test.cjs' 'language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs' 'language-skills-hub/tests/teacher-changelog-stage-f.browser.test.cjs' 'language-skills-hub/tests/teacher-changelog-stage-f.test.cjs' 'tools/build-lsh-pages-preview.cjs' | tar -xf - -C review-source
+          git show "4f2b25863632216e1d215bc09f71753429146e4f:language-skills-hub/konverzace/christmas-quest/index.html" > review-source/AU6_historical_runtime.html
+          test "$(git hash-object review-source/AU6_historical_runtime.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f
+          git show "91755b87dce440be79019958785f25b7bb58a6ee:language-skills-hub/konverzace/christmas-quest/index.html" > review-source/ET9_certified_runtime.html
+          test "$(git hash-object review-source/ET9_certified_runtime.html)" = 55824cfbb6c39f189961b456a6500bb94c0a44ab
+          git rev-parse HEAD > review-source/SNAPSHOT_COMMIT.txt
+          git ls-tree -r HEAD -- '.github/workflows/cq-au6-compat.yml' '.github/workflows/cq-au6-integration.yml' '.github/workflows/cq-et5-integration.yml' '.github/workflows/cq-et7-release-preflight.yml' '.github/workflows/cq-et8-release-stage.yml' '.github/workflows/lsh-live-site-smoke.yml' '.github/workflows/lsh-pages-approved-publish.yml' 'docs/christmas-quest/ethiopia-et5/ET4_1_CERTIFIED_SOURCE.html' 'docs/christmas-quest/ethiopia-et5/ET5_PREFLIGHT.md' 'docs/christmas-quest/ethiopia-et5/ET5_candidate_build.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_child_build.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_integration.browser.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_parent.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_parent.test.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_rules.cjs' 'docs/christmas-quest/ethiopia-et5/ET5_rules.test.cjs' 'docs/christmas-quest/ethiopia-et7/ET7_finale.browser.cjs' 'docs/christmas-quest/ethiopia-et7/ET7_release_preflight.cjs' 'docs/christmas-quest/ethiopia-et8/ET8_RELEASE_PLAN.md' 'docs/christmas-quest/ethiopia-et8/ET8_prepare_release.cjs' 'language-skills-hub/assets/whats-new-data.js' 'language-skills-hub/docs/CHRISTMAS-QUEST-DEVELOPER-PREVIEW.md' 'language-skills-hub/docs/christmas-quest-au5-changelog-draft.json' 'language-skills-hub/docs/christmas-quest-et7-changelog-draft.json' 'language-skills-hub/docs/christmas-quest-jp5b-changelog-draft.json' 'language-skills-hub/tests/christmas-quest-au5-release.test.cjs' 'language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs' 'language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs' 'language-skills-hub/tests/christmas-quest-catalog-release.test.cjs' 'language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs' 'language-skills-hub/tests/christmas-quest-et8-release.test.cjs' 'language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs' 'language-skills-hub/tests/christmas-quest-jp5b-full-app.inspect.cjs' 'language-skills-hub/tests/christmas-quest-jp5b-gameplay.e2e.cjs' 'language-skills-hub/tests/smart-feedback-asteroids-f6.browser.test.cjs' 'language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs' 'language-skills-hub/tests/teacher-changelog-stage-f.browser.test.cjs' 'language-skills-hub/tests/teacher-changelog-stage-f.test.cjs' 'tools/build-lsh-pages-preview.cjs' > review-source/SOURCE_BLOBS.tsv
+          (cd review-source && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CQ-ET-independent-review-source
+          path: review-source/
+          include-hidden-files: true
+          if-no-files-found: error
