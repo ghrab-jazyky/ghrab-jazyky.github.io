@@ -1,0 +1,44 @@
+name: CQ R2.2 real gameplay matrix (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r2-didactics']
+    paths:
+      - 'docs/christmas-quest/cq-r2/R2_browser.cjs'
+      - 'docs/christmas-quest/cq-r2/R2_core.cjs'
+      - 'docs/christmas-quest/cq-r2/R2_child_transform.cjs'
+      - 'docs/christmas-quest/cq-r2/R2_build_candidate.cjs'
+      - '.github/workflows/cq-r2-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-r2-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Six actual three-room games, wrong-choice negative tests, handover
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r2/R2_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r2-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r2-matrix/
+          if-no-files-found: warn
