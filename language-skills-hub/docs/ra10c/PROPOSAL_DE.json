@@ -2856,7 +2856,7 @@
       "id": "de-c2-critical-2",
       "lang": "de",
       "level": "C2",
-      "reason": "Make the policy implication explicit: invest in the observational basis and retain revisability when new evidence arrives, as argued in the last paragraph.",
+      "reason": "Make the policy implication explicit: invest in the observational basis and retain revisability when new evidence arrives, as argued in the last paragraph. C6 print-driven refinement: the RA10-D actual rendered DE/C2 practice worksheet gained one extra page because the prior 106-code-point answer wrapped onto a second line. Retain the policy choice against deferral, strengthening observation, and revising decisions on new evidence in a 94-code-point declarative option. This is a more direct, idiomatic statement of the source argument; the original distractors, score/key, explanation and individual feedback are unchanged. Independent pre-commit rank calculation on all 60 groups remains clean; exact successor compiler and actual PDF retest required.",
       "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
       "before": {
         "question": {
@@ -2922,7 +2922,7 @@
           "q": "Ein Ausschuss will Investitionen in die Beobachtung aufschieben, bis die prozentuale Risikoschätzung nahezu sicher ist. Welche Antwort folgt am ehesten der Argumentation des Autors?",
           "choices": [
             "Den Aufschub akzeptieren: Investitionen erst bei hinreichend kleiner Fehlerspanne der Prognose tätigen.",
-            "Den Aufschub ablehnen: Beobachtungsdaten verbessern und Entscheidungen bei neuen Befunden revidierbar halten.",
+            "Den Aufschub ablehnen: Die Beobachtung ausbauen und Entscheidungen bei neuen Daten revidieren.",
             "Den Aufschub ablehnen: Schon die Erdnähe rechtfertigt dringendes politisches Handeln.",
             "Den Aufschub akzeptieren: Spätere Messungen dürften vorsorgliche Maßnahmen überflüssig machen."
           ],
