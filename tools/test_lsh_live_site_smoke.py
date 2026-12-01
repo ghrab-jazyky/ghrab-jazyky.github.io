@@ -15,6 +15,7 @@ import threading
 import time
 import unittest
 import urllib.parse
+import urllib.error
 from unittest import mock
 
 HERE=pathlib.Path(__file__).resolve().parent
@@ -87,6 +88,11 @@ class LiveSmokeTests(unittest.TestCase):
             results=smoke.verify_once(probe,self.approved,1)
             self.assertEqual(len(results),10)
             self.assertTrue(all(r['status']=='PASS' for r in results),results)
+            # Both transport checks reject non-200; never accept an error page.
+            for method in (probe.get,probe.head):
+                with self.assertRaises(urllib.error.HTTPError) as err:
+                    method('/__ra10_deliberately_absent__')
+                self.assertEqual(err.exception.code,404)
         finally:
             server.shutdown()
             server.server_close()
@@ -140,7 +146,9 @@ class LiveSmokeTests(unittest.TestCase):
 
     def test_asteroids_http_failure_does_not_hide_unrelated_groups(self):
         states=self.statuses(unavailable={smoke.CARD})
-        self.assert_only_expected_failure(states,['asteroids'])
+        # The card is also one of the catalog routes checked by HEAD. Both
+        # dependent groups must fail; the other eight still execute and PASS.
+        self.assert_only_expected_failure(states,['asteroids','catalog_routes_and_assets'])
 
     def test_committed_manifest_mismatch_fails_before_network_then_consistent_successor_is_derivable(self):
         # A genuine local Git commit with a bad manifest, not an edited working
@@ -159,6 +167,14 @@ class LiveSmokeTests(unittest.TestCase):
                 bad=commit('synthetic wrong manifest, local only')
                 with self.assertRaisesRegex(ValueError,'Approved commit manifest/card mismatch'):
                     smoke.derive_approved(work,bad)
+                evidence=pathlib.Path(tmp)/'negative.json'
+                negative=subprocess.run([sys.executable,'-I',str(HERE/'lsh-live-site-smoke.py'),'--repo',str(work),'--commit',bad,'--base','http://127.0.0.1:1','--attempts','1','--max-seconds','1','--evidence',str(evidence)],capture_output=True,text=True)
+                self.assertEqual(negative.returncode,1,negative.stdout+negative.stderr)
+                self.assertIn('FAIL before any network request',negative.stdout)
+                report=json.loads(evidence.read_text())
+                self.assertEqual(report['status'],'FAIL')
+                self.assertEqual(report['attempts'],[])
+                self.assertIn('Approved commit manifest/card mismatch',report['approvalError'])
                 changed=self.card+b'\n<!-- synthetic consistent successor; not a product approval -->'
                 (work/smoke.CARD).write_bytes(changed)
                 (work/smoke.VERSION).write_bytes(self.manifest_with(smoke.digest(changed)))
