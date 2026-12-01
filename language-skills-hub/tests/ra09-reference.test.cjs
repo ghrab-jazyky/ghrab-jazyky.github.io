@@ -60,7 +60,7 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
  assert.equal(sha(html),'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');
  assert.equal(html,old('cteni/asteroids/index.html'));const integration=require('../scripts/certify-ra09-integration.cjs');
  assert.equal(integration.at(integration.AUDIT,'version.json'),old('version.json'),'historical RA09 version parity');
- integration.assertCombinedVersion();
+ const successor=require('../scripts/certify-cq-r7-integration.cjs');successor.assertCurrentVersion();
  assert.deepEqual(core.parseSmartFeedback(html),before.parseSmartFeedback(html));
  let variants=0,questions=0,states=0,prints=0;
  for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
@@ -78,7 +78,7 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
   for(const mode of print.MODES)for(const format of print.FORMATS){assert.deepEqual(print.printable(v,mode,format),print.printable(b,mode,format));prints++;}
  }
  assert.deepEqual({variants,questions,states,prints},{variants:24,questions:360,states:1689,prints:96});
- for(const p of ['self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/session/unlock-gestures.js','self-check/reading/reading-annotations.js','self-check/reading/print-core.js','self-check/reading/print-page.css','data/cards.json','assets/hub.css'])assert.equal(read(p),old(p),p);
+ for(const p of ['self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/session/unlock-gestures.js','self-check/reading/reading-annotations.js','self-check/reading/print-core.js','self-check/reading/print-page.css','data/cards.json','assets/hub.css'])assert.equal(p==='data/cards.json'?successor.catalogForHistoricalComparison():read(p),old(p),p);
  // Preserve the original F10 first-slice byte proof at the immutable certified revision.
  for(const p of ['self-check/reading/print-page.js','assets/hub.js'])assert.equal(execFileSync('git',['show','bf5553a17ad3c9a54005e331a44aad886dc218d8:language-skills-hub/'+p],{cwd:repo,maxBuffer:16000000}).toString('utf8'),old(p),p);
  console.log('PASS exact 24/360/1689/96 parity');

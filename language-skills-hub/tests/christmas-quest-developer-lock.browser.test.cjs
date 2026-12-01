@@ -10,7 +10,7 @@ const url=p=>origin+'/language-skills-hub/'+p;
 const catalog=url('index.html?skill=konverzace');
 const game=url('konverzace/christmas-quest/index.html');
 const key='lsh:temporary-test-lock:developer:v1';
-const progress='lsh.cq.progress.v2';
+const progress='lsh.cq.progress.v3',legacy='lsh.cq.progress.v2',marker=progress+'.initialized.v1';
 async function routeContext(context){
  await context.route('**/*',route=>{
   const u=new URL(route.request().url());
@@ -41,6 +41,7 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    const p=await context.newPage();await p.goto(catalog);await card(p).waitFor();
    assert.equal(await card(p).locator('.catalog-game-label').innerText(),'Interaktivní hra');
    assert.equal(await city(p).locator('.catalog-game-label').innerText(),'Interaktivní hra');
+   assert.match(await card(p).innerText(),/Osm hratelných misí/);
    assert.equal(await card(p).getByRole('button',{name:/Sdílet se studenty/}).isDisabled(),true);
    assert.equal(await city(p).getByRole('button',{name:/Sdílet se studenty/}).isEnabled(),true);
    // Existing City Quest sharing must remain functional, not just enabled.
@@ -55,6 +56,8 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    assert.equal(context.pages().length,1);await modal.getByRole('button',{name:'Rozumím'}).click();
    const direct=await context.newPage();await direct.goto(game+'?lang=de&level=B2&zamek=1');await guest(direct);
    assert.equal(await direct.evaluate(k=>localStorage.getItem(k),progress),null);
+   assert.equal(await direct.evaluate(k=>localStorage.getItem(k),legacy),null);
+   assert.equal(await direct.evaluate(k=>localStorage.getItem(k),marker),null);
    await direct.locator('#cqDeveloperNotice a').click();await card(direct).waitFor();await direct.close();
    // Existing test activation link is sufficient; catalog button must not be stale.
    await p.evaluate(()=>{location.hash='lsh-test-preview=on'});
@@ -75,6 +78,9 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    assert.equal(await dev.locator('#variant').textContent(),'DE · B2');
    assert.equal(await card(p).getByRole('button',{name:/Sdílet se studenty/}).isDisabled(),true);
    const oldProgress=await dev.evaluate(k=>localStorage.getItem(k),progress);assert.ok(oldProgress);
+   assert.equal(await dev.evaluate(()=>CQ.KEY),progress);
+   assert.equal(await dev.evaluate(k=>localStorage.getItem(k),marker),'1');
+   assert.equal(await dev.evaluate(k=>localStorage.getItem(k),legacy),null,'fresh protected profile does not create historical save');
    const other=await browser.newContext({serviceWorkers:'block'});await routeContext(other);const otherPage=await other.newPage();await otherPage.goto(game);await guest(otherPage);await other.close();
    await p.evaluate(()=>{location.hash='lsh-test-preview=off'});
    await p.waitForFunction(k=>localStorage.getItem(k)===null,key);await guest(dev);

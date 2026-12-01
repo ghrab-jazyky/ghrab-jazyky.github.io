@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const old=p=>execFileSync('git',['show',base+':language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8');
 const core=require('../self-check/reading/reading-core.js');
 const {expected}=require('../scripts/smart-feedback-practice-bundle.cjs');
-const integration=require('../scripts/certify-ra09-integration.cjs');
+const integration=require('../scripts/certify-ra09-integration.cjs'),successor=require('../scripts/certify-cq-r7-integration.cjs');
 const ra03a=require('../scripts/ra03a-asteroids-ui-edits.cjs');
 const ra03b=require('../scripts/ra03b-feedback-edits.cjs');
 const certifiedSource=()=>execFileSync('git',['show','d7c235f88dd5f237878bb491d3b5716f0f0a9b75:language-skills-hub/cteni/asteroids/index.html'],{cwd:repo,maxBuffer:6000000}).toString('utf8');
@@ -30,7 +30,7 @@ test('F6: historical TEST runtime and live unaffected bank, scoring, annotations
   integration.assertCertified(p);
  }
 });
-test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding production manifest; other runtime bytes unchanged',()=>{
+test('F6: exact historical CQ releases and certified R7 successor; other runtime bytes unchanged',()=>{
  const release='74f9ce793a2146a13d079ee77f2c2a89b7e20b8c';
  const candidate='33ffc221ad1e1d3b662ec322ab43440d538af415';
  const game='konverzace/christmas-quest/index.html';
@@ -38,12 +38,12 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
  const pinAU='2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848';
  const actualPin=createHash('sha256').update(fs.readFileSync(path.join(root,game))).digest('hex');
  const pinET='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
- assert.ok([pinJP,pinAU,pinET].includes(actualPin),'Unknown Christmas Quest runtime');
- // Three exact certified runtime identities; no arbitrary manifest/runtime changes are permitted.
+ assert.ok([pinJP,pinAU,pinET,successor.R7].includes(actualPin),'Unknown Christmas Quest runtime');
+ // Four exact certified runtime identities; no arbitrary manifest/runtime changes are permitted.
  const selected=actualPin===pinJP?release:candidate;
  const expectedBlob=(ref,p)=>execFileSync('git',['rev-parse','--verify',ref+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8'}).trim();
  for(const p of [game,'data/cards.json','assets/temporary-test-lock.js','assets/hub.js']){
-  const expected=p===game&&actualPin===pinET?'55824cfbb6c39f189961b456a6500bb94c0a44ab':expectedBlob(p===game?selected:release,p);
+  const expected=p===game&&actualPin===successor.R7?successor.R7_BLOB:p==='data/cards.json'&&actualPin===successor.R7?successor.CATALOG_BLOB:p===game&&actualPin===pinET?'55824cfbb6c39f189961b456a6500bb94c0a44ab':expectedBlob(p===game?selected:release,p);
   assert.match(expected,/^[0-9a-f]{40}$/);
   const actual=execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
   if(p==='assets/hub.js'){
@@ -58,8 +58,7 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
  const asteroids=createHash('sha256').update(read('cteni/asteroids/index.html')).digest('hex');
  assert.equal(createHash('sha256').update(integration.at(integration.MAIN,'cteni/asteroids/index.html')).digest('hex'),integration.OLD_AST,'immutable RA04F source pin');
  assert.equal(asteroids,integration.AST,'exact RA09 source pin');
- assert.equal(actualPin,integration.CQ,'exact current ET6 release');
- integration.assertCombinedVersion();
+ assert.equal(actualPin,successor.assertCurrentVersion(),'exact current certified CQ release');
  assert.equal(manifest.contentHashes['rl-asteroids'],asteroids);
  assert.deepEqual({...manifest,contentHashes:{...manifest.contentHashes,'cl-christmas-quest':pinJP,'rl-asteroids':original.contentHashes['rl-asteroids']}},original,'only two independently certified content hashes may differ');
 });

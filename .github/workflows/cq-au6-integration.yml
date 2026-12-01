@@ -64,7 +64,8 @@ jobs:
           if [ "$CQ_TLS" = 1 ]; then
             openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -keyout "$CQ_TLS_KEY" -out "$CQ_TLS_CERT"
           fi
-          if [ "$(sha256sum language-skills-hub/konverzace/christmas-quest/index.html | cut -d' ' -f1)" = "4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142" ]; then
+          pin="$(sha256sum language-skills-hub/konverzace/christmas-quest/index.html | cut -d' ' -f1)"
+          if [ "$pin" = "4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142" ] || [ "$pin" = "63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00" ]; then
             node --test language-skills-hub/tests/christmas-quest-et8-release.test.cjs
           else
             node language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs

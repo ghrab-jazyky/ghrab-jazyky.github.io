@@ -1,4 +1,4 @@
-# Christmas Quest 0.11.0 v Language Skills Hub (kandidát)
+# Christmas Quest 0.12.0 v Language Skills Hub (kandidát – NEPUBLIKOVÁNO)
 
 Karta Christmas Quest v Conversation Lab nabízí osm hratelných destinací (IS, MX, ES, PH, CO, JP, AU, ET), čtyři jazyky (EN, ES, DE, FR) a šest úrovní (A1–C2). S City Quest používá označení „Interaktivní hra“. Katalog zachovává parametry `lang`, `level`, `zamek` a `practice`. Sdílení se studenty a QR jsou vypnuté i ve vývojářském režimu.
 
@@ -10,11 +10,13 @@ Herní skript je ve výchozím stavu inertní. CSP povoluje přesné hashe půvo
 
 ## Ověření vydání
 
-Publikační allowlist pro Christmas Quest obsahuje jedinou cestu `language-skills-hub/konverzace/christmas-quest/index.html`. SHA-256 tohoto HTML je `4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142`. Původní neuzamčené HTML a podklady rollbacku patří mimo repozitář.
+Publikační allowlist pro Christmas Quest obsahuje jedinou cestu `language-skills-hub/konverzace/christmas-quest/index.html`. SHA-256 tohoto HTML je `63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00`. Původní neuzamčené HTML nepublikovat. Kompatibilní rollback je uložený jako artefakt CI mimo publikační allowlist.
 
 Omezené vydání vyžaduje ověřený changelog „Co je nového“ s potvrzeným datem, kontrolu migrace a rollbacku, prohlížečové regrese a nezávislou revizi konkrétního commitu. Publikaci z `main` provádí výhradně ruční workflow `lsh-pages-approved-publish.yml` po schválení přesného SHA vlastníkem. Studentský pilot do této etapy nepatří.
 
 ## Rollback
+
+**Od verze 0.12.0 je návrat na původní 0.10.0/0.11.0 zakázán.** Použijte výhradně níže popsaný kompatibilní rollback. Historické pokyny v tomto dokumentu se vztahují pouze k dřívějším vydáním.
 
 Integraci stáhněte cíleným novým commitem. Ponechte klíče `lsh.cq.progress.v1`, `lsh.cq.progress.v2` a jejich zálohy. Verze 0.7.4 může měnit v1. Verze 0.8.1 po návratu použije v2 a případné mezitím provedené změny v1 automaticky nesloučí. Při odvolání záznamu v učitelském changelogu zachovejte dosavadní historii a monotónní sekvenci oznámení. Sdílený příznak zámku a aktivaci ponechte, dokud je používá alespoň jedna část LSH.
 
@@ -27,3 +29,10 @@ Austrálie jako sedmá hratelná destinace: Beach Lights Pop, tři kola (6/8/10 
 
 ## ET8 — kandidát 0.11.0
 Etiopie je osmá a poslední destinace; tři místnosti, 12 fragmentů, SOLO/PAIR, EN/ES/DE/FR, A1–C2. Ukládají se dokončené místnosti. Po osmi artefaktech je dostupné skutečné finále celé kampaně. Certifikace ET6: CI 46498697748; ET7: CI 46500022556. Při rollbacku na 0.10.0 nejdříve zálohovat postup v lsh.cq.progress.v2; starší verze nezná etiopské checkpointy. Datum 1. 12. 2026 je návrh vydání, nikoli doklad publikace. Vývojářský zámek, zákaz sdílení a schválení přesného main SHA zůstávají povinné.
+
+## CQ-R7 — kandidát 0.12.0 (NO DEPLOY)
+- Přesný certifikovaný herní soubor SHA-256 `63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00`, R6 CI 46704699528 a 46704699256 (8/8). Integrační preflight R7-A 46706986629 (36 karet, 96 PDF, pět negativních kontrol, 18 statických a 4 prohlížečové testy).
+- Ochrana lokálního postupu používá `lsh.cq.progress.v3`, marker `.initialized.v1`, původní migraci archivuje v `.migration-source.v1`. Původní klíče a archiv nemažte. Chráněná data se neslučují s novějšími změnami historické verze; při chybě hra zastaví relaci.
+- Kompatibilní návratový kandidát `a69b31257dec5732be6ac769c5978a7a365b3a1e0e35f7173716e3ec17f99a4b` (R6 build artefakt 15518535665, R7-A artefakt 15518119600) používá stejné herní jádro, ochranu a osm destinací, pouze předchozí vzhled finále. Nikdy nenasazovat neupravené starší verze. Skutečné vydání rollbacku musí mít vlastní přesnou integraci manifestu, nové kontrolní součty publikačního nástroje, regresi a schválení vlastníkem.
+- Centrální slovníček je oddělený; hra nemá dodatečné síťové požadavky ani externí skripty. Herní skóre není ověřená známka. Zámek a zákaz sdílení/QR zůstávají aktivní. Není schváleno studentské použití.
+- Changelog návrh `christmas-quest-r7-changelog-draft.json`, sekvence 16/revize 12, datum null; veřejná historie zůstává na sekvenci 15. Před publikací potvrdit datum, zkontrolovat aktuální main, navazující testy a přesný release SHA. CI tohoto kandidátu nesmí publikovat.
