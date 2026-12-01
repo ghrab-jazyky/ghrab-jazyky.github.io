@@ -1,0 +1,102 @@
+name: LSH RA09 F10 catalog capabilities and exact PDF parity (NO DEPLOY)
+on:
+  pull_request:
+    branches: [fix/lsh-ra09-publish-contract]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: lsh-ra09-f10-catalog
+  cancel-in-progress: false
+jobs:
+  model:
+    if: github.head_ref == 'fix/lsh-ra09-catalog-capabilities' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+          node --check language-skills-hub/assets/hub.js
+          node --check language-skills-hub/self-check/reading/print-page.js
+          node language-skills-hub/scripts/reading-catalog-capabilities-bundle.cjs --check
+          node --test language-skills-hub/tests/ra09-catalog-capabilities.test.cjs language-skills-hub/tests/ra09-reference.test.cjs language-skills-hub/tests/ra07-runtime.test.cjs
+  browser:
+    needs: model
+    if: github.head_ref == 'fix/lsh-ra09-catalog-capabilities' && github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - env:
+          RA07_ENGINE: ${{ matrix.engine }}
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra09-http.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/cteni/asteroids/index.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test --test-concurrency=1 language-skills-hub/tests/ra09-catalog-capabilities.browser.test.cjs
+          node --test --test-concurrency=1 --test-name-pattern='F07|F09' language-skills-hub/tests/ra07-runtime.browser.test.cjs
+  pdf-parity:
+    needs: model
+    if: github.head_ref == 'fix/lsh-ra09-catalog-capabilities' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qpdf poppler-utils
+          npm install --no-save --ignore-scripts playwright@1.56.1 hyphen@1.14.1
+      - run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra09-pdf.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/self-check/reading/print-page.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
+          node language-skills-hub/scripts/ra09-pdf-parity.cjs
+          node language-skills-hub/scripts/verify-reading-print-assets.cjs
+          test "$(git diff --name-only)" = 'language-skills-hub/printouts/rl-asteroids/manifest-all.json'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ra09-f10-catalog-pdf-provenance
+          path: ra09-pdf-evidence/
+          if-no-files-found: error
