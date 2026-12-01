@@ -2,8 +2,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const core=require('../self-check/reading/reading-core.js'),{chromium,webkit}=require('playwright');
 const source=fs.readFileSync(path.join(__dirname,'../cteni/asteroids/index.html'),'utf8'),data=core.parseReadingData(source);
-const base='http://127.0.0.1:8765/language-skills-hub/',name=process.env.RA07_ENGINE,engine={chromium,webkit}[name];
-assert.ok(engine,'RA07_ENGINE');
+const base='http://127.0.0.1:8765/language-skills-hub/',requested=process.env.RA07_ENGINE;
+const engines={chromium,webkit};
+if(requested!==undefined)assert.ok(Object.hasOwn(engines,requested),'RA07_ENGINE');
+for(const name of requested===undefined?Object.keys(engines):[requested]){
+const engine=engines[name];
 const cases=[
  ['en','lang=en&level=B2&level=C1','This test link is not valid'],
  ['es','lang=es&level=','Este enlace de la prueba no es válido'],
@@ -126,3 +129,4 @@ test('RA07 '+name+' F09 manifest refresh, pending state, late response isolation
   assert.deepEqual(errors,[]);
  }finally{release();}
 }));
+}

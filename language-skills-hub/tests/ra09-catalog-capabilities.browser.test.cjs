@@ -1,7 +1,10 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),{chromium,webkit}=require('playwright');
-const name=process.env.RA07_ENGINE,engine={chromium,webkit}[name],base='http://127.0.0.1:8765/language-skills-hub/';
-assert.ok(engine,'RA07_ENGINE');
+const base='http://127.0.0.1:8765/language-skills-hub/',requested=process.env.RA07_ENGINE;
+const engines={chromium,webkit};
+if(requested!==undefined)assert.ok(Object.hasOwn(engines,requested),'RA07_ENGINE');
+for(const name of requested===undefined?Object.keys(engines):[requested]){
+const engine=engines[name];
 test('F10 '+name+' catalog capability scope and exact PDF/teacher URL compatibility',{timeout:120000},async()=>{
  const b=await engine.launch({headless:true});
  const ctx=await b.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',reducedMotion:'reduce'});
@@ -42,3 +45,4 @@ test('F10 '+name+' catalog capability scope and exact PDF/teacher URL compatibil
   assert.deepEqual(errors,[]);
  }finally{await ctx.close();await b.close();}
 });
+}

@@ -11,8 +11,14 @@ function rounds(list){
  const by=new Map();for(const e of list){if(!by.has(e.id))by.set(e.id,[]);by.get(e.id).push(e);}
  const n=Math.max(0,...[...by.values()].map(v=>v.length));return Array.from({length:n},(_,i)=>[...by.values()].map(v=>v[i]).filter(Boolean));
 }
-const engineName=process.env.RA06C_ENGINE,mode=process.env.RA06C_MODE;
-assert.ok(['chromium','webkit'].includes(engineName));assert.ok(['practice','test'].includes(mode));
+// Matrix jobs can select one explicit combination; unconfigured full-suite
+// runs must execute all four, not fail at import or silently skip coverage.
+const requestedEngine=process.env.RA06C_ENGINE,requestedMode=process.env.RA06C_MODE;
+const engines=['chromium','webkit'],modes=['practice','test'];
+if(requestedEngine!==undefined)assert.ok(engines.includes(requestedEngine),'RA06C_ENGINE');
+if(requestedMode!==undefined)assert.ok(modes.includes(requestedMode),'RA06C_MODE');
+for(const engineName of requestedEngine===undefined?engines:[requestedEngine])
+for(const mode of requestedMode===undefined?modes:[requestedMode]){
 const engine={chromium,webkit}[engineName];
 test('RA06C '+engineName+' '+mode+': all 184 revised tips, correct selection, disclosure and no added traffic',{timeout:1200000},async()=>{
  const browser=await engine.launch({headless:true});let count=0,variants=0,journeys=0;
@@ -85,3 +91,4 @@ test('RA06C '+engineName+' '+mode+': all 184 revised tips, correct selection, di
   assert.equal(count,184);console.log(JSON.stringify({status:'PASS',engine:engineName,mode,tipStates:count,variants,journeys,addedNetworkRequests:0}));
  }finally{await browser.close();}
 });
+}

@@ -3,8 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {chromium,webkit}=require('playwright');
 const core=require('../self-check/reading/reading-core.js');
 const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'cteni/asteroids/index.html'),'utf8'),data=core.parseReadingData(source);
-const a=JSON.parse(fs.readFileSync(path.join(root,'docs/ra06a/PROPOSAL.json'),'utf8')),b=JSON.parse(fs.readFileSync(path.join(root,'docs/ra06b/PROPOSAL.json'),'utf8'));
-const proposal={edits:[...a.edits,...b.edits]};assert.equal(proposal.edits.length,73);assert.equal(new Set(proposal.edits.map(e=>e.id)).size,73);
+const proposal={edits:require('./ra09-certified-editorial.cjs').expectedEdits('RA06AB')};assert.equal(proposal.edits.length,73);assert.equal(new Set(proposal.edits.map(e=>e.id)).size,73);
 const base='http://127.0.0.1:8765/language-skills-hub/';
 for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
  test('RA06AB '+name+' practice: exact options, first step, disclosure, retry and first attempt',{timeout:360000},async()=>{

@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {chromium,webkit}=require('playwright');
 const core=require('../self-check/reading/reading-core.js');
 const v=core.variantFromData(core.parseReadingData(fs.readFileSync(path.join(__dirname,'../cteni/asteroids/index.html'),'utf8')),'en','B2');
-const bank=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/smart-feedback-asteroids-f1/en-B2.json'),'utf8')).variants['en/B2'];
+const bank=require('./ra09-certified-editorial.cjs').expectedF1Bank();
 const candidate='http://127.0.0.1:8765/language-skills-hub/self-check/reading/index.html?topic=rl-asteroids&lang=en&level=B2';
 const baseline=candidate.replace(':8765',':8766');
 const evidence=process.env.SF_EVIDENCE||'sf-evidence';fs.mkdirSync(evidence,{recursive:true});
@@ -75,16 +75,21 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
    base=await contextFor(browser,name+'-baseline',{baseline:true});
    const norm=x=>x.map(r=>r.method+' '+new URL(r.url).pathname+new URL(r.url).search).sort();
    flow=await contextFor(browser,name+'-mixed');
-   // RA-02 changes only three cache-version URLs, never the number of
-   // bootstrap requests. Derive the exact expected multiset from the
-   // original F1 baseline; no generic query stripping or request exemptions.
+   // Exact RA02/RA07/RA09 URL replacements, never a new bootstrap request.
+   // Preserve the full multiset including all unrelated query strings.
    const expectedBootstrap=norm(base.traffic.before);
-   for(const asset of ['reading/reading.js','session/attempt-core.js','session/session-ui.js']){
+   const versions={
+    'reading/reading-core.js':'ra09-1',
+    'reading/reading.js':'ra02-deadline-1-ra07-1-ra09-1',
+    'session/attempt-core.js':'ra02-deadline-1',
+    'session/session-ui.js':'ra02-deadline-1'
+   };
+   for(const [asset,version] of Object.entries(versions)){
     const original='GET /language-skills-hub/self-check/'+asset;
     assert.equal(expectedBootstrap.filter(r=>r===original).length,1,'Missing or duplicate historical request '+original);
-    expectedBootstrap[expectedBootstrap.indexOf(original)]=original+'?v=ra02-deadline-1';
+    expectedBootstrap[expectedBootstrap.indexOf(original)]=original+'?v='+version;
    }
-   assert.deepEqual(norm(flow.traffic.before),expectedBootstrap.sort(),'Bootstrap request multiset changed beyond RA-02 cache versions');
+   assert.deepEqual(norm(flow.traffic.before),expectedBootstrap.sort(),'Bootstrap request multiset changed beyond exact certified cache versions');
    const {page,traffic}=flow;
    assert.equal(await page.locator('#results').isHidden(),true);
    assert.equal(await page.locator('#resultDetails article').count(),0);

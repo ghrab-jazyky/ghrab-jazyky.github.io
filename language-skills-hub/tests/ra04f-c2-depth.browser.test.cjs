@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {chromium,webkit}=require('playwright');
 const core=require('../self-check/reading/reading-core.js');
 const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'cteni/asteroids/index.html'),'utf8'),data=core.parseReadingData(source);
-const proposal=JSON.parse(fs.readFileSync(path.join(root,'docs/ra04f-c2/PROPOSAL.json'),'utf8'));
+const proposal={edits:require('./ra09-certified-editorial.cjs').expectedEdits('RA04F')};assert.equal(proposal.edits.length,23);
 const base='http://127.0.0.1:8765/language-skills-hub/';
 for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
  test('RA04F '+name+' all 23 revised practice items: real selection, feedback and retry',{timeout:240000},async()=>{
