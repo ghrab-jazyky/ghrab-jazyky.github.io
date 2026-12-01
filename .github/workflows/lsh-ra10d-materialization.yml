@@ -1,0 +1,77 @@
+name: LSH RA10-D exact materialization and PDF candidate (NO DEPLOY)
+on:
+  push:
+    branches: [fix/lsh-ra10-d-materialization]
+    paths:
+      - '.github/workflows/lsh-ra10d-materialization.yml'
+      - 'language-skills-hub/scripts/ra10d-*'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lsh-ra10d-materialization
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/fix/lsh-ra10-d-materialization'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact C5 source and reconstruct the certified candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 2eb19f5dc36d443a8017182192508058b8c7df3f HEAD
+          git diff --exit-code 2eb19f5dc36d443a8017182192508058b8c7df3f -- language-skills-hub/docs/ra10c language-skills-hub/scripts/prepare-ra10c-editorial.cjs language-skills-hub/scripts/ra10-semantic-audit.cjs language-skills-hub/cteni/asteroids/index.html language-skills-hub/version.json language-skills-hub/printouts/rl-asteroids
+          node language-skills-hub/scripts/prepare-ra10c-editorial.cjs ra10d-evidence
+          node language-skills-hub/scripts/ra10d-materialize.cjs --apply
+          node language-skills-hub/scripts/ra10-semantic-audit.cjs --require-clean --report=ra10d-evidence/ACTUAL_CARD_SEMANTIC.json
+      - name: Install pinned PDF renderer and inspection dependencies
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qpdf poppler-utils python3-venv
+          python3 -m venv /tmp/ra10d-venv
+          /tmp/ra10d-venv/bin/pip install --disable-pip-version-check pymupdf==1.26.5
+          npm install --no-save --ignore-scripts --package-lock=false playwright@1.56.1 hyphen@1.14.1
+      - name: Regenerate complete PDF corpus, reconcile exact retained bytes, and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra10d-http.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/self-check/reading/print-page.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
+          node language-skills-hub/scripts/ra10d-materialize.cjs --reconcile
+          node language-skills-hub/scripts/verify-reading-print-assets.cjs
+          /tmp/ra10d-venv/bin/python language-skills-hub/scripts/ra10d-pdf-render.py
+          node language-skills-hub/scripts/ra10d-materialize.cjs --stage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra10d-rendered-evidence
+          path: |
+            ra10d-visual/
+            ra10d-evidence/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ra10d-exact-candidate-assets
+          path: ra10d-output/
+          if-no-files-found: error
