@@ -27,7 +27,7 @@ function build(bytes){
  h.edit(oldRT,rt,'parent UI script');h.edit(token(oldRT),token(rt),'parent CSP script');
  h.edit(oldCSS,newCSS,'scoped finale stylesheet');h.edit(token(oldCSS),token(newCSS),'parent CSP stylesheet');
  h.edit('<section id="finale" class="view" hidden><div class="finale">','<section id="finale" class="view" hidden><div class="finale" id="cqChapterBridge">','identify unchanged bridge');
- h.edit('</div></div></div></section>\n<section id="settings"','</div></div></div>'+read('R5_finale.html')+'</section>\n<section id="settings"','append separate grand finale');
+ h.edit('</div></div></div></section>\n</main><footer>','</div></div></div>'+read('R5_finale.html')+'</section>\n</main><footer>','append separate grand finale');
  const html=h.value,changes=h.proof(),q=html.match(policy)[1];
  for(const item of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(q.includes(token(item[1])),'parent inline CSP');
  for(const item of t.child.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(q.includes(token(item[1])),'inherited CSP');
