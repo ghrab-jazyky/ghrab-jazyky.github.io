@@ -1,0 +1,59 @@
+name: RA09 exact live HTTPS verification for independent review (READ ONLY)
+on:
+  push:
+    branches: [audit/ra09-claude-live-verify-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/audit/ra09-claude-live-verify-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 11459aa5e6c89abfe9831fed795ffd74d8f3fc14
+          persist-credentials: false
+      - name: Compare exact public HTTPS responses to approved production bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p live-evidence
+          python3 - <<'PY'
+          import hashlib,json,pathlib,urllib.request,urllib.parse,datetime,concurrent.futures,sys
+          root=pathlib.Path('.')
+          pin='11459aa5e6c89abfe9831fed795ffd74d8f3fc14'
+          base='https://ghrab-jazyky.github.io/'
+          lsh='language-skills-hub/'
+          version=json.loads((root/(lsh+'version.json')).read_text())
+          manifest=json.loads((root/(lsh+'printouts/rl-asteroids/manifest-all.json')).read_text())
+          paths=[lsh+p for p in ['index.html','version.json','data/cards.json','data/teacher-changelog.json','cteni/asteroids/index.html','konverzace/christmas-quest/index.html','self-check/reading/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading-practice-annotations.js','self-check/reading/print-page.js','self-check/reading/print-page.html','assets/hub.js','assets/temporary-test-lock.js','sw.js','printouts/rl-asteroids/manifest-all.json']]
+          paths += [lsh+f['path'] for f in manifest['files']]
+          def probe(p):
+              local=(root/p).read_bytes()
+              expected=hashlib.sha256(local).hexdigest()
+              url=base+urllib.parse.quote(p,safe='/')+'?ra09_review='+pin
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'LSH-RA09-read-only-review','Cache-Control':'no-cache','Accept-Encoding':'identity'})
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read()
+                      actual=hashlib.sha256(raw).hexdigest()
+                      return {'path':p,'url':url,'status':r.status,'bytes':len(raw),'expectedSHA256':expected,'actualSHA256':actual,'match':r.status==200 and actual==expected,'contentType':r.headers.get('Content-Type'),'etag':r.headers.get('ETag')}
+              except Exception as e:
+                  return {'path':p,'expectedSHA256':expected,'match':False,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(probe,paths))
+          report={'checkedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'approvedCommit':pin,'status':'PASS' if all(r['match'] for r in results) else 'FAIL','matches':sum(r['match'] for r in results),'total':len(results),'checks':results,'note':'Independent read-only targeted hash verification. No production modification; URL query cache bust is test-only.'}
+          pathlib.Path('live-evidence/LIVE_HTTPS_EXACT.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps({k:v for k,v in report.items() if k!='checks'},indent=2))
+          for r in results:
+              if not r['match']:print(json.dumps(r))
+          sys.exit(0 if report['status']=='PASS' else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra09-live-https-exact-evidence
+          path: live-evidence/
+          if-no-files-found: warn
