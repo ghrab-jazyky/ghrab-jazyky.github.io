@@ -1,0 +1,7 @@
+# RA10-E2 targeted regression repair (NO DEPLOY)
+
+Input b605bc0082112e01eec07794f37403cc7a2ef15a: PR 206, 24/32 workflows PASS and 8 FAIL. Logs show five failing assertions/tests repeated in four files: ET8 manifest historical assertion, D3/F3 exact old live card pin, RA03B old fingerprint, R-12 ES/C1 and FR/C1 literal keys. The strict semantic gate and F6 practice certification passed. No evidence of an actual application failure at those assertions.
+
+Repair exactly those four test files. ET8 retains the exact historical combined manifest and requires the independently pinned one-hash RA10 successor. D3 retains all F4.2, RA05, RA08 and RA09 proofs and exact byte/hash checks, and adds immutable E1 card SHA256 and blob. RA03B retains historical fingerprint, clue, selected distractor and tip assertions; repeats clue/tip/valid-bank checks on live C6 and computes the correct content-dependent fingerprint. R-12 retains all historical literal keys on the immutable RA09 source and repeats the same item, tab, key, distractor, evidence and explanation assertions on the independently reconstructed RA10 editorial ledger; scoring and print synchronization tests remain unchanged.
+
+No edits to card, PDFs, version, runtime, changelog, publication builder or workflow configuration. No test skipping or relaxing. Repeat PR certification on exact successor HEAD before release. F01/F02 and actual second-card F10 migration remain open. No production authorization.

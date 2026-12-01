@@ -1,0 +1,23 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),repo=path.dirname(root),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
+const {valid}=require('../assets/whats-new-data.js');
+const at=(r,p)=>cp.execFileSync('git',['show',r+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8',maxBuffer:16000000});
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex'),blob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
+test('RA10 release 16 appends exactly two reviewed notes, retains all fifteen former announcements and certified assets',()=>{
+ const before=at('03520f1e8abd241b25eab46bf69af0972bb86edd','data/teacher-changelog.json'),old=JSON.parse(before),raw=read('data/teacher-changelog.json'),live=JSON.parse(raw),d=json('docs/ra10-teacher-changelog-draft.json');
+ a.equal(blob(before),'6e7cefa72578bcd447bb0b282be11146075e6dcc');a.equal(old.latestAnnouncementSequence,15);a.equal(old.contentRevision,11);a.equal(old.releases.length,15);
+ a.ok(valid(old));a.ok(valid(live));
+ a.equal(d.status,'OWNER_APPROVED_CANDIDATE_NOT_DEPLOYED');a.equal(d.publishedAt,'2026-12-01');a.equal(d.sequence,16);a.equal(d.contentRevision,12);
+ a.equal(live.latestAnnouncementSequence,16);a.equal(live.contentRevision,12);a.equal(live.releases.length,16);a.equal(live.releases[0].changes.length,2);
+ const note={id:'lsh-'+d.publishedAt+'-'+d.idSuffix,sequence:d.sequence,publishedAt:d.publishedAt,title:d.title,changes:d.changes};
+ a.equal(raw,JSON.stringify({...old,latestAnnouncementSequence:16,contentRevision:12,releases:[note,...old.releases]},null,2)+'\n');
+ a.equal(live.releases.reduce((n,r)=>n+r.changes.length,0),24);
+ a.match(note.changes[0].description,/94 úloh/);a.match(note.changes[0].description,/24 výchozích čtecích textů/);
+ a.match(note.changes[1].description,/48 PDF pracovních listů/);a.match(note.changes[1].description,/48 čtecích PDF/);a.match(note.changes[1].description,/96 PDF/);
+ a.ok(note.publishedAt<=new Date().toISOString().slice(0,10));
+ a.equal(read('version.json'),at('d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451','version.json'));
+ a.equal(sha(read('cteni/asteroids/index.html')),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+ a.equal(sha(read('printouts/rl-asteroids/manifest-all.json')),'5d1d3914fe3787d250c2c7cb35e21534d55dc550c25c240347d862e563cebeae');
+ a.equal(read('konverzace/christmas-quest/index.html'),at('03520f1e8abd241b25eab46bf69af0972bb86edd','konverzace/christmas-quest/index.html'));
+});

@@ -10,7 +10,10 @@ const at=(ref,p)=>execFileSync('git',['show',ref+':language-skills-hub/'+p],{cwd
 const read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=s=>createHash('sha256').update(s).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 function ledger(p){const immutable=at(CERTIFIED,p);assert.equal(read(p),immutable,'ledger drift: '+p);return JSON.parse(immutable);}
-const before=at(RA05,file),live=read(file);
+const RA09='11459aa5e6c89abfe9831fed795ffd74d8f3fc14',RA10='d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451',C6='e78b5f48778e9fb552b2cfde17903fb00a4d1ce7';
+const before=at(RA05,file),live=at(RA09,file),successor=read(file);
+assert.equal(sha(successor),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1','exact RA10 source');
+assert.equal(successor,at(RA10,file),'immutable E1 source');
 assert.equal(sha(before),'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1','RA05 historical source');
 assert.equal(sha(live),'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264','exact certified RA09 source');
 const baseData=core.parseReadingData(before),baseBank=core.parseSmartFeedback(before);
@@ -77,8 +80,32 @@ for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
  }
 }
 assert.equal(checked,360);assert.equal(tipStates,1329);
+// The complete historical RA09 ledger was checked above, on immutable bytes.
+// Extend the independent expected items only with the four exact C6 ledgers.
+const ra10Edits=new Map(),successorData=core.parseReadingData(successor),successorBank=core.parseSmartFeedback(successor);
+for(const name of ['PROPOSAL_EN_AND_QUOTES.json','PROPOSAL_ES.json','PROPOSAL_DE.json','PROPOSAL_FR.json']){
+ const p='docs/ra10c/'+name,raw=at(C6,p);
+ assert.equal(read(p),raw,'RA10 ledger drift '+p);
+ const l=JSON.parse(raw);assert.equal(l.baseCommit,RA09);assert.equal(l.baseSourceSHA256,'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');
+ for(const e of l.edits){
+  assert.ok(!ra10Edits.has(e.id),e.id);const x=expectedById.get(e.id);assert.ok(x,e.id);
+  assert.equal(e.lang,x.lang);assert.equal(e.level,x.level);assert.deepEqual(pair(x),e.before);
+  assert.equal(e.after.question.answer,x.question.answer);assert.deepEqual(e.after.feedback,x.feedback);
+  x.question=clone(e.after.question);ra10Edits.set(e.id,e);
+ }
+}
+assert.equal(ra10Edits.size,94);
+for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
+ const key=lang+'/'+level,a=liveData[lang][level],b=successorData[lang][level];
+ assert.deepEqual({...a,questions:[]},{...b,questions:[]});
+ assert.equal(a.questions.length,b.questions.length);
+ for(const [i,q]of b.questions.entries()){
+  assert.equal(q.id,a.questions[i].id);assert.deepEqual(q,expectedById.get(q.id).question);
+  assert.deepEqual(successorBank.variants[key].questions[q.id],expectedById.get(q.id).feedback);
+ }
+}
 function expectedEdits(stage){
- const entries={RA04F:ra04f.edits,RA06A:ra06a.edits,RA06AB:[...ra06a.edits,...ra06b.edits]}[stage];
+ const entries={RA04F:ra04f.edits,RA06A:ra06a.edits,RA06AB:[...ra06a.edits,...ra06b.edits],RA10:[...ra10Edits.values()]}[stage];
  assert.ok(entries,'unknown historical stage');
  return entries.map(e=>({...clone(e),after:clone(pair(expectedById.get(e.id)))}));
 }
@@ -86,7 +113,11 @@ function expectedF1Bank(){
  const original=ledger('docs/smart-feedback-asteroids-f1/en-B2.json').variants['en/B2'];
  assert.deepEqual(original,baseBank.variants['en/B2'],'immutable F1 EN/B2 bank');
  const expected={...clone(original),questions:Object.fromEntries(Object.keys(original.questions).map(id=>[id,clone(expectedById.get(id).feedback)]))};
- assert.deepEqual(expected,liveBank.variants['en/B2'],'certified successor F1 bank');
- return expected;
+ assert.deepEqual(expected,liveBank.variants['en/B2'],'certified RA09 successor F1 bank');
+ // Only content-dependent fingerprint changes; all questions' feedback is exact.
+ const pinned=core.parseSmartFeedback(at(RA10,file)).variants['en/B2'];
+ const current={...expected,sourceFingerprint:pinned.sourceFingerprint};
+ assert.deepEqual(current,successorBank.variants['en/B2'],'certified RA10 successor F1 bank');
+ return current;
 }
-module.exports={expectedEdits,expectedF1Bank,summary:Object.freeze({questions:checked,editorialChanges:successors.size,tipStates,revised,ra04f:ra04f.edits.length})};
+module.exports={expectedEdits,expectedF1Bank,summary:Object.freeze({questions:checked,editorialChanges:successors.size,tipStates,revised,ra04f:ra04f.edits.length,ra10:ra10Edits.size})};

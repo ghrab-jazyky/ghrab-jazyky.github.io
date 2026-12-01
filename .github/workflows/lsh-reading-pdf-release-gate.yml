@@ -26,6 +26,8 @@ jobs:
           package-manager-cache: false
       - name: Test PDF scope classifier (always)
         run: node --test language-skills-hub/tests/rl-pdf-scope.test.cjs
+      - name: Asteroids independent semantic no-regression gate (always)
+        run: node language-skills-hub/scripts/ra10-semantic-audit.cjs --require-clean
       - name: Determine whether PDF inputs changed
         id: check
         shell: bash
@@ -63,6 +65,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # Immutable RA09/RA10 editorial and fingerprint proofs require history.
       - uses: actions/setup-node@v5
         with:
           node-version: '24'

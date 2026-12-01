@@ -1,0 +1,67 @@
+name: LSH RA10-E1 save exact certified assets (NO DEPLOY)
+on:
+  push:
+    branches: [fix/lsh-ra10-d-materialization]
+    paths:
+      - '.github/workflows/lsh-ra10e-save-assets.yml'
+      - 'language-skills-hub/scripts/ra10e-save-assets.cjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lsh-ra10e-save-assets
+  cancel-in-progress: false
+jobs:
+  save:
+    if: github.ref == 'refs/heads/fix/lsh-ra10-d-materialization'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require immutable D2 certification and artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/fix/lsh-ra10-d-materialization'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "$GITHUB_REF" | awk '{print $1}')" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46708097800" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46708097800" --jq .head_sha)" = eec3c821da7393af7f95601cf7bdd8ada1188b25
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46708097800/artifacts" --jq '.artifacts[] | select(.id==15520016658) | .digest')" = sha256:5c9b2a62f6753b3f9824b499dbe662cad6bb2bfbf05a6c85edb7105480f89c1c
+      - uses: actions/download-artifact@v4
+        with:
+          name: ra10d2-exact-candidate-assets
+          path: ra10e-certified-assets
+          run-id: 46708097800
+          github-token: ${{ github.token }}
+      - name: Verify and apply only certified assets
+        run: |
+          set -euo pipefail
+          node language-skills-hub/scripts/ra10e-save-assets.cjs ra10e-certified-assets
+          node language-skills-hub/scripts/ra10-semantic-audit.cjs --require-clean
+      - name: Save exact 51 asset paths to isolated branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/fix/lsh-ra10-d-materialization'
+          test "$(git ls-remote origin "$GITHUB_REF" | awk '{print $1}')" = "$GITHUB_SHA"
+          git add --pathspec-from-file=ra10e-expected-paths.txt
+          git diff --cached --name-only | sort > /tmp/ra10e-staged.txt
+          diff -u ra10e-expected-paths.txt /tmp/ra10e-staged.txt
+          test "$(wc -l < /tmp/ra10e-staged.txt)" = 51
+          git diff --exit-code
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(ra10): save exact D2 certified content and 48 validated worksheets"
+          git push origin HEAD:"$GITHUB_REF"
+          git rev-parse HEAD
