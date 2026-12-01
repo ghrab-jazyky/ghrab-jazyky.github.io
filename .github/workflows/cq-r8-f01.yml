@@ -1,0 +1,26 @@
+name: CQ R8 F01 exact feedback-only retest (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r8-f01-feedback']
+    paths:
+      - 'docs/christmas-quest/cq-r8/**'
+      - '.github/workflows/cq-r8-f01.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node docs/christmas-quest/cq-r8/R8_build_candidate.cjs
+      - run: node --test docs/christmas-quest/cq-r8/R8_fire.test.cjs
+      - run: git diff --exit-code -- language-skills-hub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r8-f01-exact-pair
+          path: cq-r8-f01-evidence/
+          if-no-files-found: error
