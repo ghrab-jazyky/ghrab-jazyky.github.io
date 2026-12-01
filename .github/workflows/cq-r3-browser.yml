@@ -1,0 +1,43 @@
+name: CQ R3 responsive and touch certification (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r3-responsive']
+    paths:
+      - 'docs/christmas-quest/cq-r3/R3_browser.cjs'
+      - 'docs/christmas-quest/cq-r3/R3_build_candidate.cjs'
+      - 'docs/christmas-quest/cq-r3/R3_responsive.css'
+      - '.github/workflows/cq-r3-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-r3-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Real browser geometry, touch controls and final-room regression
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r3/R3_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r3-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r3-matrix/
+          if-no-files-found: warn
