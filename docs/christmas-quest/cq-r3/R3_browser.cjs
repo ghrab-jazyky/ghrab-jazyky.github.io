@@ -124,10 +124,28 @@ async function tapCell(p,f,x,y){
 async function scrollBody(f){
  const body=f.locator('#dlgBody'),m=await body.evaluate(e=>({ch:e.clientHeight,sh:e.scrollHeight,top:e.scrollTop}));
  if(m.sh>m.ch+2){
-  await body.focus();await body.press('End');
-  await f.waitForFunction(()=>document.querySelector('#dlgBody').scrollTop>0);
-  await geometry(f,'dialog','after keyboard scroll');
-  await body.press('Home');await f.waitForFunction(()=>document.querySelector('#dlgBody').scrollTop===0);
+  const read=()=>body.evaluate(e=>({top:e.scrollTop,max:Math.max(0,e.scrollHeight-e.clientHeight),height:e.clientHeight,focused:document.activeElement===e}));
+  async function press(key,predicate){
+   await body.press(key);
+   const v=await until(async()=>{const s=await read();return s.focused&&predicate(s)?s:null},'keyboard scroll '+key,4000);
+   a.ok(v.focused,'scroll body retains keyboard focus');return v;
+  }
+  await body.focus();
+  await press('Home',s=>s.top===0);
+  const end=await press('End',s=>s.max>2&&Math.abs(s.top-s.max)<=1);
+  await geometry(f,'dialog','after keyboard End');
+  await press('Home',s=>s.top===0);
+  const down=await press('PageDown',s=>s.top>0);
+  await press('PageUp',s=>s.top===0);
+  const arrow=await press('ArrowDown',s=>s.top>0);
+  await press('ArrowUp',s=>s.top===0);
+  // Repeated endpoint changes test against lingering native smooth scrolling.
+  await press('End',s=>Math.abs(s.top-s.max)<=1);
+  await press('Home',s=>s.top===0);
+  await sleep(120);
+  const final=await read();a.equal(final.top,0,'Home remains at top after rendering');
+  await geometry(f,'dialog','after keyboard Home');
+  pass('R3-B01 explicit keyboard scroll endpoints and focus',{max:end.max,pageDown:down.top,arrowDown:arrow.top,final:final.top});
  }
 }
 async function fullscreen(p,f){
