@@ -1,0 +1,17 @@
+{
+  "idSuffix": "christmas-quest-ethiopia-preview",
+  "sequence": 14,
+  "contentRevision": 10,
+  "publishedAt": "2026-12-01",
+  "title": "Christmas Quest: Etiopie a dokončení osmi destinací",
+  "changes": [
+    {
+      "id": "conversation-christmas-quest-ethiopia-preview",
+      "area": "conversation",
+      "category": "content",
+      "title": "Etiopie – Ztracený kalendář ve vývojářské verzi",
+      "description": "Osmá a poslední destinace Christmas Questu nabízí tři postupně náročnější místnosti, dvanáct úlomků kalendáře, kulturní reálie Etiopie a závěrečnou dobrovolnou jazykovou reflexi. Hra podporuje samostatnou práci i spolupráci ve dvojicích v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2. Dokončené místnosti se ukládají a po získání všech osmi artefaktů je cesta kompletní. Karta zůstává uzamčena pro běžné použití a nelze ji sdílet se studenty.",
+      "teacherBenefit": "Po budoucím zpřístupnění propojí čtení instrukcí, orientaci v prostoru, mediaci, spolupráci a poznávání různých kulturních tradic. Herní skóre není známka z jazyka."
+    }
+  ]
+}

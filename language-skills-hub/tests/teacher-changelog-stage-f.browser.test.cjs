@@ -7,7 +7,7 @@ const STORAGE_KEY='lsh:teacher-whats-new:last-offered-sequence:v1';
 // Only the explicitly selected historical baseline replay expects sequence 9.
 const historic=process.env.LSH_TEACHER_CHANGELOG_BASELINE==='1';
 const latest=historic?9:JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/teacher-changelog.json'),'utf8')).latestAnnouncementSequence;
-assert.ok([9,10,11,12,13].includes(latest),'Unexpected teacher changelog release');
+assert.ok([9,10,11,12,13,14].includes(latest),'Unexpected teacher changelog release');
 const expectedChanges=latest+4;
 async function withPage(engine,run,{width=390,height=844}={}) {
  const browser=await engine.launch({headless:true});
@@ -36,8 +36,17 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
     assert.match(await practice.innerText(),/Smart Feedback také při procvičování Asteroids/);
     assert.match(await practice.innerText(),/A1–C2/);
    }
-   if(latest===13){
-    const australia=page.locator('.wn-release').first();
+   if(latest>=14){
+    const ethiopia=page.locator('.wn-release').nth(latest-14);
+    const note=await ethiopia.innerText();
+    assert.match(note,/Christmas Quest: Etiopie a dokončení osmi destinací/);
+    assert.match(note,/tři postupně náročnější místnosti/);
+    assert.match(note,/dvanáct úlomků kalendáře/);
+    assert.match(note,/A1–C2/);
+    assert.match(note,/nelze ji sdílet se studenty/);
+   }
+   if(latest>=13){
+    const australia=page.locator('.wn-release').nth(latest-13);
     assert.match(await australia.innerText(),/Christmas Quest: Austrálie/);
     assert.match(await australia.innerText(),/nelze ji sdílet se studenty/);
    }

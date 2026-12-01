@@ -26,19 +26,20 @@ test('F6: historical TEST runtime and live unaffected bank, scoring, annotations
   assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
  }
 });
-test('F6: exact Christmas Quest JP5b or AU5 release and corresponding production manifest; other runtime bytes unchanged',()=>{
+test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding production manifest; other runtime bytes unchanged',()=>{
  const release='74f9ce793a2146a13d079ee77f2c2a89b7e20b8c';
  const candidate='33ffc221ad1e1d3b662ec322ab43440d538af415';
  const game='konverzace/christmas-quest/index.html';
  const pinJP='7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96';
  const pinAU='2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848';
  const actualPin=createHash('sha256').update(fs.readFileSync(path.join(root,game))).digest('hex');
- assert.ok([pinJP,pinAU].includes(actualPin),'Unknown Christmas Quest runtime');
- // Two exact historical pairs; no arbitrary manifest or runtime changes are permitted.
+ const pinET='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
+ assert.ok([pinJP,pinAU,pinET].includes(actualPin),'Unknown Christmas Quest runtime');
+ // Three exact certified runtime identities; no arbitrary manifest/runtime changes are permitted.
  const selected=actualPin===pinJP?release:candidate;
  const expectedBlob=(ref,p)=>execFileSync('git',['rev-parse','--verify',ref+':language-skills-hub/'+p],{cwd:repo,encoding:'utf8'}).trim();
  for(const p of [game,'data/cards.json','assets/temporary-test-lock.js','assets/hub.js']){
-  const expected=expectedBlob(p==='version.json'||p===game?selected:release,p);
+  const expected=p===game&&actualPin===pinET?'55824cfbb6c39f189961b456a6500bb94c0a44ab':expectedBlob(p===game?selected:release,p);
   assert.match(expected,/^[0-9a-f]{40}$/);
   const actual=execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
   assert.equal(actual,expected,p);

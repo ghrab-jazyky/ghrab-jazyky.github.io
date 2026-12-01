@@ -6,7 +6,10 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 const {chromium,webkit}=require('playwright');
 const root=path.resolve(__dirname,'../..'),rel='language-skills-hub/konverzace/christmas-quest/index.html',key='lsh.cq.progress.v2',gate='lsh:temporary-test-lock:developer:v1';
 const base='4d8cc333e02c65bcd83d6a5304d6d389eeccf608',pin='2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848',oldPin='7f29f1048e3c6a53c8bc621ff98559cf32bb52948c5d13643afc69606c269d96';
-const bytes=fs.readFileSync(path.join(root,rel)),oldBytes=cp.execFileSync('git',['show',base+':'+rel],{cwd:root,maxBuffer:40*1024*1024});
+const live=fs.readFileSync(path.join(root,rel));
+const livePin=crypto.createHash('sha256').update(live).digest('hex');
+// Reproduce AU6 only against exact historical AU bytes, not a later campaign.
+const bytes=livePin==='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142'?cp.execFileSync('git',['show','4f2b25863632216e1d215bc09f71753429146e4f:'+rel],{cwd:root,maxBuffer:40*1024*1024}):live,oldBytes=cp.execFileSync('git',['show',base+':'+rel],{cwd:root,maxBuffer:40*1024*1024});
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 a.equal(sha(bytes),pin);a.equal(sha(oldBytes),oldPin);
 const name=process.env.CQ_ENGINE||'chromium',tls=process.env.CQ_TLS==='1';

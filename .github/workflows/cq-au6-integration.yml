@@ -33,7 +33,8 @@ jobs:
           node --check language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs
           node --test language-skills-hub/tests/christmas-quest-au5-release.test.cjs language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs
           node tools/build-lsh-pages-preview.cjs
-          test "$(git hash-object release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f
+          test "$(git hash-object release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html)" = "$(git hash-object language-skills-hub/konverzace/christmas-quest/index.html)"
+          test "$(git rev-parse 4f2b25863632216e1d215bc09f71753429146e4f:language-skills-hub/konverzace/christmas-quest/index.html)" = 80d7cefa121a6aff67cf12f29195f3d7e8f7e08f
           test ! -e release-preview/site/language-skills-hub/docs/christmas-quest-au5-changelog-draft.json
   gameplay:
     runs-on: ubuntu-24.04
@@ -63,7 +64,11 @@ jobs:
           if [ "$CQ_TLS" = 1 ]; then
             openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -keyout "$CQ_TLS_KEY" -out "$CQ_TLS_CERT"
           fi
-          node language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs
+          if [ "$(sha256sum language-skills-hub/konverzace/christmas-quest/index.html | cut -d' ' -f1)" = "4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142" ]; then
+            node --test language-skills-hub/tests/christmas-quest-et8-release.test.cjs
+          else
+            node language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

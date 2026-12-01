@@ -1,0 +1,90 @@
+name: CQ ET7 release preflight and shell finale (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/ethiopia-et5-integration']
+    paths:
+      - 'docs/christmas-quest/ethiopia-et7/**'
+      - 'language-skills-hub/docs/christmas-quest-et7-changelog-draft.json'
+      - '.github/workflows/cq-et7-release-preflight.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-et7-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  publication-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage exact ET6 certified candidate and validate publication allowlist
+        run: |
+          node docs/christmas-quest/ethiopia-et7/ET7_release_preflight.cjs
+          node tools/build-lsh-pages-preview.cjs
+          test "$(sha256sum release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html | cut -d' ' -f1)" = 4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142
+          test ! -e release-preview/site/docs
+          test ! -e release-preview/site/language-skills-hub/docs
+          git diff --exit-code -- language-skills-hub/data/teacher-changelog.json language-skills-hub/assets/hub.js language-skills-hub/assets/temporary-test-lock.js .github/workflows/lsh-pages-approved-publish.yml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: et7-publication-evidence
+          path: release-preview/evidence/
+          if-no-files-found: warn
+  shell-finale:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            tls: '0'
+          - engine: webkit
+            tls: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Stage exact candidate and check actual finale navigation
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_TLS: ${{ matrix.tls }}
+          CQ_TLS_KEY: /tmp/cq-et7-key.pem
+          CQ_TLS_CERT: /tmp/cq-et7-cert.pem
+        run: |
+          node docs/christmas-quest/ethiopia-et7/ET7_release_preflight.cjs
+          if [ "$CQ_TLS" = 1 ]; then
+            openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' -keyout "$CQ_TLS_KEY" -out "$CQ_TLS_CERT"
+          fi
+          node docs/christmas-quest/ethiopia-et7/ET7_finale.browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: et7-finale-${{ matrix.engine }}
+          path: cq-et7-evidence/
+          if-no-files-found: warn
+  developer-lock:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node docs/christmas-quest/ethiopia-et7/ET7_release_preflight.cjs
+      - run: node --test language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs
