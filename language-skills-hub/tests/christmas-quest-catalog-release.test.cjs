@@ -23,3 +23,17 @@ test('Christmas Quest registered as second isolated interactive game; existing c
  assert.match(html,/lsh:temporary-test-lock:developer:v1/);assert.doesNotMatch(html.slice(0,html.indexOf('<title>')),/unsafe-inline|unsafe-eval/);
  assert.equal(cards.gradedTestsEnabled,false);assert.equal(version.gradedTestsEnabled,false);assert.equal(version.officialGradesEnabled,false);
 });
+
+// CQ-R4: exact localized descriptions and eight-destination developer-preview scope.
+const cqR4Summaries={
+  "cs": "Interaktivní jazyková hra. Poznej vánoční tradice Islandu, Mexika, Španělska, Filipín, Kolumbie, Japonska, Austrálie a Etiopie. Osm hratelných misí ve vývojářském náhledu. EN/ES/DE/FR, A1–C2.",
+  "en": "Discover Christmas traditions in Iceland, Mexico, Spain, the Philippines, Colombia, Japan, Australia and Ethiopia. Eight playable missions in the developer preview. EN/ES/DE/FR, A1–C2.",
+  "es": "Descubre las tradiciones navideñas de Islandia, México, España, Filipinas, Colombia, Japón, Australia y Etiopía. Ocho misiones jugables en la versión preliminar para desarrolladores. EN/ES/DE/FR, A1–C2.",
+  "de": "Entdecke Weihnachtstraditionen in Island, Mexiko, Spanien, auf den Philippinen, in Kolumbien, Japan, Australien und Äthiopien. Acht spielbare Missionen in der Entwicklervorschau. EN/ES/DE/FR, A1–C2.",
+  "fr": "Découvre les traditions de Noël en Islande, au Mexique, en Espagne, aux Philippines, en Colombie, au Japon, en Australie et en Éthiopie. Huit missions jouables dans l’aperçu de développement. EN/ES/DE/FR, A1–C2."
+};
+test('Christmas Quest catalog describes all eight destinations in every locale without opening the developer lock',()=>{
+ const cards=json('data/cards.json'),i18n=json('data/catalog-i18n.json');const e=cards.entries.find(x=>x.id===id);
+ assert.equal(e.summary,cqR4Summaries.cs);for(const [lang,summary] of Object.entries(cqR4Summaries))assert.equal(i18n.entries[id][lang].summary,summary,lang);
+ assert.equal(e.lockSource,null);assert.equal(e.cardType,'interactive-language-game');assert.match(read(e.relative).toString('utf8'),/data-cq-access="locked"/);
+});
