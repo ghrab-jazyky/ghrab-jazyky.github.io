@@ -1,0 +1,72 @@
+name: CQ R9-A exact input/HUD build and real browser retest (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9a-input-hud']
+    paths:
+      - 'docs/christmas-quest/cq-r9a/**'
+      - '.github/workflows/cq-r9a.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r8-f01-exact-pair
+          run-id: 46711475976
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/exact-r8
+      - name: Exact R8 forward and fallback, reversible R9-A delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:language-skills-hub/konverzace/christmas-quest/index.html)" = b81841075bda2e083fcb81aec5558a5a2be40e77
+          node docs/christmas-quest/cq-r9a/R9A_build.cjs language-skills-hub/konverzace/christmas-quest/index.html "$RUNNER_TEMP/exact-r8/rollback.html" cq-r9a-build
+          echo '0c4fa39bea764c54104d638151c66aa379473cdfab65d6f375ee65c7e5fa0691  cq-r9a-build/candidate.html' | sha256sum -c -
+          echo '870ee49204f157e7e0733f922cd44fc88efa18a87fa578d017f205a4f53cbc6e  cq-r9a-build/rollback.html' | sha256sum -c -
+          git diff --exit-code -- language-skills-hub tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r9a-exact-pair
+          path: cq-r9a-build/
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9a-exact-pair
+          path: cq-r9a-build
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Real top-level portrait HUD geometry, native fullscreen and final upward input
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r9a/R9A_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9a-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r9a-matrix/
+          if-no-files-found: warn
