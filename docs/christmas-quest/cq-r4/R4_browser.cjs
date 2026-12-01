@@ -7,7 +7,8 @@ const {ROOT,REL,build}=require('./R4_build_candidate.cjs'),R=require('../cq-r2/R
 const R2=require('../cq-r2/R2_build_candidate.cjs');
 const planner=require('../cq-r2/R2_route_planner.cjs');
 const old=fs.readFileSync(path.join(ROOT,REL)),candidate=build(old);
-a.equal(candidate.report.candidateSha,'6161d1413cedc177c0a0bcc41915a21ef311e0c55d7eff5257b4661419c7d461');
+a.equal(candidate.report.textBaseSha,'6161d1413cedc177c0a0bcc41915a21ef311e0c55d7eff5257b4661419c7d461');
+a.equal(candidate.report.childSha,'efdc05e0bc60cf78fbce85f26da3df623abfaa11a95dcf3470ddfb951ba6b77c');
 const sim=planner.simulator(R2.build(old).child);
 const fixture=JSON.parse(fs.readFileSync(path.join(ROOT,'language-skills-hub/tests/fixtures/cq-jp5b-completed-pair.json'),'utf8'));
 const source=fs.readFileSync(path.join(ROOT,'docs/christmas-quest/ethiopia-et5/ET4_1_CERTIFIED_SOURCE.html'),'utf8');
@@ -16,7 +17,7 @@ const engine=process.env.CQ_ENGINE||'chromium',lang=process.env.CQ_LANG||'fr',li
 a.ok(li>=0&&['chromium','webkit'].includes(engine));
 const origin='https://cq-r4.example',KEY='lsh.cq.progress.v2',GATE='lsh:temporary-test-lock:developer:v1';
 const prefix=['IS','MX','ES','PH','CO','JP','AU'],all=[...prefix,'ET'];
-const evidence={variants:[],passportBands:[],scope:'R4 actual localized texts, real first/final room controls and passport/vocabulary, routed HTTPS; no real device/Pages',engine,lang,sha:candidate.report.candidateSha,checks:[],geometry:[],fullscreen:[],errors:[],csp:[],external:[],workers:[]};
+const evidence={variants:[],passportBands:[],parentGeometry:[],baselineGeometry:[],historicalPassports:[],scope:'R4-B02 baseline diagnostic and parent passport/vocabulary CSS-only retest; retained exact game runtime, no real device/Pages',engine,lang,sha:candidate.report.candidateSha,checks:[],geometry:[],fullscreen:[],errors:[],csp:[],external:[],workers:[]};
 const out=path.join(ROOT,'cq-r4-matrix',engine+'-'+lang);fs.mkdirSync(out,{recursive:true});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,label,ms=20000){const limit=Date.now()+ms;while(Date.now()<limit){const v=await fn();if(v)return v;await sleep(75)}throw Error('Timeout: '+label)}
@@ -28,13 +29,13 @@ function raw(level,mode,seed,legacy=0){
 const stored=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
 const url=level=>origin+'/new.html?lang='+lang+'&level='+level+'&zamek=1';
 const owner=p=>p.waitForFunction(()=>typeof CQ==='object'&&document.documentElement.dataset.cqSession==='owner',null,{timeout:30000});
-async function context(browser,save){
+async function context(browser,save,html=candidate.html){
  const c=await browser.newContext({viewport:{width:1366,height:820},hasTouch:true,reducedMotion:'reduce',serviceWorkers:'allow',storageState:{cookies:[],origins:[{origin,localStorage:[{name:KEY,value:JSON.stringify(save)},{name:GATE,value:'enabled'}]}]}});
  c.on('serviceworker',w=>evidence.workers.push(w.url()));
  c.on('request',r=>{const u=new URL(r.url());if(u.origin!==origin&&!['about:','data:'].includes(u.protocol))evidence.external.push(u.href)});
  await c.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('R3_CSP '+JSON.stringify({directive:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile,line:e.lineNumber,url:location.href}))));
  c.on('page',p=>{p.on('pageerror',e=>evidence.errors.push(e.message));p.on('console',m=>{if(/R3_CSP|violates the following Content Security Policy/i.test(m.text()))evidence.csp.push(m.text())})});
- await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin){evidence.external.push(u.href);return r.abort()}return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:u.pathname==='/new.html'?candidate.html:'<!doctype html><title>Fixture only</title>'})});
+ await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin){evidence.external.push(u.href);return r.abort()}return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:u.pathname==='/new.html'?html:'<!doctype html><title>Fixture only</title>'})});
  return c;
 }
 async function frame(p){
@@ -251,45 +252,108 @@ async function variant(browser,level,mode,seed,legacy=0){
   evidence.variants.push({level,mode,seed,round:legacy+1,result:'PASS'});
  }finally{await c.close()}
 }
+const parentViews=[[320,700],[390,844],[768,1024],[844,390],[1366,820]];
+async function parentLayout(p,view,w,h,label,baseline=false){
+ await p.setViewportSize({width:w,height:h});
+ await p.waitForFunction(({w,h})=>innerWidth===w&&innerHeight===h,{w,h});
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ const m=await p.evaluate(view=>{
+  const root=document.documentElement;
+  const elements=view==='passport'?'#passport,#passport .page-head,#passport .page-head>*,#passportChapters,#passportChapters button,#passport .book,#passport .paper,#earned,#cultureDetails,#cultureBody,#passport .culture-block,#passport .culture-block>div,#passport .culture-block h3,#passport .culture-block p,#cultureExtraText,#passport .culture-source,#passport .actions,#passport .actions button':'#vocab,#vocab .page-head,#vocab .page-head>*,#vocab .panel,#vocabList,#vocab .vocab-row,#vocab .vocab-row>div,#vocab .vocab-row b,#vocab .vocab-row small,#vocab .vocab-row button,#vocabMsg';
+  const issues=[],items=[];
+  for(const e of document.querySelectorAll(elements)){
+   if(!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')continue;
+   const r=e.getBoundingClientRect(),cs=getComputedStyle(e),id=e.id||e.className||e.tagName;
+   const range=document.createRange();range.selectNodeContents(e);
+   // Inspect text rectangles on leaves, not descendant rectangles on grids.
+   const leaf=e.matches('h1,h2,h3,p,b,small,button,summary');
+   const text=leaf?[...range.getClientRects()].filter(t=>t.width>0&&t.height>0).map(t=>({left:t.left,right:t.right})):null;
+   const data={id,left:r.left,right:r.right,width:r.width,clientWidth:e.clientWidth,scrollWidth:e.scrollWidth,wrap:cs.overflowWrap,overflowX:cs.overflowX,grid:cs.gridTemplateColumns};
+   if(e.classList.contains('culture-source'))data.text=e.textContent;
+   items.push(data);
+   if(r.left<-1.5||r.right>innerWidth+1.5||e.scrollWidth>e.clientWidth+1)issues.push({...data,reason:'horizontal box overflow'});
+   if(text?.some(t=>t.left<r.left-1.5||t.right>r.right+1.5))issues.push({...data,reason:'text exceeds containing box'});
+  }
+  return {w:innerWidth,h:innerHeight,rootWidth:root.scrollWidth,bodyWidth:document.body.scrollWidth,items,issues};
+ },view);
+ const data={label,view,...m};(baseline?evidence.baselineGeometry:evidence.parentGeometry).push(data);
+ console.log((baseline?'R4_BASELINE_GEOMETRY ':'R4_PARENT_GEOMETRY ')+JSON.stringify({label,w:m.w,h:m.h,rootWidth:m.rootWidth,bodyWidth:m.bodyWidth,issues:m.issues.slice(0,10),source:m.items.find(x=>x.id==='culture-source')}));
+ if(!baseline){
+  a.ok(m.rootWidth<=m.w+1&&m.bodyWidth<=m.w+1,label+' document overflow '+JSON.stringify(m.issues.slice(0,10)));
+  a.deepEqual(m.issues,[],label+' content must be fully wrapped, not clipped');
+ }
+ return m;
+}
+async function openPassport(p,level){
+ await p.goto(url(level));await owner(p);const before=await stored(p);a.deepEqual(before.completed,all);
+ await p.locator('#resume').click();await p.locator('#atlas').waitFor({state:'visible'});
+ await p.locator('#atlasFinale').click();await p.locator('#finale').waitFor({state:'visible'});
+ await p.locator('[data-go="passport"]').filter({visible:true}).first().click();await p.locator('#passport').waitFor({state:'visible'});
+ const j=candidate.journal[lang];await p.waitForFunction(t=>document.querySelector('#passportArtifactName')?.textContent===t,j.title);
+ await p.locator('#earned').waitFor({state:'visible'});
+ await p.locator('#stampArt').waitFor({state:'visible'});
+ a.equal(await p.locator('#passport').getAttribute('data-chapter'),'ET');
+ const details=p.locator('#cultureDetails');if(!await details.evaluate(e=>e.open))await p.locator('#cultureTitle').click();
+ return before;
+}
+async function baselinePassport(browser,seed){
+ const c=await context(browser,raw('A1','solo',seed,3),candidate.baseline),p=await c.newPage();
+ try{
+  await openPassport(p,'A1');
+  const g=await parentLayout(p,'passport',320,700,'exact pre-fix A1 passport',true);
+  console.log('R4_B02_REPRO '+JSON.stringify({rootOverflow:g.rootWidth>g.w+1,sourceOverflow:g.issues.some(e=>e.id==='culture-source'),overflowBoxes:g.issues.length}));
+ }finally{await c.close()}
+}
 async function passport(browser,level,band,seed){
  const c=await context(browser,raw(level,'solo',seed,3)),p=await c.newPage();
  try{
-  await p.goto(url(level));await owner(p);const before=await stored(p);a.deepEqual(before.completed,all);
-  await p.locator('#resume').click();await p.locator('#atlas').waitFor({state:'visible'});
-  await p.locator('#atlasFinale').click();await p.locator('#finale').waitFor({state:'visible'});
-  await p.locator('[data-go="passport"]').filter({visible:true}).first().click();await p.locator('#passport').waitFor({state:'visible'});
-  const j=candidate.journal[lang];await p.waitForFunction(t=>document.querySelector('#passportArtifactName')?.textContent===t,j.title);
-  a.equal(await p.locator('#passport').getAttribute('data-chapter'),'ET');
-  const details=p.locator('#cultureDetails');if(!await details.evaluate(e=>e.open))await p.locator('#cultureTitle').click();
-  a.equal(await p.locator('#etFact0').innerText(),j.bands[band].etFact0);
-  a.equal(await p.locator('#etFact1').innerText(),j.bands[band].etFact1);
-  a.equal(await p.locator('#etFact2').innerText(),j.bands[band].etFact2);
-  a.equal(await p.locator('#cultureBody .culture-source').innerText(),j.sources);
-  await p.setViewportSize({width:320,height:700});
-  const width=await p.evaluate(()=>({w:innerWidth,sw:document.documentElement.scrollWidth}));a.ok(width.sw<=width.w+1,'passport does not overflow horizontally');
+  const before=await openPassport(p,level),j=candidate.journal[lang];
+  a.equal(await p.locator('#etFact0').textContent(),j.bands[band].etFact0);
+  a.equal(await p.locator('#etFact1').textContent(),j.bands[band].etFact1);
+  a.equal(await p.locator('#etFact2').textContent(),j.bands[band].etFact2);
+  a.equal(await p.locator('#cultureBody .culture-source').textContent(),j.sources);
+  for(const [w,h] of parentViews)await parentLayout(p,'passport',w,h,level+' ET passport '+w+'x'+h);
+  await parentLayout(p,'passport',320,700,level+' ET passport narrow again');
+  if(engine==='chromium'&&level==='A1')await p.screenshot({path:path.join(out,'passport-320.png'),fullPage:true});
+  // Shared CSS affects all passport pages; exercise every historical chapter
+  // once per language and engine, without changing its content or game.
+  if(level==='A1'){
+   for(const [idx,id] of prefix.entries()){
+    await p.locator('#passportChapters button').nth(idx).click();
+    await p.waitForFunction(id=>document.querySelector('#passport')?.dataset.chapter===id,id);
+    await p.locator('#earned').waitFor({state:'visible'});
+    if(!await p.locator('#cultureDetails').evaluate(e=>e.open))await p.locator('#cultureTitle').click();
+    a.ok((await p.locator('#passportArtifactName').textContent()).trim(),'historical artifact title');
+    a.ok((await p.locator('#cultureBody .culture-source').textContent()).trim(),'historical source');
+    await parentLayout(p,'passport',320,700,'historical '+id+' passport narrow');
+    evidence.historicalPassports.push({id,result:'PASS'});
+   }
+   await p.locator('#passportChapters button').nth(7).click();await p.locator('#earned').waitFor({state:'visible'});
+   a.equal(await p.locator('#passport').getAttribute('data-chapter'),'ET');
+   a.equal(await p.locator('#cultureBody .culture-source').textContent(),j.sources);
+  }
   await p.locator('#passport [data-go="vocab"]').click();await p.locator('#vocab').waitFor({state:'visible'});
+  await p.waitForFunction(vocab=>vocab.every(([term,gloss])=>[...document.querySelectorAll('#vocabList .vocab-row')].some(row=>row.querySelector('b')?.textContent===term&&row.querySelector('small')?.textContent===gloss)),j.vocab);
+  for(const [w,h] of parentViews)await parentLayout(p,'vocab',w,h,level+' vocabulary '+w+'x'+h);
   const [term,gloss]=j.vocab[5];
-  await p.waitForFunction(([term,gloss])=>[...document.querySelectorAll('#vocabList .vocab-row')].some(row=>row.querySelector('b')?.textContent===term&&row.querySelector('small')?.textContent===gloss),[term,gloss]);
   const after=await stored(p);a.deepEqual(after.completed,before.completed);a.deepEqual(after.artifacts,before.artifacts);a.deepEqual(after.checkpoints.ET,before.checkpoints.ET);
-  evidence.passportBands.push({level,band,term,gloss,result:'PASS'});
-  pass('localized passport band and vocabulary, unchanged save',{level,band,term,gloss});
+  evidence.passportBands.push({level,band,term,gloss,termsVerified:j.vocab.length,result:'PASS'});
+  pass('localized passport band and vocabulary, unchanged save',{level,band,term,gloss,termsVerified:j.vocab.length});
  }finally{await c.close()}
 }
 async function run(){
  const browser=await ({chromium,webkit})[engine].launch({headless:true});
  try{
   a.equal(candidate.report.culturalTexts,24);a.equal(candidate.report.passportFacts,12);
-  for(const [idx,level] of D.levels.entries()){
-   const mode=(idx+(engine==='webkit'?1:0))%2?'pair':'solo',seed=777+li*1000+idx*101+(mode==='pair'?37:0);
-   await variant(browser,level,mode,seed);
-  }
-  // Existing R3 layout and step-model are unchanged; verify localized vault
-  // title, final-room stats and final action wrapping once per job.
-  await variant(browser,'C2','pair',1282+li*1000,2);
+  // Prior 46680999493 artifacts independently verified: 56/56 actual rooms,
+  // 792/792 game geometry, all JS/CSP/network/worker arrays empty.
+  // Exact child AND parent runtime are pinned; retest changed layout only.
+  await baselinePassport(browser,777+li*1000);
   for(const [level,band] of [['A1','low'],['B1','mid'],['C1','high']])await passport(browser,level,band,777+li*1000);
-  a.equal(evidence.variants.length,7);a.equal(evidence.passportBands.length,3);
+  a.equal(evidence.passportBands.length,3);a.equal(evidence.historicalPassports.length,7);
+  a.equal(evidence.parentGeometry.length,40,'three bands, six passport + five vocab viewports each; seven historic passport pages');
   a.deepEqual(evidence.external,[]);a.deepEqual(evidence.workers,[]);a.deepEqual(evidence.errors,[]);a.deepEqual(evidence.csp,[]);
-  pass('strict offline and zero JS/CSP violations',{geometry:evidence.geometry.length,variants:evidence.variants.length,passportBands:evidence.passportBands.length});
+  pass('strict offline and zero JS/CSP violations',{parentGeometry:evidence.parentGeometry.length,passportBands:evidence.passportBands.length,historicalPassports:evidence.historicalPassports.length,retainedGameplayRun:46680999493});
  }catch(e){evidence.failure=String(e.stack||e);throw e}
  finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(evidence,null,2));await browser.close()}
 }

@@ -1,0 +1,30 @@
+/* CQ-R4-B02: bound the book's grid tracks and allow complete source URLs
+   and translated vocabulary to wrap. No overflow masking or text truncation. */
+#passport,#vocab{min-width:0;max-width:100%}
+#passport .page-head>*,#vocab .page-head>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#passport .passport-chapters{min-width:0;max-width:100%}
+#passport .passport-chapters button,#passport .actions button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#passport .book{min-width:0;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+#passport .book>.paper,#passport #earned,#passport #cultureDetails,#passport #cultureBody{
+ min-width:0;max-width:100%;overflow-wrap:anywhere
+}
+#passport .culture-block,#passport .culture-block>div{min-width:0;max-width:100%}
+#passport .culture-block h3,#passport .culture-block p,#passport #cultureExtraText,
+#passport #passportReveal,#passport .culture-source,#passport .culture-source a{
+ min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal
+}
+#passport .culture-source{white-space:pre-line}
+#passport .paper img{max-width:100%}
+#vocab .panel,#vocab #vocabList,#vocab .vocab-row{min-width:0;max-width:100%}
+#vocab .vocab-row>div{flex:1 1 12rem;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#vocab .vocab-row b,#vocab .vocab-row small,#vocab #vocabMsg{overflow-wrap:anywhere}
+#vocab .vocab-row button,#vocab #vocabLink{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:680px){
+ #passport .book{grid-template-columns:minmax(0,1fr)}
+ #passport .book>.paper{padding:clamp(12px,4.5vw,18px)}
+}
+@media(max-width:360px){
+ #passport .culture-block{grid-template-columns:minmax(0,1fr)}
+ #passport .culture-block img{width:min(96px,100%);height:auto;max-height:80px}
+ #vocab .vocab-row>div{flex-basis:100%}
+}

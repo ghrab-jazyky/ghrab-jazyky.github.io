@@ -73,7 +73,7 @@ function transformJournal(oldRT){
  a.deepEqual(recovered,previous);
  return {old:m[0],next:'window.CQ_CONTENT.registerJournal("ET",'+JSON.stringify(journal)+');',journal,facts,vocab};
 }
-function build(bytes){
+function buildText(bytes){
  const r3=buildR3(bytes);a.equal(hash(r3.html),R3_SHA,'exact certified R3 required');
  const before=r3.html,oldRT=before.match(runtime)[1],payload=oldRT.match(/window.CQ_ET_DOCUMENT="([^"]+)";/)[1];
  a.equal(Buffer.from(payload,'base64').toString('utf8'),r3.child);
@@ -98,8 +98,31 @@ function build(bytes){
  a.match(html,/data-cq-access="locked"/);
  return {html,child:t.child,bank:t.bank,ui:t.ui,journal:j.journal,report:{scope:'CQ-R4 language-only candidate, no deployment',r3Sha:R3_SHA,candidateSha:hash(html),childSha:hash(t.child),culturalTexts:t.facts,passportFacts:j.facts,vocab:j.vocab,legacyPairs:t.pairs,uiLabels:t.labels,sharedPairLabels:Object.keys(D.pairEdits).length,oldPayloads:old,newPayloads:now,childChanges:t.changes,parentChanges}};
 }
+// R4-B02 modifies only the parent stylesheet and its existing CSP hash.
+// Keep the exact previously tested R4 text candidate and child unchanged.
+const TEXT_SHA='6161d1413cedc177c0a0bcc41915a21ef311e0c55d7eff5257b4661419c7d461';
+const TEXT_CHILD_SHA='efdc05e0bc60cf78fbce85f26da3df623abfaa11a95dcf3470ddfb951ba6b77c';
+const BASE_STYLE_SHA='ce3c9a44e0e02dc1326dbb24762376662508b2efa656cacac6bec1971f8e12bf';
+function build(bytes){
+ const t=buildText(bytes),baseline=t.html;
+ a.equal(hash(baseline),TEXT_SHA,'exact tested R4 text candidate');
+ a.equal(hash(t.child),TEXT_CHILD_SHA,'unchanged R4 Ethiopia child');
+ const style=/<style>([\s\S]*?)<\/style>/,oldCSS=baseline.match(style)[1];
+ a.equal(hash(oldCSS),BASE_STYLE_SHA,'exact parent stylesheet');
+ const delta=fs.readFileSync(path.join(__dirname,'R4_passport.css'),'utf8'),newCSS=oldCSS+'\n'+delta;
+ const h=patcher(baseline);h.edit(oldCSS,newCSS,'R4-B02 bounded parent passport/vocabulary layout');h.edit(token(oldCSS),token(newCSS),'exact parent stylesheet CSP hash');
+ const html=h.value,layoutChanges=h.proof();
+ a.equal(html.match(runtime)[1],baseline.match(runtime)[1],'byte-identical parent runtime');
+ a.equal(html.match(style)[1],newCSS);
+ const p=html.match(policy)[1];
+ for(const item of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(p.includes(token(item[1])),'parent inline CSP');
+ for(const item of t.child.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(p.includes(token(item[1])),'inherited CSP');
+ a.match(p,/connect-src 'none'/);a.doesNotMatch(p,/unsafe-inline|unsafe-eval/);
+ a.match(html,/data-cq-access="locked"/);
+ return {...t,html,baseline,report:{...t.report,scope:'CQ-R4 language and parent passport layout candidate; no deployment',textBaseSha:TEXT_SHA,candidateSha:hash(html),parentRuntimeSha:hash(html.match(runtime)[1]),oldParentStyleSha:BASE_STYLE_SHA,newParentStyleSha:hash(newCSS),layoutChanges}};
+}
 if(require.main===module){
  const input=fs.readFileSync(path.join(ROOT,REL));const result=build(input),out=path.join(ROOT,'cq-r4-evidence');
  fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'candidate.html'),result.html);fs.writeFileSync(path.join(out,'child.html'),result.child);fs.writeFileSync(path.join(out,'build-report.json'),JSON.stringify(result.report,null,2));console.log('R4_BUILD '+JSON.stringify(result.report));
 }
-module.exports={build,R3_SHA,ROOT,REL};
+module.exports={build,buildText,R3_SHA,TEXT_SHA,ROOT,REL};

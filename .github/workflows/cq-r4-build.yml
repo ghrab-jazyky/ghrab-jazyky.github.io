@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/christmas-quest/cq-r4/R4_build_candidate.cjs'
       - 'docs/christmas-quest/cq-r4/R4_text.cjs'
+      - 'docs/christmas-quest/cq-r4/R4_passport.css'
       - 'language-skills-hub/data/cards.json'
       - 'language-skills-hub/data/catalog-i18n.json'
       - 'language-skills-hub/tests/christmas-quest-catalog-release.test.cjs'

@@ -6,6 +6,7 @@ on:
       - 'docs/christmas-quest/cq-r4/R4_browser.cjs'
       - 'docs/christmas-quest/cq-r4/R4_build_candidate.cjs'
       - 'docs/christmas-quest/cq-r4/R4_text.cjs'
+      - 'docs/christmas-quest/cq-r4/R4_passport.css'
       - '.github/workflows/cq-r4-browser.yml'
 permissions:
   contents: read
@@ -30,7 +31,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - name: Six CEFR cultural reveals, one vault regression, three passport bands
+      - name: Baseline overflow diagnostic, three passport bands, vocabulary and historical passports
         env:
           CQ_ENGINE: ${{ matrix.engine }}
           CQ_LANG: ${{ matrix.lang }}
