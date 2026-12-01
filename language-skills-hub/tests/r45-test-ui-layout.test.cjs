@@ -51,7 +51,10 @@ test('R45: Reading and Listening preserve accessible native fieldsets with conta
 
 test('R47: live HTTPS smoke gate expects the current TEST control, not its former label',()=>{
  const workflow=fs.readFileSync(path.resolve(root,'..','.github/workflows/lsh-live-site-smoke.yml'),'utf8');
- assert.match(workflow,/assert "one\('a','action test','TEST'\)" in hub/);
- assert.match(workflow,/assert 'Test – známka 1–5' not in hub/);
- assert.doesNotMatch(workflow,/assert 'Test – známka 1–5' in hub/);
+ const monitor=fs.readFileSync(path.resolve(root,'..','tools/lsh-live-site-smoke.py'),'utf8');
+ assert.match(workflow,/python3 -I tools\/lsh-live-site-smoke\.py --commit "\$GITHUB_SHA"/);
+ assert.match(workflow,/fetch-depth: 0/);
+ assert.match(monitor,/assert "one\('a','action test','TEST'\)" in hub/);
+ assert.match(monitor,/assert 'Test – známka 1–5' not in hub/);
+ assert.doesNotMatch(monitor,/assert 'Test – známka 1–5' in hub/);
 });

@@ -41,6 +41,9 @@ jobs:
           set -euo pipefail
           mkdir -p live-evidence
           python3 -I tools/test_lsh_live_site_smoke.py 2>&1 | tee live-evidence/LOCAL_TESTS.log
+      - name: Historical R47 TEST label contract follows actual monitor
+        if: github.ref == 'refs/heads/fix/lsh-ra10-a-live-monitor'
+        run: node --test language-skills-hub/tests/r45-test-ui-layout.test.cjs
       - name: Verify public R70 Pages and exact approved Asteroids through HTTPS
         shell: bash
         run: |
