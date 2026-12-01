@@ -47,7 +47,7 @@ function build(bytes){
  const t=transformChild(r2.child),newPayload=Buffer.from(t.child,'utf8').toString('base64');
  // An opaque-origin srcdoc cannot be matched reliably by an implicit 'src'
  // allowlist. Delegate only the fullscreen feature to this local iframe.
- const oldAllow="f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','fullscreen');",newAllow="f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','fullscreen *');f.setAttribute('allowfullscreen','');";
+ const oldAllow="  const f=doc.createElement('iframe');f.id='etArcade';f.className='et-arcade';\n  f.title='The Lost Calendar · '+({en:'Ethiopia',es:'Etiopía',de:'Äthiopien',fr:'Éthiopie'})[host.lang()];\n  f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','fullscreen');",newAllow="  const f=doc.createElement('iframe');f.id='etArcade';f.className='et-arcade';\n  f.title='The Lost Calendar · '+({en:'Ethiopia',es:'Etiopía',de:'Äthiopien',fr:'Éthiopie'})[host.lang()];\n  f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','fullscreen *');f.setAttribute('allowfullscreen','');";
  const rt=once(once(oldRT,oldPayload,newPayload),oldAllow,newAllow);
  a.equal(once(once(rt,newAllow,oldAllow),newPayload,oldPayload),oldRT,'parent delta restricted to ET payload and fullscreen delegation');
  new vm.Script(rt,{filename:'R3-parent.js'});
