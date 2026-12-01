@@ -1,0 +1,57 @@
+name: CQ R1 cross-tab progress safety (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r1-persistence']
+    paths:
+      - 'docs/christmas-quest/cq-r1/**'
+      - '.github/workflows/cq-r1-persistence.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-r1-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reproducible-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Materialize isolated R1 candidate with exact base and reversible diff
+        run: |
+          node docs/christmas-quest/cq-r1/R1_build_candidate.cjs
+          test "$(sha256sum cq-r1-evidence/candidate.html | cut -d' ' -f1)" = 58c7a661177866cf813c529b0fb8db55bfc085148dbe7de65b79106df48c5ba5
+          git diff --exit-code -- language-skills-hub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r1-exact-candidate
+          path: cq-r1-evidence/candidate.html
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Reproduce loss and test safe handover with real browser storage and input
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+        run: node docs/christmas-quest/cq-r1/R1_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r1-${{ matrix.engine }}-evidence
+          path: cq-r1-evidence/
+          if-no-files-found: warn
