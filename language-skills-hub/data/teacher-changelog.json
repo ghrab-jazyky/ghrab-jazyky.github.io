@@ -1,9 +1,33 @@
 {
   "kind": "LSH_TEACHER_CHANGELOG_V1",
   "schemaVersion": 1,
-  "latestAnnouncementSequence": 15,
-  "contentRevision": 11,
+  "latestAnnouncementSequence": 16,
+  "contentRevision": 12,
   "releases": [
+    {
+      "id": "lsh-2026-12-01-asteroids-semantic-quality",
+      "sequence": 16,
+      "publishedAt": "2026-12-01",
+      "title": "Reading Lab: Asteroids – přesnější otázky a pracovní listy",
+      "changes": [
+        {
+          "id": "reading-asteroids-semantic-options-20261201",
+          "area": "reading",
+          "category": "methodology",
+          "title": "Vyváženější možnosti odpovědí A1–C2",
+          "description": "V angličtině, španělštině, němčině a francouzštině bylo v rámci navazující revize upraveno 94 úloh. Důraz je kladen na věcně přiměřené možnosti, menší nápovědu danou jejich délkou a přesné citace v otázkách. Všech 24 výchozích čtecích textů, klíče, bodování i dosavadní individuální zpětná vazba zůstaly zachovány.",
+          "teacherBenefit": "Žáci se mohou více opírat o porozumění textu a méně o povrchové vodítko ve formulaci možností."
+        },
+        {
+          "id": "reading-asteroids-semantic-print-20261201",
+          "area": "reading",
+          "category": "functionality",
+          "title": "Pracovní listy v souladu s interaktivními úlohami",
+          "description": "Aktualizováno 48 PDF pracovních listů pro procvičování a testy; dalších 48 čtecích PDF zůstalo beze změny. Všech 96 PDF materiálů zachovává původní rozsah stran i prostor pro písemnou reflexi. Tiskové a interaktivní varianty používají totožné znění úloh.",
+          "teacherBenefit": "Učitel může navazovat na stejný obsah při samostatném procvičování, práci na papíře i při testování."
+        }
+      ]
+    },
     {
       "id": "lsh-2026-12-01-asteroids-reference-audit",
       "sequence": 15,

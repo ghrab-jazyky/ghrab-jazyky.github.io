@@ -7,7 +7,7 @@ const {valid}=require('../assets/whats-new-data.js');
 const BASE_BLOB='b74708c2593b91c03edae09ce848f04529177fb6';
 const blob=o=>{const b=Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};
 function historical(data){
- assert.ok([10,11,12,13,14,15].includes(data.latestAnnouncementSequence),'unexpected release sequence');
+ assert.ok([10,11,12,13,14,15,16].includes(data.latestAnnouncementSequence),'unexpected release sequence');
  const h={...data,latestAnnouncementSequence:10,contentRevision:6,releases:data.releases.filter(r=>r.sequence<=10)};
  assert.equal(blob(h),BASE_BLOB,'exact previous 10 releases and metadata must be preserved');
  return h;

@@ -7,8 +7,8 @@ const STORAGE_KEY='lsh:teacher-whats-new:last-offered-sequence:v1';
 // Only the explicitly selected historical baseline replay expects sequence 9.
 const historic=process.env.LSH_TEACHER_CHANGELOG_BASELINE==='1';
 const latest=historic?9:JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/teacher-changelog.json'),'utf8')).latestAnnouncementSequence;
-assert.ok([9,10,11,12,13,14,15].includes(latest),'Unexpected teacher changelog release');
-const expectedChanges=latest===15?22:latest+4;
+assert.ok([9,10,11,12,13,14,15,16].includes(latest),'Unexpected teacher changelog release');
+const expectedChanges=latest===16?24:latest===15?22:latest+4;
 async function withPage(engine,run,{width=390,height=844}={}) {
  const browser=await engine.launch({headless:true});
  try {
@@ -35,6 +35,13 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
     const practice=page.locator('.wn-release').nth(latest-12);
     assert.match(await practice.innerText(),/Smart Feedback také při procvičování Asteroids/);
     assert.match(await practice.innerText(),/A1–C2/);
+   }
+   if(latest>=16){
+    const note=page.locator('.wn-release').nth(latest-16),body=await note.innerText();
+    assert.match(body,/Reading Lab: Asteroids – přesnější otázky a pracovní listy/);
+    assert.match(body,/94 úloh/);assert.match(body,/48 PDF pracovních listů/);
+    assert.match(body,/96 PDF/);assert.match(body,/A1–C2/);
+    assert.equal(await note.locator('.wn-change').count(),2);
    }
    if(latest>=15){
     const note=await page.locator('.wn-release').nth(latest-15).innerText();

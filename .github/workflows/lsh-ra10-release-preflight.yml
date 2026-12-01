@@ -1,0 +1,59 @@
+name: LSH RA10 release changelog and exact publication preflight (NO DEPLOY)
+on:
+  push:
+    branches: [fix/lsh-ra10-d-materialization]
+    paths:
+      - 'language-skills-hub/data/teacher-changelog.json'
+      - '.github/workflows/lsh-ra10-release-preflight.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'language-skills-hub/data/teacher-changelog.json'
+      - '.github/workflows/lsh-ra10-release-preflight.yml'
+      - 'language-skills-hub/scripts/certify-ra10-release.cjs'
+      - 'language-skills-hub/tests/ra10-release-changelog.test.cjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lsh-ra10-release-preflight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  release:
+    if: github.event_name == 'pull_request' && github.head_ref == 'fix/lsh-ra10-d-materialization' || github.event_name == 'push' && github.ref == 'refs/heads/fix/lsh-ra10-d-materialization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require immutable successful integration and unchanged production baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/main)" = 03520f1e8abd241b25eab46bf69af0972bb86edd
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=d1c76ed9a4ebe347863a2580689f710da6645d3d&per_page=100" --jq '.workflow_runs | {count:length, bad:map(select(.conclusion!="success"))|length}' > /tmp/ra10-prior.json
+          node -e 'const a=require("node:assert/strict"),r=require("/tmp/ra10-prior.json");a.equal(r.count,32);a.equal(r.bad,0)'
+      - name: Exact release-only tree and append-only history
+        run: |
+          node language-skills-hub/scripts/certify-ra10-release.cjs
+          node --test language-skills-hub/tests/ra10-release-changelog.test.cjs language-skills-hub/tests/ra09-release-changelog.test.cjs language-skills-hub/tests/teacher-changelog-integration.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/christmas-quest-et8-release.test.cjs
+      - name: Build exact publication preview
+        run: |
+          node tools/build-lsh-pages-preview.cjs
+          cmp language-skills-hub/data/teacher-changelog.json release-preview/site/language-skills-hub/data/teacher-changelog.json
+          git show 03520f1e8abd241b25eab46bf69af0972bb86edd:language-skills-hub/konverzace/christmas-quest/index.html | cmp - release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra10-release-tree-and-preview
+          path: |
+            ra10-release-evidence/
+            release-preview/evidence/
+          if-no-files-found: warn
