@@ -1426,7 +1426,7 @@
       "id": "fr-c1-gist-1",
       "lang": "fr",
       "level": "C1",
-      "reason": "Preserve the positive duty to communicate uncertainty clearly and both rejected extremes, without redundant restatement of the article's subject.",
+      "reason": "Preserve the positive duty to communicate uncertainty clearly and both rejected extremes, without redundant restatement of the article's subject. C5 discourse review: restore a complete declarative normative sentence, grammatically comparable to the other options, explicitly preserving understandable uncertainty and both rejected extremes.",
       "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
       "before": {
         "question": {
@@ -1487,7 +1487,7 @@
           "kind": "mc",
           "q": "Qu’est-ce qui résume le mieux l’article ?",
           "choices": [
-            "Rendre l’incertitude claire sans la masquer ni l’exagérer.",
+            "Il faut rendre l’incertitude compréhensible sans la cacher ni l’exagérer.",
             "La recherche sur les astéroïdes vaut surtout pour ce qu’elle révèle du système solaire primitif.",
             "Les articles sur les astéroïdes sont souvent exacts, mais beaucoup trop techniques.",
             "DART a montré que tout astéroïde dangereux pourrait être dévié à la dernière minute."

@@ -557,7 +557,7 @@
       "id": "de-b1-gist-1",
       "lang": "de",
       "level": "B1",
-      "reason": "Use a concise headline-like infinitive phrase that retains both observation and preparation; Vorsorge is supported by the final paragraph and the existing explanation.",
+      "reason": "Use a concise headline-like infinitive phrase that retains both observation and preparation; Vorsorge is supported by the final paragraph and the existing explanation. C5 didactic review: keep two central themes of the article using accessible B1 vocabulary and an explicit purpose, not the compressed compound Asteroidenbeobachtung. The distractor still refers to a biography of one astronomer, expressed as an ordinary infinitive phrase. Feedback and meaning unchanged.",
       "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
       "before": {
         "question": {
@@ -613,8 +613,8 @@
           "kind": "mc",
           "q": "Was ist das Hauptziel des Textes?",
           "choices": [
-            "Das Leben eines berühmten Astronomen erzählen",
-            "Asteroidenbeobachtung und Vorsorge erklären",
+            "Das Leben eines berühmten Astronomen im Detail erzählen",
+            "Erklären, wie Beobachtung und Vorbereitung helfen",
             "Davor warnen, dass in wenigen Jahren ein großer Asteroid die Erde trifft"
           ],
           "answer": 1,

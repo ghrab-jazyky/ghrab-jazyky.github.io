@@ -1666,7 +1666,7 @@
       "id": "es-c1-detail-3",
       "lang": "es",
       "level": "C1",
-      "reason": "Preserve possibility, orbital change and real space context; avoid implying universal applicability.",
+      "reason": "Preserve possibility, orbital change and real space context; avoid implying universal applicability. C5 precision review: preserve the experimentally demonstrated possibility in real conditions, not merely the spatial setting; retain modality puede and the orbital-change result. Existing evidence and individual explanations refer specifically to real conditions.",
       "review": "DESK_REVIEWED_SEMANTIC_PARAPHRASE",
       "before": {
         "question": {
@@ -1726,7 +1726,7 @@
             "Que Dimorphos es el miembro menor de un sistema binario",
             "Que la eficacia de una misión se ve en las imágenes del choque",
             "Que la estructura del asteroide no influye en la respuesta",
-            "Que el impulso puede alterar órbitas en el espacio"
+            "Que el impulso puede cambiar órbitas en condiciones reales"
           ],
           "answer": 3,
           "evidence": [
