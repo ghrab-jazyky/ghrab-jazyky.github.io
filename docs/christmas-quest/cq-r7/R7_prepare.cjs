@@ -56,7 +56,35 @@ for(const needle of [OLD,'55824cfbb6c39f189961b456a6500bb94c0a44ab','A4hSx2eige+
 }
 const report={scope:'R7-A read-only integration preflight; NOT publication or full PR certificate',main:MAIN,source:git(ROOT,'rev-parse','HEAD'),certifiedR6:R6,certificationRuns:{build:46704699528,browser:46704699256},forward:FORWARD,fallback:FALLBACK,modified:Object.entries(modified).map(([p,s])=>({path:p,baseBlob:BASE_FILES[p],blob:blob(s),sha256:sha(s)})),history:BASE_FILES[history],changelogDraft:{sequence:draft.sequence,contentRevision:draft.contentRevision,publishedAt:null},historicalPins:pinned};
 write(out,'overlay-report.json',JSON.stringify(report,null,2)+'\n');console.log('R7_OVERLAY '+JSON.stringify(report));
-cp.execFileSync(process.execPath,['tools/build-lsh-pages-preview.cjs'],{cwd:target,stdio:'inherit'});
+// Use a precisely reviewed reversible publisher delta, not a bypass.
+// Only this tool changes outside the four public files. Exercise negative
+// mutations before the positive preview; any successful mutation is fatal.
+const publisher='tools/build-lsh-pages-preview.cjs',publisherBefore=read(target,publisher);
+const publisherNext=require('./R7_publisher_patch.cjs').patchPublisher(publisherBefore);
+write(target,publisher,publisherNext);write(out,'proposed-tools/build-lsh-pages-preview.cjs',publisherNext);
+const expectedTracked=[...Object.keys(modified),publisher].sort();
+a.deepEqual(git(target,'diff','--name-only').split('\n').sort(),expectedTracked);
+const negative=[];
+function reject(name,p,mutated,expected){
+ const prior=read(target,p);a.notEqual(mutated,prior);
+ try{
+  write(target,p,mutated);
+  const result=cp.spawnSync(process.execPath,[publisher],{cwd:target,encoding:'utf8',maxBuffer:8000000});
+  a.notEqual(result.status,0,name+' must fail');
+  a.ok((result.stderr||'').includes(expected),name+' rejected at unexpected point: '+(result.stderr||'').slice(0,1500));
+  a.ok(!fs.existsSync(path.join(target,'release-preview')),'reject before any public output');
+  negative.push({name,expected,result:'PASS: rejected'});console.log('R7_NEGATIVE '+JSON.stringify(negative.at(-1)));
+ }finally{write(target,p,prior)}
+}
+const other=JSON.parse(nextC);other.entries.find(e=>e.id==='rl-asteroids').summary+=' unauthorized';
+reject('other card metadata',cards,JSON.stringify(other,null,2)+'\n','CQ-R7 exact catalog bytes');
+reject('localized metadata',catalog,nextI.replace(D.summaries.en,D.summaries.en+' unauthorized'),'CQ-R7 exact localized catalog');
+reject('non-CQ manifest field',version,nextV.replace('"topicCount": 36','"topicCount": 37'),'CQ-R7 exact integrated manifest');
+reject('altered CQ runtime',REL,t.html+'\n<!-- unapproved -->','CQ exact certified runtime required');
+reject('wrong runtime/manifest pair',version,v0,'CQ runtime/manifest mismatch');
+write(out,'negative-publication-tests.json',JSON.stringify(negative,null,2)+'\n');
+write(out,'publisher-patch-report.json',JSON.stringify({beforeBlob:blob(publisherBefore),afterBlob:blob(publisherNext),afterSHA:sha(publisherNext),negative},null,2)+'\n');
+cp.execFileSync(process.execPath,[publisher],{cwd:target,stdio:'inherit'});
 const publication=JSON.parse(read(target,'release-preview/evidence/publication-manifest.json'));
 a.equal(publication.sha,MAIN,'base checkout identity, not release authorization');
 a.equal(publication.cardChecks.length,36);a.equal(publication.pdfs,96);
@@ -68,5 +96,6 @@ a.equal(publication.cardChecks.find(x=>x.id===id).sha256,FORWARD);
 a.equal(publication.cardChecks.find(x=>x.id==='rl-asteroids').sha256,v.contentHashes['rl-asteroids']);
 a.ok(!publication.files.some(x=>/rollback|cq-r7|cq-r6|R7_/i.test(x.path)),'no CQ source/fallback in public output');
 write(out,'publication-manifest.json',JSON.stringify(publication,null,2)+'\n');
-a.deepEqual(git(target,'diff','--name-only').split('\n').sort(),Object.keys(modified).sort());
-console.log('R7_PUBLICATION_PREVIEW PASS: 36 cards, 96 PDFs, exact four-file overlay; no deployment');
+a.deepEqual(git(target,'diff','--name-only').split('\n').sort(),expectedTracked);
+a.equal(publication.christmasQuest.release,'CQ-R7');a.equal(publication.christmasQuest.sha256,FORWARD);
+console.log('R7_PUBLICATION_PREVIEW PASS: 36 cards, 96 PDFs, exact four public files plus reviewed publisher delta; five negative tests; no deployment');

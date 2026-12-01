@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Materialize isolated four-file overlay and original publication allowlist
+      - name: Materialize four-file overlay and exact reviewed publisher compatibility delta
         run: node source/docs/christmas-quest/cq-r7/R7_prepare.cjs integration
       - name: Exact integrated catalogue and vocabulary isolation
         working-directory: integration
@@ -73,6 +73,7 @@ jobs:
           NODE
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - name: Real LSH catalog, developer opt-in/out, fresh protected namespace and City Quest QR
+        shell: bash
         run: |
           mkdir -p r7-browser
           set -o pipefail
