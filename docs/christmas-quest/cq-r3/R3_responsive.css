@@ -12,9 +12,22 @@
 .dialog .cta{display:grid;flex:0 0 auto;
  grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));
  gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-.dialog .cta button{min-width:0;max-width:100%;min-height:44px;
+/* Explicit label layout avoids WebKit's native button/grid intrinsic-height
+   underestimation after a multiline label reflows during resize. */
+.dialog .cta button{
+ --r3-cta-pad:8px;
+ appearance:none;-webkit-appearance:none;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;
+ align-content:center;justify-items:stretch;align-self:stretch;
+ min-width:0;max-width:100%;height:auto;
+ min-height:max(44px,calc(2.44em + var(--r3-cta-pad) + var(--r3-cta-pad) + 2px));
  white-space:normal;overflow-wrap:anywhere;line-height:1.22;
- padding:8px 9px;justify-content:center;text-align:center}
+ padding:var(--r3-cta-pad) 9px;text-align:center
+}
+.dialog .cta button>.r3-cta-label{
+ display:block;min-width:0;max-width:100%;height:auto;
+ white-space:normal;overflow-wrap:anywhere;line-height:inherit
+}
 .dialog .cta button.primary{font-weight:850}
 .brief ol{margin:8px 0;padding-inline-start:1.35em}
 .brief li+li{margin-block-start:5px}
@@ -25,7 +38,7 @@
  .dialog{max-height:calc(100dvh - 16px);padding:16px}
  .dialog h2{font-size:clamp(1.45rem,6.1vw,1.9rem);line-height:1.12}
  .dialog .cta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;padding-top:8px}
- .dialog .cta button{font-size:.84rem;padding:6px}
+ .dialog .cta button{--r3-cta-pad:6px;font-size:.84rem;padding:var(--r3-cta-pad) 6px}
  .brief{padding:10px 12px}
  .dialog .introart{width:64px;height:64px;font-size:30px}
 }
@@ -86,7 +99,7 @@
  .dialog .brief{padding:8px 11px;font-size:.85rem;line-height:1.4}
  .dialog .introart{width:60px;height:60px;font-size:28px}
  .dialog .cta{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px;padding-top:5px}
- .dialog .cta button{padding:5px 6px;font-size:.79rem;min-height:44px}
+ .dialog .cta button{--r3-cta-pad:5px;padding:var(--r3-cta-pad) 6px;font-size:.79rem}
 }
 @media(max-height:500px) and (orientation:landscape) and (min-width:760px){
  .act{grid-template-columns:repeat(2,minmax(44px,1fr))}

@@ -27,6 +27,10 @@ function transformChild(original){
  edit("$('overlay').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)')","$('overlay').querySelectorAll('#dlgBody[tabindex=\"0\"],button:not(:disabled),input:not(:disabled),select:not(:disabled)')");
  edit("for(const [n,k,raw] of staticLocaleNodes)if(n.isConnected){if(k)n.setAttribute(k,T4(raw));else translateNode(n,raw)}","for(const [n,k,raw] of staticLocaleNodes)if(n.isConnected){if(k)n.setAttribute(k,T4(raw));else translateNode(n,raw)}\n  canvas.setAttribute('aria-label',canvas.getAttribute('aria-label')+' '+R3_TOUCH[locale]);");
  edit("$('overlay').onkeydown=e=>{if(e.key!=='Tab')return;","$('dlgBody').addEventListener('keydown',function(e){\n  // Handle only the focusable scroll region itself. Never steal navigation\n  // from its inputs/buttons or interfere with modified browser shortcuts.\n  if(e.target!==this||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;\n  const max=Math.max(0,this.scrollHeight-this.clientHeight),top=this.scrollTop,page=Math.max(1,this.clientHeight-24);\n  let next;\n  switch(e.key){\n   case 'Home':next=0;break;\n   case 'End':next=max;break;\n   case 'PageUp':next=top-page;break;\n   case 'PageDown':next=top+page;break;\n   case 'ArrowUp':next=top-40;break;\n   case 'ArrowDown':next=top+40;break;\n   default:return;\n  }\n  e.preventDefault();e.stopPropagation();\n  this.scrollTop=Math.min(max,Math.max(0,next));\n });\n $('overlay').onkeydown=e=>{if(e.key!=='Tab')return;");
+ edit("function show(s,k,title,body,actions){","function r3CtaLabel(button,text){const label=document.createElement('span');label.className='r3-cta-label';label.textContent=text;button.replaceChildren(label)}\nfunction show(s,k,title,body,actions){");
+ edit("b.textContent=T4(t);b.onclick=f;","r3CtaLabel(b,T4(t));b.onclick=f;");
+ edit("b.textContent=w(n);b.onclick=()=>nav(v);c.append(b)","r3CtaLabel(b,w(n));b.onclick=()=>nav(v);c.append(b)");
+ edit("$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else say('Fullscreen is unavailable in this browser.')}catch{say('Fullscreen is unavailable in this browser.')}};","$('full').onclick=async()=>{try{\n if(document.fullscreenElement&&typeof document.exitFullscreen==='function')await document.exitFullscreen();\n else if(document.fullscreenEnabled&&typeof document.documentElement.requestFullscreen==='function')await document.documentElement.requestFullscreen();\n else say('Fullscreen is unavailable in this browser.');\n }catch{say('Fullscreen is unavailable in this browser.')}};\n document.addEventListener('fullscreenchange',()=>{$('full').setAttribute('aria-pressed',String(!!document.fullscreenElement))});\n $('full').setAttribute('aria-pressed',String(!!document.fullscreenElement));");
  // Verify the exact reversible script diff, including all untouched mechanics.
  let back=next;for(const [from,to] of changes.slice().reverse())back=once(back,to,from);a.equal(back,before);
  new vm.Script(next,{filename:'R3-child.js'});
@@ -41,7 +45,11 @@ function build(bytes){
  const before=r2.html,oldRT=before.match(runtime)[1],oldPayload=oldRT.match(/window.CQ_ET_DOCUMENT="([^"]+)";/)[1];
  a.equal(Buffer.from(oldPayload,'base64').toString('utf8'),r2.child);
  const t=transformChild(r2.child),newPayload=Buffer.from(t.child,'utf8').toString('base64');
- const rt=once(oldRT,oldPayload,newPayload);
+ // An opaque-origin srcdoc cannot be matched reliably by an implicit 'src'
+ // allowlist. Delegate only the fullscreen feature to this local iframe.
+ const oldAllow="f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','fullscreen');",newAllow="f.setAttribute('sandbox','allow-scripts');f.setAttribute('allow','fullscreen *');f.setAttribute('allowfullscreen','');";
+ const rt=once(once(oldRT,oldPayload,newPayload),oldAllow,newAllow);
+ a.equal(once(once(rt,newAllow,oldAllow),newPayload,oldPayload),oldRT,'parent delta restricted to ET payload and fullscreen delegation');
  new vm.Script(rt,{filename:'R3-parent.js'});
  let html=once(before,oldRT,rt);html=once(html,token(oldRT),token(rt));html=once(html,token(t.oldScript),token(t.newScript));html=once(html,token(t.oldCSS),token(t.newCSS));
  let back=once(html,rt,oldRT);back=once(back,token(rt),token(oldRT));back=once(back,token(t.newScript),token(t.oldScript));back=once(back,token(t.newCSS),token(t.oldCSS));a.equal(back,before,'exact reversible parent delta');
@@ -52,7 +60,7 @@ function build(bytes){
  const payloads=s=>Object.fromEntries([...s.matchAll(/window\.(CQ_[A-Z]+_DOCUMENT)="([^"]+)";/g)].map(m=>[m[1],hash(m[2])]));
  const old=payloads(oldRT),now=payloads(rt);
  for(const k of Object.keys(old))if(k!=='CQ_ET_DOCUMENT')a.equal(now[k],old[k],k+' unchanged');
- return {html,child:t.child,report:{scope:'CQ-R3 isolated responsive candidate; no deployment',r2Sha:R2_SHA,candidateSha:hash(html),oldChildSha:CHILD_SHA,childSha:hash(t.child),oldPayloads:old,newPayloads:now,gameMechanics:'exact reversible presentation-only script changes; R2 shared core unchanged'}};
+ return {html,child:t.child,report:{scope:'CQ-R3 isolated responsive candidate; no deployment',r2Sha:R2_SHA,candidateSha:hash(html),oldChildSha:CHILD_SHA,childSha:hash(t.child),oldPayloads:old,newPayloads:now,gameMechanics:'exact reversible UI-only script changes; R2 shared core unchanged',fullscreen:'ET iframe only: explicit fullscreen wildcard and legacy boolean; sandbox unchanged'}};
 }
 if(require.main===module){
  const input=fs.readFileSync(path.join(ROOT,REL));const result=build(input),out=path.join(ROOT,'cq-r3-evidence');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'candidate.html'),result.html);fs.writeFileSync(path.join(out,'child.html'),result.child);fs.writeFileSync(path.join(out,'build-report.json'),JSON.stringify(result.report,null,2));console.log('R3_BUILD '+JSON.stringify(result.report));

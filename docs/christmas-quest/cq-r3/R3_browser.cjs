@@ -39,6 +39,8 @@ async function context(browser,save){
 async function frame(p){
  if(!await p.locator('#etArcade').isVisible()){await p.locator('#resume').click();await p.locator('#etArcade').waitFor({state:'visible'})}
  a.equal(await p.locator('#etArcade').getAttribute('sandbox'),'allow-scripts');
+ a.equal(await p.locator('#etArcade').getAttribute('allow'),'fullscreen *');
+ a.equal(await p.locator('#etArcade').getAttribute('allowfullscreen'),'');
  return until(async()=>{for(const f of p.frames())if(f.parentFrame()===p.mainFrame()&&f.url()==='about:srcdoc'&&await f.evaluate(()=>!!document.querySelector('#board')&&!['connecting',undefined].includes(document.body.dataset.phase)).catch(()=>false))return f},'ET handshake');
 }
 const primary=f=>f.locator('#dlgActions button.primary').first();
@@ -91,6 +93,7 @@ async function geometry(f,kind,label){
   if(data.body.bottom>data.actions.top+1)fail('dialog body overlaps actions',data);
   a.ok(data.ctas.length>=1,label+' dialog actions');
   for(const e of data.ctas)button(e,true);
+  a.equal(await f.locator('#dlgActions button>.r3-cta-label').count(),data.ctas.length,'one explicit label per dialog action');
  }
  evidence.geometry.push({label,kind,...data});
  console.log('GEOMETRY '+JSON.stringify({label,kind,w:data.w,h:data.h,playButtons:data.play.length,ctas:data.ctas.length,bodyHeight:data.body.height,scrollHeight:data.bodySH,bitmap:data.bitmap}));
@@ -150,17 +153,32 @@ async function scrollBody(f){
 }
 async function fullscreen(p,f){
  await resize(p,f,844,390);
- const support=await f.evaluate(()=>document.fullscreenEnabled&&typeof document.documentElement.requestFullscreen==='function');
- if(!support){evidence.fullscreen.push({supported:false,reason:'API unavailable in emulated browser'});return}
- await f.locator('#full').click();
- const entered=await until(async()=>await f.evaluate(()=>!!document.fullscreenElement),'fullscreen entry',5000).catch(()=>false);
- if(!entered){evidence.fullscreen.push({supported:true,entered:false,reason:'headless/browser did not enter fullscreen'});return}
+ const support=await f.evaluate(()=>({api:typeof document.documentElement.requestFullscreen==='function',enabled:document.fullscreenEnabled===true,
+  isolated:(()=>{try{void parent.localStorage;return false}catch{return true}})()}));
+ a.equal(support.isolated,true,'fullscreen delegation must not grant parent storage access');
+ const button=f.locator('#full');a.equal(await button.getAttribute('aria-pressed'),'false');
+ if(!support.api){
+  const before=await board(f);await button.click();
+  a.equal(await f.evaluate(()=>!!document.fullscreenElement),false);
+  a.deepEqual(await board(f),before,'unsupported fullscreen leaves game unchanged');
+  evidence.fullscreen.push({supported:false,reason:'Fullscreen API not present',fallback:true});
+  pass('fullscreen unavailable: graceful fallback, no game state change');return;
+ }
+ a.equal(support.enabled,true,'native fullscreen API present but permission not delegated');
+ const before=await board(f);
+ await button.click();
+ await until(async()=>await f.evaluate(()=>!!document.fullscreenElement),'actual native fullscreen entry',8000);
+ await p.waitForFunction(()=>document.fullscreenElement?.id==='etArcade',null,{timeout:8000});
+ await until(async()=>await button.getAttribute('aria-pressed')==='true','fullscreen active accessibility state',4000);
  const actual=await geometry(f,'play','actual fullscreen');
- // Do not mistake fullscreen state at desktop-sized headless viewport for a physical phone.
+ a.deepEqual(await board(f),before,'entry does not mutate step-mode game state');
  evidence.fullscreen.push({supported:true,entered:true,viewport:[actual.w,actual.h]});
- await f.locator('#full').click();await f.waitForFunction(()=>!document.fullscreenElement);
+ await button.click();await f.waitForFunction(()=>!document.fullscreenElement,null,{timeout:8000});
+ await p.waitForFunction(()=>!document.fullscreenElement,null,{timeout:8000});
+ await until(async()=>await button.getAttribute('aria-pressed')==='false','fullscreen exited accessibility state',4000);
  await resize(p,f,844,390);
- pass('actual fullscreen entry/exit',{viewport:[actual.w,actual.h]});
+ a.deepEqual(await board(f),before,'exit does not mutate step-mode game state');
+ pass('actual fullscreen entry/exit in parent and opaque child, state preserved',{viewport:[actual.w,actual.h]});
 }
 async function run(){
  const browser=await ({chromium,webkit})[engine].launch({headless:true});let active=null;
@@ -213,7 +231,8 @@ async function run(){
    await c.close();active=null;pass('responsive variant complete',{level,mode});
   }
   a.deepEqual(evidence.external,[]);a.deepEqual(evidence.workers,[]);a.deepEqual(evidence.errors,[]);a.deepEqual(evidence.csp,[]);
-  pass('strict offline and zero JS/CSP violations',{geometry:evidence.geometry.length});
+  a.equal(evidence.fullscreen.length,2,'two fullscreen scenarios covered');
+  pass('strict offline and zero JS/CSP violations',{geometry:evidence.geometry.length,fullscreen:evidence.fullscreen});
  }catch(e){evidence.failure=String(e.stack||e);if(engine==='chromium'&&active&&!active.isClosed())await active.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e}
  finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(evidence,null,2));await browser.close()}
 }
