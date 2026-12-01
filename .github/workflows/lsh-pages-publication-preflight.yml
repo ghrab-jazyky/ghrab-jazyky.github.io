@@ -31,7 +31,8 @@ jobs:
           node-version: '24'
       - name: Validate actual audited source and build full allowlisted Pages package
         run: |
-          node language-skills-hub/scripts/certify-ra04f-applied.cjs
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+          node --test language-skills-hub/tests/ra09-reference.test.cjs language-skills-hub/tests/ra07-runtime.test.cjs
           node --test language-skills-hub/tests/city-quest-d3-integrity.test.cjs
           node tools/build-lsh-pages-preview.cjs
       - name: Verify published file inventory and excluded paths
@@ -39,9 +40,10 @@ jobs:
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
           const report=JSON.parse(fs.readFileSync('release-preview/evidence/publication-manifest.json','utf8'));
-          assert.equal(report.asteroids.cardRevision,'RA05');
-          assert.equal(report.asteroids.gitBlob,'0940f772f5690f0129badf6c5906d013e3981470');
-          assert.equal(report.asteroids.sha256,'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1');
+          assert.equal(report.asteroids.cardRevision,'RA06C-RA08-RA09');
+          assert.equal(report.asteroids.gitBlob,'73c90a1d2553c2d58e6a4be16a61083a1ce88f71');
+          assert.equal(report.asteroids.sha256,'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');
+          assert.equal(report.asteroids.referenceRuntimeCommit,'bf5553a17ad3c9a54005e331a44aad886dc218d8');
           assert.equal(report.cardChecks.length,36);assert.equal(report.pdfs,96);
           assert.equal(report.files.length,report.included);
           for(const record of report.files){
@@ -54,7 +56,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: ra05-publication-preflight-manifest
+          name: ra09-publication-preflight-manifest
           path: release-preview/evidence/
           if-no-files-found: error
       - name: Negative check — mutated card with matching manifest still rejected
@@ -76,6 +78,40 @@ jobs:
           if node tools/build-lsh-pages-preview.cjs >/tmp/ra05-negative.log 2>&1; then
             echo "Unsafe success on mutated card"; exit 1
           fi
-          grep -F 'RA05 audited card bytes changed; re-audit before publication' /tmp/ra05-negative.log
+          grep -F 'RA09 candidate card bytes changed; re-audit before publication' /tmp/ra05-negative.log
           test ! -e release-preview/site
           echo 'PASS independently pinned audited content rejects tampering before creating artifact'
+      - name: Negative check — mutated shared runtime rejected
+        run: |
+          set -eu
+          rm -rf release-preview
+          core=language-skills-hub/self-check/reading/reading-core.js
+          cp "$core" /tmp/ra09-core
+          trap 'cp /tmp/ra09-core "$core"' EXIT
+          printf '\n' >> "$core"
+          if node tools/build-lsh-pages-preview.cjs >/tmp/ra09-runtime-negative.log 2>&1; then
+            echo "Unsafe success on mutated runtime"; exit 1
+          fi
+          grep -F 'RA09 reference runtime pin mismatch: self-check/reading/reading-core.js' /tmp/ra09-runtime-negative.log
+          test ! -e release-preview/site
+      - name: Negative check — mutated PDF and matching manifest rejected
+        run: |
+          set -eu
+          rm -rf release-preview
+          file=language-skills-hub/printouts/rl-asteroids/en/A1/test-all.pdf
+          manifest=language-skills-hub/printouts/rl-asteroids/manifest-all.json
+          cp "$file" /tmp/ra09-pdf
+          cp "$manifest" /tmp/ra09-pdf-manifest
+          trap 'cp /tmp/ra09-pdf "$file"; cp /tmp/ra09-pdf-manifest "$manifest"' EXIT
+          printf '\n' >> "$file"
+          node - <<'NODE'
+          const fs=require('node:fs'),crypto=require('node:crypto'),p='language-skills-hub/printouts/rl-asteroids/manifest-all.json';
+          const m=JSON.parse(fs.readFileSync(p,'utf8')),r=m.files.find(x=>x.path==='printouts/rl-asteroids/en/A1/test-all.pdf'),b=fs.readFileSync('language-skills-hub/'+r.path);
+          r.bytes=b.length;r.sha256=crypto.createHash('sha256').update(b).digest('hex');
+          fs.writeFileSync(p,JSON.stringify(m,null,2)+'\n');
+          NODE
+          if node tools/build-lsh-pages-preview.cjs >/tmp/ra09-pdf-negative.log 2>&1; then
+            echo "Unsafe success on mutated PDF"; exit 1
+          fi
+          grep -F 'RA09 PDF provenance or certified record mismatch' /tmp/ra09-pdf-negative.log
+          test ! -e release-preview/site
