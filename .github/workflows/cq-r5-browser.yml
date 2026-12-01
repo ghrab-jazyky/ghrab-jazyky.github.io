@@ -1,0 +1,43 @@
+name: CQ R5 grand finale and passport navigation (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r5-finale']
+    paths:
+      - 'docs/christmas-quest/cq-r5/R5_browser.cjs'
+      - 'docs/christmas-quest/cq-r5/R5_build_candidate.cjs'
+      - 'docs/christmas-quest/cq-r5/R5_finale.*'
+      - '.github/workflows/cq-r5-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cq-r5-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Grand gate, all artifacts, 3 CEFR bands, geometry and reveal
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r5/R5_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r5-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r5-matrix/
+          if-no-files-found: warn
