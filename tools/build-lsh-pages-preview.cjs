@@ -80,7 +80,44 @@ const referenceRuntime=[...new Set([...referenceInputs,
  'scripts/smart-feedback-practice-bundle.cjs',
  'scripts/reading-catalog-capabilities.cjs','scripts/reading-catalog-capabilities-bundle.cjs',
  'self-check/reading/teacher.html','self-check/reading/reading-teacher.js','self-check/session/teacher-ux.js'])];
-for(const p of referenceRuntime)assert.equal(sha(read(src+p)),sha(pinnedBytes(referenceRuntimeCommit,src+p)),'RA09 reference runtime pin mismatch: '+p);
+// R7: exact two-release tuples only. The RA09 PDF inputs remain pinned to
+// their historical bytes; this narrow metadata delta is NOT a PDF source edit.
+const cqPath=src+'konverzace/christmas-quest/index.html',cqSHA=sha(read(cqPath));
+const et8SHA='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
+const r7SHA='63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00';
+assert.ok([et8SHA,r7SHA].includes(cqSHA),'CQ exact certified runtime required');
+assert.equal(manifest.contentHashes['cl-christmas-quest'],cqSHA,'CQ runtime/manifest mismatch');
+const isR7=cqSHA===r7SHA;
+const cqCatalogSHA='228d549c96a519f322aabb8ea233a2a45a27f7da3ce9faf93ccf8cc41965f8d4';
+const cqI18nSHA='207aa2446197a8e3c1e1cbedfaf9ee588707cd1fdf4a56c8c1a83e78192e5ff4';
+const cqVersionSHA='76ee7b5cc5dba4b4751212e6ab4cc958748515e7a421a82d88ccc8693c5c2b13';
+for(const p of referenceRuntime){
+ const expected=pinnedBytes(referenceRuntimeCommit,src+p),actual=read(src+p);
+ if(p==='data/cards.json'&&isR7){
+  assert.equal(sha(actual),cqCatalogSHA,'CQ-R7 exact catalog bytes');
+  const before=JSON.parse(expected),after=JSON.parse(actual),entry=after.entries.find(e=>e.id==='cl-christmas-quest'),oldEntry=before.entries.find(e=>e.id===entry?.id);
+  assert.ok(entry&&oldEntry);assert.notEqual(entry.summary,oldEntry.summary);
+  const oldText=JSON.stringify(oldEntry.summary),newText=JSON.stringify(entry.summary);
+  assert.equal(actual.toString('utf8').split(newText).length,2,'CQ-R7 unique summary delta');
+  assert.equal(actual.toString('utf8').replace(newText,()=>oldText),expected.toString('utf8'),'RA09 catalog byte identity after reversing only CQ summary');
+  entry.summary=oldEntry.summary;assert.deepEqual(after,before,'no other RA09 catalog change');
+ }else assert.equal(sha(actual),sha(expected),'RA09 reference runtime pin mismatch: '+p);
+}
+if(isR7){
+ assert.equal(sha(read(src+'data/catalog-i18n.json')),cqI18nSHA,'CQ-R7 exact localized catalog');
+ assert.equal(sha(read(src+'version.json')),cqVersionSHA,'CQ-R7 exact integrated manifest');
+ const baseline='03520f1e8abd241b25eab46bf69af0972bb86edd';
+ const oldI18n=pinnedBytes(baseline,src+'data/catalog-i18n.json').toString('utf8'),newI18n=read(src+'data/catalog-i18n.json').toString('utf8');
+ const oldI=JSON.parse(oldI18n),newI=JSON.parse(newI18n),oldCQ=oldI.entries['cl-christmas-quest'],newCQ=newI.entries['cl-christmas-quest'];let reversed=newI18n;
+ assert.deepEqual(Object.keys(newCQ).sort(),['cs','de','en','es','fr']);
+ for(const [lang,e] of Object.entries(newCQ)){
+  const text=JSON.stringify(e.summary);assert.equal(reversed.split(text).length,2);
+  reversed=reversed.replace(text,()=>JSON.stringify(oldCQ[lang].summary));e.summary=oldCQ[lang].summary;
+ }
+ assert.equal(reversed,oldI18n,'only five CQ summary translations changed');assert.deepEqual(newI,oldI);
+ const originalVersion=pinnedBytes(baseline,src+'version.json').toString('utf8'),candidateVersion=read(src+'version.json').toString('utf8');
+ assert.equal(candidateVersion.split(r7SHA).length,2);assert.equal(candidateVersion.replace(r7SHA,et8SHA),originalVersion,'only CQ runtime hash changed');
+}
 // F3/F4.2 was a historical additive-bank revision, not the current approved
 // content. Retain its exact proof on the immutable pre-audit commit.
 const historicalCommit='4d8cc333e02c65bcd83d6a5304d6d389eeccf608';
@@ -144,6 +181,7 @@ assert.ok(!fs.existsSync(path.join(output,src+'docs')));
 for(const f of ['index.html','404.html',src+'index.html',src+'manifest.webmanifest',src+'sw.js','zkusebni/index.html'])assert.ok(fs.existsSync(path.join(output,f)),f);
 fs.writeFileSync(path.join(output,'.nojekyll'),'');
 const report={schema:'lsh-pages-allowlist-v1',sha:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
+ christmasQuest:{sha256:cqSHA,release:isR7?'CQ-R7':'ET8',catalogSha256:sha(read(src+'data/cards.json')),r6Certification:isR7?46704699256:null},
  asteroids:{sourceCommit:approvedAuditCommit,cardRevision:'RA06C-RA08-RA09',auditRunId:46591699319,referenceCertificationRunId:46624732212,referenceRuntimeCommit,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
  included:include.length,excluded:exclude.length,excludedPaths:exclude,files:include.map(p=>({path:p,sha256:sha(read(p))}))};
 fs.mkdirSync(evidence,{recursive:true});fs.writeFileSync(path.join(evidence,'publication-manifest.json'),JSON.stringify(report,null,2)+'\n');
