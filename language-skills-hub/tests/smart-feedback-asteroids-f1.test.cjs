@@ -106,13 +106,11 @@ test('F2 exact original score implementation and score parity across all 24 vari
   const current=fs.readFileSync(path.join(root,'self-check',p));
   const baseline=execFileSync('git',['show',BASE+':language-skills-hub/self-check/'+p],{cwd:repo,maxBuffer:5000000});
   if(p==='reading/reading-practice-annotations.js'){
-   // F6 adds an independently scoped practice presentation bundle. The entire
-   // certified annotation bridge must still match its historical bytes.
-   const {buildBridge}=require('../scripts/smart-feedback-practice-bundle.cjs');
-   const expected=buildBridge(baseline.toString('utf8').replace(" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);",()=>" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);\n // Gap disclosure repaints source anchors; protect a draft before disclosure.\n tasks.addEventListener('click',event=>{if(event.target.closest?.('[data-gap-disclosure]'))blockWhileEditing(event)},true);"),
-    fs.readFileSync(path.join(root,'self-check/reading/reading-core.js'),'utf8'),
-    fs.readFileSync(path.join(root,'scripts/smart-feedback-practice-runtime.js'),'utf8'));
-   assert.deepEqual(current,Buffer.from(expected),p+' original annotations + exact F6 bundle only');
+   const integration=require('../scripts/certify-ra09-integration.cjs');
+   const originalPrefix=baseline.toString('utf8').replace(" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);",()=>" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);\n // Gap disclosure repaints source anchors; protect a draft before disclosure.\n tasks.addEventListener('click',event=>{if(event.target.closest?.('[data-gap-disclosure]'))blockWhileEditing(event)},true);");
+   assert.equal(integration.at(integration.BASE,'self-check/'+p),integration.historicalBridge(originalPrefix),p+' original annotations + historical exact F6 bundle');
+   assert.deepEqual(current,Buffer.from(require('../scripts/smart-feedback-practice-bundle.cjs').expected()),p+' exact current generated bundle');
+   integration.assertCertified('self-check/'+p);
   }else if(['session/session-ui.js','session/attempt-core.js'].includes(p)){
    // RA-02 supersedes only these two live pins. Keep the historical proof
    // against the actual certified F6 release; R30 tests the replacement.

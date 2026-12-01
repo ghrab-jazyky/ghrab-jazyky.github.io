@@ -8,7 +8,11 @@ const raw=fs.readFileSync(path.join(root,'cteni/asteroids/index.html'));
 // The original D3/F3 proof concerns the exact pre-audit card, not later
 // authorized revisions. Keep the old SHA-256, Git blob and reversal proof.
 const historical=require('node:child_process').execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/cteni/asteroids/index.html'],{cwd:path.dirname(root),maxBuffer:6000000});
-const currentApproved='b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1';
+// Keep RA05 as an immutable historical checkpoint, not a mutable live-card pin.
+const certifiedBytes=commit=>require('node:child_process').execFileSync('git',['show',commit+':language-skills-hub/cteni/asteroids/index.html'],{cwd:path.dirname(root),maxBuffer:6000000});
+const ra05=certifiedBytes('69618bc97c091af6cf803c32c48ff06c38f2869d');
+const ra08=certifiedBytes('0a7e3a53a57dfc511f946db1eac8b71ab1f3a53a');
+const currentApproved='f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const approved='6776eb422a143ed03a442abb057aa9e39d8175fdcbe9b01d4e126076630a8bc1';
 const originalApproved='59167c05eb80b492300b368fc0a1f45f19c1af6631d4a19c560dae98e0d45bac';
@@ -19,7 +23,12 @@ test('D3/F3: full candidate bytes, exact R12 bytes after reversing approved six 
  assert.equal(sha(integrityContent('rl-asteroids',historical)),approved);
  assert.equal(sha(integrityContent('rl-asteroids',historical.toString('utf8'))),approved);
  assert.equal(crypto.createHash('sha1').update('blob '+historical.length+'\0').update(historical).digest('hex'),'15b58830bdf6b4e774527bcd15c456beb9cb71d3');
+ assert.equal(sha(ra05),'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1');
+ assert.equal(crypto.createHash('sha1').update('blob '+ra05.length+'\0').update(ra05).digest('hex'),'0940f772f5690f0129badf6c5906d013e3981470');
+ assert.equal(sha(ra08),currentApproved);
+ assert.equal(crypto.createHash('sha1').update('blob '+ra08.length+'\0').update(ra08).digest('hex'),'73c90a1d2553c2d58e6a4be16a61083a1ce88f71');
  assert.equal(sha(raw),currentApproved);
+ assert.deepEqual(raw,ra08,'live card must equal the exact RA08 certified source retained by RA09');
  assert.equal(sha(integrityContent('rl-asteroids',raw)),currentApproved);
  assert.equal(sha(integrityContent('rl-asteroids',raw.toString('utf8'))),currentApproved);
  assert.equal(manifest.contentHashes['rl-asteroids'],currentApproved);

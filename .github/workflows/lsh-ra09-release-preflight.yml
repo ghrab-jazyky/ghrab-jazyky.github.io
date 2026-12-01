@@ -1,0 +1,79 @@
+name: LSH RA09 release changelog and publication preflight (NO DEPLOY)
+on:
+  push:
+    branches: [release/lsh-asteroids-ra09]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lsh-ra09-release-preflight
+  cancel-in-progress: true
+jobs:
+  release:
+    if: github.ref == 'refs/heads/release/lsh-asteroids-ra09'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact green integration and unchanged production baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = 91755b87dce440be79019958785f25b7bb58a6ee
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46629218824" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46629218824" --jq .head_sha)" = 019e132857be454a6b51892ab7d4a882920c8483
+      - name: Verify exact release-only tree
+        run: node language-skills-hub/scripts/certify-ra09-release.cjs
+      - name: All changelog and historical release contracts
+        run: |
+          node --test language-skills-hub/tests/ra09-release-changelog.test.cjs language-skills-hub/tests/teacher-changelog-integration.test.cjs language-skills-hub/tests/teacher-changelog-stage-f.test.cjs language-skills-hub/tests/christmas-quest-au6-changelog.test.cjs language-skills-hub/tests/christmas-quest-jp5b-changelog.test.cjs language-skills-hub/tests/christmas-quest-et8-release.test.cjs
+      - name: Build exact publication preview and preserve CQ
+        run: |
+          node tools/build-lsh-pages-preview.cjs
+          git show 91755b87dce440be79019958785f25b7bb58a6ee:language-skills-hub/konverzace/christmas-quest/index.html | cmp - release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+          cmp language-skills-hub/data/teacher-changelog.json release-preview/site/language-skills-hub/data/teacher-changelog.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra09-release-tree-and-preview
+          path: |
+            ra09-release-evidence/
+            release-preview/evidence/
+          if-no-files-found: warn
+  browser:
+    needs: release
+    if: github.ref == 'refs/heads/release/lsh-asteroids-ra09'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Actual release 15 notice and history in Chromium and WebKit
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra09-release.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/ >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test --test-concurrency=1 language-skills-hub/tests/teacher-changelog-stage-f.browser.test.cjs

@@ -1,0 +1,37 @@
+{
+  "schema": "LSH_CONTENT_PROVENANCE_V1",
+  "cardId": "rl-asteroids",
+  "status": "UNVERIFIED_OWNER_EVIDENCE_REQUIRED",
+  "scope": {
+    "languages": [
+      "en",
+      "es",
+      "de",
+      "fr"
+    ],
+    "levels": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1",
+      "C2"
+    ],
+    "texts": 24,
+    "studentPdfVariants": 96
+  },
+  "observedAtCommit": "4f2b25863632216e1d215bc09f71753429146e4f",
+  "observedAttribution": {
+    "path": "language-skills-hub/self-check/reading/print-page.html:48",
+    "text": "Téma inspirováno: British Council LearnEnglish – Asteroids. Zpracování PDF: Reading Lab / Gymnázium Ostrava-Hrabůvka. Není oficiálním materiálem British Council."
+  },
+  "author": null,
+  "sourceURLs": [],
+  "sourceVersions": [],
+  "authorshipStatement": null,
+  "adaptationOrOriginalCreation": null,
+  "licenseOrPermission": null,
+  "approvedBy": null,
+  "approvedAt": null,
+  "notes": "An attribution to inspiration and disclaimer do not establish authorship, originality or permission. Do not infer the copyright license. Owner must document provenance of all texts/translations/questions, exact consulted sources/versions and permission basis. No claim of independent originality."
+}

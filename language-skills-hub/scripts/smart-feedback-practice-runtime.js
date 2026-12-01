@@ -1,16 +1,16 @@
-/* F6: Asteroids practice-only progressive feedback. The existing card owns
+/* F6 / RA09: profile-scoped practice-only progressive feedback. The card owns
  * selection, first-attempt tracking, checking, evidence navigation and storage.
  * This module is a read-only projection of the validated, already loaded bank.
  * RA04A: progressive disclosure. The original verdict is the fallback; its
  * duplicate answer/explanation is hidden only when the enhanced panel exists.
  */
-function installPracticeSmartFeedback(core){
+function installPracticeSmartFeedback(core,profile){
  'use strict';
  const tasks=document.getElementById('questions'),reader=document.getElementById('readingBody');
  if(!tasks||!reader||typeof DATA==='undefined'||typeof state==='undefined'||
     typeof checked!=='function'||typeof curr!=='function')return;
  const root=document.documentElement;
- const marker='lsh-smart-feedback-asteroids-v1';
+ const marker=profile.markerId;
  const nodes=document.querySelectorAll('script[id="'+marker+'"][type="application/json"]');
  const bankHtml=nodes.length===1?'<script type="application/json" id="'+marker+'">'+nodes[0].textContent+'</script>':'';
  const cache=new Map();
@@ -37,8 +37,8 @@ function installPracticeSmartFeedback(core){
   '#questions .sf-practice[data-state="unanswered"]{border-left-color:var(--warn)}',
   // Existing verdict direct children are known: strong, answer div, reason p,
   // evidence button and our panel. Leave evidence navigation explicit and live.
-  // No DOM movement/deletion of the original fallback; no :has => legacy visible.
-  '@media screen{#questions .verdict:has(>.sf-practice)>strong,#questions .verdict:has(>.sf-practice)>div,#questions .verdict:has(>.sf-practice)>.reason,#questions .verdict:has(>.sf-practice)>.gap-legacy-solution{display:none!important}}',
+  // The explicit ready marker is removed on fallback; no relational selector is required.
+  '@media screen{#questions .verdict[data-sf-practice-ready="1"]>strong,#questions .verdict[data-sf-practice-ready="1"]>div,#questions .verdict[data-sf-practice-ready="1"]>.reason,#questions .verdict[data-sf-practice-ready="1"]>.gap-legacy-solution{display:none!important}}',
   '#questions .sf-practice-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}',
   '#questions .sf-practice-title{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:850}',
   '#questions .sf-practice-state{font-size:.75rem;color:var(--muted);font-weight:750}',
@@ -64,7 +64,7 @@ function installPracticeSmartFeedback(core){
   if(cache.has(id))return cache.get(id);
   const rec={status:'pending',bank:null};cache.set(id,rec);
   const language=state.language,level=state.level;
-  Promise.resolve().then(()=>core.validateSmartFeedback(bankHtml,'rl-asteroids',language,level,core.variantFromData(DATA,language,level)))
+  Promise.resolve().then(()=>core.validateSmartFeedback(bankHtml,profile.topicId,language,level,core.variantFromData(DATA,language,level),profile))
    .then(bank=>{rec.bank=bank;rec.status='ready';},()=>{rec.status='fallback';})
    .then(()=>{if(identity()===id)schedule()});
   return rec;
@@ -131,6 +131,10 @@ function installPracticeSmartFeedback(core){
   // The evidence button is a separate explicit opt-in to source evidence.
   verdict.insertBefore(panel,verdict.querySelector('.evidence-button'));
  }
+ function markReady(verdict,ready){
+  if(ready)verdict.setAttribute('data-sf-practice-ready','1');
+  else verdict.removeAttribute('data-sf-practice-ready');
+ }
  function sync(){
   const id=identity(),rec=record(),v=curr();
   root.dataset.sfPracticeVariant=id;root.dataset.sfPracticeStatus=rec.status;
@@ -138,24 +142,24 @@ function installPracticeSmartFeedback(core){
    const verdict=card.querySelector('.verdict');if(!verdict)continue;
    const panel=verdict.querySelector('.sf-practice'),fallback=verdict.querySelector('.sf-practice-fallback');
    const q=v.questions.find(item=>item.id===card.dataset.question);
-   if(!q||verdict.hidden||!checked(q.tab)||rec.status==='pending'){panel?.remove();fallback?.remove();continue;}
+   if(!q||verdict.hidden||!checked(q.tab)||rec.status==='pending'){markReady(verdict,false);panel?.remove();fallback?.remove();continue;}
    if(rec.status!=='ready'||!own(rec.bank.questions,q.id)){
-    panel?.remove();
+    markReady(verdict,false);panel?.remove();
     if(!fallback){const notice=element('small','sf-practice-fallback','Rozšířená zpětná vazba není dostupná. Původní vysvětlení zůstává k dispozici.');notice.lang='cs';verdict.append(notice);}
     continue;
    }
    fallback?.remove();
    const input=card.querySelector('.choices input:checked');
    const selected=input?Number(input.value):null;
-   if(input&&(!/^\d+$/.test(input.value)||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)){panel?.remove();continue;}
+   if(input&&(!/^\d+$/.test(input.value)||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)){markReady(verdict,false);panel?.remove();continue;}
    const prefix=id+':'+q.id+':'+selected+':';
    const signature=prefix+String(gapRevealed());
-   if(panel?.dataset.signature===signature)continue;
+   if(panel?.dataset.signature===signature){markReady(verdict,true);continue;}
    const same=panel?.dataset.signature?.startsWith(prefix);
    const wasOpen=same&&panel.querySelector('details')?.open;
    const hadFocus=same&&panel.contains(document.activeElement);
-   panel?.remove();addFeedback(card,verdict,q,selected,rec.bank,signature);
-   const next=verdict.querySelector('.sf-practice details');
+   markReady(verdict,false);panel?.remove();addFeedback(card,verdict,q,selected,rec.bank,signature);
+   const next=verdict.querySelector('.sf-practice details');markReady(verdict,!!next);
    if(wasOpen&&next)next.open=true;
    if(hadFocus&&next)next.querySelector('summary')?.focus({preventScroll:true});
   }

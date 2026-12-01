@@ -1,5 +1,59 @@
 /* Language Skills Hub – public practice catalog. Local assets, no analytics. */
 (()=>{'use strict';
+/* BEGIN GENERATED RA09 CATALOG CAPABILITIES */
+/* RA09 F10: explicit build-time Reading catalog capabilities; default off. */
+function createReadingCatalogRegistry(configs){
+ const byTopic=new Map(),sources=new Set(),stems=new Set();
+ const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
+ const ensure=(ok,message)=>{if(!ok)throw new Error(message)};
+ const axis=(values,allowed)=>{
+  ensure(Array.isArray(values)&&values.length>0&&new Set(values).size===values.length&&values.every(x=>allowed.includes(x)),'Invalid capability variants');
+  return Object.freeze(values.slice());
+ };
+ const same=(a,b)=>Array.isArray(a)&&a.length===b.length&&new Set(a).size===b.length&&b.every(x=>a.includes(x));
+ ensure(Array.isArray(configs),'Invalid capability registry');
+ for(const c of configs){
+  ensure(plain(c)&&typeof c.topicId==='string'&&/^rl-[a-z0-9-]{3,76}$/.test(c.topicId)&&
+   typeof c.relative==='string'&&/^cteni\/[a-z0-9-]+\/index\.html$/.test(c.relative)&&
+   !byTopic.has(c.topicId)&&!sources.has(c.relative),'Invalid or duplicate capability identity');
+  ensure(typeof c.titleCaseActions==='boolean'&&(c.rehearsalVersion===null||
+   typeof c.rehearsalVersion==='string'&&/^[a-z0-9][a-z0-9-]{0,80}$/.test(c.rehearsalVersion)),'Invalid teacher capability');
+  ensure(c.pdfDownloadStem===null||typeof c.pdfDownloadStem==='string'&&
+   /^[A-Za-z0-9][A-Za-z0-9-]{0,100}$/.test(c.pdfDownloadStem)&&!stems.has(c.pdfDownloadStem),'Invalid PDF capability');
+  const languages=axis(c.languages,['en','es','de','fr']),levels=axis(c.levels,['A1','A2','B1','B2','C1','C2']);
+  const directory='printouts/'+c.topicId;
+  const pdf=c.pdfDownloadStem===null?null:Object.freeze({directory,manifestPath:directory+'/manifest-all.json',downloadStem:c.pdfDownloadStem});
+  const p=Object.freeze({topicId:c.topicId,relative:c.relative,languages,levels,titleCaseActions:c.titleCaseActions,rehearsalVersion:c.rehearsalVersion,pdf});
+  byTopic.set(p.topicId,p);sources.add(p.relative);if(pdf)stems.add(pdf.downloadStem);
+ }
+ const forTopic=topic=>byTopic.get(topic)||null;
+ const forEntry=e=>{
+  if(!plain(e)||e.skill!=='cteni')return null;
+  const p=forTopic(e.id);
+  return p&&e.relative===p.relative&&same(e.languages,p.languages)&&same(e.levels,p.levels)?p:null;
+ };
+ function pdfFile(p,lang,level,mode,format){
+  if(!p||forTopic(p.topicId)!==p||!p.pdf||!p.languages.includes(lang)||!p.levels.includes(level)||
+     !['practice','test'].includes(mode)||!['text','all'].includes(format))return null;
+  return {path:p.pdf.directory+'/'+lang+'/'+level+'/'+mode+'-'+format+'.pdf',
+   download:p.pdf.downloadStem+'-'+lang+'-'+level+'-'+mode+'-'+format+'.pdf'};
+ }
+ function validManifest(p,m){
+  if(!p||forTopic(p.topicId)!==p||!p.pdf||!plain(m)||m.schema!=='RL_PDF_PRINT_ASSET_V1'||
+   m.topic!==p.topicId||typeof m.sourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(m.sourceSha256)||!Array.isArray(m.files))return false;
+  const remaining=new Set();
+  for(const lang of p.languages)for(const level of p.levels)for(const mode of ['practice','test'])for(const format of ['text','all'])
+   remaining.add(pdfFile(p,lang,level,mode,format).path);
+  return m.files.length<=remaining.size&&m.files.every(f=>plain(f)&&typeof f.path==='string'&&remaining.delete(f.path)&&
+   Number.isSafeInteger(f.bytes)&&f.bytes>15000&&typeof f.sha256==='string'&&/^[a-f0-9]{64}$/.test(f.sha256));
+ }
+ return Object.freeze({forTopic,forEntry,pdfFile,validManifest});
+}
+const readingCatalogRegistry=createReadingCatalogRegistry([
+ {topicId:'rl-asteroids',relative:'cteni/asteroids/index.html',languages:['en','es','de','fr'],levels:['A1','A2','B1','B2','C1','C2'],
+  titleCaseActions:true,rehearsalVersion:'rl-lock-rehearsal-20261120-9',pdfDownloadStem:'Reading-Lab-Asteroids'}
+]);
+/* END GENERATED RA09 CATALOG CAPABILITIES */
 const byId=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const titles={konverzace:'Conversation Lab',cteni:'Reading Lab',poslech:'Listening Lab'};
@@ -17,7 +71,7 @@ const welcome=byId('welcome'),chooser=byId('skillChooser'),catalog=byId('catalog
 let qrUrl='', qrTitle='', shareEntry=null, toastTimeout=null;
 const qrDialog=byId('qrDialog'),qrMount=byId('qrMount');
 const materialsDialog=byId('materialsDialog');
-let materialsEntry=null,materialsManifest=null,materialsManifestState='idle';
+let materialsEntry=null,materialsManifest=null,materialsManifestState='idle',materialsRequest=0;
 const howtoDialog=byId('howto'),howtoOpen=byId('howtoOpen'),howtoClose=byId('howtoClose');
 function toast(message){
  const el=byId('toast');
@@ -88,8 +142,9 @@ function testSetupUrl(e){
   'self-check/reading/teacher.html':'self-check/listening/teacher.html';
  const url=new URL(target,document.baseURI);
  url.searchParams.set('topic',e.id);
- // Asteroids teacher UI can change between releases while test URLs remain stable.
- if(e.id==='rl-asteroids')url.searchParams.set('rehearsalVersion','rl-lock-rehearsal-20261120-9');
+ // Keep per-card teacher URL compatibility without automatic pilot activation.
+ const profile=readingCatalogRegistry.forEntry(e);
+ if(profile?.rehearsalVersion)url.searchParams.set('rehearsalVersion',profile.rehearsalVersion);
  const filter=byId('language').value,level=byId('level').value;
  if(e.languages.includes(filter))url.searchParams.set('lang',filter);
  if(e.levels.includes(level))url.searchParams.set('level',level);
@@ -123,6 +178,7 @@ function catalogVariant(e,languageFilter,levelFilter){
 }
 function isChristmasPreview(e){return e.id==='cl-christmas-quest'}
 function card(e){
+ const profile=readingCatalogRegistry.forEntry(e);
  const filter=byId('language').value,levelFilter=byId('level').value;
  const language=filter==='all'?'cs':filter;
  const translation=localized(e,filter),czech=localized(e,'all');
@@ -172,12 +228,12 @@ function card(e){
  actions.append(open,share);
  if(['cteni','poslech'].includes(e.skill)){
   const key=one('a','action','VÝSLEDKY');
-  if(e.id==='rl-asteroids')key.textContent='Výsledky';
+  if(profile?.titleCaseActions)key.textContent='Výsledky';
   key.href=practiceKeyUrl(e);key.target='_blank';key.rel='noopener noreferrer';
   key.setAttribute('aria-label',key.textContent+': učitelský klíč k procvičování – '+translation.title);
   key.title='Správná řešení procvičovacích úloh, nikoli výsledky žáků. Část úloh se opakuje i v místních testech. Veřejný podklad bez přihlášení.';
   actions.appendChild(key);
-  if(e.id==='rl-asteroids'){
+  if(profile?.pdf){
    const materials=one('button','action','Materiály PDF');materials.type='button';
    materials.setAttribute('aria-label','Materiály PDF pro učitele: '+translation.title);
    materials.addEventListener('click',()=>openMaterials(e));
@@ -186,7 +242,7 @@ function card(e){
  }
  if(localSelfCheck&&['cteni','poslech'].includes(e.skill)){
   const check=one('a','action test','TEST');
-  if(e.id==='rl-asteroids')check.textContent='Test';
+  if(profile?.titleCaseActions)check.textContent='Test';
   check.href=testSetupUrl(e);check.target='_blank';check.rel='noopener noreferrer';
   // Temporary maintenance: evaluate at click time because a preview link can
   // enable the local flag without reloading this catalog.
@@ -212,7 +268,8 @@ function printPreview(e,lang,level,mode,format){
 function updateMaterials(){
  if(!materialsEntry)return;
  const e=materialsEntry,lang=byId('materialsLanguage').value,level=byId('materialsLevel').value;
- const valid=e.languages.includes(lang)&&e.levels.includes(level);
+ const profile=readingCatalogRegistry.forEntry(e);
+ const valid=!!profile?.pdf&&profile.languages.includes(lang)&&profile.levels.includes(level);
  let found=0;
  const loading=materialsManifestState==='loading';
  for(const [id,mode,format] of [
@@ -232,15 +289,14 @@ function updateMaterials(){
   }
   a.removeAttribute('aria-disabled');
   a.href=printPreview(e,lang,level,mode,format);
-  const relative='printouts/rl-asteroids/'+lang+'/'+level+'/'+mode+'-'+format+'.pdf';
-  const file=materialsManifest?.files?.find(item=>item.path===relative&&
-   item.bytes>15000&&/^[a-f0-9]{64}$/.test(item.sha256));
+  const asset=readingCatalogRegistry.pdfFile(profile,lang,level,mode,format);
+  const file=materialsManifest?.files?.find(item=>item.path===asset.path);
   if(file){
    // Use a content-derived URL version to avoid a stale PDF after deployment.
-   const pdfUrl=new URL(relative,document.baseURI);
+   const pdfUrl=new URL(asset.path,document.baseURI);
    pdfUrl.searchParams.set('v',file.sha256.slice(0,16));
    a.href=pdfUrl.href;
-   a.download='Reading-Lab-Asteroids-'+lang+'-'+level+'-'+mode+'-'+format+'.pdf';
+   a.download=asset.download;
    a.removeAttribute('target');found++;
   }
  }
@@ -252,6 +308,8 @@ function updateMaterials(){
   'Některé soubory PDF nejsou v seznamu. Dostupné soubory se stahují; ostatní otevřou tiskový náhled.';
 }
 async function openMaterials(e){
+ const profile=readingCatalogRegistry.forEntry(e);
+ if(!profile?.pdf)return;
  materialsEntry=e;
  const filter=byId('language').value,level=byId('level').value;
  opt(byId('materialsLanguage'),e.languages.map(lang=>[lang,labels[lang]]),
@@ -259,27 +317,33 @@ async function openMaterials(e){
  opt(byId('materialsLevel'),e.levels.map(level=>[level,level]),
   e.levels.includes(level)?level:e.levels.includes('B2')?'B2':e.levels[0]);
  byId('materialsTitle').textContent='Materiály PDF · '+localized(e,'all').title;
- const needManifest=!materialsManifest;
- if(needManifest)materialsManifestState='loading';
+ // Refresh once per explicit opening. A closed/reopened dialog must not
+ // inherit either an old manifest or a late response from an earlier request.
+ const request=++materialsRequest;
+ materialsManifest=null;materialsManifestState='loading';
  updateMaterials();materialsDialog.showModal();
- if(needManifest){
-  try{
-   const response=await fetch('printouts/rl-asteroids/manifest-all.json',
-    {credentials:'omit',cache:'no-store',redirect:'error'});
-   if(!response.ok)throw new Error('Manifest HTTP '+response.status);
-   const manifest=await response.json();
-   if(manifest.schema!=='RL_PDF_PRINT_ASSET_V1'||manifest.topic!==e.id||
-      !Array.isArray(manifest.files))throw new Error('Invalid PDF manifest');
-   materialsManifest=manifest;
-   materialsManifestState='ready';
-  }catch(_){materialsManifestState='error'}
+ const current=()=>request===materialsRequest&&materialsEntry===e&&materialsDialog.open;
+ try{
+  const response=await fetch(profile.pdf.manifestPath,
+   {credentials:'omit',cache:'no-store',redirect:'error'});
+  if(!response.ok)throw new Error('Manifest HTTP '+response.status);
+  const manifest=await response.json();
+  if(!readingCatalogRegistry.validManifest(profile,manifest))throw new Error('Invalid PDF manifest');
+  if(!current())return;
+  materialsManifest=manifest;materialsManifestState='ready';
+ }catch(_){
+  if(!current())return;
+  materialsManifest=null;materialsManifestState='error';
  }
- if(materialsEntry===e)updateMaterials();
+ if(current())updateMaterials();
 }
 byId('materialsLanguage').addEventListener('change',updateMaterials);
 byId('materialsLevel').addEventListener('change',updateMaterials);
 byId('materialsClose').addEventListener('click',()=>materialsDialog.close());
-materialsDialog.addEventListener('close',()=>{materialsEntry=null});
+materialsDialog.addEventListener('close',()=>{
+ if(materialsDialog.open)return;
+ ++materialsRequest;materialsEntry=null;materialsManifest=null;materialsManifestState='idle';
+});
 
 function render(){
  if(!skill)return;

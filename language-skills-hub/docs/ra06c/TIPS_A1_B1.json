@@ -1,0 +1,3928 @@
+{
+  "schema": "LSH_RA06C_TIP_REVIEW_V1",
+  "status": "A1_A2_B1_DESK_REVIEW_PROPOSAL_NOT_APPLIED",
+  "baseCommit": "50be3ab9b8eb44f0ece6b6ea19a53c378e9d818a",
+  "baseCandidateSHA256": "5318a3e83a8cf0b05eba3cf7e1db492b59850ad4a780ec6a2e95925b457fa235",
+  "scope": {
+    "reviewed": 360,
+    "fullBank": 1329,
+    "remaining": 969,
+    "levels": [
+      "A1",
+      "A2",
+      "B1"
+    ],
+    "edits": 60,
+    "retained": 300,
+    "uniqueContextualRules": 19
+  },
+  "principles": [
+    "A1–B1 may provide explicit navigation to relevant text, consistent with the existing Show in text policy. The first tip should not quote or paraphrase the unique key or translate the tested language feature.",
+    "Retain useful feedback that challenges the selected distractor and directs the student to evidence rather than providing the answer.",
+    "A desk review is not independent certification; B2/C1/C2 require a separate stricter review. No production changes."
+  ],
+  "decisions": [
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš popis přístroje a návod k jeho výrobě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-1",
+      "field": "D2.tip",
+      "before": "Vyber možnost, která vystihuje více než jedinou větu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Přečti první větu každého odstavce. Hledej téma, které se opakuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-2",
+      "field": "D0.tip",
+      "before": "U otázky na poslední odstavec nevybírej téma předchozího.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-2",
+      "field": "D1.tip",
+      "before": "Rozliš způsob hledání a důvod sledování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-3",
+      "field": "D2.tip",
+      "before": "U otázky na účel konce čti hlavně poslední věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Všimni si, co má čtenář podle poslední věty dělat.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-1",
+      "field": "D1.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-1",
+      "field": "D2.tip",
+      "before": "Zkontroluj obě jména v údaji o místě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-1",
+      "field": "unanswered.tip",
+      "before": "V prvním odstavci najdi jména planet vedle údaje o cestě asteroidů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-2",
+      "field": "D1.tip",
+      "before": "Při hledání rozměru si ověř, o kterém tělese je řeč.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-2",
+      "field": "D2.tip",
+      "before": "Přečti celé číselné spojení včetně jednotky.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi jméno Ceres a číslo v následující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-3",
+      "field": "D0.tip",
+      "before": "Spoj každý název s věcí, kterou text popisuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-3",
+      "field": "D1.tip",
+      "before": "Rozliš cestu a hmotný předmět.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi slovo museum a přečti pojmenování v následující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi slovo pro oběžnou dráhu a přečti větu před ním.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-2",
+      "field": "D0.tip",
+      "before": "Sleduj sloveso, které popisuje, co se s horninou děje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-2",
+      "field": "D1.tip",
+      "before": "Drž se místa a děje popsaného v otázce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Vyhledej malé kusy horniny v posledním odstavci a sleduj jejich další osud.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-3",
+      "field": "D1.tip",
+      "before": "Rozliš, zda popis platí pro jedno těleso, nebo pro většinu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-3",
+      "field": "D2.tip",
+      "before": "Hledej přirovnání tvaru, ne pouze název jiného vesmírného tělesa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-3",
+      "field": "unanswered.tip",
+      "before": "V odstavci o Ceres najdi přirovnání tvaru ostatních asteroidů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš, co postava dělá, od toho, o čem se učí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-1",
+      "field": "D1.tip",
+      "before": "Ověř místo děje v první větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-1",
+      "field": "unanswered.tip",
+      "before": "Sleduj, co Nina postupně zjistí, od prvního do posledního odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-2",
+      "field": "D0.tip",
+      "before": "Při shrnutí ověř, zda možnost nepopírá děj popsaný v odstavci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-2",
+      "field": "D2.tip",
+      "before": "Pozor na výrazy většina a neznamená: mění význam tvrzení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-2",
+      "field": "unanswered.tip",
+      "before": "Všimni si, jak učitelka nebo učitel vysvětluje rozdíl mezi blízkostí a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš hlavní poselství a podrobnost o přístroji; všimni si slova pouze.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-3",
+      "field": "D2.tip",
+      "before": "Nepřisuzuj postavě srovnání, které text neuvádí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-gist-3",
+      "field": "unanswered.tip",
+      "before": "Hledej, co si Nina z návštěvy nakonec odnáší.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-1",
+      "field": "D0.tip",
+      "before": "Ověř obě části údaje o poloze, ne jen známé jméno.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-1",
+      "field": "D2.tip",
+      "before": "Rozliš polohu kolem jednoho tělesa a mezi dvěma tělesy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v prvním odstavci název pásu a přečti obě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-2",
+      "field": "D1.tip",
+      "before": "Při skenování data porovnej všechny čtyři číslice.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-2",
+      "field": "D2.tip",
+      "before": "Spoj datum přímo se slovesem označujícím zásah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi jména DART a Dimorphos a rok ve stejné větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-3",
+      "field": "D0.tip",
+      "before": "Rozliš osobu, která něco vysvětluje, a příjemce zprávy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-3",
+      "field": "D1.tip",
+      "before": "U otázky komu hledej osobu u slovesa odeslání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi sloveso sent a přečti, komu fotka putovala.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-1",
+      "field": "D0.tip",
+      "before": "Hledej výslovně uvedený důvod, ne možnou domněnku o počasí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-1",
+      "field": "D1.tip",
+      "before": "Ověř navrženou příčinu podle toho, co přístroj skutečně umožnil.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi spojku because a přečti důvod za ní.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-2",
+      "field": "D1.tip",
+      "before": "Rozliš příčinu vzniku a důvod, proč něco zůstává.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-2",
+      "field": "D2.tip",
+      "before": "Nepřidávej jinou možnou příčinu, když text uvádí konkrétní vysvětlení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Hledej větu o počasí na Měsíci a následek, který z ní vyplývá.",
+      "disposition": "REVISE",
+      "after": "Najdi větu o kráterech a přečti okolní vysvětlení, proč se tak dlouho nemění.",
+      "reason": "The weather cue uniquely identifies the correct option before rereading."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-3",
+      "field": "D1.tip",
+      "before": "Rozliš vzhled tělesa a jeho pohyb.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-3",
+      "field": "D2.tip",
+      "before": "Ověř, které těleso a jaká vlastnost se změnily.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu hned po zásahu DART a podtrhni údaj o změně.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-1",
+      "field": "D2.tip",
+      "before": "Všímej si rozdílu mezi možným rizikem a potvrzenou událostí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej téma pozorování ve druhém odstavci s ponaučením v závěru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-2",
+      "field": "D0.tip",
+      "before": "Ověř, zda nadpis neodporuje výslovně uvedenému výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-2",
+      "field": "D1.tip",
+      "before": "Odděl dvě události podle místa a jejich účelu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-2",
+      "field": "unanswered.tip",
+      "before": "V odstavci si vedle sebe zapiš velikost horniny a následek výbuchu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-3",
+      "field": "D1.tip",
+      "before": "Při určování postoje hledej, co autor považuje za užitečné.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-3",
+      "field": "D2.tip",
+      "before": "Rozliš uznání rizika od projevu paniky.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-1",
+      "field": "D0.tip",
+      "before": "Rozliš předložky označující polohu mezi a za.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-1",
+      "field": "D2.tip",
+      "before": "Při otázce na polohu ověř obě jména.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v první části textu spojení většina a dvě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-2",
+      "field": "D0.tip",
+      "before": "Rozliš anglické číslovky two a twenty.",
+      "disposition": "REVISE",
+      "after": "Přečti celou číslovku před jednotkou a porovnej ji s vybraným údajem.",
+      "reason": "The original quotes the actual number in the key."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-2",
+      "field": "D1.tip",
+      "before": "U čísel si ověř, zda obsahují výraz hundred.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi Chelyabinsk a přečti údaj o šířce horniny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-3",
+      "field": "D0.tip",
+      "before": "Pozor na čárku jako oddělovač tisíců v anglických číslech.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-3",
+      "field": "D2.tip",
+      "before": "Porovnej každou číslici i to, co se počítá.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi spojení medical help a přečti číslo těsně před ním.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš technické omezení měření a zákaz sdílení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu o jedné fotografii a následující větu o nových měřeních.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-2",
+      "field": "D1.tip",
+      "before": "Rozliš historii srážek a vlastnost současné dráhy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-2",
+      "field": "D2.tip",
+      "before": "Dávej pozor na rozdíl mezi blízkým průletem a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi definici blízkozemního asteroidu a přečti také omezení, které po ní následuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-3",
+      "field": "D0.tip",
+      "before": "Rozliš, odkud těleso přiletělo, a jak daleko bylo.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-3",
+      "field": "D2.tip",
+      "before": "U otázky proč nevyvozuj příčinu z vlastnosti, která v textu není.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi vyjádření důvodu u arrived a přečti také vysvětlení o slunečním světle.",
+      "disposition": "REVISE",
+      "after": "Najdi popis příchodu tělesa a vysvětlení, proč ho pozorovatelé předem nezachytili.",
+      "reason": "The original names sunlight, uniquely cuing the direction from the Sun."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-1",
+      "field": "D1.tip",
+      "before": "Hledej tematickou návaznost na následující věty, nejen obecnou souvislost s asteroidy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-1",
+      "field": "D2.tip",
+      "before": "Rozliš existující družici od vzniku nových družic.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Zkus každou větu dosadit a ověř, zda ji následující výsledek experimentu rozvíjí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-2",
+      "field": "D1.tip",
+      "before": "Hledej dříve zmíněná podstatná jména. Dosaď každé za přivlastňovací výraz a ověř, které z nich může mít oběžnou dráhu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-2",
+      "field": "D2.tip",
+      "before": "Rozliš předmět výpočtu a nástroj výpočtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Nahraď zájmeno každým možným podstatným jménem a ověř smysl věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-3",
+      "field": "D0.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-3",
+      "field": "D1.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-1",
+      "field": "D1.tip",
+      "before": "Rozliš popis přístroje a návod k jeho výrobě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-1",
+      "field": "D2.tip",
+      "before": "Vyber možnost, která vystihuje více než jedinou větu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Přečti první větu každého odstavce. Hledej téma, které se opakuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-2",
+      "field": "D1.tip",
+      "before": "Rozliš způsob hledání a důvod sledování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-2",
+      "field": "D2.tip",
+      "before": "Najdi odstavec, na který se ptá zadání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-3",
+      "field": "D1.tip",
+      "before": "U otázky na účel konce čti hlavně poslední věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Všimni si, co má čtenář podle poslední věty dělat.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-1",
+      "field": "D0.tip",
+      "before": "Zkontroluj obě jména v údaji o místě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-1",
+      "field": "D1.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-1",
+      "field": "unanswered.tip",
+      "before": "V prvním odstavci najdi jména planet vedle údaje o cestě asteroidů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-2",
+      "field": "D0.tip",
+      "before": "Rozliš cestu tělesa a oblast, kde se tělesa nacházejí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-2",
+      "field": "D2.tip",
+      "before": "Ověř celý název místa, nejen slovo sistema.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu se jménem oblasti za zmínkou o Marsu a Jupiteru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-3",
+      "field": "D0.tip",
+      "before": "Všímej si, k čemu věc ve větě slouží.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-3",
+      "field": "D2.tip",
+      "before": "Najdi přesný název přístroje ve větě o hledání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi ve druhém odstavci větu o tom, čím vědci hledají asteroidy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi slovo pro oběžnou dráhu a přečti větu před ním.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-2",
+      "field": "D0.tip",
+      "before": "Sleduj sloveso, které popisuje, co se s horninou děje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-2",
+      "field": "D1.tip",
+      "before": "Drž se místa a děje popsaného v otázce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Vyhledej malé kusy horniny v posledním odstavci a sleduj jejich další osud.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-3",
+      "field": "D1.tip",
+      "before": "Rozliš velikost a teplotu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-3",
+      "field": "D2.tip",
+      "before": "Všímej si záporných vět o vlastnostech tělesa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi přirovnání s autem a ověř, co se jím popisuje.",
+      "disposition": "REVISE",
+      "after": "Najdi přirovnání ve větě, která popisuje některé asteroidy. Porovnej je s možnostmi.",
+      "reason": "The original explicitly states the car analogy, identifying the correct choice."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-1",
+      "field": "D0.tip",
+      "before": "Ověř místo děje v první větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-1",
+      "field": "D2.tip",
+      "before": "Rozliš, co postava dělá, od toho, o čem se učí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-1",
+      "field": "unanswered.tip",
+      "before": "Sleduj, co Nina postupně zjistí, od prvního do posledního odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-2",
+      "field": "D1.tip",
+      "before": "Pozor na výrazy většina a neznamená: mění význam tvrzení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-2",
+      "field": "D2.tip",
+      "before": "Při shrnutí ověř, zda možnost nepopírá děj popsaný v odstavci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-2",
+      "field": "unanswered.tip",
+      "before": "Všimni si, jak učitelka nebo učitel vysvětluje rozdíl mezi blízkostí a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-3",
+      "field": "D1.tip",
+      "before": "Rozliš hlavní poselství a podrobnost o přístroji; všimni si slova pouze.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-3",
+      "field": "D2.tip",
+      "before": "Nepřisuzuj postavě srovnání, které text neuvádí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-gist-3",
+      "field": "unanswered.tip",
+      "before": "Hledej, co si Nina z návštěvy nakonec odnáší.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-1",
+      "field": "D1.tip",
+      "before": "Rozliš polohu kolem jednoho tělesa a mezi dvěma tělesy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-1",
+      "field": "D2.tip",
+      "before": "Ověř obě části údaje o poloze, ne jen známé jméno.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v prvním odstavci název pásu a přečti obě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-2",
+      "field": "D0.tip",
+      "before": "Spoj datum přímo se slovesem označujícím zásah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-2",
+      "field": "D1.tip",
+      "before": "Při skenování data porovnej všechny čtyři číslice.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi jména DART a Dimorphos a rok ve stejné větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-3",
+      "field": "D0.tip",
+      "before": "Rozliš pomůcku při úvodní aktivitě a nástroj vědců.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-3",
+      "field": "D2.tip",
+      "before": "Ověř, ke kterému vesmírnému tělesu se nástroj vztahuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi část věty, která mluví o studiu oběžných drah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš vzhled fotografie a informaci, kterou vědec potřebuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-1",
+      "field": "D1.tip",
+      "before": "U otázky proč najdi účel uvedený v následující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu o novém objektu i větu, která vysvětluje přínos dalších pozorování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš údaj o vzhledu a o pohybu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-2",
+      "field": "D2.tip",
+      "before": "Ověř, čí vlastnost se změnila a o jakou vlastnost jde.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu po popisu nárazu a všimni si údaje o čase.",
+      "disposition": "REVISE",
+      "after": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo.",
+      "reason": "The original specifies time, the unique property in the correct option."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-3",
+      "field": "D0.tip",
+      "before": "U přirovnání rozliš obraz a skutečný popis.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-3",
+      "field": "D1.tip",
+      "before": "Nezaměň příklad z jiného odstavce za popis hledaného místa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu za popisem pásu asteroidů a všimni si, co je mezi horninami.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-1",
+      "field": "D1.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-1",
+      "field": "D2.tip",
+      "before": "Všímej si rozdílu mezi možným rizikem a potvrzenou událostí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej téma pozorování ve druhém odstavci s ponaučením v závěru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-2",
+      "field": "D1.tip",
+      "before": "Rozliš dílčí příklad a téma celého textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-2",
+      "field": "D2.tip",
+      "before": "Nezaměň známé jméno z textu za skutečné hlavní téma.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Vytvoř stručný popisek pro každý odstavec a vyber nadpis, který je spojí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-3",
+      "field": "D0.tip",
+      "before": "Při určování postoje hledej, co autor považuje za užitečné.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-3",
+      "field": "D1.tip",
+      "before": "Rozliš uznání rizika od projevu paniky.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-1",
+      "field": "D0.tip",
+      "before": "Rozliš předložky označující polohu mezi a za.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-1",
+      "field": "D2.tip",
+      "before": "Při otázce na polohu ověř obě jména.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v první části textu spojení většina a dvě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-2",
+      "field": "D1.tip",
+      "before": "Při hledání data ověř nejen rok, ale i měsíc.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-2",
+      "field": "D2.tip",
+      "before": "Porovnej všechny části data, i když jedna z nich souhlasí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi datum u slovesa, které popisuje zásah Dimorphosu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-3",
+      "field": "D0.tip",
+      "before": "Vybírej podle spojení obíhá kolem, ne podle známého názvu asteroidu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-3",
+      "field": "D1.tip",
+      "before": "U vlastních jmen ověř přesnou podobu jména v rozhodující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi jméno Dimorphos a přečti popis tělesa, kolem něhož se pohybuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš technické omezení měření a zákaz sdílení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu o jedné fotografii a následující větu o nových měřeních.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš místo pozorovatele a polohu pozorovaného tělesa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-2",
+      "field": "D1.tip",
+      "before": "Dávej pozor na rozdíl mezi blízkým průletem a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi definici blízkozemního asteroidu a přečti také omezení, které po ní následuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-3",
+      "field": "D0.tip",
+      "before": "Všímej si negace v popisu cíle mise.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš zkoušku nárazem a misi pro sběr vzorků.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise.",
+      "reason": "The original supplies the test category in the key."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu o účelu mise a porovnej ji s větou o tom, čím mise nebyla.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-1",
+      "field": "D0.tip",
+      "before": "Ověř, zda navržená úvodní věta představuje stejný postup jako zbytek odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-1",
+      "field": "D2.tip",
+      "before": "Při doplňování vět porovnej tvrzení s konkrétním výsledkem v navazujícím textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před mezerou i první dvě věty po ní a hledej společnou myšlenku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-2",
+      "field": "D0.tip",
+      "before": "Hledej dříve zmíněná podstatná jména. Dosaď každé za přivlastňovací výraz a ověř, které z nich může mít oběžnou dráhu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-2",
+      "field": "D1.tip",
+      "before": "Rozliš předmět výpočtu a nástroj výpočtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Nahraď zájmeno každým možným podstatným jménem a ověř smysl věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-3",
+      "field": "D1.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-1",
+      "field": "D0.tip",
+      "before": "Vyber možnost, která vystihuje více než jedinou větu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-1",
+      "field": "D2.tip",
+      "before": "Rozliš popis přístroje a návod k jeho výrobě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Přečti první větu každého odstavce. Hledej téma, které se opakuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-2",
+      "field": "D0.tip",
+      "before": "Najdi odstavec, na který se ptá zadání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-2",
+      "field": "D1.tip",
+      "before": "Rozliš způsob hledání a důvod sledování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-3",
+      "field": "D2.tip",
+      "before": "U otázky na účel konce čti hlavně poslední věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Všimni si, co má čtenář podle poslední věty dělat.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-1",
+      "field": "D0.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-1",
+      "field": "D1.tip",
+      "before": "Zkontroluj obě jména v údaji o místě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-1",
+      "field": "unanswered.tip",
+      "before": "V prvním odstavci najdi jména planet vedle údaje o cestě asteroidů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-2",
+      "field": "D1.tip",
+      "before": "Rozliš cestu tělesa a oblast, kde se tělesa nacházejí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-2",
+      "field": "D2.tip",
+      "before": "Hledej konkrétní jméno místa, ne obecný název vesmíru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu se jménem oblasti za zmínkou o Marsu a Jupiteru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-3",
+      "field": "D0.tip",
+      "before": "Všímej si, k čemu věc ve větě slouží.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-3",
+      "field": "D1.tip",
+      "before": "Najdi přesný název přístroje ve větě o hledání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi ve druhém odstavci větu o tom, čím vědci hledají asteroidy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi slovo pro oběžnou dráhu a přečti větu před ním.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-2",
+      "field": "D1.tip",
+      "before": "Sleduj sloveso, které popisuje, co se s horninou děje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-2",
+      "field": "D2.tip",
+      "before": "Drž se místa a děje popsaného v otázce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Vyhledej malé kusy horniny v posledním odstavci a sleduj jejich další osud.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-3",
+      "field": "D0.tip",
+      "before": "Všímej si záporných vět o vlastnostech tělesa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš velikost a teplotu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi přirovnání s autem a ověř, co se jím popisuje.",
+      "disposition": "REVISE",
+      "after": "Najdi přirovnání ve větě, která popisuje některé asteroidy. Porovnej je s možnostmi.",
+      "reason": "The original explicitly states the car analogy, identifying the correct choice."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš, co postava dělá, od toho, o čem se učí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-1",
+      "field": "D1.tip",
+      "before": "Ověř místo děje v první větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-1",
+      "field": "unanswered.tip",
+      "before": "Sleduj, co Nina postupně zjistí, od prvního do posledního odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-2",
+      "field": "D1.tip",
+      "before": "Pozor na výrazy většina a neznamená: mění význam tvrzení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-2",
+      "field": "D2.tip",
+      "before": "Při shrnutí ověř, zda možnost nepopírá děj popsaný v odstavci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-2",
+      "field": "unanswered.tip",
+      "before": "Všimni si, jak učitelka nebo učitel vysvětluje rozdíl mezi blízkostí a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš hlavní poselství a podrobnost o přístroji; všimni si slova pouze.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-3",
+      "field": "D2.tip",
+      "before": "Nepřisuzuj postavě srovnání, které text neuvádí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-gist-3",
+      "field": "unanswered.tip",
+      "before": "Hledej, co si Nina z návštěvy nakonec odnáší.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-1",
+      "field": "D0.tip",
+      "before": "Ověř obě části údaje o poloze, ne jen známé jméno.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-1",
+      "field": "D1.tip",
+      "before": "Rozliš polohu kolem jednoho tělesa a mezi dvěma tělesy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v prvním odstavci název pásu a přečti obě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-2",
+      "field": "D1.tip",
+      "before": "Spoj datum přímo se slovesem označujícím zásah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-2",
+      "field": "D2.tip",
+      "before": "Při skenování data porovnej všechny čtyři číslice.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi jména DART a Dimorphos a rok ve stejné větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-3",
+      "field": "D0.tip",
+      "before": "Rozliš pomůcku při úvodní aktivitě a nástroj vědců.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-3",
+      "field": "D1.tip",
+      "before": "Ověř, ke kterému vesmírnému tělesu se nástroj vztahuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi část věty, která mluví o studiu oběžných drah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-1",
+      "field": "D0.tip",
+      "before": "U otázky proč najdi účel uvedený v následující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš vzhled fotografie a informaci, kterou vědec potřebuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu o novém objektu i větu, která vysvětluje přínos dalších pozorování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš údaj o vzhledu a o pohybu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-2",
+      "field": "D2.tip",
+      "before": "Ověř, čí vlastnost se změnila a o jakou vlastnost jde.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu po popisu nárazu a všimni si údaje o čase.",
+      "disposition": "REVISE",
+      "after": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo.",
+      "reason": "The original specifies time, the unique property in the correct option."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-3",
+      "field": "D1.tip",
+      "before": "Nezaměň příklad z jiného odstavce za popis hledaného místa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-3",
+      "field": "D2.tip",
+      "before": "Najdi větu se slovem zwischen a ověř, co se podle ní mezi kameny nachází.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu za popisem pásu asteroidů a všimni si, co je mezi horninami.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-1",
+      "field": "D2.tip",
+      "before": "Všímej si rozdílu mezi možným rizikem a potvrzenou událostí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej téma pozorování ve druhém odstavci s ponaučením v závěru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-2",
+      "field": "D0.tip",
+      "before": "Rozliš dílčí příklad a téma celého textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-2",
+      "field": "D1.tip",
+      "before": "Nezaměň známé jméno z textu za skutečné hlavní téma.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Vytvoř stručný popisek pro každý odstavec a vyber nadpis, který je spojí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-3",
+      "field": "D0.tip",
+      "before": "Při určování postoje hledej, co autor považuje za užitečné.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-3",
+      "field": "D2.tip",
+      "before": "Rozliš uznání rizika od projevu paniky.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-1",
+      "field": "D1.tip",
+      "before": "Rozliš předložky označující polohu mezi a za.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-1",
+      "field": "D2.tip",
+      "before": "Při otázce na polohu ověř obě jména.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v první části textu spojení většina a dvě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-2",
+      "field": "D0.tip",
+      "before": "Při hledání data ověř nejen rok, ale i měsíc.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-2",
+      "field": "D1.tip",
+      "before": "Porovnej všechny části data, i když jedna z nich souhlasí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi datum u slovesa, které popisuje zásah Dimorphosu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-3",
+      "field": "D0.tip",
+      "before": "Vybírej podle spojení obíhá kolem, ne podle známého názvu asteroidu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-3",
+      "field": "D1.tip",
+      "before": "U vlastních jmen ověř přesnou podobu jména v rozhodující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi jméno Dimorphos a přečti popis tělesa, kolem něhož se pohybuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš technické omezení měření a zákaz sdílení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu o jedné fotografii a následující větu o nových měřeních.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-2",
+      "field": "D1.tip",
+      "before": "Dávej pozor na rozdíl mezi blízkým průletem a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-2",
+      "field": "D2.tip",
+      "before": "Rozliš historii srážek a vlastnost současné dráhy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi definici blízkozemního asteroidu a přečti také omezení, které po ní následuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-3",
+      "field": "D0.tip",
+      "before": "Všímej si negace v popisu cíle mise.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš zkoušku nárazem a misi pro sběr vzorků.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise.",
+      "reason": "The original supplies the test category in the key."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu o účelu mise a porovnej ji s větou o tom, čím mise nebyla.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-1",
+      "field": "D1.tip",
+      "before": "Při doplňování vět porovnej tvrzení s konkrétním výsledkem v navazujícím textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-1",
+      "field": "D2.tip",
+      "before": "Ověř, zda navržená úvodní věta představuje stejný postup jako zbytek odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před mezerou i první dvě věty po ní a hledej společnou myšlenku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-2",
+      "field": "D1.tip",
+      "before": "Hledej dříve zmíněná podstatná jména. Dosaď každé za přivlastňovací výraz a ověř, které z nich může mít oběžnou dráhu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-2",
+      "field": "D2.tip",
+      "before": "Rozliš předmět výpočtu a nástroj výpočtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Nahraď zájmeno každým možným podstatným jménem a ověř smysl věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-3",
+      "field": "D0.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš popis přístroje a návod k jeho výrobě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-1",
+      "field": "D1.tip",
+      "before": "Vyber možnost, která vystihuje více než jedinou větu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Přečti první větu každého odstavce. Hledej téma, které se opakuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-2",
+      "field": "D0.tip",
+      "before": "Najdi odstavec, na který se ptá zadání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-2",
+      "field": "D1.tip",
+      "before": "Rozliš způsob hledání a důvod sledování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-3",
+      "field": "D2.tip",
+      "before": "U otázky na účel konce čti hlavně poslední věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Všimni si, co má čtenář podle poslední věty dělat.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-1",
+      "field": "D1.tip",
+      "before": "Zkontroluj obě jména v údaji o místě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-1",
+      "field": "D2.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-1",
+      "field": "unanswered.tip",
+      "before": "V prvním odstavci najdi jména planet vedle údaje o cestě asteroidů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-2",
+      "field": "D0.tip",
+      "before": "Rozliš cestu tělesa a oblast, kde se tělesa nacházejí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-2",
+      "field": "D2.tip",
+      "before": "Hledej konkrétní jméno místa, ne obecný název vesmíru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu se jménem oblasti za zmínkou o Marsu a Jupiteru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-3",
+      "field": "D1.tip",
+      "before": "Najdi přesný název přístroje ve větě o hledání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-3",
+      "field": "D2.tip",
+      "before": "Všímej si, k čemu věc ve větě slouží.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi ve druhém odstavci větu o tom, čím vědci hledají asteroidy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi slovo pro oběžnou dráhu a přečti větu před ním.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-2",
+      "field": "D0.tip",
+      "before": "Sleduj sloveso, které popisuje, co se s horninou děje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-2",
+      "field": "D1.tip",
+      "before": "Drž se místa a děje popsaného v otázce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Vyhledej malé kusy horniny v posledním odstavci a sleduj jejich další osud.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-3",
+      "field": "D0.tip",
+      "before": "Rozliš velikost a teplotu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-3",
+      "field": "D2.tip",
+      "before": "Všímej si záporných vět o vlastnostech tělesa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi přirovnání s autem a ověř, co se jím popisuje.",
+      "disposition": "REVISE",
+      "after": "Najdi přirovnání ve větě, která popisuje některé asteroidy. Porovnej je s možnostmi.",
+      "reason": "The original explicitly states the car analogy, identifying the correct choice."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-1",
+      "field": "D0.tip",
+      "before": "Ověř místo děje v první větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-1",
+      "field": "D2.tip",
+      "before": "Rozliš, co postava dělá, od toho, o čem se učí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-1",
+      "field": "unanswered.tip",
+      "before": "Sleduj, co Nina postupně zjistí, od prvního do posledního odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-2",
+      "field": "D0.tip",
+      "before": "Pozor na výrazy většina a neznamená: mění význam tvrzení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-2",
+      "field": "D2.tip",
+      "before": "Při shrnutí ověř, zda možnost nepopírá děj popsaný v odstavci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-2",
+      "field": "unanswered.tip",
+      "before": "Všimni si, jak učitelka nebo učitel vysvětluje rozdíl mezi blízkostí a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-3",
+      "field": "D1.tip",
+      "before": "Rozliš hlavní poselství a podrobnost o přístroji; všimni si slova pouze.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-3",
+      "field": "D2.tip",
+      "before": "Nepřisuzuj postavě srovnání, které text neuvádí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-gist-3",
+      "field": "unanswered.tip",
+      "before": "Hledej, co si Nina z návštěvy nakonec odnáší.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-1",
+      "field": "D1.tip",
+      "before": "Ověř obě části údaje o poloze, ne jen známé jméno.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-1",
+      "field": "D2.tip",
+      "before": "Rozliš polohu kolem jednoho tělesa a mezi dvěma tělesy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v prvním odstavci název pásu a přečti obě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-2",
+      "field": "D0.tip",
+      "before": "Spoj datum přímo se slovesem označujícím zásah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-2",
+      "field": "D1.tip",
+      "before": "Při skenování data porovnej všechny čtyři číslice.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi jména DART a Dimorphos a rok ve stejné větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-3",
+      "field": "D0.tip",
+      "before": "Ověř, ke kterému vesmírnému tělesu se nástroj vztahuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-3",
+      "field": "D1.tip",
+      "before": "Rozliš pomůcku při úvodní aktivitě a nástroj vědců.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi část věty, která mluví o studiu oběžných drah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš vzhled fotografie a informaci, kterou vědec potřebuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-1",
+      "field": "D2.tip",
+      "before": "U otázky proč najdi účel uvedený v následující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu o novém objektu i větu, která vysvětluje přínos dalších pozorování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-2",
+      "field": "D0.tip",
+      "before": "Ověř, čí vlastnost se změnila a o jakou vlastnost jde.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-2",
+      "field": "D1.tip",
+      "before": "Rozliš údaj o vzhledu a o pohybu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu po popisu nárazu a všimni si údaje o čase.",
+      "disposition": "REVISE",
+      "after": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo.",
+      "reason": "The original specifies time, the unique property in the correct option."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-3",
+      "field": "D1.tip",
+      "before": "Nezaměň příklad z jiného odstavce za popis hledaného místa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-3",
+      "field": "D2.tip",
+      "before": "U přirovnání rozliš obraz a skutečný popis.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu za popisem pásu asteroidů a všimni si, co je mezi horninami.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-1",
+      "field": "D0.tip",
+      "before": "Všímej si rozdílu mezi možným rizikem a potvrzenou událostí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-1",
+      "field": "D2.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej téma pozorování ve druhém odstavci s ponaučením v závěru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-2",
+      "field": "D0.tip",
+      "before": "Rozliš dílčí příklad a téma celého textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-2",
+      "field": "D1.tip",
+      "before": "Nezaměň známé jméno z textu za skutečné hlavní téma.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Vytvoř stručný popisek pro každý odstavec a vyber nadpis, který je spojí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-3",
+      "field": "D1.tip",
+      "before": "Při určování postoje hledej, co autor považuje za užitečné.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-3",
+      "field": "D2.tip",
+      "before": "Rozliš uznání rizika od projevu paniky.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-1",
+      "field": "D0.tip",
+      "before": "Při otázce na polohu ověř obě jména.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-1",
+      "field": "D1.tip",
+      "before": "Rozliš předložky označující polohu mezi a za.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi v první části textu spojení většina a dvě jména planet.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-2",
+      "field": "D0.tip",
+      "before": "Porovnej všechny části data, i když jedna z nich souhlasí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-2",
+      "field": "D2.tip",
+      "before": "Při hledání data ověř nejen rok, ale i měsíc.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi datum u slovesa, které popisuje zásah Dimorphosu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-3",
+      "field": "D0.tip",
+      "before": "Vybírej podle spojení obíhá kolem, ne podle známého názvu asteroidu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-3",
+      "field": "D1.tip",
+      "before": "U vlastních jmen ověř přesnou podobu jména v rozhodující větě.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi jméno Dimorphos a přečti popis tělesa, kolem něhož se pohybuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš technické omezení měření a zákaz sdílení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu o jedné fotografii a následující větu o nových měřeních.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-2",
+      "field": "D1.tip",
+      "before": "Dávej pozor na rozdíl mezi blízkým průletem a nárazem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-2",
+      "field": "D2.tip",
+      "before": "Rozliš místo pozorovatele a polohu pozorovaného tělesa.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi definici blízkozemního asteroidu a přečti také omezení, které po ní následuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-3",
+      "field": "D0.tip",
+      "before": "Všímej si negace v popisu cíle mise.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš zkoušku nárazem a misi pro sběr vzorků.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise.",
+      "reason": "The original supplies the test category in the key."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu o účelu mise a porovnej ji s větou o tom, čím mise nebyla.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-1",
+      "field": "D0.tip",
+      "before": "Při doplňování vět porovnej tvrzení s konkrétním výsledkem v navazujícím textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-1",
+      "field": "D1.tip",
+      "before": "Ověř, zda navržená úvodní věta představuje stejný postup jako zbytek odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před mezerou i první dvě věty po ní a hledej společnou myšlenku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-2",
+      "field": "D1.tip",
+      "before": "Rozliš předmět výpočtu a nástroj výpočtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-2",
+      "field": "D2.tip",
+      "before": "Hledej dříve zmíněná podstatná jména. Dosaď každé za přivlastňovací výraz a ověř, které z nich může mít oběžnou dráhu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Nahraď zájmeno každým možným podstatným jménem a ověř smysl věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual prompt or proportionate A1–B1 scaffolding; no additional unique answer or translation stated in desk review."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-3",
+      "field": "D1.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-3",
+      "field": "D2.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    }
+  ],
+  "edits": [
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-scan-1",
+      "field": "D1.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "en",
+      "level": "A1",
+      "id": "en-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Hledej větu o počasí na Měsíci a následek, který z ní vyplývá.",
+      "disposition": "REVISE",
+      "after": "Najdi větu o kráterech a přečti okolní vysvětlení, proč se tak dlouho nemění.",
+      "reason": "The weather cue uniquely identifies the correct option before rereading."
+    },
+    {
+      "lang": "en",
+      "level": "A2",
+      "id": "en-a2-detail-3",
+      "field": "D1.tip",
+      "before": "Rozliš vzhled tělesa a jeho pohyb.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-scan-2",
+      "field": "D0.tip",
+      "before": "Rozliš anglické číslovky two a twenty.",
+      "disposition": "REVISE",
+      "after": "Přečti celou číslovku před jednotkou a porovnej ji s vybraným údajem.",
+      "reason": "The original quotes the actual number in the key."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi vyjádření důvodu u arrived a přečti také vysvětlení o slunečním světle.",
+      "disposition": "REVISE",
+      "after": "Najdi popis příchodu tělesa a vysvětlení, proč ho pozorovatelé předem nezachytili.",
+      "reason": "The original names sunlight, uniquely cuing the direction from the Sun."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-3",
+      "field": "D0.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-3",
+      "field": "D1.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "en",
+      "level": "B1",
+      "id": "en-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-scan-1",
+      "field": "D1.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "es",
+      "level": "A1",
+      "id": "es-a1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi přirovnání s autem a ověř, co se jím popisuje.",
+      "disposition": "REVISE",
+      "after": "Najdi přirovnání ve větě, která popisuje některé asteroidy. Porovnej je s možnostmi.",
+      "reason": "The original explicitly states the car analogy, identifying the correct choice."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš údaj o vzhledu a o pohybu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "es",
+      "level": "A2",
+      "id": "es-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu po popisu nárazu a všimni si údaje o čase.",
+      "disposition": "REVISE",
+      "after": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo.",
+      "reason": "The original specifies time, the unique property in the correct option."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-1",
+      "field": "D1.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš zkoušku nárazem a misi pro sběr vzorků.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise.",
+      "reason": "The original supplies the test category in the key."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-3",
+      "field": "D1.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "es",
+      "level": "B1",
+      "id": "es-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-scan-1",
+      "field": "D0.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "de",
+      "level": "A1",
+      "id": "de-a1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi přirovnání s autem a ověř, co se jím popisuje.",
+      "disposition": "REVISE",
+      "after": "Najdi přirovnání ve větě, která popisuje některé asteroidy. Porovnej je s možnostmi.",
+      "reason": "The original explicitly states the car analogy, identifying the correct choice."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš údaj o vzhledu a o pohybu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "de",
+      "level": "A2",
+      "id": "de-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu po popisu nárazu a všimni si údaje o čase.",
+      "disposition": "REVISE",
+      "after": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo.",
+      "reason": "The original specifies time, the unique property in the correct option."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš zkoušku nárazem a misi pro sběr vzorků.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise.",
+      "reason": "The original supplies the test category in the key."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-3",
+      "field": "D0.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "de",
+      "level": "B1",
+      "id": "de-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Najdi otázku na srážku se Zemí a potom větu, která vysvětluje, proč vědci sledují oblohu.",
+      "disposition": "REVISE",
+      "after": "V posledním odstavci spoj úvodní otázku s jejím vysvětlením. Vyber téma společné oběma.",
+      "reason": "The original paraphrases both elements of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš varování před nebezpečím a výzvu něco poznávat.",
+      "disposition": "REVISE",
+      "after": "Přečti poslední větu. Ověř, zda čtenář dostává varování, nebo jiný typ sdělení.",
+      "reason": "The original identifies the intended purpose in Czech."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-scan-1",
+      "field": "D2.tip",
+      "before": "Pozor na rozdíl mezi uvnitř a kolem.",
+      "disposition": "REVISE",
+      "after": "Najdi ve větě místo, kde se tělesa pohybují. Porovnej předložky.",
+      "reason": "The original contrasts inside and around rather than the actual correct spatial relation."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš samotnou věc a její pohyb.",
+      "disposition": "REVISE",
+      "after": "Porovnej význam hledaného slova s významem vybraného předmětu. Ověř obojí podle textu.",
+      "reason": "The original identifies movement, unique to the key."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš nástroj pozorování a cestu pozorovaného tělesa.",
+      "disposition": "REVISE",
+      "after": "Znovu přečti větu s hledaným slovem. Ověř, zda označuje pomůcku vědců.",
+      "reason": "The original supplies the defining concept of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "A1",
+      "id": "fr-a1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi přirovnání s autem a ověř, co se jím popisuje.",
+      "disposition": "REVISE",
+      "after": "Najdi přirovnání ve větě, která popisuje některé asteroidy. Porovnej je s možnostmi.",
+      "reason": "The original explicitly states the car analogy, identifying the correct choice."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-2",
+      "field": "D1.tip",
+      "before": "Rozliš údaj o vzhledu a o pohybu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text po zásahu skutečně popisuje vzhled; najdi konkrétní údaj o změně.",
+      "reason": "The original identifies the correct answer category instead of guiding verification."
+    },
+    {
+      "lang": "fr",
+      "level": "A2",
+      "id": "fr-a2-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi větu po popisu nárazu a všimni si údaje o čase.",
+      "disposition": "REVISE",
+      "after": "Najdi popis zásahu a hned následující větu. Ověř, co přesně se změnilo.",
+      "reason": "The original specifies time, the unique property in the correct option."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-1",
+      "field": "D2.tip",
+      "before": "Rozliš životopis konkrétní osoby a vysvětlení vědeckého postupu.",
+      "disposition": "REVISE",
+      "after": "Zkontroluj, zda se text skutečně soustředí na konkrétní osobu a její život; projdi začátky odstavců.",
+      "reason": "The original supplies the general category of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Najdi v závěru jak uklidňující větu, tak důvod, proč se připravovat.",
+      "disposition": "REVISE",
+      "after": "V závěru podtrhni slova, která ukazují, jak autor hodnotí riziko a přípravu. Zvaž, která možnost odpovídá oběma.",
+      "reason": "The original closely paraphrases the intended calm-but-careful attitude."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-1",
+      "field": "D2.tip",
+      "before": "Rozliš viditelnost objektu a schopnost předpovědět jeho budoucí polohu.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text označuje viditelnost za problém; přečti, co umožní další pozorování.",
+      "reason": "The original paraphrases the specific correct explanation."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš zkoušku nárazem a misi pro sběr vzorků.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda text zmiňuje převoz vzorků; přečti větu o účelu mise.",
+      "reason": "The original supplies the test category in the key."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-3",
+      "field": "D1.tip",
+      "before": "Rozliš výrazy pro uvedení příkladu a pro vyjádření následku.",
+      "disposition": "REVISE",
+      "after": "Přečti věty v souvislosti. Ověř, zda druhá skutečně uvádí konkrétní případ první.",
+      "reason": "The original states the correct connective category."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-3",
+      "field": "D2.tip",
+      "before": "Zkus spojku nahradit českým proto a ověř, zda spojení dává smysl.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky. Hledej, zda si jejich obsah odporuje.",
+      "reason": "The original translates the tested connective, directly revealing its function."
+    },
+    {
+      "lang": "fr",
+      "level": "B1",
+      "id": "fr-b1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti větu před spojovacím výrazem a ověř, zda další věta uvádí její následek.",
+      "disposition": "REVISE",
+      "after": "Přečti obě věty bez spojky a zvaž, který typ vztahu mezi nimi platí.",
+      "reason": "The original explicitly identifies the correct relation."
+    }
+  ]
+}

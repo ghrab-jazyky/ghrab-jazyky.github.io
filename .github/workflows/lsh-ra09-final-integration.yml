@@ -1,0 +1,80 @@
+name: LSH RA09 integrated release candidate (NO DEPLOY)
+on:
+  push:
+    branches: [integration/lsh-asteroids-ra09]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lsh-ra09-final-integration
+  cancel-in-progress: true
+jobs:
+  exact-integration:
+    if: github.ref == 'refs/heads/integration/lsh-asteroids-ra09'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact green inputs and unchanged production baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = 91755b87dce440be79019958785f25b7bb58a6ee
+          for id in 46625268681 46625269005 46625268646 46625268864; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .conclusion)" = success
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .head_sha)" = 1e625be8b6942bae87e08309762ed46f617c89a6
+          done
+      - name: Exact combined tree and both independent card hashes
+        run: node language-skills-hub/scripts/certify-ra09-integration.cjs
+      - name: Historical and live integration contracts
+        run: |
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+          node language-skills-hub/scripts/reading-catalog-capabilities-bundle.cjs --check
+          node --test language-skills-hub/tests/smart-feedback-asteroids-f1.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs language-skills-hub/tests/ra04d-reference-quality.test.cjs language-skills-hub/tests/ra09-reference.test.cjs language-skills-hub/tests/christmas-quest-et8-release.test.cjs language-skills-hub/tests/christmas-quest-catalog-release.test.cjs language-skills-hub/tests/city-quest-d3-integrity.test.cjs language-skills-hub/tests/ra09-catalog-capabilities.test.cjs language-skills-hub/tests/lsh-asteroids-lock-cache.test.cjs
+      - name: Actual allowlisted publication preview and CQ preservation
+        run: |
+          node tools/build-lsh-pages-preview.cjs
+          git show 91755b87dce440be79019958785f25b7bb58a6ee:language-skills-hub/konverzace/christmas-quest/index.html | cmp - release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+          git show 91755b87dce440be79019958785f25b7bb58a6ee:language-skills-hub/data/teacher-changelog.json | cmp - release-preview/site/language-skills-hub/data/teacher-changelog.json
+          cmp language-skills-hub/version.json release-preview/site/language-skills-hub/version.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra09-integrated-tree-and-publication
+          path: |
+            ra09-integration-evidence/
+            release-preview/evidence/
+          if-no-files-found: warn
+  static-regressions:
+    needs: exact-integration
+    if: github.ref == 'refs/heads/integration/lsh-asteroids-ra09'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Integrated static suite (no duplicate browser or PDF regeneration)
+        run: |
+          set -o pipefail
+          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*browser*' -print0 | sort -z | xargs -0 node --test --test-concurrency=2 2>&1 | tee /tmp/ra09-integrated-static.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra09-integrated-static-report
+          path: /tmp/ra09-integrated-static.log
