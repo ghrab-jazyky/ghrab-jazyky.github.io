@@ -57,7 +57,8 @@ const astBlob=crypto.createHash('sha1').update('blob '+ast.length+'\0').update(a
 const approvedAuditCommit='0a7e3a53a57dfc511f946db1eac8b71ab1f3a53a';
 const approvedAuditBlob='73c90a1d2553c2d58e6a4be16a61083a1ce88f71';
 const approvedAuditSHA256='f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264';
-const referenceRuntimeCommit='bf5553a17ad3c9a54005e331a44aad886dc218d8';
+// Exact F10 runtime independently certified by CI 46624732212; previous checkpoint remains in Git.
+const referenceRuntimeCommit='fcff2f3d92a9bdb1bdb48952d0516013a9fb5499';
 assert.equal(astBlob,approvedAuditBlob,'RA09 candidate card bytes changed; re-audit before publication');
 assert.equal(sha(ast),approvedAuditSHA256,'RA09 candidate card SHA256 mismatch');
 assert.equal(manifest.contentHashes['rl-asteroids'],approvedAuditSHA256,'RA09 catalog hash mismatch');
@@ -76,7 +77,9 @@ const referenceRuntime=[...new Set([...referenceInputs,
  'self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/session/unlock-gestures.js',
  'self-check/session/tab-guard.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js',
  'scripts/reading-practice-annotations-runtime.js','scripts/smart-feedback-practice-runtime.js',
- 'scripts/smart-feedback-practice-bundle.cjs'])];
+ 'scripts/smart-feedback-practice-bundle.cjs',
+ 'scripts/reading-catalog-capabilities.cjs','scripts/reading-catalog-capabilities-bundle.cjs',
+ 'self-check/reading/teacher.html','self-check/reading/reading-teacher.js','self-check/session/teacher-ux.js'])];
 for(const p of referenceRuntime)assert.equal(sha(read(src+p)),sha(pinnedBytes(referenceRuntimeCommit,src+p)),'RA09 reference runtime pin mismatch: '+p);
 // F3/F4.2 was a historical additive-bank revision, not the current approved
 // content. Retain its exact proof on the immutable pre-audit commit.
@@ -117,8 +120,10 @@ for(const filename of referenceInputs){
  pdfInputDigest.update(filename+'\0'+bytes.length+'\0');pdfInputDigest.update(bytes);
 }
 const expectedPdfSource=pdfInputDigest.digest('hex');
+assert.equal(expectedPdfSource,'ac0eb6d233f2f9ce19f1ea633e2d95df6a6b74a0a9bf5c65d8c8eb9268e875af','F10 exact CI-certified PDF input digest');
 assert.deepEqual(pdfManifest,{...priorPdf,sourceSha256:expectedPdfSource},'RA09 PDF provenance or certified record mismatch; exact regeneration required');
 assert.equal(sha(read(pdfManifestPath)),sha(Buffer.from(JSON.stringify({...priorPdf,sourceSha256:expectedPdfSource},null,2)+'\n','utf8')),'RA09 manifest exact bytes');
+assert.equal(sha(read(pdfManifestPath)),'afb08e79e497759b9473e61d78b344fdb2f88a5e3d787076e030e27b7efcef6e','F10 exact CI-certified manifest digest');
 for(const f of pdfManifest.files){const p=src+f.path,b=read(p);assert.ok(allowed(p));assert.equal(b.length,f.bytes,p+' bytes');assert.equal(sha(b),f.sha256,p+' hash');}
 const include=tracked.filter(allowed),exclude=tracked.filter(p=>!allowed(p));
 assert.ok(include.length>0);
@@ -139,7 +144,7 @@ assert.ok(!fs.existsSync(path.join(output,src+'docs')));
 for(const f of ['index.html','404.html',src+'index.html',src+'manifest.webmanifest',src+'sw.js','zkusebni/index.html'])assert.ok(fs.existsSync(path.join(output,f)),f);
 fs.writeFileSync(path.join(output,'.nojekyll'),'');
 const report={schema:'lsh-pages-allowlist-v1',sha:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
- asteroids:{sourceCommit:approvedAuditCommit,cardRevision:'RA06C-RA08-RA09',auditRunId:46591699319,referenceRuntimeCommit,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
+ asteroids:{sourceCommit:approvedAuditCommit,cardRevision:'RA06C-RA08-RA09',auditRunId:46591699319,referenceCertificationRunId:46624732212,referenceRuntimeCommit,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
  included:include.length,excluded:exclude.length,excludedPaths:exclude,files:include.map(p=>({path:p,sha256:sha(read(p))}))};
 fs.mkdirSync(evidence,{recursive:true});fs.writeFileSync(path.join(evidence,'publication-manifest.json'),JSON.stringify(report,null,2)+'\n');
 console.log('PASS 36/36 card hashes, '+report.pdfs+'/96 PDF hashes, '+include.length+' allowlisted files, '+exclude.length+' excluded source files.');

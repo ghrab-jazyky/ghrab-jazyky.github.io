@@ -14,7 +14,17 @@ on:
       - 'language-skills-hub/scripts/build-reading-print-pdfs.cjs'
       - 'language-skills-hub/data/cards.json'
       - 'language-skills-hub/assets/school-logo.png'
-      - 'language-skills-hub/self-check/reading/reading-core.js'
+      - 'language-skills-hub/self-check/reading/**'
+      - 'language-skills-hub/self-check/session/**'
+      - 'language-skills-hub/self-check/results/**'
+      - 'language-skills-hub/assets/hub.js'
+      - 'language-skills-hub/assets/hub.css'
+      - 'language-skills-hub/index.html'
+      - 'language-skills-hub/scripts/reading-catalog-capabilities*.cjs'
+      - 'language-skills-hub/scripts/smart-feedback-practice*'
+      - 'language-skills-hub/scripts/reading-practice-annotations-runtime.js'
+      - 'language-skills-hub/tests/ra09-*.test.cjs'
+      - 'language-skills-hub/tests/lsh-asteroids-lock-cache.test.cjs'
 permissions:
   contents: read
 jobs:
@@ -32,6 +42,8 @@ jobs:
       - name: Validate actual audited source and build full allowlisted Pages package
         run: |
           node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+          node language-skills-hub/scripts/reading-catalog-capabilities-bundle.cjs --check
+          node --test language-skills-hub/tests/ra09-catalog-capabilities.test.cjs language-skills-hub/tests/lsh-asteroids-lock-cache.test.cjs
           node --test language-skills-hub/tests/ra09-reference.test.cjs language-skills-hub/tests/ra07-runtime.test.cjs
           node --test language-skills-hub/tests/city-quest-d3-integrity.test.cjs
           node tools/build-lsh-pages-preview.cjs
@@ -43,7 +55,9 @@ jobs:
           assert.equal(report.asteroids.cardRevision,'RA06C-RA08-RA09');
           assert.equal(report.asteroids.gitBlob,'73c90a1d2553c2d58e6a4be16a61083a1ce88f71');
           assert.equal(report.asteroids.sha256,'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');
-          assert.equal(report.asteroids.referenceRuntimeCommit,'bf5553a17ad3c9a54005e331a44aad886dc218d8');
+          assert.equal(report.asteroids.referenceRuntimeCommit,'fcff2f3d92a9bdb1bdb48952d0516013a9fb5499');
+          assert.equal(report.asteroids.referenceCertificationRunId,46624732212);
+          assert.equal(report.asteroids.pdfSourceSha256,'ac0eb6d233f2f9ce19f1ea633e2d95df6a6b74a0a9bf5c65d8c8eb9268e875af');
           assert.equal(report.cardChecks.length,36);assert.equal(report.pdfs,96);
           assert.equal(report.files.length,report.included);
           for(const record of report.files){
@@ -56,7 +70,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: ra09-publication-preflight-manifest
+          name: ra09-f10-publication-preflight-manifest
           path: release-preview/evidence/
           if-no-files-found: error
       - name: Negative check — mutated card with matching manifest still rejected
@@ -114,4 +128,17 @@ jobs:
             echo "Unsafe success on mutated PDF"; exit 1
           fi
           grep -F 'RA09 PDF provenance or certified record mismatch' /tmp/ra09-pdf-negative.log
+          test ! -e release-preview/site
+      - name: Negative check — mutated catalog capability source rejected
+        run: |
+          set -eu
+          rm -rf release-preview
+          file=language-skills-hub/scripts/reading-catalog-capabilities.cjs
+          cp "$file" /tmp/ra09-f10-capabilities
+          trap 'cp /tmp/ra09-f10-capabilities "$file"' EXIT
+          printf '\n' >> "$file"
+          if node tools/build-lsh-pages-preview.cjs >/tmp/ra09-f10-negative.log 2>&1; then
+            echo "Unsafe success on mutated capability registry"; exit 1
+          fi
+          grep -F 'RA09 reference runtime pin mismatch: scripts/reading-catalog-capabilities.cjs' /tmp/ra09-f10-negative.log
           test ! -e release-preview/site
