@@ -81,6 +81,20 @@ async function actualFinalRoom(p,seed){
  a.deepEqual(s.checkpoints.ET.rounds[2].stats,JSON.parse(JSON.stringify(plan.stats)));
  a.deepEqual(s.completed,all);a.equal(s.artifacts.length,8);
  pass('actual final room writes protected ET v2 score, fragments and artifact',{inputs:plan.actions.length});
+ // The shell header is intentionally hidden in html.et-active. Follow the
+ // real child reveal -> destination finale -> Atlas bridge navigation.
+ const awarded=await rawValue(p,KEY);
+ a.equal(await p.locator('header.top nav [data-go="atlas"]').isVisible(),false,'shell nav is intentionally hidden in ET');
+ await primary(f).click();await phase(f,'final');
+ const atlas=f.locator('#dlgActions').getByRole('button',{name:'Atlas',exact:true});
+ a.equal(await atlas.count(),1,'one actual localized Atlas dialog action');
+ a.equal(await atlas.isVisible(),true);a.equal(await atlas.isEnabled(),true);
+ a.equal(await rawValue(p,KEY),awarded,'destination finale preserves committed bytes');
+ await atlas.click();
+ await visible(p,'#atlas');await p.locator('#etArcade').waitFor({state:'detached'});
+ a.equal(await p.locator('header.top nav [data-go="atlas"]').isVisible(),true);
+ a.equal(await rawValue(p,KEY),awarded,'child-to-parent Atlas navigation preserves committed bytes');
+ pass('actual child finale Atlas action restores shell without altering saved data');
 }
 async function migrationAndRollback(browser){
  const seed=1282+li*1000,legacy=raw('B2','pair',seed,2),legacyString=JSON.stringify(legacy),c=await context(browser,legacy),p=await c.newPage();
@@ -93,8 +107,9 @@ async function migrationAndRollback(browser){
   a.deepEqual(JSON.parse(await rawValue(p,ARCHIVE)),{sourceKey:OLD,raw:legacyString});
   pass('one-time migration preserves legacy rooms, original bytes and immutable source archive');
   await actualFinalRoom(p,seed);
-  await p.locator('header.top nav [data-go="atlas"]').click();await visible(p,'#atlas');await p.locator('#atlasFinale').click();await visible(p,'#grandFinale');
-  const completed=await stored(p);a.deepEqual(completed.finalesSeen,['grand']);
+  await p.locator('#atlasFinale').click();await visible(p,'#grandFinale');
+  await p.waitForFunction(()=>document.querySelectorAll('#grandArtifacts button').length===8);
+  const completed=await until(async()=>{const v=await stored(p);return v.finalesSeen.includes('grand')?v:null},'grand completion recorded in protected storage');a.deepEqual(completed.finalesSeen,['grand']);
   const before=await rawValue(p,KEY);
   await open(p,'rollback');
   a.equal(await rawValue(p,KEY),before);
