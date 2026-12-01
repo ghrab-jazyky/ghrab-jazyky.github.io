@@ -1,12 +1,65 @@
 /* RL-PDF-01 – teacher print preview. Static, local and answer-free. */
 (()=>{
  'use strict';
+/* BEGIN GENERATED RA09 CATALOG CAPABILITIES */
+/* RA09 F10: explicit build-time Reading catalog capabilities; default off. */
+function createReadingCatalogRegistry(configs){
+ const byTopic=new Map(),sources=new Set(),stems=new Set();
+ const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
+ const ensure=(ok,message)=>{if(!ok)throw new Error(message)};
+ const axis=(values,allowed)=>{
+  ensure(Array.isArray(values)&&values.length>0&&new Set(values).size===values.length&&values.every(x=>allowed.includes(x)),'Invalid capability variants');
+  return Object.freeze(values.slice());
+ };
+ const same=(a,b)=>Array.isArray(a)&&a.length===b.length&&new Set(a).size===b.length&&b.every(x=>a.includes(x));
+ ensure(Array.isArray(configs),'Invalid capability registry');
+ for(const c of configs){
+  ensure(plain(c)&&typeof c.topicId==='string'&&/^rl-[a-z0-9-]{3,76}$/.test(c.topicId)&&
+   typeof c.relative==='string'&&/^cteni\/[a-z0-9-]+\/index\.html$/.test(c.relative)&&
+   !byTopic.has(c.topicId)&&!sources.has(c.relative),'Invalid or duplicate capability identity');
+  ensure(typeof c.titleCaseActions==='boolean'&&(c.rehearsalVersion===null||
+   typeof c.rehearsalVersion==='string'&&/^[a-z0-9][a-z0-9-]{0,80}$/.test(c.rehearsalVersion)),'Invalid teacher capability');
+  ensure(c.pdfDownloadStem===null||typeof c.pdfDownloadStem==='string'&&
+   /^[A-Za-z0-9][A-Za-z0-9-]{0,100}$/.test(c.pdfDownloadStem)&&!stems.has(c.pdfDownloadStem),'Invalid PDF capability');
+  const languages=axis(c.languages,['en','es','de','fr']),levels=axis(c.levels,['A1','A2','B1','B2','C1','C2']);
+  const directory='printouts/'+c.topicId;
+  const pdf=c.pdfDownloadStem===null?null:Object.freeze({directory,manifestPath:directory+'/manifest-all.json',downloadStem:c.pdfDownloadStem});
+  const p=Object.freeze({topicId:c.topicId,relative:c.relative,languages,levels,titleCaseActions:c.titleCaseActions,rehearsalVersion:c.rehearsalVersion,pdf});
+  byTopic.set(p.topicId,p);sources.add(p.relative);if(pdf)stems.add(pdf.downloadStem);
+ }
+ const forTopic=topic=>byTopic.get(topic)||null;
+ const forEntry=e=>{
+  if(!plain(e)||e.skill!=='cteni')return null;
+  const p=forTopic(e.id);
+  return p&&e.relative===p.relative&&same(e.languages,p.languages)&&same(e.levels,p.levels)?p:null;
+ };
+ function pdfFile(p,lang,level,mode,format){
+  if(!p||forTopic(p.topicId)!==p||!p.pdf||!p.languages.includes(lang)||!p.levels.includes(level)||
+     !['practice','test'].includes(mode)||!['text','all'].includes(format))return null;
+  return {path:p.pdf.directory+'/'+lang+'/'+level+'/'+mode+'-'+format+'.pdf',
+   download:p.pdf.downloadStem+'-'+lang+'-'+level+'-'+mode+'-'+format+'.pdf'};
+ }
+ function validManifest(p,m){
+  if(!p||forTopic(p.topicId)!==p||!p.pdf||!plain(m)||m.schema!=='RL_PDF_PRINT_ASSET_V1'||
+   m.topic!==p.topicId||typeof m.sourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(m.sourceSha256)||!Array.isArray(m.files))return false;
+  const remaining=new Set();
+  for(const lang of p.languages)for(const level of p.levels)for(const mode of ['practice','test'])for(const format of ['text','all'])
+   remaining.add(pdfFile(p,lang,level,mode,format).path);
+  return m.files.length<=remaining.size&&m.files.every(f=>plain(f)&&typeof f.path==='string'&&remaining.delete(f.path)&&
+   Number.isSafeInteger(f.bytes)&&f.bytes>15000&&typeof f.sha256==='string'&&/^[a-f0-9]{64}$/.test(f.sha256));
+ }
+ return Object.freeze({forTopic,forEntry,pdfFile,validManifest});
+}
+const readingCatalogRegistry=createReadingCatalogRegistry([
+ {topicId:'rl-asteroids',relative:'cteni/asteroids/index.html',languages:['en','es','de','fr'],levels:['A1','A2','B1','B2','C1','C2'],
+  titleCaseActions:true,rehearsalVersion:'rl-lock-rehearsal-20261120-9',pdfDownloadStem:'Reading-Lab-Asteroids'}
+]);
+/* END GENERATED RA09 CATALOG CAPABILITIES */
  const $=id=>document.getElementById(id);
  const core=window.LSHReadingCore,printCore=window.LSHReadingPrintCore;
  const params=new URLSearchParams(location.search);
- const topic=params.get('topic')||'rl-asteroids';
- const lang=params.get('lang')||'en',level=params.get('level')||'B2';
- const mode=params.get('mode')||'practice',format=params.get('format')||'text';
+ const link=core.readingUrl(params,'print');
+ const {topic,lang,level,mode,format}=link.selection;
  const add=(tag,cls,value)=>{
   const el=document.createElement(tag);
   if(cls)el.className=cls;
@@ -89,19 +142,20 @@
   $('reflectionSection').hidden=!all||!model.reflection.trim();
   $('reflectionPrompt').textContent=model.reflection;
   const lines=$('reflectionLines');
-  const count=all&&model.reflection.trim()?(level==='C1'&&['es','fr'].includes(lang)?5:3):0;
+  // RA08 F06: graduate handwriting space by CEFR rather than by language.
+  const count=all&&model.reflection.trim()?(level==='C2'?6:level==='C1'?5:3):0;
   lines.dataset.lines=String(count);
   lines.replaceChildren(...Array.from({length:count},()=>add('span','writing-line')));
  }
  async function start(){
   try{
-   if(topic!=='rl-asteroids')throw new Error('Pilot tisku je zatím dostupný pouze pro Asteroids.');
-   if(!core.LANGUAGES.includes(lang)||!core.LEVELS.includes(level)||
-      !printCore.MODES.includes(mode)||!printCore.FORMATS.includes(format))
-    throw new Error('Neplatné parametry tiskového materiálu.');
+   if(!link.valid)throw new Error('Neplatné parametry tiskového materiálu.');
+   const profile=readingCatalogRegistry.forTopic(topic);
+   if(!profile?.pdf)throw new Error('Pilot tisku pro toto téma není dostupný.');
    const catalog=JSON.parse(await fetchText('../../data/cards.json'));
    const entry=core.readingEntry(catalog,topic);
-   if(!entry.languages.includes(lang)||!entry.levels.includes(level))
+   if(readingCatalogRegistry.forEntry(entry)!==profile||!core.referenceProfileForCatalog(entry)||
+      !profile.languages.includes(lang)||!profile.levels.includes(level))
     throw new Error('Tato jazyková varianta neexistuje.');
    const source=await fetchText('../../'+entry.relative);
    const v=core.variantFromData(core.parseReadingData(source),lang,level);

@@ -45,6 +45,12 @@ test('RA04D exact reviewed 8 items, unchanged 352 and all 24 reading texts',asyn
 });
 test('RA04D TEST session, scoring, exports and guard stay exactly at RA04B baseline',()=>{
  for(const p of ['self-check/session/attempt-core.js','self-check/session/session-ui.js','self-check/reading/reading.js','self-check/reading/reading-core.js','self-check/reading/reading-annotations.js','self-check/reading/index.html','self-check/reading/print-core.js'])
-  assert.equal(read(p),old(p),p);
+  {
+   const integration=require('../scripts/certify-ra09-integration.cjs');
+   if(['self-check/reading/reading.js','self-check/reading/reading-core.js','self-check/reading/index.html'].includes(p)){
+    assert.equal(integration.at('518e6946d1fed1289ae278447c00fea1b0983e4f',p),old(p),'historical RA04D bytes '+p);
+    integration.assertCertified(p);
+   }else assert.equal(read(p),old(p),p);
+  }
  assert.equal(read('scripts/smart-feedback-practice-runtime.js').match(/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/g),null);
 });

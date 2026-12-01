@@ -1,0 +1,3802 @@
+{
+  "schema": "LSH_RA06C_TIP_REVIEW_V1",
+  "status": "C1_DESK_REVIEW_PROPOSAL_NOT_APPLIED",
+  "baseCommit": "50be3ab9b8eb44f0ece6b6ea19a53c378e9d818a",
+  "baseCandidateSHA256": "5318a3e83a8cf0b05eba3cf7e1db492b59850ad4a780ec6a2e95925b457fa235",
+  "scope": {
+    "reviewed": 339,
+    "fullBank": 1329,
+    "levels": [
+      "C1"
+    ],
+    "edits": 66,
+    "retained": 273,
+    "uniqueContextualRules": 27
+  },
+  "principles": [
+    "At C1 the first visible tip must elicit interpretation, not translate the tested lexical item or restate the intended inference.",
+    "A clue can direct verification of the chosen distractor and relevant textual context, without revealing the missing sentence or the intended key.",
+    "Desk review only; independent/native and browser certification not claimed."
+  ],
+  "decisions": [
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-1",
+      "field": "D1.tip",
+      "before": "Nepovyšuj jednu motivaci z úvodu na ústřední tezi.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-1",
+      "field": "D3.tip",
+      "before": "Pozor na univerzální kvantifikátory a nepodložené rozšíření experimentálního výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-2",
+      "field": "D1.tip",
+      "before": "Funkci odstavce posuzuj podle jeho obsahu, ne podle tématu vzdálenější části textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-2",
+      "field": "D2.tip",
+      "before": "Rozliš kritizovaného aktéra a konkrétní problém v jeho jednání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-2",
+      "field": "D3.tip",
+      "before": "Rozliš vymezení pojmu a vysvětlení pozorovací metody.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-3",
+      "field": "D0.tip",
+      "before": "Rozliš nezbytnou součást řešení a tvrzení, že tato součást stačí sama.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-3",
+      "field": "D2.tip",
+      "before": "Ověř, zda nadpis nepopírá hlavní autorovo rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-3",
+      "field": "D3.tip",
+      "before": "Nenech se při volbě nadpisu omezit jedním úvodním údajem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-1",
+      "field": "D1.tip",
+      "before": "U otázky na přesný výraz nestačí významová podobnost.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-1",
+      "field": "D2.tip",
+      "before": "Zkontroluj, zda se nabízené slovní spojení v rozhodující větě opravdu vyskytuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-1",
+      "field": "D3.tip",
+      "before": "Nespojuj otázku na přesný citát s jiným tématem, například časem na reakci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi větu se jménem DART a přečti výraz za odmítavou částí věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-2",
+      "field": "D1.tip",
+      "before": "Ověř, ke kterému podmětu se přídavné jméno vztahuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-2",
+      "field": "D2.tip",
+      "before": "Rozliš časovou naléhavost a racionální odůvodnění.",
+      "disposition": "REVISE",
+      "after": "Vyhledej příslušnou větu a ověř, zda se v ní skutečně hodnotí časová naléhavost.",
+      "reason": "The original translates rational, the tested lexical answer."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-2",
+      "field": "D3.tip",
+      "before": "U přesného výrazu nekombinuj téma peněz s nepoužitým přídavným jménem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi continued investment in observation a přečti přísudek.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-3",
+      "field": "D0.tip",
+      "before": "Rozliš míru nebezpečí a míru jistoty informace.",
+      "disposition": "REVISE",
+      "after": "V rozhodující větě porovnej vybraný výraz s tím, co se skutečně stupňuje ve srovnávací konstrukci.",
+      "reason": "The original supplies the Czech meaning of certain/Gewissheit."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-3",
+      "field": "D1.tip",
+      "before": "U doplňování slova se drž veličiny, která se ve větě skutečně porovnává.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-3",
+      "field": "D3.tip",
+      "before": "Vyber doslovný výraz, nikoli volné tematické synonymum.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu o titulku a přesně doplň slovo před srovnáním s daty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-1",
+      "field": "D1.tip",
+      "before": "Rozliš výchozí příčinu nejistoty a její pozdější změny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-1",
+      "field": "D2.tip",
+      "before": "Při otázce proč spoj tvrzení s bezprostředně uvedenou příčinou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-1",
+      "field": "D3.tip",
+      "before": "Odděl nejistotu měření a záměrnou změnu dráhy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi příčinu před větou o více možných drahách, ne výsledek pozdějšího zpřesňování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš základní popis experimentu a konkrétní poznatek z jeho výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-2",
+      "field": "D1.tip",
+      "before": "Při otázce na vybraný detail sleduj signální výraz autora.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-2",
+      "field": "D3.tip",
+      "before": "Rozliš zjištění a krok, který z něj následně vyplynul.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi spojení particularly instructive a přečti následující vysvětlení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-3",
+      "field": "D0.tip",
+      "before": "Rozliš vysvětlení pojmu na začátku od jeho pozdějšího důsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-3",
+      "field": "D1.tip",
+      "before": "Ověř, ve které větě autor přímo rozvíjí citovanou charakteristiku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-3",
+      "field": "D2.tip",
+      "before": "Rozliš spolupráci dvou metod a dvojí účel celého oboru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Najdi přímo po výrazu o neobvyklém postavení obě oblasti, které výzkum spojuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-1",
+      "field": "D0.tip",
+      "before": "Nehledej nepodložené emoce vědců místo autorova výslovného vědeckého omezení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-1",
+      "field": "D1.tip",
+      "before": "Rozliš jistotu konkrétního výsledku a jeho budoucí předvídatelnost.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor skutečně zpochybňuje naměřený výsledek; posuď obě citovaná hodnotící slova v kontextu.",
+      "reason": "The original gives both sides of the intended inference."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-1",
+      "field": "D2.tip",
+      "before": "Při inferenci neměň předběžný popis struktury na nepodloženou konkrétní vlastnost.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-1",
+      "field": "unanswered.tip",
+      "before": "Rozděl citovanou dvojici hodnotících slov na kladný výsledek a výhradu k jeho zobecnění.",
+      "disposition": "REVISE",
+      "after": "Najdi, ke kterým tvrzením v okolí se vztahují obě citovaná hodnotící slova, a ověř jejich společný smysl.",
+      "reason": "The original explicitly states the result/limited generalisation contrast."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-2",
+      "field": "D0.tip",
+      "before": "Odděl mediální zpracování od matematického vývoje odhadu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-2",
+      "field": "D2.tip",
+      "before": "Rozliš směr změny pravděpodobnosti a její absolutní velikost.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-2",
+      "field": "D3.tip",
+      "before": "Rozliš omezené počáteční informace a chybu výpočetního postupu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-2",
+      "field": "unanswered.tip",
+      "before": "Porovnej změnu odhadu s tím, co se skutečně mění v souboru možných drah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-3",
+      "field": "D0.tip",
+      "before": "Rozliš autorovu kritiku výběru informace a domněnku o preferencích publika.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-3",
+      "field": "D1.tip",
+      "before": "Nevyvozuj právní nebo organizační omezení z kritiky způsobu komunikace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-3",
+      "field": "D3.tip",
+      "before": "Rozliš kritiku podmínek použití údaje a absolutní odmítnutí čísel.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-3",
+      "field": "unanswered.tip",
+      "before": "Najdi, co autor jmenuje jako chybějící kontext vedle výrazného procenta.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-1",
+      "field": "D0.tip",
+      "before": "U víceznačného slova zkontroluj slovní druh a typ situace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-1",
+      "field": "D2.tip",
+      "before": "Nedrž se doslovného významu slovesa, pokud přídavné jméno popisuje sdělení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-1",
+      "field": "D3.tip",
+      "before": "Rozliš intenzitu přitažlivosti sdělení a intenzitu vyvolaného strachu.",
+      "disposition": "REVISE",
+      "after": "Dosaď vybraný význam do celé fráze a posuď vztah obou přídavných jmen k argumentu.",
+      "reason": "The original supplies the intended meaning of arresting."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-1",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam do celého spojení s but unhelpful a ověř, zda protiklad dává smysl.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-2",
+      "field": "D0.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-2",
+      "field": "D1.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-2",
+      "field": "D2.tip",
+      "before": "U abstraktního pojmu ověř význam v konkrétním spojení s rozhodnutím.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-3",
+      "field": "D0.tip",
+      "before": "Rozliš podobně znějící výrazy podle jejich předmětu a situace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-3",
+      "field": "D2.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-3",
+      "field": "D3.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-1",
+      "field": "D0.tip",
+      "before": "Rozliš mediální problém a konkrétní institucionální úkol.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-1",
+      "field": "D1.tip",
+      "before": "Rozliš vědecký proces získávání dat a veřejné rozhodování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-1",
+      "field": "D2.tip",
+      "before": "Odděl technickou odpovědnost a veřejnou komunikaci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-1",
+      "field": "D3.tip",
+      "before": "Nenech se zmást jinou zmínkou o instituci či misi; hledej její konkrétní úkol.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-1",
+      "field": "unanswered.tip",
+      "before": "Najdi výrazy institution a communicate a ověř, že se týkají odpovědnosti za výstrahu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-2",
+      "field": "D0.tip",
+      "before": "Rozliš komunikaci rizika a konstrukční požadavky mise.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-2",
+      "field": "D1.tip",
+      "before": "Hledej přesné tvrzení o technické náročnosti, ne obecnou zmínku o pozorování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-2",
+      "field": "D3.tip",
+      "before": "Rozliš obecně vymezený problém a navazující případový detail.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-2",
+      "field": "D4.tip",
+      "before": "Rozliš širší institucionální požadavky a konkrétní inženýrskou úlohu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-2",
+      "field": "unanswered.tip",
+      "before": "Najdi spojení not simply a přečti, jaké další úkoly následují.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-3",
+      "field": "D1.tip",
+      "before": "Rozliš počet možností pohybu jednoho tělesa a podíl v populaci těles.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-3",
+      "field": "D2.tip",
+      "before": "Rozliš konkrétní experiment a obecnou charakteristiku skupiny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-3",
+      "field": "D3.tip",
+      "before": "Nespojuj detail o jednom objektu s údajem o celé skupině.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-3",
+      "field": "D4.tip",
+      "before": "Odliš podíl skupiny objektů a pravděpodobnost události.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-matching-3",
+      "field": "unanswered.tip",
+      "before": "Najdi údaj vyjadřující malý podíl a ověř, jakou vlastnost skupiny popisuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-1",
+      "field": "D0.tip",
+      "before": "Po dosazení si ověř, zda věty za mezerou rozvíjejí právě technické vysvětlení, které tato možnost slibuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-1",
+      "field": "D2.tip",
+      "before": "Hledej, zda za mezerou skutečně následuje popis dalšího měření, nebo jiný typ argumentace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-1",
+      "field": "D3.tip",
+      "before": "Rozliš konkrétní technickou vlastnost zásahu od obecnějšího tématu, které rozvíjejí věty za mezerou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Přečti poslední větu před mezerou a první dvě věty po ní. Vyber větu, jejíž tvrzení navazující odstavec skutečně rozvíjí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-2",
+      "field": "D0.tip",
+      "before": "Hledej dva referenty v bezprostředním kontextu, nikoli vzdálenější názvy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-2",
+      "field": "D1.tip",
+      "before": "Rozliš obecný kontakt s cílem a dva přesně formulované analytické úkoly.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-2",
+      "field": "D2.tip",
+      "before": "Při práci s anaforou nejdřív prověř dvojici činností těsně před ní.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Najdi ve větě před Neither dvě koordinované činnosti a zkus je místo zájmena dosadit.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-3",
+      "field": "D1.tip",
+      "before": "Urči, k jakému následujícímu tvrzení se hodnotící příslovce váže.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš hodnotící přechod a signál pro uvedení příkladu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-3",
+      "field": "D3.tip",
+      "before": "Odliš riziko samotné a způsob, jakým je riziko popisováno.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda tvrzení po hodnotícím příslovci skutečně popisuje změnu fyzického nebezpečí.",
+      "reason": "The original paraphrases the contrast tested."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti definici před výrazem Unfortunately a porovnej ji s tím, co dělají zprávy.",
+      "disposition": "REVISE",
+      "after": "Přečti tvrzení před hodnotícím příslovcem i po něm a urči jejich argumentační vztah.",
+      "reason": "The original identifies both terms of the intended relation."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-1",
+      "field": "D1.tip",
+      "before": "Nepovyšuj jednu motivaci z úvodu na ústřední tezi.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-1",
+      "field": "D3.tip",
+      "before": "Pozor na univerzální kvantifikátory a nepodložené rozšíření experimentálního výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-2",
+      "field": "D1.tip",
+      "before": "Rozliš kritizovaného aktéra a konkrétní problém v jeho jednání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-2",
+      "field": "D2.tip",
+      "before": "Rozliš vymezení pojmu a vysvětlení pozorovací metody.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-2",
+      "field": "D3.tip",
+      "before": "Funkci odstavce posuzuj podle jeho obsahu, ne podle tématu vzdálenější části textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-3",
+      "field": "D0.tip",
+      "before": "Ověř, zda nadpis nepopírá hlavní autorovo rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-3",
+      "field": "D1.tip",
+      "before": "Nenech se při volbě nadpisu omezit jedním úvodním údajem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-3",
+      "field": "D2.tip",
+      "before": "Rozliš nezbytnou součást řešení a tvrzení, že tato součást stačí sama.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-1",
+      "field": "D1.tip",
+      "before": "U výčtu ověř, zda všechny položky pocházejí ze stejného kontextu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-1",
+      "field": "D2.tip",
+      "before": "Rozliš komunikační předpoklady obrany a technické podmínky účinku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-1",
+      "field": "D3.tip",
+      "before": "Při skenování výčtu porovnej každou položku, nikoli jen jedno známé slovo.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi přechod od úspěchu DART k budoucí hrozbě a označ každou ze tří podmínek.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-2",
+      "field": "D1.tip",
+      "before": "Rozliš to, co přitahuje pozornost, a to, co zásah umožňuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-2",
+      "field": "D2.tip",
+      "before": "U složených možností zkontroluj každou část zvlášť.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-2",
+      "field": "D3.tip",
+      "before": "Pozor na možnosti, které přebírají slovní zásobu z textu, ale mění její hodnotící význam.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi výčet před spojkou vyjadřující kontrast s efektními snímky mise.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-3",
+      "field": "D0.tip",
+      "before": "Urči směr rozdílu: větší, nebo menší jistota.",
+      "disposition": "REVISE",
+      "after": "Ověř směr srovnání v příslušné větě a jeho soulad s vybraným tvrzením.",
+      "reason": "The original names the exact dimension of the key."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-3",
+      "field": "D2.tip",
+      "before": "Rozliš technické detaily měření a míru jistoty sdělení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v daném místě skutečně kritizuje popis měřicích přístrojů.",
+      "reason": "The original gives the key's distinguishing concept."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-3",
+      "field": "D3.tip",
+      "before": "Rozliš načasování zprávy a epistemickou sílu jejího tvrzení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Porovnej výraz popisující titulek s částí věty o tom, co dovolují data.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš výchozí příčinu nejistoty a její pozdější změny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-1",
+      "field": "D1.tip",
+      "before": "Při otázce proč spoj tvrzení s bezprostředně uvedenou příčinou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-1",
+      "field": "D3.tip",
+      "before": "Odděl nejistotu měření a záměrnou změnu dráhy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi příčinu před větou o více možných drahách, ne výsledek pozdějšího zpřesňování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš vysvětlení pojmu na začátku od jeho pozdějšího důsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-2",
+      "field": "D1.tip",
+      "before": "Ověř, ve které větě autor přímo rozvíjí citovanou charakteristiku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-2",
+      "field": "D2.tip",
+      "before": "Rozliš spolupráci dvou metod a dvojí účel celého oboru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi přímo po výrazu o neobvyklém postavení obě oblasti, které výzkum spojuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-3",
+      "field": "D0.tip",
+      "before": "Rozliš výchozí charakteristiku cíle a nový poznatek z experimentu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-3",
+      "field": "D1.tip",
+      "before": "Rozliš zachycení události a ověření měřitelného následku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-3",
+      "field": "D2.tip",
+      "before": "Čti výhrady, které omezují zobecnitelnost vědeckého výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Vyhledej sloveso označující, co úspěch experimentu prokázal, a porovnej je s následným omezením.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-1",
+      "field": "D0.tip",
+      "before": "Odděl mediální zpracování od matematického vývoje odhadu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-1",
+      "field": "D1.tip",
+      "before": "Rozliš omezené počáteční informace a chybu výpočetního postupu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-1",
+      "field": "D3.tip",
+      "before": "Rozliš směr změny pravděpodobnosti a její absolutní velikost.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej změnu odhadu s tím, co se skutečně mění v souboru možných drah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-2",
+      "field": "D0.tip",
+      "before": "Rozliš technickou kvalitu snímku a jeho důkazní hodnotu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-2",
+      "field": "D2.tip",
+      "before": "Odliš dostupnost informace a její postačující důkazní sílu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-2",
+      "field": "D3.tip",
+      "before": "Ověř, zda výklad nepřevrací vztah mezi důkazem a jeho kontrolou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-2",
+      "field": "unanswered.tip",
+      "before": "Rozliš pozorování události a nezávislé ověření měřitelného účinku.",
+      "disposition": "REVISE",
+      "after": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů.",
+      "reason": "The original states the key's contrast instead of eliciting inference."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-3",
+      "field": "D0.tip",
+      "before": "Rozliš kvalitu výpočtu a transparentnost jeho sdělení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-3",
+      "field": "D2.tip",
+      "before": "Všímej si nepřiměřených výrazů jistě a vždy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-3",
+      "field": "D3.tip",
+      "before": "Rozliš institucionální nezávislost a odpovědnost za komunikaci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-3",
+      "field": "unanswered.tip",
+      "before": "Přečti závěrečný vztah mezi důvěrou a vysvětlováním korekcí a odvoď jeho pravděpodobný protiklad.",
+      "disposition": "REVISE",
+      "after": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce.",
+      "reason": "The original explicitly identifies trust, the unique answer category."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-1",
+      "field": "D0.tip",
+      "before": "Rozliš četnost sdělení a jeho schopnost upoutat pozornost.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolí spojení skutečně mluví o opakování sdělení nebo o jiné jeho vlastnosti.",
+      "reason": "The original supplies the intended meaning of llamativas/frappante."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-1",
+      "field": "D2.tip",
+      "before": "Rozliš nápadnou formulaci a sílu vědeckého důkazu.",
+      "disposition": "REVISE",
+      "after": "Při dosazení ověř, zda druhé přídavné jméno vybraný význam potvrzuje nebo s ním vytváří kontrast.",
+      "reason": "The original paraphrases the target adjective."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-1",
+      "field": "D3.tip",
+      "before": "Při výběru významu hledej vlastnost sdělení zdůrazněnou v okolních větách.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej obě přídavná jména v protikladném spojení a dosaď nabízený význam.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-2",
+      "field": "D0.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-2",
+      "field": "D1.tip",
+      "before": "U abstraktního pojmu ověř význam v konkrétním spojení s rozhodnutím.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-2",
+      "field": "D3.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-3",
+      "field": "D0.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-3",
+      "field": "D2.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-3",
+      "field": "D3.tip",
+      "before": "Rozliš podobně znějící výrazy podle jejich předmětu a situace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-1",
+      "field": "D0.tip",
+      "before": "Rozliš význam orbitálního pojmu a nejistotu výpočtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-1",
+      "field": "D2.tip",
+      "before": "Rozliš přirozeně možnou trajektorii a trajektorii po zásahu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-1",
+      "field": "D3.tip",
+      "before": "Vyhledej konkrétní mechanismus, ne jen související téma.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-1",
+      "field": "unanswered.tip",
+      "before": "Hledej formulaci o více trajektoriích slučitelných s dostupným měřením.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-2",
+      "field": "D0.tip",
+      "before": "Rozliš jeden příklad chyby a formulaci obou protikladů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-2",
+      "field": "D1.tip",
+      "before": "Rozliš zdroj nejistoty a způsob jejího veřejného sdělení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-2",
+      "field": "D2.tip",
+      "before": "Odděl technický limit a komunikační omyl.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-2",
+      "field": "unanswered.tip",
+      "before": "Najdi výraz pro dva opačné omyly a přečti obě části výčtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-3",
+      "field": "D1.tip",
+      "before": "Rozliš počet možností pohybu jednoho tělesa a podíl v populaci těles.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-3",
+      "field": "D2.tip",
+      "before": "Rozliš konkrétní experiment a obecnou charakteristiku skupiny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-3",
+      "field": "D3.tip",
+      "before": "Odliš podíl skupiny objektů a pravděpodobnost události.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-matching-3",
+      "field": "unanswered.tip",
+      "before": "Najdi údaj vyjadřující malý podíl a ověř, jakou vlastnost skupiny popisuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-1",
+      "field": "D0.tip",
+      "before": "Po dosazení si ověř, zda věty za mezerou rozvíjejí právě technické vysvětlení, které tato možnost slibuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-1",
+      "field": "D1.tip",
+      "before": "Ověř, zda navazující věty opravdu rozvíjejí srovnání slíbené v této možnosti.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-1",
+      "field": "D2.tip",
+      "before": "Hledej, zda za mezerou skutečně následuje popis dalšího měření, nebo jiný typ argumentace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Přečti poslední větu před mezerou a první dvě věty po ní. Vyber větu, jejíž tvrzení navazující odstavec skutečně rozvíjí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-2",
+      "field": "D0.tip",
+      "before": "Urči, které dvě myšlenky skutečně sousedí se spojkou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-2",
+      "field": "D1.tip",
+      "before": "Rozliš bezprostřední logickou vazbu a související téma z pozdější věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-2",
+      "field": "D3.tip",
+      "before": "Odděl fyzické aktéry od vztahu mezi dvěma tvrzeními.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Přečti tvrzení před spojkou i podmínky za ní a vyjádři kontrast vlastními slovy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-3",
+      "field": "D1.tip",
+      "before": "Hledej referent v konkrétním argumentu úvodního odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš materiálovou vlastnost a význam orbitálního označení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda se bezprostředně před výrazem skutečně rozlišují materiály. Urči přesný referent v kontextu.",
+      "reason": "The original identifies the correct conceptual domain rather than asking the student to resolve the reference."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-3",
+      "field": "D3.tip",
+      "before": "Rozliš ilustrační příklad a samotné pojmové rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Vyhledej větu s definicí blízkozemního objektu a urči oba členy jejího rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-1",
+      "field": "D0.tip",
+      "before": "Pozor na univerzální kvantifikátory a nepodložené rozšíření experimentálního výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-1",
+      "field": "D1.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-1",
+      "field": "D3.tip",
+      "before": "Nepovyšuj jednu motivaci z úvodu na ústřední tezi.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-2",
+      "field": "D1.tip",
+      "before": "Rozliš kritizovaného aktéra a konkrétní problém v jeho jednání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-2",
+      "field": "D2.tip",
+      "before": "Funkci odstavce posuzuj podle jeho obsahu, ne podle tématu vzdálenější části textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-2",
+      "field": "D3.tip",
+      "before": "Rozliš vymezení pojmu a vysvětlení pozorovací metody.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-3",
+      "field": "D0.tip",
+      "before": "Ověř, zda nadpis nepopírá hlavní autorovo rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-3",
+      "field": "D2.tip",
+      "before": "Nenech se při volbě nadpisu omezit jedním úvodním údajem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-3",
+      "field": "D3.tip",
+      "before": "Rozliš nezbytnou součást řešení a tvrzení, že tato součást stačí sama.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-1",
+      "field": "D0.tip",
+      "before": "U otázky na přesný výraz nestačí významová podobnost.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-1",
+      "field": "D2.tip",
+      "before": "Zkontroluj, zda se nabízené slovní spojení v rozhodující větě opravdu vyskytuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-1",
+      "field": "D3.tip",
+      "before": "Nespojuj otázku na přesný citát s jiným tématem, například časem na reakci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi větu se jménem DART a přečti výraz za odmítavou částí věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-2",
+      "field": "D0.tip",
+      "before": "U lexikálního skenování ověř doslovnou shodu, ne volné synonymum.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-2",
+      "field": "D2.tip",
+      "before": "Rozliš užitečnost a časovou naléhavost.",
+      "disposition": "REVISE",
+      "after": "Vyhledej příslušnou větu a ověř přesný hodnotící výraz, nikoli jeho možné synonymum.",
+      "reason": "The original identifies the intended meaning of sinnvoll."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-2",
+      "field": "D3.tip",
+      "before": "Nenech téma zdrojů nahradit přesný výraz z věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Najdi weitere Beobachtungen a zkontroluj přesné přídavné jméno.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-3",
+      "field": "D0.tip",
+      "before": "Rozliš míru nebezpečí a míru jistoty informace.",
+      "disposition": "REVISE",
+      "after": "V rozhodující větě porovnej vybraný výraz s tím, co se skutečně stupňuje ve srovnávací konstrukci.",
+      "reason": "The original supplies the Czech meaning of certain/Gewissheit."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-3",
+      "field": "D1.tip",
+      "before": "U doplňování slova se drž veličiny, která se ve větě skutečně porovnává.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-3",
+      "field": "D3.tip",
+      "before": "Vyber doslovný výraz, nikoli volné tematické synonymum.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Najdi větu o titulku a přesně doplň slovo před srovnáním s daty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš výchozí příčinu nejistoty a její pozdější změny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-1",
+      "field": "D1.tip",
+      "before": "Při otázce proč spoj tvrzení s bezprostředně uvedenou příčinou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-1",
+      "field": "D3.tip",
+      "before": "Odděl nejistotu měření a záměrnou změnu dráhy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi příčinu před větou o více možných drahách, ne výsledek pozdějšího zpřesňování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš vysvětlení pojmu na začátku od jeho pozdějšího důsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-2",
+      "field": "D1.tip",
+      "before": "Ověř, ve které větě autor přímo rozvíjí citovanou charakteristiku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-2",
+      "field": "D2.tip",
+      "before": "Rozliš spolupráci dvou metod a dvojí účel celého oboru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi přímo po výrazu o neobvyklém postavení obě oblasti, které výzkum spojuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-3",
+      "field": "D0.tip",
+      "before": "Rozliš výchozí charakteristiku cíle a nový poznatek z experimentu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-3",
+      "field": "D1.tip",
+      "before": "Rozliš zachycení události a ověření měřitelného následku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-3",
+      "field": "D2.tip",
+      "before": "Čti výhrady, které omezují zobecnitelnost vědeckého výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Vyhledej sloveso označující, co úspěch experimentu prokázal, a porovnej je s následným omezením.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-1",
+      "field": "D0.tip",
+      "before": "Rozliš omezené počáteční informace a chybu výpočetního postupu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-1",
+      "field": "D1.tip",
+      "before": "Odděl mediální zpracování od matematického vývoje odhadu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-1",
+      "field": "D3.tip",
+      "before": "Rozliš směr změny pravděpodobnosti a její absolutní velikost.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej změnu odhadu s tím, co se skutečně mění v souboru možných drah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-2",
+      "field": "D1.tip",
+      "before": "Odliš dostupnost informace a její postačující důkazní sílu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-2",
+      "field": "D2.tip",
+      "before": "Ověř, zda výklad nepřevrací vztah mezi důkazem a jeho kontrolou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-2",
+      "field": "D3.tip",
+      "before": "Rozliš technickou kvalitu snímku a jeho důkazní hodnotu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-2",
+      "field": "unanswered.tip",
+      "before": "Rozliš pozorování události a nezávislé ověření měřitelného účinku.",
+      "disposition": "REVISE",
+      "after": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů.",
+      "reason": "The original states the key's contrast instead of eliciting inference."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-3",
+      "field": "D1.tip",
+      "before": "Rozliš kvalitu výpočtu a transparentnost jeho sdělení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-3",
+      "field": "D2.tip",
+      "before": "Všímej si nepřiměřených výrazů jistě a vždy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-3",
+      "field": "D3.tip",
+      "before": "Rozliš institucionální nezávislost a odpovědnost za komunikaci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-3",
+      "field": "unanswered.tip",
+      "before": "Přečti závěrečný vztah mezi důvěrou a vysvětlováním korekcí a odvoď jeho pravděpodobný protiklad.",
+      "disposition": "REVISE",
+      "after": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce.",
+      "reason": "The original explicitly identifies trust, the unique answer category."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-1",
+      "field": "D1.tip",
+      "before": "Rozliš zkrácení významu a posun v čase.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda v daném spojení text skutečně mluví o časovém posunu.",
+      "reason": "The original identifies the meaning of verkürzt."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-1",
+      "field": "D2.tip",
+      "before": "Ověř, jaký proces naznačuje vazba zu … verkürzt.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-1",
+      "field": "D3.tip",
+      "before": "U slovesa s doslovným a přeneseným významem sleduj, zda jde o materiální předmět, nebo myšlenku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-1",
+      "field": "unanswered.tip",
+      "before": "Přečti celý vztah od Unterschied k Warnung a ověř, jak se mění informace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-2",
+      "field": "D0.tip",
+      "before": "U abstraktního pojmu ověř význam v konkrétním spojení s rozhodnutím.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-2",
+      "field": "D2.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-2",
+      "field": "D3.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "D0.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "D1.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "D2.tip",
+      "before": "Dosaď význam do věty o vztahu dvou metod. Může přístroj druhý přístroj pochválit, nebo ho doplňuje o další schopnost?",
+      "disposition": "REVISE",
+      "after": "Dosaď vybraný význam a zkontroluj, zda se hodí k neživým podmětům a k vysvětlení vztahu obou metod.",
+      "reason": "The original directly supplies the translation of ergänzen."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-1",
+      "field": "D0.tip",
+      "before": "Rozliš význam orbitálního pojmu a nejistotu výpočtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-1",
+      "field": "D2.tip",
+      "before": "Rozliš přirozeně možnou trajektorii a trajektorii po zásahu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-1",
+      "field": "D3.tip",
+      "before": "Vyhledej konkrétní mechanismus, ne jen související téma.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-1",
+      "field": "unanswered.tip",
+      "before": "Hledej formulaci o více trajektoriích slučitelných s dostupným měřením.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-2",
+      "field": "D0.tip",
+      "before": "Rozliš jeden příklad chyby a formulaci obou protikladů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-2",
+      "field": "D1.tip",
+      "before": "Rozliš zdroj nejistoty a způsob jejího veřejného sdělení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-2",
+      "field": "D2.tip",
+      "before": "Odděl technický limit a komunikační omyl.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-2",
+      "field": "unanswered.tip",
+      "before": "Najdi výraz pro dva opačné omyly a přečti obě části výčtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-3",
+      "field": "D1.tip",
+      "before": "Rozliš počet možností pohybu jednoho tělesa a podíl v populaci těles.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-3",
+      "field": "D2.tip",
+      "before": "Rozliš konkrétní experiment a obecnou charakteristiku skupiny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-3",
+      "field": "D3.tip",
+      "before": "Odliš podíl skupiny objektů a pravděpodobnost události.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-matching-3",
+      "field": "unanswered.tip",
+      "before": "Najdi údaj vyjadřující malý podíl a ověř, jakou vlastnost skupiny popisuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-1",
+      "field": "D0.tip",
+      "before": "Hledej, zda za mezerou skutečně následuje popis dalšího měření, nebo jiný typ argumentace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-1",
+      "field": "D1.tip",
+      "before": "Ověř, zda navazující věty opravdu rozvíjejí srovnání slíbené v této možnosti.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-1",
+      "field": "D2.tip",
+      "before": "Po dosazení si ověř, zda věty za mezerou rozvíjejí právě technické vysvětlení, které tato možnost slibuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Přečti poslední větu před mezerou a první dvě věty po ní. Vyber větu, jejíž tvrzení navazující odstavec skutečně rozvíjí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-2",
+      "field": "D0.tip",
+      "before": "Urči, které dvě myšlenky skutečně sousedí se spojkou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-2",
+      "field": "D1.tip",
+      "before": "Rozliš bezprostřední logickou vazbu a související téma z pozdější věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-2",
+      "field": "D3.tip",
+      "before": "Odděl fyzické aktéry od vztahu mezi dvěma tvrzeními.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Přečti tvrzení před spojkou i podmínky za ní a vyjádři kontrast vlastními slovy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-3",
+      "field": "D1.tip",
+      "before": "Rozliš ilustrační příklad a samotné pojmové rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-3",
+      "field": "D2.tip",
+      "before": "Hledej referent v konkrétním argumentu úvodního odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-3",
+      "field": "D3.tip",
+      "before": "Rozliš materiálovou vlastnost a význam orbitálního označení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda se bezprostředně před výrazem skutečně rozlišují materiály. Urči přesný referent v kontextu.",
+      "reason": "The original identifies the correct conceptual domain rather than asking the student to resolve the reference."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Vyhledej větu s definicí blízkozemního objektu a urči oba členy jejího rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-1",
+      "field": "D1.tip",
+      "before": "Nepovyšuj jednu motivaci z úvodu na ústřední tezi.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-1",
+      "field": "D2.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-1",
+      "field": "D3.tip",
+      "before": "Pozor na univerzální kvantifikátory a nepodložené rozšíření experimentálního výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-2",
+      "field": "D0.tip",
+      "before": "Rozliš vymezení pojmu a vysvětlení pozorovací metody.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-2",
+      "field": "D1.tip",
+      "before": "Funkci odstavce posuzuj podle jeho obsahu, ne podle tématu vzdálenější části textu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-2",
+      "field": "D3.tip",
+      "before": "Rozliš kritizovaného aktéra a konkrétní problém v jeho jednání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-3",
+      "field": "D0.tip",
+      "before": "Nenech se při volbě nadpisu omezit jedním úvodním údajem.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-3",
+      "field": "D1.tip",
+      "before": "Rozliš nezbytnou součást řešení a tvrzení, že tato součást stačí sama.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-3",
+      "field": "D2.tip",
+      "before": "Ověř, zda nadpis nepopírá hlavní autorovo rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-1",
+      "field": "D1.tip",
+      "before": "U výčtu ověř, zda všechny položky pocházejí ze stejného kontextu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-1",
+      "field": "D2.tip",
+      "before": "Rozliš komunikační předpoklady obrany a technické podmínky účinku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-1",
+      "field": "D3.tip",
+      "before": "Při skenování výčtu porovnej každou položku, nikoli jen jedno známé slovo.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-1",
+      "field": "unanswered.tip",
+      "before": "Najdi přechod od úspěchu DART k budoucí hrozbě a označ každou ze tří podmínek.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-2",
+      "field": "D0.tip",
+      "before": "Rozliš údaje o získávání měření a údaje potřebné k jeho interpretaci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-2",
+      "field": "D1.tip",
+      "before": "Ověř, zda možnost odpovídá požadovanému odstavci i typu údaje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-2",
+      "field": "D3.tip",
+      "before": "Při výběru vědeckého kontextu odliš údaj o měření od mediálního či organizačního údaje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-2",
+      "field": "unanswered.tip",
+      "before": "Vyhledej výraz un chiffre isolé a oba údaje, které podle věty potřebujeme.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-3",
+      "field": "D0.tip",
+      "before": "Ověř směr kritiky, nikoli jen obecné téma médií.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-3",
+      "field": "D2.tip",
+      "before": "Rozliš konkrétní kritiku v odstavci a jiný příklad neúplného kontextu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-3",
+      "field": "D3.tip",
+      "before": "U otázky na nesoulad ověř oba členy srovnání.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-scan-3",
+      "field": "unanswered.tip",
+      "before": "Zkontroluj srovnávací konstrukci mezi titulkem a tím, co dovolují data.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-1",
+      "field": "D0.tip",
+      "before": "Rozliš výchozí příčinu nejistoty a její pozdější změny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-1",
+      "field": "D1.tip",
+      "before": "Při otázce proč spoj tvrzení s bezprostředně uvedenou příčinou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-1",
+      "field": "D3.tip",
+      "before": "Odděl nejistotu měření a záměrnou změnu dráhy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-1",
+      "field": "unanswered.tip",
+      "before": "Najdi příčinu před větou o více možných drahách, ne výsledek pozdějšího zpřesňování.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-2",
+      "field": "D0.tip",
+      "before": "Rozliš vysvětlení pojmu na začátku od jeho pozdějšího důsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-2",
+      "field": "D1.tip",
+      "before": "Ověř, ve které větě autor přímo rozvíjí citovanou charakteristiku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-2",
+      "field": "D3.tip",
+      "before": "Rozliš spolupráci dvou metod a dvojí účel celého oboru.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-2",
+      "field": "unanswered.tip",
+      "before": "Najdi přímo po výrazu o neobvyklém postavení obě oblasti, které výzkum spojuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-3",
+      "field": "D0.tip",
+      "before": "Rozliš výchozí charakteristiku cíle a nový poznatek z experimentu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-3",
+      "field": "D1.tip",
+      "before": "Rozliš zachycení události a ověření měřitelného následku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-3",
+      "field": "D2.tip",
+      "before": "Čti výhrady, které omezují zobecnitelnost vědeckého výsledku.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-detail-3",
+      "field": "unanswered.tip",
+      "before": "Vyhledej sloveso označující, co úspěch experimentu prokázal, a porovnej je s následným omezením.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-1",
+      "field": "D1.tip",
+      "before": "Odděl mediální zpracování od matematického vývoje odhadu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-1",
+      "field": "D2.tip",
+      "before": "Rozliš omezené počáteční informace a chybu výpočetního postupu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-1",
+      "field": "D3.tip",
+      "before": "Rozliš směr změny pravděpodobnosti a její absolutní velikost.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej změnu odhadu s tím, co se skutečně mění v souboru možných drah.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-2",
+      "field": "D0.tip",
+      "before": "Odliš dostupnost informace a její postačující důkazní sílu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-2",
+      "field": "D1.tip",
+      "before": "Rozliš technickou kvalitu snímku a jeho důkazní hodnotu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-2",
+      "field": "D2.tip",
+      "before": "Ověř, zda výklad nepřevrací vztah mezi důkazem a jeho kontrolou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-2",
+      "field": "unanswered.tip",
+      "before": "Rozliš pozorování události a nezávislé ověření měřitelného účinku.",
+      "disposition": "REVISE",
+      "after": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů.",
+      "reason": "The original states the key's contrast instead of eliciting inference."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-3",
+      "field": "D0.tip",
+      "before": "Rozliš kvalitu výpočtu a transparentnost jeho sdělení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-3",
+      "field": "D2.tip",
+      "before": "Všímej si nepřiměřených výrazů jistě a vždy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-3",
+      "field": "D3.tip",
+      "before": "Rozliš institucionální nezávislost a odpovědnost za komunikaci.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-3",
+      "field": "unanswered.tip",
+      "before": "Přečti závěrečný vztah mezi důvěrou a vysvětlováním korekcí a odvoď jeho pravděpodobný protiklad.",
+      "disposition": "REVISE",
+      "after": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce.",
+      "reason": "The original explicitly identifies trust, the unique answer category."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-1",
+      "field": "D0.tip",
+      "before": "Rozliš četnost sdělení a jeho schopnost upoutat pozornost.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolí spojení skutečně mluví o opakování sdělení nebo o jiné jeho vlastnosti.",
+      "reason": "The original supplies the intended meaning of llamativas/frappante."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-1",
+      "field": "D2.tip",
+      "before": "Rozliš nápadnou formulaci a sílu vědeckého důkazu.",
+      "disposition": "REVISE",
+      "after": "Při dosazení ověř, zda druhé přídavné jméno vybraný význam potvrzuje nebo s ním vytváří kontrast.",
+      "reason": "The original paraphrases the target adjective."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-1",
+      "field": "D3.tip",
+      "before": "Při výběru významu hledej vlastnost sdělení zdůrazněnou v okolních větách.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-1",
+      "field": "unanswered.tip",
+      "before": "Porovnej obě přídavná jména v protikladném spojení a dosaď nabízený význam.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-2",
+      "field": "D0.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-2",
+      "field": "D2.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-2",
+      "field": "D3.tip",
+      "before": "U abstraktního pojmu ověř význam v konkrétním spojení s rozhodnutím.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-3",
+      "field": "D1.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-3",
+      "field": "D2.tip",
+      "before": "Rozliš podobně znějící výrazy podle jejich předmětu a situace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-3",
+      "field": "D3.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-1",
+      "field": "D0.tip",
+      "before": "Rozliš význam orbitálního pojmu a nejistotu výpočtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-1",
+      "field": "D2.tip",
+      "before": "Rozliš přirozeně možnou trajektorii a trajektorii po zásahu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-1",
+      "field": "D3.tip",
+      "before": "Vyhledej konkrétní mechanismus, ne jen související téma.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-1",
+      "field": "unanswered.tip",
+      "before": "Hledej formulaci o více trajektoriích slučitelných s dostupným měřením.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-2",
+      "field": "D0.tip",
+      "before": "Rozliš jeden příklad chyby a formulaci obou protikladů.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-2",
+      "field": "D1.tip",
+      "before": "Rozliš zdroj nejistoty a způsob jejího veřejného sdělení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-2",
+      "field": "D2.tip",
+      "before": "Odděl technický limit a komunikační omyl.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-2",
+      "field": "unanswered.tip",
+      "before": "Najdi výraz pro dva opačné omyly a přečti obě části výčtu.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-3",
+      "field": "D1.tip",
+      "before": "Rozliš počet možností pohybu jednoho tělesa a podíl v populaci těles.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-3",
+      "field": "D2.tip",
+      "before": "Rozliš konkrétní experiment a obecnou charakteristiku skupiny.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-3",
+      "field": "D3.tip",
+      "before": "Odliš podíl skupiny objektů a pravděpodobnost události.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-matching-3",
+      "field": "unanswered.tip",
+      "before": "Najdi údaj vyjadřující malý podíl a ověř, jakou vlastnost skupiny popisuje.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-1",
+      "field": "D0.tip",
+      "before": "Hledej, zda za mezerou skutečně následuje popis dalšího měření, nebo jiný typ argumentace.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-1",
+      "field": "D1.tip",
+      "before": "Ověř, zda navazující věty opravdu rozvíjejí srovnání slíbené v této možnosti.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-1",
+      "field": "D2.tip",
+      "before": "Rozliš konkrétní technickou vlastnost zásahu od obecnějšího tématu, které rozvíjejí věty za mezerou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-1",
+      "field": "unanswered.tip",
+      "before": "Přečti poslední větu před mezerou a první dvě věty po ní. Vyber větu, jejíž tvrzení navazující odstavec skutečně rozvíjí.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-2",
+      "field": "D0.tip",
+      "before": "Odděl fyzické aktéry od vztahu mezi dvěma tvrzeními.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-2",
+      "field": "D1.tip",
+      "before": "Rozliš bezprostřední logickou vazbu a související téma z pozdější věty.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-2",
+      "field": "D3.tip",
+      "before": "Urči, které dvě myšlenky skutečně sousedí se spojkou.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-2",
+      "field": "unanswered.tip",
+      "before": "Přečti tvrzení před spojkou i podmínky za ní a vyjádři kontrast vlastními slovy.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-3",
+      "field": "D1.tip",
+      "before": "Rozliš ilustrační příklad a samotné pojmové rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš materiálovou vlastnost a význam orbitálního označení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda se bezprostředně před výrazem skutečně rozlišují materiály. Urči přesný referent v kontextu.",
+      "reason": "The original identifies the correct conceptual domain rather than asking the student to resolve the reference."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-3",
+      "field": "D3.tip",
+      "before": "Hledej referent v konkrétním argumentu úvodního odstavce.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Vyhledej větu s definicí blízkozemního objektu a urči oba členy jejího rozlišení.",
+      "disposition": "RETAIN_DESK_REVIEW",
+      "reason": "Contextual verification, distractor-specific challenge or search strategy; the student still needs to interpret the text."
+    }
+  ],
+  "edits": [
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-2",
+      "field": "D2.tip",
+      "before": "Rozliš časovou naléhavost a racionální odůvodnění.",
+      "disposition": "REVISE",
+      "after": "Vyhledej příslušnou větu a ověř, zda se v ní skutečně hodnotí časová naléhavost.",
+      "reason": "The original translates rational, the tested lexical answer."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-scan-3",
+      "field": "D0.tip",
+      "before": "Rozliš míru nebezpečí a míru jistoty informace.",
+      "disposition": "REVISE",
+      "after": "V rozhodující větě porovnej vybraný výraz s tím, co se skutečně stupňuje ve srovnávací konstrukci.",
+      "reason": "The original supplies the Czech meaning of certain/Gewissheit."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-1",
+      "field": "D1.tip",
+      "before": "Rozliš jistotu konkrétního výsledku a jeho budoucí předvídatelnost.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor skutečně zpochybňuje naměřený výsledek; posuď obě citovaná hodnotící slova v kontextu.",
+      "reason": "The original gives both sides of the intended inference."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-inference-1",
+      "field": "unanswered.tip",
+      "before": "Rozděl citovanou dvojici hodnotících slov na kladný výsledek a výhradu k jeho zobecnění.",
+      "disposition": "REVISE",
+      "after": "Najdi, ke kterým tvrzením v okolí se vztahují obě citovaná hodnotící slova, a ověř jejich společný smysl.",
+      "reason": "The original explicitly states the result/limited generalisation contrast."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-1",
+      "field": "D3.tip",
+      "before": "Rozliš intenzitu přitažlivosti sdělení a intenzitu vyvolaného strachu.",
+      "disposition": "REVISE",
+      "after": "Dosaď vybraný význam do celé fráze a posuď vztah obou přídavných jmen k argumentu.",
+      "reason": "The original supplies the intended meaning of arresting."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-2",
+      "field": "D0.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-2",
+      "field": "D1.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-3",
+      "field": "D2.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-3",
+      "field": "D3.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-3",
+      "field": "D3.tip",
+      "before": "Odliš riziko samotné a způsob, jakým je riziko popisováno.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda tvrzení po hodnotícím příslovci skutečně popisuje změnu fyzického nebezpečí.",
+      "reason": "The original paraphrases the contrast tested."
+    },
+    {
+      "lang": "en",
+      "level": "C1",
+      "id": "en-c1-structure-3",
+      "field": "unanswered.tip",
+      "before": "Přečti definici před výrazem Unfortunately a porovnej ji s tím, co dělají zprávy.",
+      "disposition": "REVISE",
+      "after": "Přečti tvrzení před hodnotícím příslovcem i po něm a urči jejich argumentační vztah.",
+      "reason": "The original identifies both terms of the intended relation."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-1",
+      "field": "D0.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-3",
+      "field": "D0.tip",
+      "before": "Urči směr rozdílu: větší, nebo menší jistota.",
+      "disposition": "REVISE",
+      "after": "Ověř směr srovnání v příslušné větě a jeho soulad s vybraným tvrzením.",
+      "reason": "The original names the exact dimension of the key."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-scan-3",
+      "field": "D2.tip",
+      "before": "Rozliš technické detaily měření a míru jistoty sdělení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v daném místě skutečně kritizuje popis měřicích přístrojů.",
+      "reason": "The original gives the key's distinguishing concept."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-2",
+      "field": "unanswered.tip",
+      "before": "Rozliš pozorování události a nezávislé ověření měřitelného účinku.",
+      "disposition": "REVISE",
+      "after": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů.",
+      "reason": "The original states the key's contrast instead of eliciting inference."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-inference-3",
+      "field": "unanswered.tip",
+      "before": "Přečti závěrečný vztah mezi důvěrou a vysvětlováním korekcí a odvoď jeho pravděpodobný protiklad.",
+      "disposition": "REVISE",
+      "after": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce.",
+      "reason": "The original explicitly identifies trust, the unique answer category."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-1",
+      "field": "D0.tip",
+      "before": "Rozliš četnost sdělení a jeho schopnost upoutat pozornost.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolí spojení skutečně mluví o opakování sdělení nebo o jiné jeho vlastnosti.",
+      "reason": "The original supplies the intended meaning of llamativas/frappante."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-1",
+      "field": "D2.tip",
+      "before": "Rozliš nápadnou formulaci a sílu vědeckého důkazu.",
+      "disposition": "REVISE",
+      "after": "Při dosazení ověř, zda druhé přídavné jméno vybraný význam potvrzuje nebo s ním vytváří kontrast.",
+      "reason": "The original paraphrases the target adjective."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-2",
+      "field": "D0.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-2",
+      "field": "D3.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-3",
+      "field": "D0.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-3",
+      "field": "D2.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "es",
+      "level": "C1",
+      "id": "es-c1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš materiálovou vlastnost a význam orbitálního označení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda se bezprostředně před výrazem skutečně rozlišují materiály. Urči přesný referent v kontextu.",
+      "reason": "The original identifies the correct conceptual domain rather than asking the student to resolve the reference."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-1",
+      "field": "D1.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-2",
+      "field": "D2.tip",
+      "before": "Rozliš užitečnost a časovou naléhavost.",
+      "disposition": "REVISE",
+      "after": "Vyhledej příslušnou větu a ověř přesný hodnotící výraz, nikoli jeho možné synonymum.",
+      "reason": "The original identifies the intended meaning of sinnvoll."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-scan-3",
+      "field": "D0.tip",
+      "before": "Rozliš míru nebezpečí a míru jistoty informace.",
+      "disposition": "REVISE",
+      "after": "V rozhodující větě porovnej vybraný výraz s tím, co se skutečně stupňuje ve srovnávací konstrukci.",
+      "reason": "The original supplies the Czech meaning of certain/Gewissheit."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-2",
+      "field": "unanswered.tip",
+      "before": "Rozliš pozorování události a nezávislé ověření měřitelného účinku.",
+      "disposition": "REVISE",
+      "after": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů.",
+      "reason": "The original states the key's contrast instead of eliciting inference."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-inference-3",
+      "field": "unanswered.tip",
+      "before": "Přečti závěrečný vztah mezi důvěrou a vysvětlováním korekcí a odvoď jeho pravděpodobný protiklad.",
+      "disposition": "REVISE",
+      "after": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce.",
+      "reason": "The original explicitly identifies trust, the unique answer category."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-1",
+      "field": "D1.tip",
+      "before": "Rozliš zkrácení významu a posun v čase.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda v daném spojení text skutečně mluví o časovém posunu.",
+      "reason": "The original identifies the meaning of verkürzt."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-2",
+      "field": "D2.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-2",
+      "field": "D3.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "D0.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "D1.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "D2.tip",
+      "before": "Dosaď význam do věty o vztahu dvou metod. Může přístroj druhý přístroj pochválit, nebo ho doplňuje o další schopnost?",
+      "disposition": "REVISE",
+      "after": "Dosaď vybraný význam a zkontroluj, zda se hodí k neživým podmětům a k vysvětlení vztahu obou metod.",
+      "reason": "The original directly supplies the translation of ergänzen."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "de",
+      "level": "C1",
+      "id": "de-c1-structure-3",
+      "field": "D3.tip",
+      "before": "Rozliš materiálovou vlastnost a význam orbitálního označení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda se bezprostředně před výrazem skutečně rozlišují materiály. Urči přesný referent v kontextu.",
+      "reason": "The original identifies the correct conceptual domain rather than asking the student to resolve the reference."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-1",
+      "field": "D2.tip",
+      "before": "Rozliš složitost formulace a zkreslení její jistoty.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor hodnotí především jazykovou náročnost zpráv; porovnej tento předpoklad s argumentem celého článku.",
+      "reason": "The original introduces the key's distinguishing concern with certainty."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-1",
+      "field": "unanswered.tip",
+      "before": "Ověř, která možnost spojuje výzkum, omezení důkazů a závěrečný požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Ke každému odstavci přiřaď stručnou funkci a ověř, která možnost vystihuje jejich společný argument.",
+      "reason": "The original provides the key's particular focus on communication."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-2",
+      "field": "unanswered.tip",
+      "before": "Přečti definici označení blízko Země a následné hodnocení mediálního zpracování.",
+      "disposition": "REVISE",
+      "after": "Urči, jak úvodní odstavec zakládá následující argumentaci; neomezuj se na jednotlivé termíny.",
+      "reason": "The original paraphrases the role of the opening paragraph."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-gist-3",
+      "field": "unanswered.tip",
+      "before": "Vyber nadpis, který zahrnuje nejen výpočet a techniku, ale i autorův požadavek na komunikaci.",
+      "disposition": "REVISE",
+      "after": "Porovnej rozsah všech nadpisů s hlavním argumentem článku, zejména s jeho závěrem.",
+      "reason": "The original names the key's distinctive communication theme."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-2",
+      "field": "unanswered.tip",
+      "before": "Rozliš pozorování události a nezávislé ověření měřitelného účinku.",
+      "disposition": "REVISE",
+      "after": "Vylož, proč autor klade důraz na uvedenou podmínku, a zvaž, co z ní vyplývá pro hodnocení důkazů.",
+      "reason": "The original states the key's contrast instead of eliciting inference."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-inference-3",
+      "field": "unanswered.tip",
+      "before": "Přečti závěrečný vztah mezi důvěrou a vysvětlováním korekcí a odvoď jeho pravděpodobný protiklad.",
+      "disposition": "REVISE",
+      "after": "Najdi kritérium, podle kterého autor hodnotí jednání institucí, a aplikuj ho na hypotetickou situaci v otázce.",
+      "reason": "The original explicitly identifies trust, the unique answer category."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-1",
+      "field": "D0.tip",
+      "before": "Rozliš četnost sdělení a jeho schopnost upoutat pozornost.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolí spojení skutečně mluví o opakování sdělení nebo o jiné jeho vlastnosti.",
+      "reason": "The original supplies the intended meaning of llamativas/frappante."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-1",
+      "field": "D2.tip",
+      "before": "Rozliš nápadnou formulaci a sílu vědeckého důkazu.",
+      "disposition": "REVISE",
+      "after": "Při dosazení ověř, zda druhé přídavné jméno vybraný význam potvrzuje nebo s ním vytváří kontrast.",
+      "reason": "The original paraphrases the target adjective."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-2",
+      "field": "D0.tip",
+      "before": "Rozliš způsob rozhodování a přiměřenost jeho výsledku.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda okolní věta skutečně hodnotí počet lidí účastnících se rozhodování.",
+      "reason": "The original translates the tested adjective proportionate/angemessen."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-2",
+      "field": "D2.tip",
+      "before": "Odliš časový tlak od měřítka opatření.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda je ve větě důraz na rychlost rozhodnutí; dosaď význam a zkontroluj souvislost.",
+      "reason": "The original names the unique dimension of the correct answer."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-2",
+      "field": "unanswered.tip",
+      "before": "Dosaď význam přiměřený riziku do věty o pochopení nejistoty.",
+      "disposition": "REVISE",
+      "after": "Postupně dosaď všechny nabízené významy do celé věty. Posuď, který odpovídá autorovu argumentu.",
+      "reason": "The original directly translates the entire correct option."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-3",
+      "field": "D1.tip",
+      "before": "Rozliš přidání schopnosti a úplné převzetí funkce.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda autor v okolních větách skutečně uvádí, že jedna metoda druhou nahrazuje.",
+      "reason": "The original supplies the definition of complement."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-3",
+      "field": "D3.tip",
+      "before": "U slovesa zkontroluj, zda vztah znamená soupeření, nebo spolupráci.",
+      "disposition": "REVISE",
+      "after": "Přečti navazující vysvětlení a ověř, zda text skutečně tvrdí, že se metody navzájem vylučují.",
+      "reason": "The original points directly to the positive relationship of the key."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-vocab-3",
+      "field": "unanswered.tip",
+      "before": "Přečti vysvětlení za slovesem a ověř, jakou novou možnost infračervený přístroj přidává.",
+      "disposition": "REVISE",
+      "after": "Přečti vysvětlení za slovesem a vylož vztah mezi oběma metodami vlastními slovy před výběrem možnosti.",
+      "reason": "The original directly supplies the key verb's meaning."
+    },
+    {
+      "lang": "fr",
+      "level": "C1",
+      "id": "fr-c1-structure-3",
+      "field": "D2.tip",
+      "before": "Rozliš materiálovou vlastnost a význam orbitálního označení.",
+      "disposition": "REVISE",
+      "after": "Ověř, zda se bezprostředně před výrazem skutečně rozlišují materiály. Urči přesný referent v kontextu.",
+      "reason": "The original identifies the correct conceptual domain rather than asking the student to resolve the reference."
+    }
+  ]
+}

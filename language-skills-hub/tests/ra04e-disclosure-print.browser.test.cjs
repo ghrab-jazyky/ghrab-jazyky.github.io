@@ -51,7 +51,7 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
    const page=await browser.newPage({viewport:{width:1280,height:900}});
    await page.emulateMedia({media:'print'});
    for(const lang of core.LANGUAGES)for(const level of core.LEVELS)for(const mode of ['practice','test']){
-    const expected=level==='C1'&&['es','fr'].includes(lang)?5:3;
+    const expected=level==='C2'?6:level==='C1'?5:3;
     const url=base+'self-check/reading/print-page.html?topic=rl-asteroids&lang='+lang+'&level='+level+'&mode='+mode+'&format=';
     await page.goto(url+'all',{waitUntil:'load'});await page.locator('#paper:not([hidden])').waitFor();
     assert.equal(await page.locator('#reflectionLines > .writing-line').count(),expected);

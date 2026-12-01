@@ -5,13 +5,16 @@ const root=path.resolve(__dirname,'..'),repo=path.dirname(root),base='32857aa4b7
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const old=p=>execFileSync('git',['show',base+':language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8');
 const core=require('../self-check/reading/reading-core.js');
-const {buildBridge}=require('../scripts/smart-feedback-practice-bundle.cjs');
+const {expected}=require('../scripts/smart-feedback-practice-bundle.cjs');
+const integration=require('../scripts/certify-ra09-integration.cjs');
 const ra03a=require('../scripts/ra03a-asteroids-ui-edits.cjs');
 const ra03b=require('../scripts/ra03b-feedback-edits.cjs');
 const certifiedSource=()=>execFileSync('git',['show','d7c235f88dd5f237878bb491d3b5716f0f0a9b75:language-skills-hub/cteni/asteroids/index.html'],{cwd:repo,maxBuffer:6000000}).toString('utf8');
 test('F6: exact original bridge prefix, exact bundled validator and no runtime network API',()=>{
  const runtime=read('scripts/smart-feedback-practice-runtime.js');
- assert.equal(read('self-check/reading/reading-practice-annotations.js'),buildBridge(old('self-check/reading/reading-practice-annotations.js').replace(" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);",()=>" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);\n // Gap disclosure repaints source anchors; protect a draft before disclosure.\n tasks.addEventListener('click',event=>{if(event.target.closest?.('[data-gap-disclosure]'))blockWhileEditing(event)},true);"),read('self-check/reading/reading-core.js'),runtime));
+ assert.equal(integration.at(integration.BASE,'self-check/reading/reading-practice-annotations.js'),integration.historicalBridge(old('self-check/reading/reading-practice-annotations.js').replace(" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);",()=>" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);\n // Gap disclosure repaints source anchors; protect a draft before disclosure.\n tasks.addEventListener('click',event=>{if(event.target.closest?.('[data-gap-disclosure]'))blockWhileEditing(event)},true);")));
+ assert.equal(read('self-check/reading/reading-practice-annotations.js'),expected());
+ for(const p of ['self-check/reading/reading-practice-annotations.js','scripts/reading-practice-annotations-runtime.js','scripts/smart-feedback-practice-runtime.js','scripts/smart-feedback-practice-bundle.cjs'])integration.assertCertified(p);
  assert.doesNotMatch(runtime,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|localStorage|sessionStorage)\b/);
  assert.doesNotMatch(runtime,/\.innerHTML\s*=|\.outerHTML\s*=|\.checked\s*=|\.value\s*=/);
 });
@@ -22,8 +25,9 @@ test('F6: historical TEST runtime and live unaffected bank, scoring, annotations
   const superseded=['self-check/reading/reading.js','self-check/reading/index.html','self-check/session/session-ui.js','self-check/session/attempt-core.js','printouts/rl-asteroids/manifest-all.json'];
   // RA-02 replacement is covered by the R30 deadline regressions. Unaffected
   // paths still compare byte-for-byte; historical claims keep their original proof.
-  const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):p==='cteni/asteroids/index.html'?ra03a.revertSource(ra03b.revertSource(certifiedSource())):read(p);
+  const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):p==='cteni/asteroids/index.html'?ra03a.revertSource(ra03b.revertSource(certifiedSource())):p==='self-check/reading/reading-core.js'?integration.at(integration.BASE,p):read(p);
   assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
+  integration.assertCertified(p);
  }
 });
 test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding production manifest; other runtime bytes unchanged',()=>{
@@ -42,14 +46,20 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
   const expected=p===game&&actualPin===pinET?'55824cfbb6c39f189961b456a6500bb94c0a44ab':expectedBlob(p===game?selected:release,p);
   assert.match(expected,/^[0-9a-f]{40}$/);
   const actual=execFileSync('git',['hash-object','--no-filters','--',path.join(root,p)],{cwd:repo,encoding:'utf8'}).trim();
-  assert.equal(actual,expected,p);
+  if(p==='assets/hub.js'){
+   assert.equal(expectedBlob(integration.MAIN,p),expected,'historical CQ catalog bytes');
+   assert.equal(actual,expectedBlob(integration.AUDIT,p),'independently certified RA09 catalog runtime');
+  }else assert.equal(actual,expected,p);
  }
  const manifest=JSON.parse(read('version.json'));
  assert.equal(manifest.contentHashes['cl-christmas-quest'],actualPin,'runtime/manifest pair');
  // The AU5 manifest is permitted only as the one-hash extension of JP5b.
  const original=JSON.parse(execFileSync('git',['show',release+':language-skills-hub/version.json'],{cwd:repo,encoding:'utf8'}));
  const asteroids=createHash('sha256').update(read('cteni/asteroids/index.html')).digest('hex');
- assert.equal(asteroids,'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1','exact RA04F source pin');
+ assert.equal(createHash('sha256').update(integration.at(integration.MAIN,'cteni/asteroids/index.html')).digest('hex'),integration.OLD_AST,'immutable RA04F source pin');
+ assert.equal(asteroids,integration.AST,'exact RA09 source pin');
+ assert.equal(actualPin,integration.CQ,'exact current ET6 release');
+ integration.assertCombinedVersion();
  assert.equal(manifest.contentHashes['rl-asteroids'],asteroids);
  assert.deepEqual({...manifest,contentHashes:{...manifest.contentHashes,'cl-christmas-quest':pinJP,'rl-asteroids':original.contentHashes['rl-asteroids']}},original,'only two independently certified content hashes may differ');
 });

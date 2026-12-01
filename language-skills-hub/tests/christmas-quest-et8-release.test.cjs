@@ -14,7 +14,9 @@ test('ET8 actual release bytes and exact historical payloads',()=>{
  a.deepEqual(Object.keys(previous).sort(),['CQ_AU_DOCUMENT','CQ_CO_DOCUMENT','CQ_JP_DOCUMENT']);
  for(const [k,v] of Object.entries(previous))a.equal(next[k],v,k);
  a.equal(next.CQ_ET_DOCUMENT,'174af7d47cb8277872ee77aa805541d7a75cfa5cd7fe8baf50a499d31e35808d');
- const manifest=read('language-skills-hub/version.json');a.equal(blob(manifest),'d611bbb7b720941b9a9adef20299b0f33a424152');a.equal(JSON.parse(manifest).contentHashes['cl-christmas-quest'],PIN);
+ const manifest=read('language-skills-hub/version.json');const integration=require('../scripts/certify-ra09-integration.cjs');
+ a.equal(blob(integration.at(integration.MAIN,'version.json')),'d611bbb7b720941b9a9adef20299b0f33a424152','immutable ET8 release manifest');
+ integration.assertCombinedVersion();a.equal(JSON.parse(manifest).contentHashes['cl-christmas-quest'],PIN);
  a.match(html,/data-cq-access="locked"/);a.match(html,/lsh:temporary-test-lock:developer:v1/);
 });
 test('ET8 proposed changelog, exact previous 13 announcements',()=>{

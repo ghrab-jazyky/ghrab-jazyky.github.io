@@ -1,0 +1,144 @@
+name: LSH RA08 exact PDF regeneration and geometry (NO DEPLOY)
+on:
+  pull_request:
+    branches: [fix/lsh-ra07-runtime]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: lsh-ra08-pdf
+  cancel-in-progress: false
+jobs:
+  build-pdfs:
+    if: github.head_ref == 'fix/lsh-ra08-pdf' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qpdf poppler-utils python3-venv
+          python3 -m venv /tmp/ra08-venv
+          /tmp/ra08-venv/bin/pip install --disable-pip-version-check pymupdf==1.26.5
+          npm install --no-save --ignore-scripts playwright@1.56.1 hyphen@1.14.1
+      - name: Materialize exact certified content and verify generated practice bundle
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          node language-skills-hub/scripts/prepare-ra06b-content.cjs --write
+          node language-skills-hub/scripts/prepare-ra06c-tips.cjs --write
+          node -e "const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');assert.equal(crypto.createHash('sha256').update(fs.readFileSync('language-skills-hub/cteni/asteroids/index.html')).digest('hex'),'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');"
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+          node --test language-skills-hub/tests/rl-pdf-all-variants.test.cjs
+      - name: Regenerate, reconcile and verify the full 96-file PDF corpus
+        run: |
+          set -eu
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra08-http.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/self-check/reading/print-page.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
+          node language-skills-hub/scripts/ra08-pdf-parity.cjs --reconcile
+          node language-skills-hub/scripts/verify-reading-print-assets.cjs
+          /tmp/ra08-venv/bin/python language-skills-hub/scripts/ra08-pdf-render.py
+          node language-skills-hub/scripts/ra08-pdf-parity.cjs --stage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra08-rendered-evidence
+          path: |
+            ra08-visual/
+            ra08-evidence/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ra08-exact-candidate-assets
+          path: ra08-output/
+          if-no-files-found: error
+  preview:
+    needs: build-pdfs
+    if: github.head_ref == 'fix/lsh-ra08-pdf' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ra08-exact-candidate-assets
+          path: ra08-output
+      - run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          node language-skills-hub/scripts/ra08-pdf-parity.cjs --restore
+          npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Print-preview regression across all 24 variants, both modes and engines
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-ra08-preview.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/self-check/reading/print-page.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test --test-concurrency=1 --test-name-pattern='real writing lines in print preview' language-skills-hub/tests/ra04e-disclosure-print.browser.test.cjs
+  save-candidate:
+    needs: [build-pdfs, preview]
+    if: github.head_ref == 'fix/lsh-ra08-pdf' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ra08-exact-candidate-assets
+          path: ra08-output
+      - name: Save only exact certified candidate assets to isolated RA08 branch
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          TARGET_BRANCH: ${{ github.head_ref }}
+        run: |
+          set -eu
+          test "$TARGET_BRANCH" = 'fix/lsh-ra08-pdf'
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | awk '{print $1}')" = "$EXPECTED_HEAD"
+          node language-skills-hub/scripts/ra08-pdf-parity.cjs --restore
+          git add language-skills-hub/cteni/asteroids/index.html language-skills-hub/version.json language-skills-hub/printouts/rl-asteroids/
+          git diff --cached --name-only > /tmp/ra08-changed.txt
+          test "$(wc -l < /tmp/ra08-changed.txt)" -eq 19
+          if grep -Ev '^language-skills-hub/(cteni/asteroids/index\.html|version\.json|printouts/rl-asteroids/((en|es|de|fr)/(C1|C2)/(practice|test)-all\.pdf|manifest-all\.json))$' /tmp/ra08-changed.txt; then exit 1; fi
+          git diff --exit-code
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(ra08): materialize certified content and 16 validated worksheets"
+          git push origin HEAD:"refs/heads/$TARGET_BRANCH"
+          git rev-parse HEAD
