@@ -7,6 +7,9 @@ const {chromium,webkit}=require('playwright');
 const {ROOT,REL,build}=require('./R2_build_candidate.cjs'),R=require('./R2_core.cjs');
 const old=fs.readFileSync(path.join(ROOT,REL)),candidate=build(old);
 a.equal(candidate.report.candidateSha,'3367a73d095dfb77df0ac72d5abea933f4012f52b8e224280cfbb572ced69af1');
+const planner=require('./R2_route_planner.cjs');
+const simulator=planner.simulator(candidate.child);
+const migrationOnly=process.env.CQ_MIGRATION_ONLY==='1',diagnostic=process.env.CQ_CSP_DIAGNOSTIC==='1';
 const fixture=JSON.parse(fs.readFileSync(path.join(ROOT,'language-skills-hub/tests/fixtures/cq-jp5b-completed-pair.json'),'utf8'));
 const source=fs.readFileSync(path.join(ROOT,'docs/christmas-quest/ethiopia-et5/ET4_1_CERTIFIED_SOURCE.html'),'utf8');
 const config=JSON.parse(source.match(/const LEVELS=(.*);/)[1]);
@@ -32,7 +35,7 @@ async function context(browser,save){
  c.on('serviceworker',w=>evidence.workers.push(w.url()));
  c.on('request',r=>{const u=new URL(r.url());if(u.origin!==origin&&!['about:','data:'].includes(u.protocol))evidence.external.push(u.href)});
  await c.addInitScript(()=>{
-  document.addEventListener('securitypolicyviolation',e=>console.log('R2_CSP '+e.effectiveDirective+' '+e.blockedURI));
+  document.addEventListener('securitypolicyviolation',e=>console.log('R2_CSP '+JSON.stringify({directive:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile,line:e.lineNumber,column:e.columnNumber,disposition:e.disposition,sample:e.sample,url:location.href})));
   // Test-only canvas observer. Captures actual drawn glyphs, not solution data.
   const real=CanvasRenderingContext2D.prototype.fillText,seen={};
   Object.defineProperty(window,'__r2Glyphs',{value:seen});
@@ -131,15 +134,27 @@ async function room(p,f,r,level,mode,seed,negative=false){
  const ps=pieces(seed,r),order=R.orderFor(seed,r),before=inputCount,base=(await board(f)).score;
  tracking={base,opened:new Set(),reopenProof:0,penalties:0};
  if(negative)await wrongAttempt(f,ps,order);
- for(let j=0;j<order.length;j++){
-  const piece=ps.find(v=>v[2]===order[j]),s=await navigate(f,piece.slice(0,2),j+1,avoidOthers(ps,piece[2]));
-  a.ok(s.count>=j+1,'real controls recovered '+piece[2]);
+ let predicted=null;
+ if(r===2&&!negative){
+  // The old greedy driver repeatedly ran through the same hazard. Plan an
+  // informed route with the exact step mechanics, then play it in the browser.
+  // Never inject moves/state into the page; all actions remain keyboard input.
+  predicted=planner.plan(simulator,seed,r,base);
+  for(const k of predicted.actions)await input(f,k);
+  a.equal((await board(f)).count,order.length,'planned real keyboard route recovered all five symbols');
+ }else{
+  for(let j=0;j<order.length;j++){
+   const piece=ps.find(v=>v[2]===order[j]),avoid=new Set(ps.filter(v=>!order.slice(0,j+1).includes(v[2])).map(v=>v.slice(0,2).join(',')));
+   const s=await navigate(f,piece.slice(0,2),j+1,avoid);
+   a.ok(s.count>=j+1,'real controls recovered '+piece[2]);
+  }
+  await navigate(f,config[r].exit,null);
  }
- await navigate(f,config[r].exit,null);
  await f.waitForFunction(()=>document.body.dataset.phase==='reveal',null,{timeout:20000});
  const state=await until(async()=>{const v=await stored(p);return v.checkpoints.ET.rounds.length===r+1?v:null},'acknowledged new round');
  const rec=state.checkpoints.ET.rounds[r],b=await board(f);
  a.deepEqual(rec.stats.fragments,order);a.equal(rec.stats.mistakes,b.mistakes);a.equal(rec.stats.score,b.score);a.equal(rec.stats.hearts,b.hp);
+ if(predicted)a.deepEqual(rec.stats,JSON.parse(JSON.stringify(predicted.stats)),'actual browser route matches planned outcome');
  a.equal(rec.lang,lang);a.equal(rec.level,level);a.equal(rec.mode,mode);
  a.equal(state.artifacts.filter(x=>x.countryId==='ET').length,r===2?1:0);
  const result={round:r+1,seed,order,placement:ps,score:b.score,hearts:b.hp,mistakes:b.mistakes,inputs:inputCount-before,reopens:tracking.reopenProof};
@@ -148,9 +163,30 @@ async function room(p,f,r,level,mode,seed,negative=false){
 async function run(){
  const browser=await ({chromium,webkit})[engine].launch({headless:true});let active=null;
  try{
+  if(diagnostic){
+   // Dedicated instrumentation reproduction, independent of the certification
+   // arrays. No screenshot is performed in functional WebKit jobs.
+   a.equal(engine,'webkit');const c=await context(browser,raw('A1','solo',3777));const p=await c.newPage();active=p;
+   await p.goto(url('A1'));await owner(p);const f=await frame(p);await start(f,3777,0,'A1','solo');
+   await sleep(250);a.deepEqual(evidence.csp,[],'no CSP before screenshot');
+   const styles=await f.evaluate(()=>[...document.querySelectorAll('style')].map(e=>({sheet:!!e.sheet,rules:e.sheet?.cssRules?.length||0})));
+   a.ok(styles.length&&styles.every(x=>x.sheet&&x.rules>0),'child stylesheet applied');
+   const baseline={csp:[...evidence.csp],errors:[...evidence.errors]};
+   await p.screenshot({path:path.join(out,'diagnostic-default.png')});await sleep(250);
+   const defaultEvents=[...evidence.csp];console.log('R2_SCREENSHOT_DIAGNOSTIC '+JSON.stringify({baseline,defaultEvents}));
+   evidence.screenshotDiagnostic={baseline,defaultEvents,styles};
+   // A second isolated screenshot can help pinpoint the default caret shim.
+   // Preserve all diagnostics, do not allow any of these events in the main matrix.
+   await p.screenshot({path:path.join(out,'diagnostic-initial-caret.png'),caret:'initial',animations:'allow'});await sleep(250);
+   evidence.screenshotDiagnostic.afterInitialCaret=[...evidence.csp];console.log('R2_SCREENSHOT_INITIAL_CARET '+JSON.stringify(evidence.screenshotDiagnostic.afterInitialCaret));
+   a.deepEqual(evidence.external,[]);a.deepEqual(evidence.workers,[]);a.deepEqual(evidence.errors,[]);
+   a.ok(defaultEvents.length>0&&defaultEvents.every(x=>x.includes('style-src-elem')&&x.includes('inline')),'reproduce screenshot-induced style violation');
+   pass('isolated WebKit screenshot reproduces style CSP; pre-capture runtime had none');
+   await c.close();return;
+  }
   const variants=R.levels.flatMap((level,j)=>R.modes.map((mode,k)=>({level,mode,seed:777+li*1000+j*101+k*37,run:(li+j)%2===ei}))).filter(x=>x.run);
   a.equal(variants.length,6);
-  for(const [idx,{level,mode,seed}] of variants.entries()){
+  for(const [idx,{level,mode,seed}] of (migrationOnly?[]:variants).entries()){
    const c=await context(browser,raw(level,mode,seed));let p=await c.newPage();active=p;
    await p.goto(url(level));await owner(p);
    let state=await stored(p);a.deepEqual(state.completed,prefix);a.equal(state.checkpoints.ET.missionVersion,2);a.equal(state.checkpoints.ET.seed,seed);
@@ -169,7 +205,7 @@ async function run(){
    }
    state=await stored(p);a.deepEqual(state.completed,all);a.deepEqual(state.artifacts.slice(0,7),historical);a.equal(state.artifacts[7].artifactId,'et-lost-calendar');
    await primary(f).click();await f.waitForFunction(()=>document.body.dataset.phase==='final');
-   if(idx===0)await p.screenshot({path:path.join(out,'final-'+level+'-'+mode+'.png')});
+   if(idx===0&&engine==='chromium')await p.screenshot({path:path.join(out,'final-'+level+'-'+mode+'.png')});
    evidence.cases.push({level,mode,seed,rounds,result:'PASS'});pass('completed actual three rooms '+lang+'/'+level+'/'+mode,{seed,rounds});await c.close();active=null;
   }
   // Old -> new migration via actual page load (v1 completed prefix).
@@ -182,15 +218,23 @@ async function run(){
     await p.goto(url(level));await owner(p);
     const migrated=await stored(p);a.equal(migrated.checkpoints.ET.missionVersion,2);a.equal(migrated.checkpoints.ET.legacyPrefix,count);
     a.deepEqual(migrated.checkpoints.ET.rounds,before.checkpoints.ET.rounds);a.deepEqual(migrated.artifacts,before.artifacts);a.deepEqual(migrated.completed,before.completed);a.equal(migrated.checkpoints.ET.activeRound,null);
-    const f=await frame(p);
-    if(count===2){await room(p,f,2,level,mode,seed);a.deepEqual((await stored(p)).completed,all)}
-    else{await f.waitForFunction(()=>document.body.dataset.phase==='final');a.deepEqual(migrated.finalesSeen,['grand'])}
+    if(count===2){const f=await frame(p);await room(p,f,2,level,mode,seed);a.deepEqual((await stored(p)).completed,all)}
+    else{
+     // Resume intentionally opens the atlas for a completed current chapter.
+     await p.locator('#resume').click();await p.locator('#atlas').waitFor({state:'visible'});
+     a.equal(await p.locator('.route-chapter.completed').count(),8);a.equal(await p.locator('#etArcade').count(),0);
+     await p.locator('#atlasFinale').click();await p.locator('#finale').waitFor({state:'visible'});
+     await p.locator('[data-go="passport"]').filter({visible:true}).first().click();
+     await p.waitForFunction(()=>document.querySelector('#passportArtifactName')?.textContent==='The Lost Calendar');
+     a.equal(await p.locator('#passport').getAttribute('data-chapter'),'ET');
+     const after=await stored(p);a.deepEqual(after.completed,before.completed);a.deepEqual(after.artifacts,before.artifacts);a.deepEqual(after.checkpoints.ET.rounds,before.checkpoints.ET.rounds);a.deepEqual(after.finalesSeen,['grand']);
+    }
     pass('actual v1 -> v2 migration '+count+'/3 legacy rounds',{legacyPrefix:count});await c.close();active=null;
    }
   }
-  a.equal(evidence.cases.length,6);a.deepEqual(evidence.external,[]);a.deepEqual(evidence.workers,[]);a.deepEqual(evidence.errors,[]);a.deepEqual(evidence.csp,[]);
+  a.equal(evidence.cases.length,migrationOnly?0:6);a.deepEqual(evidence.external,[]);a.deepEqual(evidence.workers,[]);a.deepEqual(evidence.errors,[]);a.deepEqual(evidence.csp,[]);
   pass('strict offline, worker and JS/CSP checks');
- }catch(e){evidence.failure=String(e.stack||e);if(active&&!active.isClosed())await active.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e}
+ }catch(e){evidence.failure=String(e.stack||e);if(engine==='chromium'&&active&&!active.isClosed())await active.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e}
  finally{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(evidence,null,2));await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

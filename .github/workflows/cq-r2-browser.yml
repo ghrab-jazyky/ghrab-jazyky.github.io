@@ -1,9 +1,10 @@
-name: CQ R2.2 real gameplay matrix (NO DEPLOY)
+name: CQ R2.2 targeted B01 B02 B03 retest (NO DEPLOY)
 on:
   push:
     branches: ['cq/v0.12.0-r2-didactics']
     paths:
       - 'docs/christmas-quest/cq-r2/R2_browser.cjs'
+      - 'docs/christmas-quest/cq-r2/R2_route_planner.cjs'
       - 'docs/christmas-quest/cq-r2/R2_core.cjs'
       - 'docs/christmas-quest/cq-r2/R2_child_transform.cjs'
       - 'docs/christmas-quest/cq-r2/R2_build_candidate.cjs'
@@ -23,8 +24,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
-        lang: [en, es, de, fr]
+        include:
+          - {engine: chromium, lang: en, migration: '1', diagnostic: '0'}
+          - {engine: webkit, lang: en, migration: '0', diagnostic: '0'}
+          - {engine: webkit, lang: es, migration: '0', diagnostic: '0'}
+          - {engine: webkit, lang: de, migration: '0', diagnostic: '0'}
+          - {engine: webkit, lang: fr, migration: '0', diagnostic: '0'}
+          - {engine: webkit, lang: en, migration: '0', diagnostic: '1'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,10 +41,12 @@ jobs:
         env:
           CQ_ENGINE: ${{ matrix.engine }}
           CQ_LANG: ${{ matrix.lang }}
+          CQ_MIGRATION_ONLY: ${{ matrix.migration }}
+          CQ_CSP_DIAGNOSTIC: ${{ matrix.diagnostic }}
         run: node docs/christmas-quest/cq-r2/R2_browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cq-r2-${{ matrix.engine }}-${{ matrix.lang }}
+          name: cq-r2-retest-${{ matrix.engine }}-${{ matrix.lang }}-diag${{ matrix.diagnostic }}
           path: cq-r2-matrix/
           if-no-files-found: warn
