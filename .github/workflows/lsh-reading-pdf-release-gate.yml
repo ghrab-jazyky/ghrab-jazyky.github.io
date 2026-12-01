@@ -26,6 +26,8 @@ jobs:
           package-manager-cache: false
       - name: Test PDF scope classifier (always)
         run: node --test language-skills-hub/tests/rl-pdf-scope.test.cjs
+      - name: Asteroids independent semantic no-regression gate (always)
+        run: node language-skills-hub/scripts/ra10-semantic-audit.cjs
       - name: Determine whether PDF inputs changed
         id: check
         shell: bash

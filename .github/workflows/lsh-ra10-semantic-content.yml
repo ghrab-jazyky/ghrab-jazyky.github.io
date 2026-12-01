@@ -1,0 +1,43 @@
+name: LSH RA10-B semantic quality gate (NO DEPLOY)
+on:
+  push:
+    branches: [fix/lsh-ra10-b-semantic-gate]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'language-skills-hub/cteni/asteroids/index.html'
+      - 'language-skills-hub/scripts/ra10-semantic-audit.cjs'
+      - 'language-skills-hub/tests/ra10-semantic-audit.test.cjs'
+      - 'language-skills-hub/self-check/reading/reading-core.js'
+      - '.github/workflows/lsh-ra10-semantic-content.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Current content and independent semantic regressions
+        run: |
+          set -euo pipefail
+          mkdir -p ra10-semantic-evidence
+          node --test language-skills-hub/tests/ra10-semantic-audit.test.cjs 2>&1 | tee ra10-semantic-evidence/TESTS.log
+          node language-skills-hub/scripts/ra10-semantic-audit.cjs --report=ra10-semantic-evidence/SEMANTIC_REPORT.json | tee ra10-semantic-evidence/SUMMARY.json
+      - name: Record reference readiness separately; never hide current debt
+        run: |
+          set -eu
+          node -e 'const r=require("./ra10-semantic-evidence/SEMANTIC_REPORT.json");if(r.failures.length)process.exit(1);console.log("Reference semantic readiness: "+(r.referenceReady?"PASS":"HOLD - RA10-C debt remains"));'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ra10-semantic-audit
+          path: ra10-semantic-evidence/
+          if-no-files-found: warn
