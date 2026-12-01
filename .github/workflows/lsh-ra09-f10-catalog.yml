@@ -94,7 +94,13 @@ jobs:
           node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
           node language-skills-hub/scripts/ra09-pdf-parity.cjs
           node language-skills-hub/scripts/verify-reading-print-assets.cjs
-          test "$(git diff --name-only)" = 'language-skills-hub/printouts/rl-asteroids/manifest-all.json'
+          # Candidate regeneration may update only provenance. Once the certified
+          # manifest is committed, regeneration must also be allowed to be idempotent.
+          changed="$(git diff --name-only)"
+          if [ -n "$changed" ]; then
+            test "$changed" = 'language-skills-hub/printouts/rl-asteroids/manifest-all.json'
+          fi
+          git diff --exit-code -- language-skills-hub/printouts/rl-asteroids/ ':!language-skills-hub/printouts/rl-asteroids/manifest-all.json'
       - uses: actions/upload-artifact@v4
         with:
           name: ra09-f10-catalog-pdf-provenance
