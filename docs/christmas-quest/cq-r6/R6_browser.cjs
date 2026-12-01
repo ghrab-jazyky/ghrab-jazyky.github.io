@@ -7,8 +7,8 @@ const {ROOT,REL,build}=require('./R6_build_candidate.cjs'),R=require('../cq-r2/R
 const R2=require('../cq-r2/R2_build_candidate.cjs');
 const planner=require('../cq-r2/R2_route_planner.cjs');
 const old=fs.readFileSync(path.join(ROOT,REL)),candidate=build(old);
-a.equal(candidate.report.forward.candidateSha,'25f7f591ccb3175288033ec15c3898e05aba838ec3f21cba471528230d610f08');
-a.equal(candidate.report.rollback.candidateSha,'bc88c01f137b26595c3c42a4060f9eef9b379e3adccd68948cc45ccd6b0047e7');
+a.equal(candidate.report.forward.candidateSha,'63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00');
+a.equal(candidate.report.rollback.candidateSha,'a69b31257dec5732be6ac769c5978a7a365b3a1e0e35f7173716e3ec17f99a4b');
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const historic=(ref,pin)=>{const s=exec('git',['show',ref+':'+REL],{cwd:ROOT,encoding:'utf8',maxBuffer:40*1024*1024});a.equal(hash(s),pin,'exact historic runtime');return s};
 const old10=historic('4f2b25863632216e1d215bc09f71753429146e4f','2a4387c10e0154f33198d5b9f6055eb38353676c9b0dd5b3f18ff4e7126f3848');
@@ -38,7 +38,7 @@ async function context(browser,save,{gate=true,extra={},omitLegacy=false}={}){
  c.on('serviceworker',w=>evidence.workers.push(w.url()));
  c.on('request',r=>{const u=new URL(r.url());if(u.origin!==origin&&!['about:','data:'].includes(u.protocol))evidence.external.push(u.href)});
  await c.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>console.log('R3_CSP '+JSON.stringify({directive:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile,line:e.lineNumber,url:location.href}))));
- c.on('page',p=>{p.on('pageerror',e=>evidence.errors.push(e.message));p.on('console',m=>{if(/R3_CSP|violates the following Content Security Policy/i.test(m.text()))evidence.csp.push(m.text())})});
+ c.on('page',p=>{p.on('pageerror',e=>{const detail={url:p.url(),stage:evidence.stage||'unknown',message:e.message,stack:e.stack};evidence.errors.push(detail);console.log('R6_PAGEERROR '+JSON.stringify(detail))});p.on('console',m=>{if(/R3_CSP|violates the following Content Security Policy/i.test(m.text()))evidence.csp.push(m.text())})});
  await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin){evidence.external.push(u.href);return r.abort()}return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:({'/new.html':candidate.html,'/rollback.html':candidate.rollback,'/old10.html':old10,'/old11.html':old11})[u.pathname]||'<!doctype html><title>Fixture only</title>'})});
  return c;
 }
@@ -136,8 +136,14 @@ async function migrationAndRollback(browser){
   a.equal(await p.locator('#grandArtifacts button').count(),8);a.deepEqual((await stored(p)).checkpoints,completed.checkpoints);
   a.equal(await p.locator('#grandReveal').isDisabled(),true);
   pass('forward restored after both historic overwrites, exact latest checkpoint and setting');
+  evidence.stage='forward-grand-reset';
+  const errorCount=evidence.errors.length;
   await p.locator('#quickReset').click();await visible(p,'#confirmDialog');await p.locator('#confirmYes').click();
   await p.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).completed.length===0,KEY);
+  await visible(p,'#intro');
+  a.equal(await p.locator('#finale').isVisible(),false);
+  await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  a.equal(evidence.errors.length,errorCount,'no render against emptied completion list');
   const reset=await rawValue(p,KEY);
   await open(p,'rollback');a.equal(await rawValue(p,KEY),reset);
   await open(p,'new');a.equal(await rawValue(p,KEY),reset);
@@ -198,10 +204,60 @@ async function quota(browser){
   a.equal(await rawValue(q,KEY),prior);pass('failed browser write stops session, prior protected save unchanged');
  }finally{await d.close()}
 }
+
+async function resetViews(browser){
+ // Explicit reset from both versions' full and partial finales, not a fake reducer.
+ for(const kind of ['new','rollback'])for(const count of [2,3]){
+  evidence.stage=kind+'-'+(count===3?'full':'partial')+'-reset';
+  const legacy=raw('B2','pair',777+li*1000,count),c=await context(browser,legacy),p=await c.newPage();
+  try{
+   await open(p,kind);const before=await stored(p);
+   if(count===3){await p.locator('#resume').click();await visible(p,'#atlas');await p.locator('#atlasFinale').click();}
+   else{
+    await p.locator('header.top nav [data-go="passport"]').click();await visible(p,'#passport');
+    await p.locator('#passTravel').click();
+   }
+   await visible(p,'#finale');
+   if(kind==='new')a.equal(await p.locator('#grandFinale').isVisible(),count===3);
+   const errors=evidence.errors.length;
+   await p.locator('#quickReset').click();await visible(p,'#confirmDialog');
+   await p.locator('#confirmNo').click();
+   await visible(p,'#finale');
+   const kept=await stored(p);
+   a.deepEqual(kept.completed,before.completed);a.deepEqual(kept.checkpoints,before.checkpoints);a.deepEqual(kept.artifacts,before.artifacts);
+   await p.locator('#quickReset').click();await visible(p,'#confirmDialog');await p.locator('#confirmYes').click();
+   await visible(p,'#intro');
+   a.equal(await p.locator('#finale').isVisible(),false);
+   const reset=await stored(p);a.deepEqual(reset.completed,[]);a.deepEqual(reset.artifacts,[]);a.deepEqual(reset.finalesSeen,[]);
+   for(const k of ['language','level','mode','settings'])a.deepEqual(reset[k],before[k]);
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   a.equal(evidence.errors.length,errors,'reset must not render stale finale');
+   await p.reload();await owner(p);await visible(p,'#intro');a.deepEqual(await stored(p),reset);
+   pass('real cancel and confirmed reset from full or partial finale, no JS exception',{kind,count});
+  }finally{await c.close()}
+ }
+ // A failed reset must preserve the previous committed state; a storage-stop
+ // notice replaces the interactive shell. No fake success or navigation.
+ evidence.stage='quota-reset';
+ const c=await context(browser,raw('B2','pair',777+li*1000,3)),p=await c.newPage();
+ try{
+  await open(p,'new');await p.locator('#resume').click();await visible(p,'#atlas');
+  await p.locator('#atlasFinale').click();await visible(p,'#grandFinale');
+  await p.waitForFunction(()=>document.querySelectorAll('#grandArtifacts button').length===8);
+  const prior=await rawValue(p,KEY);
+  await p.evaluate(k=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key===k)throw new DOMException('simulated reset quota','QuotaExceededError');return set.call(this,key,value)}},KEY);
+  await p.locator('#quickReset').click();await visible(p,'#confirmDialog');await p.locator('#confirmYes').click();
+  await p.waitForFunction(()=>document.documentElement.dataset.cqSession==='storage');
+  a.equal(await rawValue(p,KEY),prior);await visible(p,'#cqDeveloperNotice');
+  a.equal(await p.locator('#intro').isVisible(),false);
+  pass('failed reset preserves all protected bytes and stops session');
+ }finally{await c.close()}
+}
+
 async function run(){
  const browser=await ({chromium,webkit})[engine].launch({headless:true});
  try{
-  await migrationAndRollback(browser);await safeStop(browser);await concurrent(browser);await quota(browser);
+  evidence.stage='migration-and-rollback';await migrationAndRollback(browser);evidence.stage='safe-stop';await safeStop(browser);evidence.stage='concurrent';await concurrent(browser);evidence.stage='quota';await quota(browser);await resetViews(browser);
   a.deepEqual(evidence.external,[]);a.deepEqual(evidence.workers,[]);a.deepEqual(evidence.errors,[]);a.deepEqual(evidence.csp,[]);
   pass('strict offline and zero JS/CSP violations',{checks:evidence.checks.length});
  }catch(e){evidence.failure=String(e.stack||e);throw e}
