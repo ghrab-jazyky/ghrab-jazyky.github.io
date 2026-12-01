@@ -166,7 +166,7 @@
  // a profile does NOT register it or enable a card in the live application.
  const validatedProfiles=new WeakSet();
  function createReferenceProfile(config){
-  ensure(plain(config)&&TOPIC.test(config.topicId)&&/^[a-z0-9][a-z0-9-]{2,100}$/.test(config.practiceTopicId),'Invalid Reading reference identity');
+  ensure(plain(config)&&typeof config.topicId==='string'&&typeof config.practiceTopicId==='string'&&TOPIC.test(config.topicId)&&/^[a-z0-9][a-z0-9-]{2,100}$/.test(config.practiceTopicId),'Invalid Reading reference identity');
   function axis(values,allowed){
    ensure(Array.isArray(values)&&values.length>0&&new Set(values).size===values.length&&values.every(x=>allowed.includes(x)),'Invalid Reading reference variants');
    return Object.freeze(values.slice());
