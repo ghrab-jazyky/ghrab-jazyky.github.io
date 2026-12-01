@@ -1,0 +1,165 @@
+name: CQ R7-B exact staged candidate and full integration (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r7-release-candidate']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cq-r7b-release
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/cq/v0.12.0-r7-release-candidate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      candidate: ${{ steps.stage.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require immutable successful input certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = 03520f1e8abd241b25eab46bf69af0972bb86edd
+          for spec in '46704699528 a5c8ed8782d999e0c91c48d6d316de9a8b1c5f8d' '46704699256 a5c8ed8782d999e0c91c48d6d316de9a8b1c5f8d' '46706986629 0bba7356f569c5f3573f699db7acc51a696bf541'; do
+            read -r run sha <<< "$spec"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .head_sha)" = "$sha"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r7-overlay-evidence
+          run-id: 46706986629
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/cq-r7a-evidence
+      - name: Commit only exact certified tuple to isolated branch
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          node docs/christmas-quest/cq-r7b/R7B_stage.cjs "$RUNNER_TEMP/cq-r7a-evidence"
+          git fetch origin main cq/v0.12.0-r7-release-candidate
+          test "$(git rev-parse origin/main)" = 03520f1e8abd241b25eab46bf69af0972bb86edd
+          test "$(git rev-parse origin/cq/v0.12.0-r7-release-candidate)" = "$GITHUB_SHA"
+          test -z "$(git diff --name-only)"
+          git push origin HEAD:refs/heads/cq/v0.12.0-r7-release-candidate
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  static:
+    needs: stage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CQ_CANDIDATE_SHA: ${{ needs.stage.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.stage.outputs.candidate }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact candidate tree and unchanged public history
+        run: node docs/christmas-quest/cq-r7b/R7B_verify.cjs
+      - name: All original static regression contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node language-skills-hub/scripts/smart-feedback-practice-bundle.cjs --check
+          node language-skills-hub/scripts/reading-catalog-capabilities-bundle.cjs --check
+          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*browser*' -print0 | sort -z | xargs -0 node --test --test-concurrency=2 2>&1 | tee r7b-evidence/static.log
+      - name: Full original publication allowlist with exact reviewed R7-A patch
+        run: node tools/build-lsh-pages-preview.cjs
+      - name: Ensure actual output and exact candidate identity
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),a=require('node:assert/strict'),c=require('node:crypto');
+          const r=JSON.parse(fs.readFileSync('release-preview/evidence/publication-manifest.json','utf8'));
+          a.equal(r.sha,process.env.CQ_CANDIDATE_SHA);a.equal(r.cardChecks.length,36);a.equal(r.pdfs,96);
+          a.equal(r.christmasQuest.sha256,'63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00');a.equal(r.christmasQuest.release,'CQ-R7');
+          for(const f of r.files)a.equal(c.createHash('sha256').update(fs.readFileSync('release-preview/site/'+f.path)).digest('hex'),f.sha256,f.path);
+          a.ok(!r.files.some(f=>/(^|\/)(docs|tests|scripts|authoring|qa)(\/|$)/i.test(f.path)));
+          a.ok(!r.files.some(f=>/compatible-rollback|cq-r7b/i.test(f.path)));
+          console.log('PASS exact staged publication preview: '+r.included+' files');
+          NODE
+          cp release-preview/evidence/publication-manifest.json r7b-evidence/publication-manifest.json
+      - name: Original RA09 negative proof retained
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf release-preview
+          card=language-skills-hub/cteni/asteroids/index.html
+          version=language-skills-hub/version.json
+          core=language-skills-hub/self-check/reading/reading-core.js
+          pdf=language-skills-hub/printouts/rl-asteroids/en/A1/test-all.pdf
+          pdfmanifest=language-skills-hub/printouts/rl-asteroids/manifest-all.json
+          trap 'git restore -- "$card" "$version" "$core" "$pdf" "$pdfmanifest"' EXIT
+          reject(){
+            local label="$1" expected="$2"
+            if node tools/build-lsh-pages-preview.cjs >"r7b-evidence/negative-$label.log" 2>&1; then echo "Unsafe success: $label"; exit 1; fi
+            grep -F "$expected" "r7b-evidence/negative-$label.log"
+            test ! -e release-preview/site
+          }
+          printf '\n' >> "$card"
+          node -e 'const fs=require("node:fs"),c=require("node:crypto"),p=process.argv[1],v=JSON.parse(fs.readFileSync(p));v.contentHashes["rl-asteroids"]=c.createHash("sha256").update(fs.readFileSync(process.argv[2])).digest("hex");fs.writeFileSync(p,JSON.stringify(v,null,2)+"\n")' "$version" "$card"
+          reject asteroids 'RA09 candidate card bytes changed; re-audit before publication'
+          git restore -- "$card" "$version"
+          printf '\n' >> "$core"
+          reject core 'RA09 reference runtime pin mismatch: self-check/reading/reading-core.js'
+          git restore -- "$core"
+          printf '\n' >> "$pdf"
+          node -e 'const fs=require("node:fs"),c=require("node:crypto"),p=process.argv[1],m=JSON.parse(fs.readFileSync(p)),r=m.files.find(x=>x.path==="printouts/rl-asteroids/en/A1/test-all.pdf"),b=fs.readFileSync(process.argv[2]);r.bytes=b.length;r.sha256=c.createHash("sha256").update(b).digest("hex");fs.writeFileSync(p,JSON.stringify(m,null,2)+"\n")' "$pdfmanifest" "$pdf"
+          reject pdf 'RA09 PDF provenance or certified record mismatch'
+          git restore -- "$pdf" "$pdfmanifest"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r7b-static-and-tree
+          path: r7b-evidence/
+          if-no-files-found: warn
+  browser:
+    needs: stage
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.stage.outputs.candidate }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Final exact-head catalog and developer gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ needs.stage.outputs.candidate }}"
+          echo '63fb85a001f90259aa1a92027edde512f42950dc969c1645a96cf8a5667cfd00  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum -c -
+          mkdir -p r7b-browser
+          node --test language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs | tee r7b-browser/results.tap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r7b-browser
+          path: r7b-browser/
+          if-no-files-found: warn
