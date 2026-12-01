@@ -60,6 +60,7 @@ body{margin:0;background:#e9eef2;color:#1c2b36;font-family:Arial,Helvetica,sans-
 .writing-line{display:block;height:20pt;border-bottom:.65pt solid #8295a1;break-inside:avoid-page}
 .writing-lines[data-lines="3"]{height:70pt}
 .writing-lines[data-lines="5"]{height:110pt}
+.writing-lines[data-lines="6"]{height:130pt}
 .paper-footer{font:8pt/1.35 Arial,Helvetica,sans-serif;color:#516371;
  border-top:.6px solid #b4c4ce;padding-top:7pt;margin-top:18pt;break-inside:avoid}
 @media screen and (max-width:850px){
@@ -77,6 +78,9 @@ body{margin:0;background:#e9eef2;color:#1c2b36;font-family:Arial,Helvetica,sans-
  .paper-header{margin-top:0}
  .paper-footer{display:none!important} /* Source is repeated in the @page margin instead of making an orphan page. */
  .reading-material,.exercises,.reflection{break-inside:auto}
+ /* RA08 F06: the advanced reflection prompt and its full answer area must
+    remain together; keep the approved 20pt pitch and reading/exercise sizes. */
+ .paper:is([data-level="C1"],[data-level="C2"])[data-format="all"] .reflection{break-inside:avoid-page}
  .paper h2,.exercise-group h3{break-after:avoid-page}
  .reading-paragraphs,.reading-paragraphs p,.exercise-options li{hyphens:auto;-webkit-hyphens:auto}
  /* All four B1 languages: give students three ruled reflection lines and
