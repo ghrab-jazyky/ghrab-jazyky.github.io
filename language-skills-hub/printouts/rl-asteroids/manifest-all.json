@@ -1,7 +1,7 @@
 {
   "schema": "RL_PDF_PRINT_ASSET_V1",
   "topic": "rl-asteroids",
-  "sourceSha256": "ac0eb6d233f2f9ce19f1ea633e2d95df6a6b74a0a9bf5c65d8c8eb9268e875af",
+  "sourceSha256": "24b9b6e24ed9747cb4ce6fdd2e693564b41c2b45d470ae71bc2f5fb23520850f",
   "generator": "playwright@1.56.1/chromium@141.0.7390.37/hyphen@1.14.1",
   "files": [
     {
@@ -11,8 +11,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/A1/practice-all.pdf",
-      "bytes": 151749,
-      "sha256": "e48dcfa87b8df2b4fefc7e8e919c795ee6b04ba473d4aeb935da5597c7146c78"
+      "bytes": 151611,
+      "sha256": "6d569b3fde0407f2d1153fa4a666d285489ac6f9433bdf509c983db02ba4bfb4"
     },
     {
       "path": "printouts/rl-asteroids/en/A1/test-text.pdf",
@@ -21,8 +21,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/A1/test-all.pdf",
-      "bytes": 151292,
-      "sha256": "7084922b479bb2b3d78de03feb7808f79a136096f2aca86994efdfcbcb1838af"
+      "bytes": 151198,
+      "sha256": "3791b5def35ea69dca61a2e319113bf7b2500c5c95318d947941242c318e6568"
     },
     {
       "path": "printouts/rl-asteroids/en/A2/practice-text.pdf",
@@ -31,8 +31,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/A2/practice-all.pdf",
-      "bytes": 153868,
-      "sha256": "5451ed3916c1ef924b9566b3e6a055b101276203d32a056d710f99bbf6d1d7eb"
+      "bytes": 153958,
+      "sha256": "8a15a6dd3b4e5f46b76ea14e28fbfe7d19785b8ecad790fa298a489bb7048161"
     },
     {
       "path": "printouts/rl-asteroids/en/A2/test-text.pdf",
@@ -41,8 +41,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/A2/test-all.pdf",
-      "bytes": 153421,
-      "sha256": "0d5f450c191d6fb5d861651fbb31b35e8db89104f07d3264cdc72e9be0077ae8"
+      "bytes": 153510,
+      "sha256": "34f603dbf013216abcfbfcacff999ed0b24a835320966976757335b7a4e1ce56"
     },
     {
       "path": "printouts/rl-asteroids/en/B1/practice-text.pdf",
@@ -51,8 +51,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/B1/practice-all.pdf",
-      "bytes": 164817,
-      "sha256": "9916b1e30f660930db79562c6cb8370875940cfb88998416a61fc25bf862eda1"
+      "bytes": 164784,
+      "sha256": "133dc84c20f57e0773f503fcb6cccba873aa6b6046e3cf9050d5eadfc4c2e6a1"
     },
     {
       "path": "printouts/rl-asteroids/en/B1/test-text.pdf",
@@ -61,8 +61,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/B1/test-all.pdf",
-      "bytes": 163601,
-      "sha256": "167920941e6fcee1e39219ea0bc01c20f282188d1c1357c332d87363ef5b76d1"
+      "bytes": 163568,
+      "sha256": "84c1bf113a7d4fab2cfd55f60db09b7e89dc406475b2e96cf82892622c1cb57f"
     },
     {
       "path": "printouts/rl-asteroids/en/B2/practice-text.pdf",
@@ -71,8 +71,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/B2/practice-all.pdf",
-      "bytes": 189289,
-      "sha256": "f63fecbb33761ea9bb2a7c8063c70bcaaa9b462c743d5221681f526b5359f7d2"
+      "bytes": 189247,
+      "sha256": "c55a0f8804a6c0011e1e99732496e6d8868617e37c4b900244655ec144321c43"
     },
     {
       "path": "printouts/rl-asteroids/en/B2/test-text.pdf",
@@ -81,8 +81,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/B2/test-all.pdf",
-      "bytes": 188471,
-      "sha256": "78ed65d85d69a2fbb622b15bcec88d8261e3dfae9b3dbafc407fe75e6680968c"
+      "bytes": 188431,
+      "sha256": "d3cfb47257f82dbe876ba559221b1b32fecb0a494532993aa097f9bc9d9abe4e"
     },
     {
       "path": "printouts/rl-asteroids/en/C1/practice-text.pdf",
@@ -91,8 +91,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/C1/practice-all.pdf",
-      "bytes": 199919,
-      "sha256": "55db61777e852ac7add572cb924b7baa9e485653b01c3940ad89fd40c5af8a70"
+      "bytes": 199844,
+      "sha256": "ccf991863c50ebefd0403796b8bbcf75922b1ba2aff407612ee8143346db8fa9"
     },
     {
       "path": "printouts/rl-asteroids/en/C1/test-text.pdf",
@@ -101,8 +101,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/C1/test-all.pdf",
-      "bytes": 199377,
-      "sha256": "2164fa3ca196f6bfd8e66f35a2c86789444f4ae316675f68ad0eee1d0daedbf4"
+      "bytes": 199302,
+      "sha256": "ee254bbffae72ae1988ef0d630687a4363f2dd552901121d8c8fc17e3665400a"
     },
     {
       "path": "printouts/rl-asteroids/en/C2/practice-text.pdf",
@@ -111,8 +111,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/C2/practice-all.pdf",
-      "bytes": 204799,
-      "sha256": "474d1debe3ab9209e3470b92e9d3f0eaa33f89a576a748d480fc3df7388e7d20"
+      "bytes": 204953,
+      "sha256": "e0c5140d406f99299a28203a2203ac0e5ab1722a32c8b4756a88a5344d9ae014"
     },
     {
       "path": "printouts/rl-asteroids/en/C2/test-text.pdf",
@@ -121,8 +121,8 @@
     },
     {
       "path": "printouts/rl-asteroids/en/C2/test-all.pdf",
-      "bytes": 204487,
-      "sha256": "77f68b79b3285ff4159b8df0bf7dee4177cd11f339023550b4842700e9453e6a"
+      "bytes": 204637,
+      "sha256": "f83b99dd56102c9f578c2883faadb79651ec888468c500f0f1558365a050681f"
     },
     {
       "path": "printouts/rl-asteroids/es/A1/practice-text.pdf",
@@ -131,8 +131,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/A1/practice-all.pdf",
-      "bytes": 154768,
-      "sha256": "5c2b2a3ac4a42a1fa445bdfc4baa1502fde3996b67d489dd3ff9978c3647598b"
+      "bytes": 154752,
+      "sha256": "ae06f3577c0faa8a6f7e4082b993752e29dc373d5fed158f780be2a52667140d"
     },
     {
       "path": "printouts/rl-asteroids/es/A1/test-text.pdf",
@@ -141,8 +141,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/A1/test-all.pdf",
-      "bytes": 153448,
-      "sha256": "01862b782a6a2880311d645c0354d3c0a04d5482828a648774b996b348bebba1"
+      "bytes": 153432,
+      "sha256": "812f280c263b61a51dc158cc65cccb7e5fef9c7bf9745e5fa5434a0a65477db2"
     },
     {
       "path": "printouts/rl-asteroids/es/A2/practice-text.pdf",
@@ -151,8 +151,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/A2/practice-all.pdf",
-      "bytes": 156632,
-      "sha256": "d452428c9b06282f0bb7831f491373426ae34a95399476e953876ccec8e62fe8"
+      "bytes": 156617,
+      "sha256": "5634c77e6d32c304ae3caf65a8c2f0b461bb0332b85edd01cc524895fba632c9"
     },
     {
       "path": "printouts/rl-asteroids/es/A2/test-text.pdf",
@@ -161,8 +161,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/A2/test-all.pdf",
-      "bytes": 155444,
-      "sha256": "c6a98e52e08c7c1764b83ae548387c2a93c053859003a7de860c6ebe07c81d60"
+      "bytes": 155434,
+      "sha256": "9c72daf7fc1af8dc15129e31dadf0b4633878ba0112b9b9a2cd0071042efdeca"
     },
     {
       "path": "printouts/rl-asteroids/es/B1/practice-text.pdf",
@@ -171,8 +171,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/B1/practice-all.pdf",
-      "bytes": 165138,
-      "sha256": "0f10810df9674258ba2f4053fb16a2f251d282c8b59cc90d872cdffaefbb6583"
+      "bytes": 165131,
+      "sha256": "d4c74aee6ce537bb2837406f17d8eb70508c1c366a5613b184af544b26bdc28a"
     },
     {
       "path": "printouts/rl-asteroids/es/B1/test-text.pdf",
@@ -181,8 +181,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/B1/test-all.pdf",
-      "bytes": 162985,
-      "sha256": "3fe265d379ff9968bca22ea709c3769c1d49563b7428c12d45ff0ac89cab3505"
+      "bytes": 162976,
+      "sha256": "dbee50150b4a8a226cf26ce81af8d49ebfa06c3d69fc585fc815ddfa5ccbb56e"
     },
     {
       "path": "printouts/rl-asteroids/es/B2/practice-text.pdf",
@@ -191,8 +191,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/B2/practice-all.pdf",
-      "bytes": 187944,
-      "sha256": "8bf8d586db50fe5da9efb038e0976d0b09cc4868a4f39eabb3fd75f86c02035f"
+      "bytes": 187918,
+      "sha256": "71abcbe7d269643986b614c245922f3d43e268e5a2de97e6a2ea892d831222ab"
     },
     {
       "path": "printouts/rl-asteroids/es/B2/test-text.pdf",
@@ -201,8 +201,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/B2/test-all.pdf",
-      "bytes": 186308,
-      "sha256": "fd36419015a85168bfef6a9f0f658139d44e2bb5f0c64e7a9ad45fcd21573096"
+      "bytes": 186282,
+      "sha256": "7e266fc7bd3880f0536af39073d27571992578ee8e63e40728398fb61c356be6"
     },
     {
       "path": "printouts/rl-asteroids/es/C1/practice-text.pdf",
@@ -211,8 +211,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/C1/practice-all.pdf",
-      "bytes": 199710,
-      "sha256": "e857ffe24a23d9269eba1a18b19425654ad5945066ce08a6c56b89ac3fc92af0"
+      "bytes": 199581,
+      "sha256": "655146a52d1165bc071bcd71d2959f24e7f2b0704660ca75d9be2a54d9f5f6b1"
     },
     {
       "path": "printouts/rl-asteroids/es/C1/test-text.pdf",
@@ -221,8 +221,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/C1/test-all.pdf",
-      "bytes": 198086,
-      "sha256": "fa579fb6a1152c32b1864c5765f91de088ef2a4daef2b9eaddc8427a960a9d3e"
+      "bytes": 197956,
+      "sha256": "e755c77d7b7d331e07a033f806f4375a2a30e660dd049281130fa579169084ea"
     },
     {
       "path": "printouts/rl-asteroids/es/C2/practice-text.pdf",
@@ -231,8 +231,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/C2/practice-all.pdf",
-      "bytes": 204304,
-      "sha256": "fe6f7d708fea9253bd8e1e32f4f50e10b2ae4f20f06f25d37b31096ea888dbdd"
+      "bytes": 204235,
+      "sha256": "3ad2033ee0891091b6b98a75cf93a87316d9b7d7faf04874bc84e58fdf8d68b1"
     },
     {
       "path": "printouts/rl-asteroids/es/C2/test-text.pdf",
@@ -241,8 +241,8 @@
     },
     {
       "path": "printouts/rl-asteroids/es/C2/test-all.pdf",
-      "bytes": 202729,
-      "sha256": "748cee76d45e40b35bdbbf2cf8fcaa52c064e8c5f13f1bee7f4174c34c8da29e"
+      "bytes": 202679,
+      "sha256": "5487baf38c15e815bd5a309fb74f9d16bdcaff46be5e1b2f9d2dc0cd9da1e99c"
     },
     {
       "path": "printouts/rl-asteroids/de/A1/practice-text.pdf",
@@ -251,8 +251,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/A1/practice-all.pdf",
-      "bytes": 155204,
-      "sha256": "daa720cab8323c9c6b640eabddf3dd6f39a8de64c6ff89be8d0a7d4f1df240fe"
+      "bytes": 155214,
+      "sha256": "f16dad4d372233239fbf8e30e0cdc3ddf6cca0499706adf8168d24b6a2ec8aa1"
     },
     {
       "path": "printouts/rl-asteroids/de/A1/test-text.pdf",
@@ -261,8 +261,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/A1/test-all.pdf",
-      "bytes": 154144,
-      "sha256": "20417a437df36eb59be2a49e4b3c83c3eacc820c0277e983593a91dee5ca3eb6"
+      "bytes": 154151,
+      "sha256": "ee26d45385902e834acad0f41688bd5936e74599351f52ce9b9745d9ee5c94a4"
     },
     {
       "path": "printouts/rl-asteroids/de/A2/practice-text.pdf",
@@ -271,8 +271,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/A2/practice-all.pdf",
-      "bytes": 158385,
-      "sha256": "c32bcd562519d1ef6cccb14219190bfacba1e2a6f98e3313e53746198f02956d"
+      "bytes": 158328,
+      "sha256": "772ad24c5d84f286901aeba0394e754b4c48ba9c703c3a6efba66db7348b6cce"
     },
     {
       "path": "printouts/rl-asteroids/de/A2/test-text.pdf",
@@ -281,8 +281,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/A2/test-all.pdf",
-      "bytes": 157379,
-      "sha256": "ca5d15561747e06aed6388d7765e33c71b690ad83367ee8f50b3d183fe07c841"
+      "bytes": 157322,
+      "sha256": "4e2a6086e799f6b5d50d71aafe4e1c221462db309aba4fd885e8193ef9528b8f"
     },
     {
       "path": "printouts/rl-asteroids/de/B1/practice-text.pdf",
@@ -291,8 +291,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/B1/practice-all.pdf",
-      "bytes": 168118,
-      "sha256": "bf7295b3a40994cf0e755a41d2c2e0b58df02d367077d45f216fe6b102d4b024"
+      "bytes": 168052,
+      "sha256": "3837dc46eb69e10459466e7983c41c941bac0875ce7001eacb72f749368118fd"
     },
     {
       "path": "printouts/rl-asteroids/de/B1/test-text.pdf",
@@ -301,8 +301,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/B1/test-all.pdf",
-      "bytes": 167004,
-      "sha256": "7a2830bdda021e9d23e9e61e302558667c69873ebd44fa7484acdf21abd051d7"
+      "bytes": 166930,
+      "sha256": "8d50762c8f943f86ad88933c5ebed1915fa61d13ba38763baadebf8c629fff49"
     },
     {
       "path": "printouts/rl-asteroids/de/B2/practice-text.pdf",
@@ -311,8 +311,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/B2/practice-all.pdf",
-      "bytes": 193131,
-      "sha256": "35938e3939213886857bcd7660965b2ce3e3f33ecab02093509d8b4986f6f015"
+      "bytes": 193067,
+      "sha256": "eff5610315d355e6d3a90a60fa0fdd153c919423e2ce9caef82c591c88ac4cde"
     },
     {
       "path": "printouts/rl-asteroids/de/B2/test-text.pdf",
@@ -321,8 +321,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/B2/test-all.pdf",
-      "bytes": 191724,
-      "sha256": "9ac3b2fb1f9fecdc5138aaf166c1f3c689a30aa9794d4da8c71a683ca6848579"
+      "bytes": 191660,
+      "sha256": "b1057a566e25e448e8bcf6dc628deeed0bce29658ffb348243c0bb2cca190889"
     },
     {
       "path": "printouts/rl-asteroids/de/C1/practice-text.pdf",
@@ -331,8 +331,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/C1/practice-all.pdf",
-      "bytes": 202664,
-      "sha256": "9eea7ef2f71abe1b900a41d1ab6182dedd935edaaaf99f3cd2dbccd4771930c2"
+      "bytes": 202379,
+      "sha256": "abeca2e47a7d96015ed0ebef55db5affda946497fef9cf0e249bb7579479c43b"
     },
     {
       "path": "printouts/rl-asteroids/de/C1/test-text.pdf",
@@ -341,8 +341,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/C1/test-all.pdf",
-      "bytes": 201046,
-      "sha256": "25d860db0380357a4043569412a229e714a4f6bf3b44ec46bd49ad70eed59f24"
+      "bytes": 200754,
+      "sha256": "e0eeeafc871f843eb937e6c774d6fec26fd47247863e0e19fae8404b8cbc7368"
     },
     {
       "path": "printouts/rl-asteroids/de/C2/practice-text.pdf",
@@ -351,8 +351,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/C2/practice-all.pdf",
-      "bytes": 212315,
-      "sha256": "c6ac347f8527cb94cc58dedc8d9dc19f25e6a5f026742d1afba64f0515887d67"
+      "bytes": 212258,
+      "sha256": "19210a2844166c7042a9783afb479b8a7f2996ef0aaeeec3bfba0d32a854a4a0"
     },
     {
       "path": "printouts/rl-asteroids/de/C2/test-text.pdf",
@@ -361,8 +361,8 @@
     },
     {
       "path": "printouts/rl-asteroids/de/C2/test-all.pdf",
-      "bytes": 210914,
-      "sha256": "9385d334372d0460d3e9ce0826a208f8b065fc8cc5ca6eaab3c64b07029335f9"
+      "bytes": 210896,
+      "sha256": "76eefb331fda9f395d48c4d8a83e8e8731b6dbb17ba154932eca99f4495d5b55"
     },
     {
       "path": "printouts/rl-asteroids/fr/A1/practice-text.pdf",
@@ -371,8 +371,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/A1/practice-all.pdf",
-      "bytes": 154960,
-      "sha256": "57865cefe88ec40bb6007c6514534515761d45bf85ace3ef5e185565c116d1fe"
+      "bytes": 154942,
+      "sha256": "057a6d707ec4efebaa77310bf109c7b48abac5f245cbe91655e75d69ed1d5d94"
     },
     {
       "path": "printouts/rl-asteroids/fr/A1/test-text.pdf",
@@ -381,8 +381,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/A1/test-all.pdf",
-      "bytes": 153536,
-      "sha256": "f94a4292de98da7e406c3fdebc095fbefc2288bdf9d65e10d197f4bd488c1e94"
+      "bytes": 153519,
+      "sha256": "4105fabded8a6cb195557ebfcc5ade500f992ddb865197f5aa70da94ce8135f4"
     },
     {
       "path": "printouts/rl-asteroids/fr/A2/practice-text.pdf",
@@ -391,8 +391,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/A2/practice-all.pdf",
-      "bytes": 156525,
-      "sha256": "39b0f864630d2562eb474108ed40bf2d38c9d176fc72a24a48a3795ed311efc9"
+      "bytes": 156524,
+      "sha256": "252a158d86e199eb1feb89eed75d94cfa71e26693cd4ea17b3e253aca8d1d16c"
     },
     {
       "path": "printouts/rl-asteroids/fr/A2/test-text.pdf",
@@ -401,8 +401,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/A2/test-all.pdf",
-      "bytes": 154966,
-      "sha256": "291990fd01a1a2b7b382fd2fa59e247cb43be9d1092f6b4ab7a86e2991c2acac"
+      "bytes": 154964,
+      "sha256": "4a3a9b2104472bf80bf9070b4402a499aade22cb00daffb7017ca02fec57133b"
     },
     {
       "path": "printouts/rl-asteroids/fr/B1/practice-text.pdf",
@@ -411,8 +411,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/B1/practice-all.pdf",
-      "bytes": 164876,
-      "sha256": "6a660f532230d69b7411b2698173caacc4d5e2b6fd5beabd5bfe2da3c47e0524"
+      "bytes": 164868,
+      "sha256": "6350ec9fd3b017866168e124cab2fb9e29c7b95bd91c5950978646bc642ef175"
     },
     {
       "path": "printouts/rl-asteroids/fr/B1/test-text.pdf",
@@ -421,8 +421,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/B1/test-all.pdf",
-      "bytes": 162764,
-      "sha256": "19cfbde2f68b36fdc68444e374dbef60f5c23ad3531ef5a7d6d9a7377aa1a611"
+      "bytes": 162756,
+      "sha256": "d6d36376cd2efc514ca2aef60da30e7b2cfe2049092c69a42bd9f3344cb415ff"
     },
     {
       "path": "printouts/rl-asteroids/fr/B2/practice-text.pdf",
@@ -431,8 +431,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/B2/practice-all.pdf",
-      "bytes": 187520,
-      "sha256": "ab363418ad51bf2f0e3d6ca7976ee8dc5027bb83116cb766ae330c7a7599ca76"
+      "bytes": 187457,
+      "sha256": "f35af2a2757f6bddd2ae472c4a4bb7326b7bb0be2817faad8ef6ad891e00acd8"
     },
     {
       "path": "printouts/rl-asteroids/fr/B2/test-text.pdf",
@@ -441,8 +441,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/B2/test-all.pdf",
-      "bytes": 185872,
-      "sha256": "a6ce178c2de26342b922f9330e11d4eeebae1c8c27f975e3aec8bb0a8cd5fa45"
+      "bytes": 185806,
+      "sha256": "74c3110e77dcffa9be72c27004bcb19a9815514e5e6485f46535d166a7cee6f5"
     },
     {
       "path": "printouts/rl-asteroids/fr/C1/practice-text.pdf",
@@ -451,8 +451,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/C1/practice-all.pdf",
-      "bytes": 198499,
-      "sha256": "bdef8c0adac4c58a4af4634994dd1a1388db308faa9f081b34d0f1a5998a8cfa"
+      "bytes": 198003,
+      "sha256": "b78202d7ffe14c540a62d8a8bcc535d2a3ec97cd44e78b74d8d4f4cc3bfdb6ce"
     },
     {
       "path": "printouts/rl-asteroids/fr/C1/test-text.pdf",
@@ -461,8 +461,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/C1/test-all.pdf",
-      "bytes": 196517,
-      "sha256": "87e26742940759e44821caeae19c498b71c7b2e7e8545fcfb42a48d9d551fc66"
+      "bytes": 196012,
+      "sha256": "5c8d88d5028b302b6db6ac30e7f5a0aa9205e02fa4fe0cd0297abf72049ffc0e"
     },
     {
       "path": "printouts/rl-asteroids/fr/C2/practice-text.pdf",
@@ -471,8 +471,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/C2/practice-all.pdf",
-      "bytes": 203964,
-      "sha256": "104ad6c4cc5c7aae3c564f98c7821ed151e7be30e7c30a0b708c341263e40dd3"
+      "bytes": 203971,
+      "sha256": "d315d01bc15a07695475f872d99537438710659bc9336c879336e01be3799fbc"
     },
     {
       "path": "printouts/rl-asteroids/fr/C2/test-text.pdf",
@@ -481,8 +481,8 @@
     },
     {
       "path": "printouts/rl-asteroids/fr/C2/test-all.pdf",
-      "bytes": 202133,
-      "sha256": "58e45fbb9d828c6eb470e6e0b6076efed519b414365daec8d2738ac2e6b5fa08"
+      "bytes": 202140,
+      "sha256": "d1202f632df96cbc539844332a54944542f0f17110b3de0ff249b67c7ee03b1b"
     }
   ]
 }
