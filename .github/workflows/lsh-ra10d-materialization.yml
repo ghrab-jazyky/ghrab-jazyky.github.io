@@ -1,4 +1,4 @@
-name: LSH RA10-D exact materialization and PDF candidate (NO DEPLOY)
+name: LSH RA10-D2 targeted pagination retest and exact PDF candidate (NO DEPLOY)
 on:
   push:
     branches: [fix/lsh-ra10-d-materialization]
@@ -28,17 +28,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Require exact C5 source and reconstruct the certified candidate
+      - name: Require exact C6 source and reconstruct the certified candidate
         shell: bash
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor 2eb19f5dc36d443a8017182192508058b8c7df3f HEAD
-          git diff --exit-code 2eb19f5dc36d443a8017182192508058b8c7df3f -- language-skills-hub/docs/ra10c language-skills-hub/scripts/prepare-ra10c-editorial.cjs language-skills-hub/scripts/ra10-semantic-audit.cjs language-skills-hub/cteni/asteroids/index.html language-skills-hub/version.json language-skills-hub/printouts/rl-asteroids
+          git merge-base --is-ancestor e78b5f48778e9fb552b2cfde17903fb00a4d1ce7 HEAD
+          git diff --exit-code e78b5f48778e9fb552b2cfde17903fb00a4d1ce7 -- language-skills-hub/docs/ra10c language-skills-hub/scripts/prepare-ra10c-editorial.cjs language-skills-hub/scripts/ra10-semantic-audit.cjs language-skills-hub/cteni/asteroids/index.html language-skills-hub/version.json language-skills-hub/printouts/rl-asteroids
           node language-skills-hub/scripts/prepare-ra10c-editorial.cjs ra10d-evidence
           node language-skills-hub/scripts/ra10d-materialize.cjs --apply
           node language-skills-hub/scripts/ra10-semantic-audit.cjs --require-clean --report=ra10d-evidence/ACTUAL_CARD_SEMANTIC.json
+      - name: Retrieve exact previously certified C5 assets (read-only)
+        uses: actions/download-artifact@v4
+        with:
+          name: ra10d-exact-candidate-assets
+          path: ra10d-c5-assets
+          run-id: 46706895991
+          github-token: ${{ github.token }}
       - name: Install pinned PDF renderer and inspection dependencies
         run: |
           apt-get update -qq
@@ -65,13 +72,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ra10d-rendered-evidence
+          name: ra10d2-targeted-rendered-evidence
           path: |
             ra10d-visual/
             ra10d-evidence/
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
-          name: ra10d-exact-candidate-assets
+          name: ra10d2-exact-candidate-assets
           path: ra10d-output/
           if-no-files-found: error

@@ -73,11 +73,11 @@ for item in manifest['files']:
         if not changed:
             assert data==previous,path
         else:
-            assert len(current)<=len(old)+1,(path,len(old),len(current),'more than one additional page')
+            assert len(current)==len(old),(path,len(old),len(current),'unexpected pagination change')
         prior=inspect(old,path,level,lang,worksheet,True)
         fresh=inspect(current,path,level,lang,worksheet,True)
         rows.append({'path':path,'changed':changed,'pagesBefore':len(old),'pagesAfter':len(current),'reflectionBefore':prior['rules'],'reflectionAfter':fresh['rules'],'rulePositions':fresh['rulePositions']})
-        if changed:
+        if changed and lang=='de' and level=='C2':
             folder=out/(lang+'-'+level+'-'+filename.removesuffix('.pdf'))
             folder.mkdir(exist_ok=True)
             (folder/'before.pdf').write_bytes(previous)
@@ -86,10 +86,12 @@ for item in manifest['files']:
                 for i,page in enumerate(doc):
                     page.get_pixmap(matrix=fitz.Matrix(1.7,1.7),alpha=False).save(str(folder/f'{tag}-{i+1:02}.png'))
 assert len(rows)==96
+assert sum(r['pagesAfter'] for r in rows)==258
+assert all(r['pagesBefore']==r['pagesAfter'] for r in rows)
 assert sum(r['changed'] for r in rows)==48
 assert sum(r['reflectionAfter']==6 for r in rows)==8
 assert sum(r['reflectionAfter']==5 for r in rows)==8
 assert sum(r['reflectionAfter']==3 for r in rows)==32
-report={'status':'PASS: geometry and rendered evidence; human visual review pending','files':len(rows),'pagesBefore':sum(r['pagesBefore'] for r in rows),'pagesAfter':sum(r['pagesAfter'] for r in rows),'changedFiles':48,'retainedFiles':48,'changedPagesBefore':sum(r['pagesBefore'] for r in rows if r['changed']),'changedPagesAfter':sum(r['pagesAfter'] for r in rows if r['changed']),'pageCountChanges':[r for r in rows if r['pagesBefore']!=r['pagesAfter']],'records':rows}
+report={'status':'PASS: geometry and rendered evidence; human visual review pending','files':len(rows),'pagesBefore':sum(r['pagesBefore'] for r in rows),'pagesAfter':sum(r['pagesAfter'] for r in rows),'changedFiles':48,'retainedFiles':48,'renderedSinceC5':2,'changedPagesBefore':sum(r['pagesBefore'] for r in rows if r['changed']),'changedPagesAfter':sum(r['pagesAfter'] for r in rows if r['changed']),'pageCountChanges':[r for r in rows if r['pagesBefore']!=r['pagesAfter']],'records':rows}
 (out/'GEOMETRY.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k!='records'},ensure_ascii=False))
