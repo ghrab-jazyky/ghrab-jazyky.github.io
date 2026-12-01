@@ -5,7 +5,7 @@ const published=read('data/teacher-changelog.json'),draft=read('docs/christmas-q
 const PIN='f393ae6adeca27e83bad66316f4e1c7f31b38574';
 const blob=o=>{const b=Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};
 function historical(data){
- a.equal(valid(data),true);a.ok([12,13].includes(data.latestAnnouncementSequence));a.equal(data.contentRevision,data.latestAnnouncementSequence-4);
+ a.equal(valid(data),true);a.ok([12,13,14].includes(data.latestAnnouncementSequence));a.equal(data.contentRevision,data.latestAnnouncementSequence-4);
  const h={...data,latestAnnouncementSequence:12,contentRevision:8,releases:data.releases.filter(r=>r.sequence<=12)};
  a.deepEqual(h.releases.map(r=>r.sequence),Array.from({length:12},(_,i)=>12-i));
  a.equal(blob(h),PIN,'exact F6 and all eleven previous announcements');
@@ -28,7 +28,7 @@ test('AU6 preserves exact F6/Japan history and fail-closed dated release',()=>{
  a.match(draft.changes[0].description,/nelze ji sdílet se studenty/);
  const h=historical(published);
  if(draft.publishedAt===null){a.equal(blob(published),PIN);a.equal(published.latestAnnouncementSequence,12);a.throws(()=>project(h,null),/explicit owner-approved/);}
- else a.deepEqual(published,project(h,draft.publishedAt),'public history equals approved draft projection');
+ else {const throughAU={...published,latestAnnouncementSequence:13,contentRevision:9,releases:published.releases.filter(r=>r.sequence<=13)};a.deepEqual(throughAU,project(h,draft.publishedAt),'exact approved AU history');a.equal(blob(throughAU),'75f3565dffb7f2976d8d896d59bde21c33f8490d','immutable sequence 13 history');}
 });
 test('AU6 dry-run only: append sequence 13 and reject malformed, future and historical dates',()=>{
  const h=historical(published),next=project(h,h.releases[0].publishedAt);

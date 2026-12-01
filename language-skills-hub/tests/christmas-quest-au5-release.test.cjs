@@ -1,7 +1,8 @@
 'use strict';
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
-const root=process.env.AU5_HTML||path.join(__dirname,'../konverzace/christmas-quest/index.html');
-const html=fs.readFileSync(root,'utf8'),sha=x=>crypto.createHash('sha256').update(x).digest('hex'),hash=x=>crypto.createHash('sha256').update(x).digest('base64');
+const repo=path.resolve(__dirname,'../..');
+// Historical AU5 proof remains on the immutable certified AU6 source.
+const html=process.env.AU5_HTML?fs.readFileSync(process.env.AU5_HTML,'utf8'):require('node:child_process').execFileSync('git',['show','4f2b25863632216e1d215bc09f71753429146e4f:language-skills-hub/konverzace/christmas-quest/index.html'],{cwd:repo,encoding:'utf8',maxBuffer:40*1024*1024}),sha=x=>crypto.createHash('sha256').update(x).digest('hex'),hash=x=>crypto.createHash('sha256').update(x).digest('base64');
 const rt=html.match(/<script type="application\/x-cq-gated" id="cqGatedRuntime">([\s\S]*?)<\/script>/)[1];
 const child=Buffer.from(rt.match(/window\.CQ_AU_DOCUMENT="([^"]+)";/)[1],'base64').toString('utf8');
 const ruleSource=rt.match(/\/\* AU5: round-boundary campaign adapter\.[\s\S]*?\}\)\(typeof window==='undefined'\?globalThis:window\);/)[0];
