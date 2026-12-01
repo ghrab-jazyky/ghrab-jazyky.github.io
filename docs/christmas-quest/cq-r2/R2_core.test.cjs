@@ -6,14 +6,18 @@ function runChecks(R){
  const ok=(v,m)=>{assertions++;if(!v)throw Error(m)};
  const eq=(x,y,m)=>ok(JSON.stringify(x)===JSON.stringify(y),m);
  const permutations=a=>a.length===0?[[]]:a.flatMap((v,i)=>permutations(a.filter((_,j)=>j!==i)).map(p=>[v,...p]));
- const coverage=[new Set(),new Set(),new Set()];
+ const coverage=[new Set(),new Set(),new Set()],positions=[new Set(),new Set(),new Set()];
  for(let seed=1;seed<=4096;seed++)for(let r=0;r<3;r++){
   const order=R.orderFor(seed,r);
   eq(order,R.orderFor(seed,r),'determinism');
   eq([...order].sort(),[...R.legacyOrders[r]].sort(),'symbol identity');
   coverage[r].add(order.join('|'));
+  const placement=R.placementFor(seed,r);
+  eq(placement,R.placementFor(seed,r),'placement deterministic');
+  eq([...placement].sort(),[...R.legacyOrders[r]].sort(),'placement symbol multiset');positions[r].add(placement.join('|'));
  }
  eq(coverage.map(x=>x.size),[6,24,120],'all permutations represented');
+ eq(positions.map(x=>x.size),[6,24,120],'all placements represented');
  let generated=0,relations=0;
  for(let r=0;r<3;r++){
   const orders=permutations(R.legacyOrders[r]),seedFor=new Map();
@@ -54,7 +58,7 @@ function runChecks(R){
  }
  let cp=rules.initial(seed);eq(cp.missionVersion,2,'new schema');eq(cp.legacyPrefix,0,'no historical bypass');
  const bad={...cp,legacyPrefix:3};eq(rules.sanitize(bad,false,1),cp,'reject inconsistent legacy prefix');
- return {assertions,permutationCoverage:coverage.map(x=>x.size),briefings:generated,advancedBriefings:relations,legacyMigrationCases:4,scope:'pure shared module only; no browser, production or linguistic certification'};
+ return {assertions,permutationCoverage:coverage.map(x=>x.size),placementCoverage:positions.map(x=>x.size),briefings:generated,advancedBriefings:relations,legacyMigrationCases:4,scope:'pure shared module only; no browser, production or linguistic certification'};
 }
 module.exports={runChecks};
 if(require.main===module)console.log(JSON.stringify(runChecks(require('./R2_core.cjs')),null,2));

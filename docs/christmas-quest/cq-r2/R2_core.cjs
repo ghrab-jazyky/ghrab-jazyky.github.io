@@ -29,6 +29,11 @@
   while(pool.length){const size=factorial(pool.length-1),index=Math.floor(rank/size);out.push(pool.splice(index,1)[0]);rank%=size}
   return out;
  }
+ // Independently shuffle the symbol identities of the existing fragment tiles.
+ function placementFor(seed,round){
+  if(!seedOK(seed)||!integer(round,0,2))throw new RangeError('ET seed/round');
+  return orderFor(mix32((seed^0xa5a5a5a5)>>>0)||1,round);
+ }
  const glyphs=Object.freeze({moon:'☾',star:'★',sun:'☀',bell:'♢',flame:'♨'});
  // Names and descriptions use target-language noun phrases. German cases are
  // explicit, rather than concatenating an article that could disagree.
@@ -146,5 +151,5 @@
   c.rounds.push(record);c.activeRound=null;return {checkpoint:c,result:'ok'};
  }
  const rules=Object.freeze({id:'ET',artifactId:'et-lost-calendar',initial,sanitize,reduce,isComplete:c=>sanitize(c,false,c?.seed).rounds.length===3,hasProgress:c=>sanitize(c,false,c?.seed).started,earnedEggs:()=>[],eggIds:Object.freeze([]),actions:Object.freeze(['start','finishRound'])});
- return Object.freeze({langs,levels,modes,legacyOrders,orderFor,briefing,penaltyFor,wrongChoice,rules});
+ return Object.freeze({langs,levels,modes,legacyOrders,orderFor,placementFor,briefing,penaltyFor,wrongChoice,rules});
 });

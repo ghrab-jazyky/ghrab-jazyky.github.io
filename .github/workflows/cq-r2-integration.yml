@@ -1,0 +1,28 @@
+name: CQ R2.2 integrated didactic candidate (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r2-didactics']
+    paths:
+      - 'docs/christmas-quest/cq-r2/**'
+      - '.github/workflows/cq-r2-integration.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Shared rule checks and exact integrated HTML
+        run: |
+          node docs/christmas-quest/cq-r2/R2_core.test.cjs
+          node docs/christmas-quest/cq-r2/R2_build_candidate.cjs
+          git diff --exit-code -- language-skills-hub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r2-integrated-candidate
+          path: cq-r2-evidence/
+          if-no-files-found: error
