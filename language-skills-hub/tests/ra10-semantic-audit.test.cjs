@@ -33,8 +33,9 @@ test('RA10-B all 24 variants: 360 questions, 324 ranked, 1329 tips, no new seman
  const r=await lint.evaluate(source,baseline);
  assert.deepEqual(r.coverage,{variants:24,questions:360,ranked:324,matching:36,tips:1329,quotes:r.coverage.quotes,gaps:16});
  assert.ok(r.coverage.quotes>=110);assert.deepEqual(r.failures,[]);
- assert.equal(r.referenceReady,r.debt.length===0);
- assert.equal(r.status,r.debt.length?'PASS_NO_REGRESSION_WITH_OPEN_DEBT':'PASS_CLEAN');
+ assert.deepEqual(r.debt,[],'RA10 clean ratchet');
+ assert.equal(r.referenceReady,true);
+ assert.equal(r.status,'PASS_CLEAN');
  assert.equal(r.rankGroups.length,60);
 });
 test('historical audited findings remain visible, including every rank and known nonverbatim quote',()=>{

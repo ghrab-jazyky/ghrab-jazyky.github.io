@@ -8,7 +8,7 @@ const {expected}=require('../scripts/smart-feedback-practice-bundle.cjs');
 const base='0a7e3a53a57dfc511f946db1eac8b71ab1f3a53a',sha=b=>createHash('sha256').update(b).digest('hex');
 const old=p=>execFileSync('git',['show',base+':language-skills-hub/'+p],{cwd:repo,maxBuffer:16000000}).toString('utf8');
 const oldModule={exports:{}};new Function('module','exports',old('self-check/reading/reading-core.js'))(oldModule,oldModule.exports);
-const before=oldModule.exports,html=read('cteni/asteroids/index.html'),data=core.parseReadingData(html);
+const before=oldModule.exports,html=old('cteni/asteroids/index.html'),data=core.parseReadingData(html);
 test('RA09 registered scope, existing keys, no automatic onboarding',()=>{
  const p=core.referenceProfile('rl-asteroids');
  assert.ok(Object.isFrozen(p)&&Object.isFrozen(p.variantKeys)&&Object.isFrozen(p.languages));
@@ -60,7 +60,9 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
  assert.equal(sha(html),'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');
  assert.equal(html,old('cteni/asteroids/index.html'));const integration=require('../scripts/certify-ra09-integration.cjs');
  assert.equal(integration.at(integration.AUDIT,'version.json'),old('version.json'),'historical RA09 version parity');
- integration.assertCombinedVersion();
+ assert.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','version.json'),integration.combinedVersion(),'immutable RA09 combined version');
+ const nextVersion=integration.combinedVersion().replace('f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264','a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+ assert.equal(read('version.json'),nextVersion,'only RA10 card hash changes');
  assert.deepEqual(core.parseSmartFeedback(html),before.parseSmartFeedback(html));
  let variants=0,questions=0,states=0,prints=0;
  for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
@@ -82,4 +84,40 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
  // Preserve the original F10 first-slice byte proof at the immutable certified revision.
  for(const p of ['self-check/reading/print-page.js','assets/hub.js'])assert.equal(execFileSync('git',['show','bf5553a17ad3c9a54005e331a44aad886dc218d8:language-skills-hub/'+p],{cwd:repo,maxBuffer:16000000}).toString('utf8'),old(p),p);
  console.log('PASS exact 24/360/1689/96 parity');
+});
+
+test('RA10 exact 94 reviewed changes, 1689 scoring/feedback states, 48 changed print models',async()=>{
+ const actual=read('cteni/asteroids/index.html'),sha256='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
+ assert.equal(sha(actual),sha256);
+ const edits=new Map(require('./ra09-certified-editorial.cjs').expectedEdits('RA10').map(e=>[e.id,e]));
+ const next=core.parseReadingData(actual),bank=core.parseSmartFeedback(actual);
+ let variants=0,questions=0,states=0,changed=0,samePrint=0,changedPrint=0;
+ for(const lang of core.LANGUAGES)for(const level of core.LEVELS){
+  const a=core.variantFromData(data,lang,level),b=core.variantFromData(next,lang,level);
+  assert.deepEqual({...a,questions:[]},{...b,questions:[]});variants++;
+  const prior=await core.validateSmartFeedback(html,'rl-asteroids',lang,level,a);
+  const fresh=await core.validateSmartFeedback(actual,'rl-asteroids',lang,level,b);
+  assert.deepEqual(fresh.questions,prior.questions);assert.equal(fresh.sourceFingerprint,await core.smartFeedbackFingerprint('rl-asteroids',lang,level,b));
+  for(const [i,q]of b.questions.entries()){
+   const prev=a.questions[i],e=edits.get(q.id);assert.equal(q.id,prev.id);assert.equal(q.answer,prev.answer);
+   if(e){assert.deepEqual(prev,e.before.question);assert.deepEqual(q,e.after.question);changed++;}
+   else assert.deepEqual(q,prev);
+   questions++;
+   for(const selection of [null,...q.choices.map((_,j)=>j)]){
+    const answers=selection===null?{}:{[q.id]:selection},s=core.score(b,answers),p=before.score(a,answers);
+    assert.equal(s.correct,p.correct);
+    const d=s.details.find(x=>x.id===q.id),pd=p.details.find(x=>x.id===q.id);
+    assert.equal(d.correct,pd.correct);assert.equal(d.correct,selection===q.answer);
+    const f=core.resolveSmartFeedback(d,fresh,b),oldf=before.resolveSmartFeedback(pd,prior,a);
+    if(d.correct)assert.equal(f,oldf);else{
+     for(const k of ['status','correctWhy','whyWrong','tip','evidence'])assert.deepEqual(f[k],oldf[k],q.id+' '+k);
+    }states++;
+   }
+  }
+  for(const mode of print.MODES)for(const format of print.FORMATS){
+   const same=JSON.stringify(print.printable(a,mode,format))===JSON.stringify(print.printable(b,mode,format));
+   assert.equal(same,format==='text');if(same)samePrint++;else changedPrint++;
+  }
+ }
+ assert.deepEqual({variants,questions,states,changed,samePrint,changedPrint},{variants:24,questions:360,states:1689,changed:94,samePrint:48,changedPrint:48});
 });

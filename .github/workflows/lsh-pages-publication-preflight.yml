@@ -52,12 +52,15 @@ jobs:
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
           const report=JSON.parse(fs.readFileSync('release-preview/evidence/publication-manifest.json','utf8'));
-          assert.equal(report.asteroids.cardRevision,'RA06C-RA08-RA09');
-          assert.equal(report.asteroids.gitBlob,'73c90a1d2553c2d58e6a4be16a61083a1ce88f71');
-          assert.equal(report.asteroids.sha256,'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264');
+          assert.equal(report.asteroids.cardRevision,'RA10-C6-D2-E1');
+          assert.equal(report.asteroids.gitBlob,'604d012923e51362ac21a3b058de267b51640cec');
+          assert.equal(report.asteroids.sha256,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
           assert.equal(report.asteroids.referenceRuntimeCommit,'fcff2f3d92a9bdb1bdb48952d0516013a9fb5499');
           assert.equal(report.asteroids.referenceCertificationRunId,46624732212);
-          assert.equal(report.asteroids.pdfSourceSha256,'ac0eb6d233f2f9ce19f1ea633e2d95df6a6b74a0a9bf5c65d8c8eb9268e875af');
+          assert.equal(report.asteroids.sourceCommit,'d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451');
+          assert.equal(report.asteroids.auditRunId,46708097800);
+          assert.equal(report.asteroids.assetSaveRunId,46708877679);
+          assert.equal(report.asteroids.pdfSourceSha256,'24b9b6e24ed9747cb4ce6fdd2e693564b41c2b45d470ae71bc2f5fb23520850f');
           assert.equal(report.cardChecks.length,36);assert.equal(report.pdfs,96);
           assert.equal(report.files.length,report.included);
           for(const record of report.files){
@@ -70,7 +73,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: ra09-f10-publication-preflight-manifest
+          name: ra10-publication-preflight-manifest
           path: release-preview/evidence/
           if-no-files-found: error
       - name: Negative check — mutated card with matching manifest still rejected

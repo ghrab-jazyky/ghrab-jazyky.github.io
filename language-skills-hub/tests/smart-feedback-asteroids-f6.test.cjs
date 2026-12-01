@@ -27,7 +27,10 @@ test('F6: historical TEST runtime and live unaffected bank, scoring, annotations
   // paths still compare byte-for-byte; historical claims keep their original proof.
   const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):p==='cteni/asteroids/index.html'?ra03a.revertSource(ra03b.revertSource(certifiedSource())):p==='self-check/reading/reading-core.js'?integration.at(integration.BASE,p):read(p);
   assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(old(p)).digest('hex'),p);
-  integration.assertCertified(p);
+  if(['cteni/asteroids/index.html','printouts/rl-asteroids/manifest-all.json'].includes(p)){
+   assert.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14',p),integration.at(integration.AUDIT,p),'historical RA09 proof '+p);
+   assert.equal(read(p),integration.at('d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451',p),'exact RA10 successor '+p);
+  }else integration.assertCertified(p);
  }
 });
 test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding production manifest; other runtime bytes unchanged',()=>{
@@ -57,9 +60,11 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
  const original=JSON.parse(execFileSync('git',['show',release+':language-skills-hub/version.json'],{cwd:repo,encoding:'utf8'}));
  const asteroids=createHash('sha256').update(read('cteni/asteroids/index.html')).digest('hex');
  assert.equal(createHash('sha256').update(integration.at(integration.MAIN,'cteni/asteroids/index.html')).digest('hex'),integration.OLD_AST,'immutable RA04F source pin');
- assert.equal(asteroids,integration.AST,'exact RA09 source pin');
+ assert.equal(integration.sha(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','cteni/asteroids/index.html')),integration.AST,'immutable RA09 pin');
+ assert.equal(asteroids,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1','exact RA10 source pin');
  assert.equal(actualPin,integration.CQ,'exact current ET6 release');
- integration.assertCombinedVersion();
+ assert.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','version.json'),integration.combinedVersion());
+ assert.equal(read('version.json'),integration.combinedVersion().replace(integration.AST,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1'),'only reviewed RA10 content hash changes');
  assert.equal(manifest.contentHashes['rl-asteroids'],asteroids);
  assert.deepEqual({...manifest,contentHashes:{...manifest.contentHashes,'cl-christmas-quest':pinJP,'rl-asteroids':original.contentHashes['rl-asteroids']}},original,'only two independently certified content hashes may differ');
 });
