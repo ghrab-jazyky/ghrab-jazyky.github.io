@@ -1,0 +1,43 @@
+name: RA09 Claude independent review evidence export (NO DEPLOY)
+on:
+  push:
+    branches: [audit/ra09-claude-handoff-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    if: github.ref == 'refs/heads/audit/ra09-claude-handoff-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 11459aa5e6c89abfe9831fed795ffd74d8f3fc14
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export immutable production sources, test ledgers and history pointers
+        shell: bash
+        run: |
+          set -euo pipefail
+          PIN=11459aa5e6c89abfe9831fed795ffd74d8f3fc14
+          test "$(git rev-parse HEAD)" = "$PIN"
+          mkdir -p review-export/historical
+          git archive --format=zip --output=review-export/RA09_AUDIT_SOURCES.zip "$PIN" .github/workflows tools language-skills-hub/docs language-skills-hub/scripts language-skills-hub/tests language-skills-hub/authoring README.md
+          git ls-tree -r --full-tree "$PIN" > review-export/PRODUCTION_GIT_TREE.tsv
+          git log --format='%H %aI %s' --ancestry-path 4f2b25863632216e1d215bc09f71753429146e4f.."$PIN" > review-export/HISTORY.txt
+          git diff --stat 91755b87dce440be79019958785f25b7bb58a6ee "$PIN" > review-export/RELEASE_DIFFSTAT.txt
+          git diff --name-status 91755b87dce440be79019958785f25b7bb58a6ee "$PIN" > review-export/RELEASE_CHANGED_PATHS.tsv
+          git diff --no-ext-diff 91755b87dce440be79019958785f25b7bb58a6ee "$PIN" -- language-skills-hub/assets language-skills-hub/self-check language-skills-hub/scripts language-skills-hub/data/teacher-changelog.json language-skills-hub/version.json language-skills-hub/tests tools > review-export/RELEASE_REVIEW.patch
+          for ref in 4f2b25863632216e1d215bc09f71753429146e4f 0a7e3a53a57dfc511f946db1eac8b71ab1f3a53a 1e625be8b6942bae87e08309762ed46f617c89a6; do
+            git show "$ref:language-skills-hub/cteni/asteroids/index.html" > "review-export/historical/$ref-asteroids.html"
+          done
+          git archive --format=zip --output=review-export/ORIGINAL_F1_BASELINE.zip fde581f864093a0b87d60afbc552e5c4e021e7e5 language-skills-hub/self-check language-skills-hub/assets language-skills-hub/data language-skills-hub/cteni/asteroids
+          printf '%s\n' "$PIN" > review-export/PRODUCTION_SHA.txt
+          (cd review-export && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ra09-claude-audit-source-export
+          path: review-export/
+          if-no-files-found: error
+          retention-days: 7
