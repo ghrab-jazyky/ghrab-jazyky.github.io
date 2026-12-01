@@ -88,7 +88,8 @@
   $('reflectionSection').hidden=!all||!model.reflection.trim();
   $('reflectionPrompt').textContent=model.reflection;
   const lines=$('reflectionLines');
-  const count=all&&model.reflection.trim()?(level==='C1'&&['es','fr'].includes(lang)?5:3):0;
+  // RA08 F06: graduate handwriting space by CEFR rather than by language.
+  const count=all&&model.reflection.trim()?(level==='C2'?6:level==='C1'?5:3):0;
   lines.dataset.lines=String(count);
   lines.replaceChildren(...Array.from({length:count},()=>add('span','writing-line')));
  }
