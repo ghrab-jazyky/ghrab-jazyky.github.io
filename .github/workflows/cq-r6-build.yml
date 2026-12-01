@@ -1,0 +1,26 @@
+name: CQ R6 protected progress and compatible rollback build (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r6-rollback']
+    paths:
+      - 'docs/christmas-quest/cq-r6/**'
+      - '.github/workflows/cq-r6-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node docs/christmas-quest/cq-r6/R6_build_candidate.cjs
+      - run: node --test docs/christmas-quest/cq-r6/R6_storage.test.cjs
+      - run: git diff --exit-code -- language-skills-hub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r6-exact-forward-and-rollback
+          path: cq-r6-evidence/
+          if-no-files-found: error
