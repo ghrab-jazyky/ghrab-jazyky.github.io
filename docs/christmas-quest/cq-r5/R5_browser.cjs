@@ -45,10 +45,10 @@ const persisted=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
 async function geometry(p,label,shortAction=false){
  const v=await p.evaluate(()=>{
   const root=document.documentElement,visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
-  const elems=[...document.querySelectorAll('#grandFinale,#grandFinale header,#grandFinale h1,#grandFinale p,#grandFinale .grand-stage,#grandFinale .grand-metrics>div,#grandFinale .grand-map,#grandArtifacts,#grandArtifacts li,#grandArtifacts button,#grandArtifacts b,#grandArtifacts small,#grandFinale .grand-reflection,#grandFinale .grand-actions button')].filter(visible);
+  const elems=[...document.querySelectorAll('#grandFinale,#grandFinale header,#grandFinale h1,#grandFinale h2,#grandFinale p,#grandFinale .grand-stage,#grandFinale .grand-metrics>div,#grandFinale .grand-map,#grandArtifacts,#grandArtifacts li,#grandArtifacts button,#grandArtifacts b,#grandArtifacts small,#grandFinale .grand-reflection,#grandFinale .grand-actions button')].filter(visible);
   const items=elems.map(e=>{const r=e.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(e);
    const leaf=e.matches('h1,h2,p,b,small,button')&&!e.classList.contains('grand-artifact');
-   return {id:e.id||e.dataset.country||String(e.className||e.tagName),left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,sw:e.scrollWidth,cw:e.clientWidth,button:e.tagName==='BUTTON',txt:leaf?[...range.getClientRects()].filter(t=>t.width>0&&t.height>0).map(t=>({left:t.left,right:t.right,top:t.top,bottom:t.bottom})):[]}
+   return {id:e.id||e.dataset.country||String(e.className||e.tagName),left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,sw:e.scrollWidth,cw:e.clientWidth,button:e.tagName==='BUTTON',font:getComputedStyle(e).fontSize,lineHeight:getComputedStyle(e).lineHeight,txt:leaf?[...range.getClientRects()].filter(t=>t.width>0&&t.height>0).map(t=>({left:t.left,right:t.right,top:t.top,bottom:t.bottom})):[]}
   });
   const a=document.querySelector('#grandFinale .grand-actions').getBoundingClientRect();
   return {w:innerWidth,h:innerHeight,sw:root.scrollWidth,items,actions:{top:a.top,bottom:a.bottom},scrollY};
@@ -62,7 +62,7 @@ async function geometry(p,label,shortAction=false){
  // Scroll only if needed: the primary actions should be in the first
  // viewport at the audit's 844x390. Test clickability independently.
  if(shortAction)a.ok(v.actions.bottom<=v.h+1,label+' actions below initial fold '+JSON.stringify(v.actions));
- evidence.geometry.push({label,...v});console.log('R5_GEOMETRY '+JSON.stringify({label,w:v.w,h:v.h,scrollW:v.sw,actionBottom:v.actions.bottom,items:v.items.length}));
+ evidence.geometry.push({label,...v});console.log('R5_GEOMETRY '+JSON.stringify({label,w:v.w,h:v.h,scrollW:v.sw,actionBottom:v.actions.bottom,title:v.items.find(x=>x.id==='grandTitle'),items:v.items.length}));
 }
 async function assertGrand(p,level){
  await visible(p,'#grandFinale');
