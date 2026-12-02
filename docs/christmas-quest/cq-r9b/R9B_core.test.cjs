@@ -16,7 +16,7 @@ test('exact old seeded order, unique route, minimal constraints and indispensabl
    for(const role of ['a','b'])a.ok(R.solve(t.roles[role].map(n=>t.records[n.id-1].fact),r).length>1,'each private role is underdetermined alone');
   }else{
    a.equal(t.roles.a.length,t.records.length);a.equal(t.roles.b.length,t.records.length);
-   for(const record of t.records)a.equal(R.matches(record.opposite,seq),false);
+   for(const record of t.records){a.equal(R.matches(record.opposite,seq),false);for(const route of R.permutations(R.rooms[r]))a.notEqual(R.matches(record.fact,route),R.matches(record.opposite,route),'C2 branches exact logical complements; rule alone gives no solution restriction')}
   }
   if(['B2','C1','C2'].includes(level))a.ok(t.facts.some(f=>['gap','apart'].includes(f.kind)));
   for(const f of t.facts){a.equal(R.matches(f,seq),true);(distributions[level]??={})[f.kind]=((distributions[level]??={})[f.kind]||0)+1;relations++}
@@ -46,7 +46,7 @@ test('all four languages and six levels: whole-plan gate, distractor truth, role
  }
  console.log('R9B_LANGUAGE_GATE '+JSON.stringify({cases,questions,wrongRoutes,wrongAnswers}));a.equal(cases,4608);
 });
-test('no fixed first/last mention route at B1+; semantic metadata benchmark, not student outcomes',()=>{
+test('no fixed first/last mention route at B1+; text-based optimistic shortcut benchmark, not student outcomes',()=>{
  const stats={};
  // Scan actual localized wording (both explicit and descriptive noun phrases).
  // No answer key or graph is used by these simple baselines.
@@ -58,13 +58,17 @@ test('no fixed first/last mention route at B1+; semantic metadata benchmark, not
    if(hits.length)items.push({key,first:Math.min(...hits),last:Math.max(...hits)});
   }
   const h=[['first','first',1],['reverseFirst','first',-1],['last','last',1],['reverseLast','last',-1]];
-  const key=l+'/'+level,st=stats[key]??={total:0,first:0,reverseFirst:0,last:0,reverseLast:0,unrecognized:0};st.total++;
-  if(items.length!==seq.length){st.unrecognized++;continue}
-  for(const [name,field,direction] of h){const guess=[...items].sort((a,b)=>direction*(a[field]-b[field])).map(x=>x.key);if(guess.every((x,j)=>x===seq[j]))st[name]++}
+  const key=l+'/'+level,st=stats[key]??={total:0,first:0,reverseFirst:0,last:0,reverseLast:0,implicitSymbols:0};st.total++;
+  // Unique solution can deliberately leave one fragment unmentioned; grant
+  // the shortcut bot the OPTIMAL insertion of that fragment (upper bound).
+  a.ok(items.length>=seq.length-1,'more than one unmentioned fragment: lexical recognition or logic defect');
+  if(items.length!==seq.length)st.implicitSymbols++;
+  const mentioned=seq.filter(k=>items.some(x=>x.key===k));
+  for(const [name,field,direction] of h){const guess=[...items].sort((a,b)=>direction*(a[field]-b[field])).map(x=>x.key);if(guess.every((x,j)=>x===mentioned[j]))st[name]++}
  }
+ console.log('R9B_HEURISTICS '+JSON.stringify(stats));
  for(const [k,v] of Object.entries(stats)){
-  a.equal(v.unrecognized,0,k+' actual lexical recognition');for(const mode of ['first','reverseFirst','last','reverseLast'])a.ok(v[mode]/v.total<0.6,k+' shortcut '+mode+' '+v[mode]+'/'+v.total);
+  for(const mode of ['first','reverseFirst','last','reverseLast'])a.ok(v[mode]/v.total<0.6,k+' shortcut '+mode+' '+v[mode]+'/'+v.total);
  }
  fs.mkdirSync(path.resolve(__dirname,'../../../cq-r9b-evidence'),{recursive:true});fs.writeFileSync(path.resolve(__dirname,'../../../cq-r9b-evidence/heuristics.json'),JSON.stringify(stats,null,2)+'\n');
- console.log('R9B_HEURISTICS '+JSON.stringify(stats));
 });

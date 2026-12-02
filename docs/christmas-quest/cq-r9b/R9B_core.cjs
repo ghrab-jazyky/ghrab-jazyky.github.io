@@ -27,6 +27,7 @@
    case 'pos':return x===c.k;
    case 'notpos':return x!==c.k;
    case 'gap':return Math.abs(x-y)===c.k;
+   case 'notgap':return Math.abs(x-y)!==c.k;
    case 'apart':return Math.abs(x-y)>1;
    case 'near':return Math.abs(x-y)===1;
    default:throw RangeError('unknown relation');
@@ -103,7 +104,7 @@
  const word=(lang,key,detail=false,c=0)=>{const v=(detail?indirect:nouns)[lang][key];return lang==='de'?v[c]:v};
  function render(c,lang,detail=false,form=0){
   let {kind,a,b,k}=c;
-  if(['gap','apart','near'].includes(kind)&&form%2)[a,b]=[b,a];
+  if(['gap','notgap','apart','near'].includes(kind)&&form%2)[a,b]=[b,a];
   const x=word(lang,a,detail),y=b===null?'':word(lang,b,detail),X=cap(x),Y=y&&cap(y),p=k+1,g=k-1,flip=form%2===1;
   if(kind==='adj'||kind==='before'){
    const exact=kind==='adj';
@@ -119,11 +120,12 @@
    if(lang==='de')return X+' steht '+(neg?'nicht ':'')+'an Position '+p+'.';
    return X+' '+(neg?'n’occupe pas':'occupe')+' la position '+p+'.';
   }
-  if(kind==='gap'){
-   if(lang==='en')return 'Exactly '+g+' other fragment'+(g===1?' lies':'s lie')+' between '+x+' and '+y+'.';
-   if(lang==='es')return 'Entre '+x+' y '+y+' hay exactamente '+g+' fragmento'+(g===1?'':'s')+' más.';
-   if(lang==='de')return 'Zwischen '+word(lang,a,detail,1)+' und '+word(lang,b,detail,1)+' '+(g===1?'liegt':'liegen')+' genau '+g+' weitere'+(g===1?'s Fragment':' Fragmente')+'.';
-   return 'Entre '+x+' et '+y+', il y a exactement '+g+' autre'+(g===1?' fragment':'s fragments')+'.';
+  if(kind==='gap'||kind==='notgap'){
+   const neg=kind==='notgap';
+   if(lang==='en')return neg?'There '+(g===1?'is':'are')+' not exactly '+g+' other fragment'+(g===1?'':'s')+' between '+x+' and '+y+'.':'Exactly '+g+' other fragment'+(g===1?' lies':'s lie')+' between '+x+' and '+y+'.';
+   if(lang==='es')return 'Entre '+x+' y '+y+' '+(neg?'no ':'')+'hay exactamente '+g+' fragmento'+(g===1?'':'s')+' más.';
+   if(lang==='de')return 'Zwischen '+word(lang,a,detail,1)+' und '+word(lang,b,detail,1)+' '+(g===1?'liegt':'liegen')+' '+(neg?'nicht ':'')+'genau '+g+' weitere'+(g===1?'s Fragment':' Fragmente')+'.';
+   return 'Entre '+x+' et '+y+', '+(neg?'il n’y a pas':'il y a')+' exactement '+g+' autre'+(g===1?' fragment':'s fragments')+'.';
   }
   if(kind==='apart'||kind==='near'){
    const neg=kind==='apart';
@@ -136,7 +138,7 @@
  }
  function a1(c,lang){
   const x=word(lang,c.a),y=word(lang,c.b);
-  return {en:'Find '+x+'. Next, find '+y+'.',es:'Busca '+x+'. Después, busca '+y+'.',de:'Zuerst: '+x+'. Direkt danach: '+y+'.',fr:'Trouve '+x+'. Puis, tout de suite, '+y+'.'}[lang];
+  return {en:'Find '+x+'. Immediately next: '+y+'.',es:'Busca '+x+'. Justo después: '+y+'.',de:'Finde dieses Fragment: '+x+'. Direkt danach: '+y+'.',fr:'Trouve '+x+'. Puis, tout de suite, '+y+'.'}[lang];
  }
  function contrary(c,seq){
   switch(c.kind){
@@ -144,7 +146,8 @@
    case 'before':return fact('before',c.b,c.a);
    case 'pos':return fact('notpos',c.a,null,c.k);
    case 'notpos':return fact('pos',c.a,null,c.k);
-   case 'gap':return c.k===2?fact('near',c.a,c.b):fact('gap',c.a,c.b,c.k-1);
+   case 'gap':return fact('notgap',c.a,c.b,c.k);
+   case 'notgap':return fact('gap',c.a,c.b,c.k);
    case 'apart':return fact('near',c.a,c.b);
    case 'near':return fact('apart',c.a,c.b);
    default:throw RangeError('contrary');
