@@ -1,0 +1,32 @@
+'use strict';
+// Exact successor proof shared by historical tests. Immutable ET8/RA10
+// assertions stay on their original bytes; live runtime independently pinned.
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),a=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..');
+const BASE='b0b5c6a2b432f4530954a660956e991a4ecf96e5',OLD='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142',FORWARD='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939',FORWARD_BLOB='7d54215dd2cba8b723969cb33cbf34e169216724',CHILD='6a6768bd697104b0383bfec298162c48d91ab15a288875a3d50a3478a866d248',VERSION='cf85dd3b7998fcef2799fd81a35f241841107995d4fc93c4c1e54341a12d06d8',AST='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
+const game='language-skills-hub/konverzace/christmas-quest/index.html',version='language-skills-hub/version.json';
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),blob=x=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(x)+'\0').update(x).digest('hex'),token=x=>"'sha256-"+crypto.createHash('sha256').update(x).digest('base64')+"'";
+const at=p=>cp.execFileSync('git',['show',BASE+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024}),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function historicalGame(){const h=at(game);a.equal(sha(h),OLD);a.equal(blob(h),'55824cfbb6c39f189961b456a6500bb94c0a44ab');return h}
+function historicalVersion(){const v=at(version);a.equal(blob(v),'eb3ca5954065d6a1ecda6e3ec24f1ba4d0d8f863');return v}
+function successorVersion(v){a.equal(v,historicalVersion());a.equal(v.split(OLD).length,2);const n=v.replace(OLD,FORWARD);a.equal(sha(n),VERSION);return n}
+function runtime(h){return h.match(/<script type="application\/x-cq-gated" id="cqGatedRuntime">([\s\S]*?)<\/script>/)[1]}
+function policy(h){return h.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1]}
+const payloads=h=>Object.fromEntries([...runtime(h).matchAll(/window\.(CQ_[A-Z]+_DOCUMENT)="([^"]+)";/g)].map(m=>[m[1],m[2]]));
+function assertPair(html,v){
+ a.equal(sha(html),FORWARD,'exact certified CQ runtime SHA');a.equal(blob(html),FORWARD_BLOB,'exact certified CQ blob');
+ a.equal(v,successorVersion(historicalVersion()),'exact single CQ manifest change');a.equal(sha(v),VERSION);
+ const manifest=JSON.parse(v);a.equal(manifest.contentHashes['cl-christmas-quest'],FORWARD);a.equal(manifest.contentHashes['rl-asteroids'],AST);
+ const p=payloads(html),old=payloads(historicalGame());
+ a.deepEqual(Object.keys(p).sort(),Object.keys(old).sort());
+ for(const key of Object.keys(old).filter(k=>k!=='CQ_ET_DOCUMENT'))a.equal(p[key],old[key],key+' immutable legacy payload');
+ const child=Buffer.from(p.CQ_ET_DOCUMENT,'base64').toString('utf8');a.equal(sha(child),CHILD);
+ for(const [doc,csp] of [[html,policy(html)],[child,policy(child)],[child,policy(html)]]){
+  for(const m of doc.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(csp.includes(token(m[1])),'exact CSP inline digest');
+  a.match(csp,/connect-src 'none'/);a.doesNotMatch(csp,/unsafe-inline|unsafe-eval/);
+ }
+ a.match(html,/data-cq-access="locked"/);a.match(html,/lsh:temporary-test-lock:developer:v1/);a.match(html,/lsh\.cq\.progress\.v3/);
+ return true;
+}
+function assertLive(){return assertPair(read(game),read(version))}
+module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,assertPair,assertLive};

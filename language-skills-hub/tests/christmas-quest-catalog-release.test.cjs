@@ -1,7 +1,8 @@
 'use strict';
+const CQ9=require('./cq-r9-exact-successor.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p)),json=p=>JSON.parse(read(p));
-const id='cl-christmas-quest',pin='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
+const id='cl-christmas-quest',pin=CQ9.FORWARD;
 test('Christmas Quest registered as second isolated interactive game; existing card integrity and catalog counts',()=>{
  const cards=json('data/cards.json'),version=json('version.json'),i18n=json('data/catalog-i18n.json');const e=cards.entries.find(x=>x.id===id);
  assert.equal(cards.entries.length,36);assert.equal(new Set(cards.entries.map(x=>x.id)).size,36);
@@ -19,7 +20,11 @@ test('Christmas Quest registered as second isolated interactive game; existing c
  assert.match(lock,/christmas\?'Christmas Quest je zatím ve vývoji'/);
  assert.match(html,/data-cq-access="locked"/);assert.match(html,/type="application\/x-cq-gated" id="cqGatedRuntime"/);
  const script=html.match(/<script type="application\/x-cq-gated" id="cqGatedRuntime">([\s\S]*?)<\/script>/)[1];
- assert.equal(crypto.createHash('sha256').update(script).digest('base64'),'A4hSx2eige+JNar6WSg1zAQpNQe2Qfv6PC5P3T96qxE=');
+ const historical=CQ9.runtime(CQ9.historicalGame());
+ assert.equal(crypto.createHash('sha256').update(historical).digest('base64'),'A4hSx2eige+JNar6WSg1zAQpNQe2Qfv6PC5P3T96qxE=');
+ CQ9.assertLive();
+ assert.match(html,/lsh\.cq\.progress\.v3/);
+ assert.ok(CQ9.policy(html).includes(CQ9.token(script)));
  assert.match(html,/lsh:temporary-test-lock:developer:v1/);assert.doesNotMatch(html.slice(0,html.indexOf('<title>')),/unsafe-inline|unsafe-eval/);
  assert.equal(cards.gradedTestsEnabled,false);assert.equal(version.gradedTestsEnabled,false);assert.equal(version.officialGradesEnabled,false);
 });

@@ -1,11 +1,12 @@
 'use strict';
+const CQ9=require('./cq-r9-exact-successor.cjs');
 // ET8 release: immutable runtime identity, all historical mission payloads,
 // exact changelog prefix and manifest, without replaying the certified games.
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'../..'),rel='language-skills-hub/konverzace/christmas-quest/index.html';
 const BASE='4f2b25863632216e1d215bc09f71753429146e4f',PIN='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142';
 const read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=s=>crypto.createHash('sha256').update(s).digest('hex'),blob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-const old=cp.execFileSync('git',['show',BASE+':'+rel],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024}),html=read(rel);
+const old=cp.execFileSync('git',['show',BASE+':'+rel],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024}),html=CQ9.historicalGame();
 const runtime=h=>h.match(/<script type="application\/x-cq-gated" id="cqGatedRuntime">([\s\S]*?)<\/script>/)[1];
 test('ET8 actual release bytes and exact historical payloads',()=>{
  a.equal(sha(html),PIN);a.equal(blob(html),'55824cfbb6c39f189961b456a6500bb94c0a44ab');
@@ -14,7 +15,7 @@ test('ET8 actual release bytes and exact historical payloads',()=>{
  a.deepEqual(Object.keys(previous).sort(),['CQ_AU_DOCUMENT','CQ_CO_DOCUMENT','CQ_JP_DOCUMENT']);
  for(const [k,v] of Object.entries(previous))a.equal(next[k],v,k);
  a.equal(next.CQ_ET_DOCUMENT,'174af7d47cb8277872ee77aa805541d7a75cfa5cd7fe8baf50a499d31e35808d');
- const manifest=read('language-skills-hub/version.json');const integration=require('../scripts/certify-ra09-integration.cjs');
+ const manifest=CQ9.historicalVersion();const integration=require('../scripts/certify-ra09-integration.cjs');
  a.equal(blob(integration.at(integration.MAIN,'version.json')),'d611bbb7b720941b9a9adef20299b0f33a424152','immutable ET8 release manifest');
  // Preserve the complete historical ET8/RA09 manifest proof, then require
  // the exact independently certified RA10 one-hash successor.
@@ -27,6 +28,7 @@ test('ET8 actual release bytes and exact historical payloads',()=>{
  a.equal(sha(read('language-skills-hub/cteni/asteroids/index.html')),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
  a.equal(JSON.parse(manifest).contentHashes['cl-christmas-quest'],PIN);
  a.match(html,/data-cq-access="locked"/);a.match(html,/lsh:temporary-test-lock:developer:v1/);
+ CQ9.assertLive();
 });
 test('ET8 proposed changelog, exact previous 13 announcements',()=>{
  const published=JSON.parse(read('language-skills-hub/data/teacher-changelog.json')),draft=JSON.parse(read('language-skills-hub/docs/christmas-quest-et7-changelog-draft.json'));
