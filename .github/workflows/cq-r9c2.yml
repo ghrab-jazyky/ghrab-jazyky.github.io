@@ -1,0 +1,73 @@
+name: CQ R9-C2 factual and storage failure targeted certification (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9c-language-accessibility']
+    paths:
+      - 'docs/christmas-quest/cq-r9c2/**'
+      - '.github/workflows/cq-r9c2.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9c1-b02-exact-pair
+          run-id: 46829907895
+          github-token: ${{ github.token }}
+          path: cq-r9c1-b02-build
+      - name: Exact reversible patch, source checks and CSP verification
+        run: |
+          node docs/christmas-quest/cq-r9c2/R9C2_build.cjs cq-r9c1-b02-build cq-r9c2-build
+          git diff --exit-code -- language-skills-hub tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r9c2-exact-pair
+          path: cq-r9c2-build/
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9c1-b02-exact-pair
+          run-id: 46829907895
+          github-token: ${{ github.token }}
+          path: cq-r9c1-b02-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9c2-exact-pair
+          path: cq-r9c2-build
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Live journal and fail-closed UI storage fault injection (both directions)
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r9c2/R9C2_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9c2-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r9c2-browser-matrix/
+          if-no-files-found: warn
