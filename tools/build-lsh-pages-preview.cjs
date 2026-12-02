@@ -118,6 +118,10 @@ const cardChecks=cards.entries.map(c=>{
  const actual=sha(read(p));assert.equal(actual,manifest.contentHashes[c.id],c.id+' SHA256');
  return {id:c.id,path:p,sha256:actual};
 });
+// CQ R9-E: independent exact forward identity. A compatible rollback requires its own approved release.
+const cqR9Forward='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
+assert.equal(sha(read(src+'konverzace/christmas-quest/index.html')),cqR9Forward,'CQ R9 exact certified forward mismatch; re-certify before publication');
+assert.equal(manifest.contentHashes['cl-christmas-quest'],cqR9Forward,'CQ R9 exact forward manifest mismatch');
 const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
 const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
 assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');

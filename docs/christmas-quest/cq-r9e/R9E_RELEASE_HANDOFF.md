@@ -1,0 +1,13 @@
+# Christmas Quest 0.12.0 — production handoff, locked preview
+
+Technical results verified directly from CI. Owner has authorized production release with the existing developer UI lock; student access is NOT authorized. Exact publication date remains unconfirmed; original complete R8 independent audit and independent review of the final integrated commit remain open. No automatic release or waiver implied.
+
+R9-E initial run 46832542430 is overall failure, not green: stage, gate, and all eight didactic jobs passed, static 494/499 failed on old pinned identities, aggregate skipped. B01 46832964554 passed 501/501 and publisher (36 cards, 96 PDFs, 342 allowlisted files), no skipped tests. Original stage re-trigger 46832964392 failed correctly because materialization had already occurred. Archive both one-time workflows; history and logs remain accessible at their pinned commits. No runtime change after a8fa6b5ed90e9ddd81e7366e2048157383458edb, exact static head 9c01699fd646387555bd19c8540ae42e851b03b3. Evidence verifier checks actual original results artifacts and exact unchanged tree; not a new game replay.
+
+48/48 solver-assisted plans accepted, 3/96 blind heuristic plans accepted; 2 actual final ET rooms, 8 compatible rollback scenarios. These are synthetic browser trials, not human efficacy, complete campaign, native speaker, physical device, or screen-reader certification. Three successes by mention-order strategy (2 A1, 1 B1); no claim guessing impossible.
+
+## Release steps (HOLD until gates satisfied)
+1. Owner confirms publication date and expressly accepts missing original R8 / independent-review limitation for locked developer preview, or obtains the audit and resolves findings. Proposed date: 2026-12-02, not approved by inference. No students.
+2. Append exactly the draft's sequence 17 / revision 13 to current unchanged 16 / revision 12 history; preserve every historical byte projection and all existing release proofs, extend exact historical tests only where needed. Recheck main SHA, full static suite and unchanged publisher preview. No runtime or game payload change.
+3. Review exact integration PR and approved head; merge without touching RA10 assets; verify resulting main SHA and tree, then explicit owner-approved SHA via existing lsh-pages-approved-publish workflow. No alternative automatic deployment or modification of owner approval gate.
+4. Verify actual deployment result, published runtime SHA, manifest, notes, live guest lock and QR disabled. Retain compatible v3 rollback in CI 46831226890 artifact 15580765307 (expires 2027-03-02); do not downgrade to ET8 or clear browser data. Student release separately gated.

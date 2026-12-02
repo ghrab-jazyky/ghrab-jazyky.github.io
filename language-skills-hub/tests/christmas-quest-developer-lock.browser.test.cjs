@@ -10,7 +10,7 @@ const url=p=>origin+'/language-skills-hub/'+p;
 const catalog=url('index.html?skill=konverzace');
 const game=url('konverzace/christmas-quest/index.html');
 const key='lsh:temporary-test-lock:developer:v1';
-const progress='lsh.cq.progress.v2';
+const progress='lsh.cq.progress.v3';
 async function routeContext(context){
  await context.route('**/*',route=>{
   const u=new URL(route.request().url());
@@ -70,11 +70,11 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    const errs=[];
    context.on('page',pg=>pg.on('pageerror',e=>errs.push(e.message)));
    const [dev]=await Promise.all([context.waitForEvent('page'),open.click()]);
-   await dev.waitForFunction(()=>typeof window.CQ==='object'&&document.documentElement.dataset.cqAccess==='developer');
+   await dev.waitForFunction(()=>typeof window.CQ==='object'&&document.documentElement.dataset.cqAccess==='developer'&&document.documentElement.dataset.cqSession==='owner');
    assert.equal(await dev.locator('#main').isVisible(),true);assert.equal(await dev.locator('#cqDeveloperNotice').isVisible(),false);
    assert.equal(await dev.locator('#variant').textContent(),'DE · B2');
    assert.equal(await card(p).getByRole('button',{name:/Sdílet se studenty/}).isDisabled(),true);
-   const oldProgress=await dev.evaluate(k=>localStorage.getItem(k),progress);assert.ok(oldProgress);
+   const oldProgress=await dev.evaluate(k=>localStorage.getItem(k),progress);assert.ok(oldProgress);assert.equal(await dev.evaluate(k=>localStorage.getItem(k+'.initialized.v1'),progress),'1');
    const other=await browser.newContext({serviceWorkers:'block'});await routeContext(other);const otherPage=await other.newPage();await otherPage.goto(game);await guest(otherPage);await other.close();
    await p.evaluate(()=>{location.hash='lsh-test-preview=off'});
    await p.waitForFunction(k=>localStorage.getItem(k)===null,key);await guest(dev);

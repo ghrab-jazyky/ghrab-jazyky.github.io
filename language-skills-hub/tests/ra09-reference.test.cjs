@@ -1,4 +1,5 @@
 'use strict';
+const CQ9=require('./cq-r9-exact-successor.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process'),{createHash,webcrypto}=require('node:crypto');
 if(!globalThis.crypto)globalThis.crypto=webcrypto;
@@ -62,7 +63,9 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
  assert.equal(integration.at(integration.AUDIT,'version.json'),old('version.json'),'historical RA09 version parity');
  assert.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','version.json'),integration.combinedVersion(),'immutable RA09 combined version');
  const nextVersion=integration.combinedVersion().replace('f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264','a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
- assert.equal(read('version.json'),nextVersion,'only RA10 card hash changes');
+ assert.equal(CQ9.historicalVersion(),nextVersion,'immutable RA10 one-hash successor');
+ assert.equal(read('version.json'),CQ9.successorVersion(nextVersion),'only exact CQ R9 successor may follow RA10');
+ CQ9.assertLive();
  assert.deepEqual(core.parseSmartFeedback(html),before.parseSmartFeedback(html));
  let variants=0,questions=0,states=0,prints=0;
  for(const lang of core.LANGUAGES)for(const level of core.LEVELS){

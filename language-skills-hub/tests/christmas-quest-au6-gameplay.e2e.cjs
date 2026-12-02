@@ -9,7 +9,10 @@ const base='4d8cc333e02c65bcd83d6a5304d6d389eeccf608',pin='2a4387c10e0154f33198d
 const live=fs.readFileSync(path.join(root,rel));
 const livePin=crypto.createHash('sha256').update(live).digest('hex');
 // Reproduce AU6 only against exact historical AU bytes, not a later campaign.
-const bytes=livePin==='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142'?cp.execFileSync('git',['show','4f2b25863632216e1d215bc09f71753429146e4f:'+rel],{cwd:root,maxBuffer:40*1024*1024}):live,oldBytes=cp.execFileSync('git',['show',base+':'+rel],{cwd:root,maxBuffer:40*1024*1024});
+// The independently certified R9 successor is admitted only after exact live pair verification.
+const r9Pin='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
+if(livePin===r9Pin)require('./cq-r9-exact-successor.cjs').assertLive();
+const bytes=[r9Pin,'4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142'].includes(livePin)?cp.execFileSync('git',['show','4f2b25863632216e1d215bc09f71753429146e4f:'+rel],{cwd:root,maxBuffer:40*1024*1024}):live,oldBytes=cp.execFileSync('git',['show',base+':'+rel],{cwd:root,maxBuffer:40*1024*1024});
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 a.equal(sha(bytes),pin);a.equal(sha(oldBytes),oldPin);
 const name=process.env.CQ_ENGINE||'chromium',tls=process.env.CQ_TLS==='1';

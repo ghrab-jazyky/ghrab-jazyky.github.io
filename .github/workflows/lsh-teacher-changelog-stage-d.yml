@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Exact historical release proof requires repository history.
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

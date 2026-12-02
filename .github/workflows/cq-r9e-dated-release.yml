@@ -1,0 +1,54 @@
+name: CQ R9-E dated approved release candidate (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9e-final-integration']
+    paths:
+      - 'docs/christmas-quest/cq-r9e/R9E_OWNER_APPROVAL.json'
+      - '.github/workflows/cq-r9e-dated-release.yml'
+      - 'language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs'
+      - 'language-skills-hub/tests/teacher-changelog-stage-f.browser.test.cjs'
+      - 'language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs'
+      - '.github/workflows/lsh-temporary-test-lock.yml'
+      - '.github/workflows/lsh-teacher-changelog-stage-d.yml'
+      - '.github/workflows/cq-au6-integration.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact green consolidated technical proof and unchanged runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse origin/main)" = b0b5c6a2b432f4530954a660956e991a4ecf96e5
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46833340534" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46833340534" --jq .head_sha)" = 406f9b168f50f849fa3c71c93e600bca62ffce3f
+          git merge-base --is-ancestor 406f9b168f50f849fa3c71c93e600bca62ffce3f HEAD
+          git diff --exit-code 406f9b168f50f849fa3c71c93e600bca62ffce3f HEAD -- language-skills-hub/konverzace language-skills-hub/version.json language-skills-hub/assets language-skills-hub/cteni language-skills-hub/poslech language-skills-hub/printouts tools .github/workflows/lsh-pages-approved-publish.yml
+          git diff --exit-code 406f9b168f50f849fa3c71c93e600bca62ffce3f HEAD -- language-skills-hub/data ':!language-skills-hub/data/teacher-changelog.json'
+          node -e "require('./language-skills-hub/tests/cq-r9-exact-successor.cjs').assertLive();require('./language-skills-hub/tests/cq-r9-changelog.cjs').assertLive()"
+      - name: Complete existing static tests, dated append and publication preview
+        run: |
+          set -o pipefail
+          mkdir -p cq-r9e-release-evidence
+          git rev-parse HEAD | tee cq-r9e-release-evidence/HEAD.txt
+          find language-skills-hub/tests -maxdepth 1 -name '*.test.cjs' ! -name '*browser*.test.cjs' -print0 | xargs -0 node --test --test-concurrency=3 2>&1 | tee cq-r9e-release-evidence/results.log
+          node tools/build-lsh-pages-preview.cjs
+          cmp language-skills-hub/data/teacher-changelog.json release-preview/site/language-skills-hub/data/teacher-changelog.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9e-dated-release-evidence
+          path: |
+            cq-r9e-release-evidence/
+            release-preview/evidence/
+          if-no-files-found: warn

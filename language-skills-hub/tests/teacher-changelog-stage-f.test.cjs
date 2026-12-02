@@ -1,4 +1,5 @@
 'use strict';
+const CQLOG=require('./cq-r9-changelog.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
@@ -14,7 +15,7 @@ const validate=require('../assets/whats-new-data.js').valid;
 const crypto=require('node:crypto');
 test('F6: exact new practice note and all eleven previous announcements preserved',()=>{
  assert.equal(validate(published),true);
- assert.ok([12,13,14,15,16].includes(published.latestAnnouncementSequence));
+ CQLOG.acceptHistoricalOr17(published,[12,13,14,15,16]);
  assert.equal(published.contentRevision,published.latestAnnouncementSequence-4);
  assert.equal(validate(f6),true);
  assert.deepEqual(f6.releases.map(r=>r.sequence),[12,11,10,9,8,7,6,5,4,3,2,1]);
