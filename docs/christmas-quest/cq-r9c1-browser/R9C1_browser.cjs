@@ -263,8 +263,14 @@ async function run(){
     await until(async()=>await panel.evaluate(e=>Math.abs(e.scrollTop-(e.scrollHeight-e.clientHeight))<=2),'dossier keyboard end',4000);
     await panel.press('Home');
     await until(async()=>await panel.evaluate(e=>e.scrollTop<=1),'dossier keyboard home',4000);
-    await panel.press('ArrowDown');await sleep(250);
-    a.ok(await panel.evaluate(e=>e.scrollTop>0),'arrow scrolls dossier rather than avatar');
+    // Wait for the browser's preceding Home scroll to settle before the next physical key.
+    // Keep the original requirement: a real ArrowDown must move the focused panel,
+    // without changing the avatar, score, or persisted progress.
+    await sleep(350);
+    a.equal(await panel.evaluate(e=>document.activeElement===e),true,'dossier retains keyboard focus');
+    a.ok(await panel.evaluate(e=>e.scrollTop<=1),'dossier at top before ArrowDown');
+    await panel.press('ArrowDown');
+    await until(async()=>await panel.evaluate(e=>e.scrollTop>0),'arrow scrolls dossier rather than avatar',4000);
     a.deepEqual(await playSnapshot(p,f),before,'scrolling preserves game and save');
     await panel.press('Home');await until(async()=>await panel.evaluate(e=>e.scrollTop<=1),'dossier scroll reset',4000);
     const h=await f.locator('#area').evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {text:e.textContent,display:s.display,visibility:s.visibility,hidden:!!e.closest('[hidden],[aria-hidden="true"]'),parentDisplay:getComputedStyle(e.closest('.hero')).display,w:r.width}});
@@ -276,7 +282,9 @@ async function run(){
     a.deepEqual(await playSnapshot(p,f),before,'back-to-pause label matches destination; exact state retained');
     await setSize(p,f,390,844);await geometry(p,f,'portrait HUD '+level,true);
     await f.locator('#etAtlas').click();await p.locator('#atlas').waitFor({state:'visible'});await p.locator('#etArcade').waitFor({state:'detached'});
-    await p.locator('header [data-go="passport"]').click();await p.locator('#passport').waitFor({state:'visible'});
+    const passportNav=p.locator('header button[data-t="passport"][data-go="passport"]');
+    a.equal(await passportNav.count(),1,'unique ordinary passport navigation button');
+    await passportNav.click();await p.locator('#passport').waitFor({state:'visible'});
     if(lang==='es'||lang==='fr')a.equal(await p.locator('#passportH').textContent(),lang==='es'?'Pasaporte de viaje':'Passeport de voyage');
     a.equal(await p.locator('header .skip').count(),1);a.equal(await p.locator('header .skip').getAttribute('href'),'#main');
     if(engine==='chromium'&&idx===0)await axeCheck(p,'parent passport region',['region']);
