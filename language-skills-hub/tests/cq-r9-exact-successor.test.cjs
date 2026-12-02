@@ -8,7 +8,7 @@ test('CQ R9: exact forward pair, unchanged historical payloads and protected cur
  for(const p of ['language-skills-hub/cteni/asteroids/index.html','language-skills-hub/printouts/rl-asteroids/manifest-all.json','language-skills-hub/data/cards.json','language-skills-hub/data/catalog-i18n.json','language-skills-hub/assets/hub.js','language-skills-hub/assets/temporary-test-lock.js','language-skills-hub/sw.js'])a.equal(read(p),at(p),p);
 });
 test('CQ R9: fail closed on historical, altered, coordinated repin and stale or unrelated manifest changes',()=>{
- const h=read(game),v=read(version),bad=h+'\n<!-- modified -->';
+ const h=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024}),v=C.successorVersion(C.historicalVersion()),bad=h+'\n<!-- modified -->';
  a.throws(()=>C.assertPair(C.historicalGame(),C.historicalVersion()),/exact certified CQ runtime SHA/);
  a.throws(()=>C.assertPair(bad,v),/exact certified CQ runtime SHA/);
  a.throws(()=>C.assertPair(bad,v.replace(C.FORWARD,C.sha(bad))),/exact certified CQ runtime SHA/);

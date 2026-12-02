@@ -15,7 +15,7 @@ const validate=require('../assets/whats-new-data.js').valid;
 const crypto=require('node:crypto');
 test('F6: exact new practice note and all eleven previous announcements preserved',()=>{
  assert.equal(validate(published),true);
- CQLOG.acceptHistoricalOr17(published,[12,13,14,15,16]);
+ CQLOG.acceptPublished(published,[12,13,14,15,16]);
  assert.equal(published.contentRevision,published.latestAnnouncementSequence-4);
  assert.equal(validate(f6),true);
  assert.deepEqual(f6.releases.map(r=>r.sequence),[12,11,10,9,8,7,6,5,4,3,2,1]);

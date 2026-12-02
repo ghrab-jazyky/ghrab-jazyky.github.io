@@ -31,3 +31,7 @@ Etiopie je osmá a poslední destinace; tři místnosti, 12 fragmentů, SOLO/PAI
 ## CQ R9 – aktuální kandidát a kompatibilní návrat
 
 Předchozí pokyny pro 0.11.0 jsou historické. Po migraci do v3 nepoužívat starší HTML 0.10/0.11. Zachovat v1/v2/v3, inicializační marker a migrační zálohy. Kompatibilní rollback SHA-256 1736f35b88962b47bf432078be658c6b6ecc52af8adaf45704137038d1a5e58c v artefaktu 15580765307 zachovává jazykový plán a v3; pouze po samostatné integraci, certifikaci a výslovném schválení. Technická přejímka R9-E prošla; datum 2. 12. 2026 a omezení nezávislého auditu potvrzeny vlastníkem. Zbývá certifikace datovaného kandidáta a ověření skutečné publikace. Zákaz sdílení/QR a vývojářský zámek beze změny. Viz docs/christmas-quest/cq-r9d/R9D_HANDOFF.md.
+
+## Filmový úvod v1.2
+
+Nad kampaní 0.12.0 se při zahájení první výpravy zobrazí volba se zvukem, bez zvuku nebo s přeskočením. Pokračování rozehrané výpravy používá stávající postup v3. Publikační allowlist pro tuto revizi zahrnuje `index.html`, `intro-v1.2.html`, `intro-v1.2.webm` a `intro-v1.2.mp4`. Podklady a identita schváleného média jsou v `docs/christmas-quest/cq-intro/INTRO_V12_RECOVERY_CHECKPOINT.md`.

@@ -1,0 +1,50 @@
+name: CQ intro v1.2 integration (NO DEPLOY)
+on:
+  pull_request:
+    paths:
+      - 'language-skills-hub/konverzace/christmas-quest/**'
+      - 'language-skills-hub/tests/christmas-quest-intro*.cjs'
+      - 'tools/cq-intro-release.cjs'
+      - '.github/workflows/cq-intro-v12.yml'
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate release invariants and all static regressions
+        run: |
+          node --test $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs')
+      - name: Verify the locked public artifact and all 96 PDFs
+        run: node tools/build-lsh-pages-preview.cjs
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exercise the actual intro, lock, storage and media fallback
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          # Linux WebKit needs an audio output for its media clock in headless CI.
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs

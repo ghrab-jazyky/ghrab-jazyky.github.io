@@ -1,6 +1,7 @@
 'use strict';
-const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),C=require('./cq-r9-changelog.cjs');
-const file=path.resolve(__dirname,'../data/teacher-changelog.json'),raw=()=>fs.readFileSync(file,'utf8');
+const {test}=require('node:test'),a=require('node:assert/strict'),path=require('node:path'),cp=require('node:child_process'),C=require('./cq-r9-changelog.cjs');
+const intro=require('../../tools/cq-intro-release.cjs');
+const raw=()=>cp.execFileSync('git',['show',intro.historicalCommit+':'+intro.files.changelog],{cwd:path.resolve(__dirname,'../..'),encoding:'utf8'});
 test('CQ R9 dated sequence 17: exact append, all sixteen former announcements preserved, locked preview only',()=>{
  a.equal(C.assertLive(),true);
  const h=JSON.parse(C.historical()),n=JSON.parse(raw());
