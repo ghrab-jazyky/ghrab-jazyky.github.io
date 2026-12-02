@@ -1,4 +1,4 @@
-# Christmas Quest 0.12.0 v Language Skills Hub (integrační kandidát – NEPUBLIKOVÁNO)
+# Christmas Quest 0.12.0 v Language Skills Hub (schválený uzamčený kandidát – čeká na publikaci)
 
 Karta Christmas Quest v Conversation Lab nabízí osm hratelných destinací (IS, MX, ES, PH, CO, JP, AU, ET), čtyři jazyky (EN, ES, DE, FR) a šest úrovní (A1–C2). S City Quest používá označení „Interaktivní hra“. Katalog zachovává parametry `lang`, `level`, `zamek` a `practice`. Sdílení se studenty a QR jsou vypnuté i ve vývojářském režimu.
 
@@ -12,7 +12,7 @@ Herní skript je ve výchozím stavu inertní. CSP povoluje přesné hashe půvo
 
 Publikační allowlist pro Christmas Quest obsahuje jedinou cestu `language-skills-hub/konverzace/christmas-quest/index.html`. SHA-256 tohoto HTML je `0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939`. Původní neuzamčené HTML a podklady rollbacku se nesmějí publikovat. Přesná dvojice je v artefaktu CI 15580765307.
 
-Omezené vydání vyžaduje ověřený changelog „Co je nového“ s potvrzeným datem, kontrolu migrace a rollbacku, prohlížečové regrese a nezávislou revizi konkrétního commitu. Publikaci z `main` provádí výhradně ruční workflow `lsh-pages-approved-publish.yml` po schválení přesného SHA vlastníkem. Studentský pilot do této etapy nepatří.
+Vlastník potvrdil datum 2. 12. 2026 a výslovně akceptoval absenci úplného původního auditu R8 a nové nezávislé revize pro tento uzamčený náhled. Technická přejímka je doložena konsolidovaným CI 46833340534. Finální datovaný kandidát musí projít statickou a publikační kontrolou. Publikaci z `main` provádí výhradně ruční workflow `lsh-pages-approved-publish.yml` po schválení přesného SHA vlastníkem. Studentský pilot do této etapy nepatří.
 
 ## Rollback
 
@@ -30,4 +30,4 @@ Etiopie je osmá a poslední destinace; tři místnosti, 12 fragmentů, SOLO/PAI
 
 ## CQ R9 – aktuální kandidát a kompatibilní návrat
 
-Předchozí pokyny pro 0.11.0 jsou historické. Po migraci do v3 nepoužívat starší HTML 0.10/0.11. Zachovat v1/v2/v3, inicializační marker a migrační zálohy. Kompatibilní rollback SHA-256 1736f35b88962b47bf432078be658c6b6ecc52af8adaf45704137038d1a5e58c v artefaktu 15580765307 zachovává jazykový plán a v3; pouze po samostatné integraci, certifikaci a výslovném schválení. R9-E přejímka a datum vydání zůstávají otevřené. Zákaz sdílení/QR a vývojářský zámek beze změny. Viz docs/christmas-quest/cq-r9d/R9D_HANDOFF.md.
+Předchozí pokyny pro 0.11.0 jsou historické. Po migraci do v3 nepoužívat starší HTML 0.10/0.11. Zachovat v1/v2/v3, inicializační marker a migrační zálohy. Kompatibilní rollback SHA-256 1736f35b88962b47bf432078be658c6b6ecc52af8adaf45704137038d1a5e58c v artefaktu 15580765307 zachovává jazykový plán a v3; pouze po samostatné integraci, certifikaci a výslovném schválení. Technická přejímka R9-E prošla; datum 2. 12. 2026 a omezení nezávislého auditu potvrzeny vlastníkem. Zbývá certifikace datovaného kandidáta a ověření skutečné publikace. Zákaz sdílení/QR a vývojářský zámek beze změny. Viz docs/christmas-quest/cq-r9d/R9D_HANDOFF.md.

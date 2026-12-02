@@ -1,4 +1,5 @@
 'use strict';
+const CQLOG=require('./cq-r9-changelog.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
@@ -7,7 +8,7 @@ const {valid}=require('../assets/whats-new-data.js');
 const BASE_BLOB='b74708c2593b91c03edae09ce848f04529177fb6';
 const blob=o=>{const b=Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};
 function historical(data){
- assert.ok([10,11,12,13,14,15,16].includes(data.latestAnnouncementSequence),'unexpected release sequence');
+ CQLOG.acceptHistoricalOr17(data,[10,11,12,13,14,15,16]);
  const h={...data,latestAnnouncementSequence:10,contentRevision:6,releases:data.releases.filter(r=>r.sequence<=10)};
  assert.equal(blob(h),BASE_BLOB,'exact previous 10 releases and metadata must be preserved');
  return h;

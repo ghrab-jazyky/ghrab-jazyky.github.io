@@ -1,10 +1,11 @@
 'use strict';
+const CQLOG=require('./cq-r9-changelog.cjs');
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),C=require('./cq-r9-exact-successor.cjs');
 const root=path.resolve(__dirname,'../..'),game='language-skills-hub/konverzace/christmas-quest/index.html',version='language-skills-hub/version.json',read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const at=p=>cp.execFileSync('git',['show',C.BASE+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
 test('CQ R9: exact forward pair, unchanged historical payloads and protected current main',()=>{
- a.equal(C.assertLive(),true);
- for(const p of ['language-skills-hub/cteni/asteroids/index.html','language-skills-hub/printouts/rl-asteroids/manifest-all.json','language-skills-hub/data/cards.json','language-skills-hub/data/catalog-i18n.json','language-skills-hub/data/teacher-changelog.json','language-skills-hub/assets/hub.js','language-skills-hub/assets/temporary-test-lock.js','language-skills-hub/sw.js'])a.equal(read(p),at(p),p);
+ a.equal(C.assertLive(),true);a.equal(CQLOG.assertLive(),true);
+ for(const p of ['language-skills-hub/cteni/asteroids/index.html','language-skills-hub/printouts/rl-asteroids/manifest-all.json','language-skills-hub/data/cards.json','language-skills-hub/data/catalog-i18n.json','language-skills-hub/assets/hub.js','language-skills-hub/assets/temporary-test-lock.js','language-skills-hub/sw.js'])a.equal(read(p),at(p),p);
 });
 test('CQ R9: fail closed on historical, altered, coordinated repin and stale or unrelated manifest changes',()=>{
  const h=read(game),v=read(version),bad=h+'\n<!-- modified -->';

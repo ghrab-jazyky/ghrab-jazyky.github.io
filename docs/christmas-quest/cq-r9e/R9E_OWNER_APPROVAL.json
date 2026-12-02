@@ -1,0 +1,23 @@
+{
+  "schema": "cq-r9-owner-approval-v1",
+  "approvedPublicationDate": "2026-12-02",
+  "scope": "LOCKED_DEVELOPER_PREVIEW_ONLY",
+  "ownerAuthorizedProduction": true,
+  "ownerAcceptedAuditLimitation": true,
+  "studentAccessAuthorized": false,
+  "independentReviewPerformed": false,
+  "originalR8CompleteAuditAvailable": false,
+  "technicalProofRun": 46833340534,
+  "technicalProofHead": "406f9b168f50f849fa3c71c93e600bca62ffce3f",
+  "base": "b0b5c6a2b432f4530954a660956e991a4ecf96e5",
+  "exactRuntimeSha256": "0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939",
+  "compatibleRollbackSha256": "1736f35b88962b47bf432078be658c6b6ecc52af8adaf45704137038d1a5e58c",
+  "statement": "Potvrzuji datum vydání 2026-12-02 a akceptuji uvedené omezení nezávislého auditu. Pokračuj v produkčním nasazení se zachováním vývojářského zámku.",
+  "remaining": [
+    "Exact dated candidate CI",
+    "Merge only reviewed exact head",
+    "Explicit resulting main SHA in existing manual publication workflow",
+    "Verify live published bytes and guest lock",
+    "Physical devices, accessibility, language/pilot disposition before any student release"
+  ]
+}
