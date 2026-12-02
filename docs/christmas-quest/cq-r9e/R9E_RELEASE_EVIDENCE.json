@@ -1,0 +1,111 @@
+{
+  "status": "TECHNICAL_PASS_PENDING_RELEASE_GATES",
+  "ownerAuthorization": "Owner authorized production release of locked developer preview in conversation; not student access, not confirmation of changelog date or a future exact main SHA.",
+  "approvedPublicationDate": null,
+  "independentReview": "No complete original R8 audit archive or external re-review on exact integrated SHA. Explicit disposition remains required by release contract.",
+  "baseline": "b0b5c6a2b432f4530954a660956e991a4ecf96e5",
+  "materialized": "a8fa6b5ed90e9ddd81e7366e2048157383458edb",
+  "staticHead": "9c01699fd646387555bd19c8540ae42e851b03b3",
+  "initial": {
+    "run": 46832542430,
+    "head": "2ca59eae73195d1a753a7f73b85a65da60eb3e53",
+    "overall": "failure",
+    "stage": "success",
+    "gate": "success",
+    "static": "failure",
+    "staticPass": 494,
+    "staticFail": 5,
+    "didactic": "8/8 success",
+    "aggregate": "skipped"
+  },
+  "staticRetest": {
+    "run": 46832964554,
+    "head": "9c01699fd646387555bd19c8540ae42e851b03b3",
+    "conclusion": "success",
+    "pass": 501,
+    "fail": 0,
+    "skipped": 0,
+    "artifact": 15580434342,
+    "digest": "sha256:6918284010b58baa17f1e32b28651db797f207914e5eeaee6b2648c227f3cfb3"
+  },
+  "redundant": {
+    "run": 46832964392,
+    "head": "9c01699fd646387555bd19c8540ae42e851b03b3",
+    "conclusion": "failure",
+    "reason": "Original stage correctly rejects a second materialization of a new runtime; no writes to main and no evidence of runtime defect. Archive one-time staging workflow."
+  },
+  "didactic": {
+    "variants": 48,
+    "informed": 48,
+    "blindAttempts": 96,
+    "blindAccepted": 3,
+    "fullFinalRooms": 2,
+    "rollback": 8,
+    "results": [
+      {
+        "name": "chromium-de",
+        "id": 15581111462,
+        "digest": "sha256:6222c00ebbc5bb9c668f2e150a574ee0895ce8ec1c73e440fcb8f621e5decfc7",
+        "blind": 1
+      },
+      {
+        "name": "chromium-fr",
+        "id": 15581056643,
+        "digest": "sha256:a7ea926b96509469e8e0bc95696374e0ab70098d87ae074fab5dfc8a6a3d6ff9",
+        "blind": 0
+      },
+      {
+        "name": "webkit-en",
+        "id": 15580614114,
+        "digest": "sha256:781da5d98725192a2c52b5c137878b325eeb0dd13a2bd6a528e4c0dc198a814c",
+        "blind": 1
+      },
+      {
+        "name": "chromium-es",
+        "id": 15580554207,
+        "digest": "sha256:ed363d68387e3c6254561b3438a21a37fd48096d00cd4c3baf5bb0d9f4365988",
+        "blind": 0
+      },
+      {
+        "name": "webkit-fr",
+        "id": 15580482413,
+        "digest": "sha256:b8b50cf7cbfefc2e9271fa5129fb4f3d2f1a7c173e6d7779fa531f3a7787cb89",
+        "blind": 0
+      },
+      {
+        "name": "webkit-es",
+        "id": 15580477514,
+        "digest": "sha256:8bc158920bca3a7b9c590b8e3e41d2290d958f546c795772fa257ec44e32f0d0",
+        "blind": 1
+      },
+      {
+        "name": "chromium-en",
+        "id": 15580449375,
+        "digest": "sha256:c2e86c4544d0a3b4f9fa4a1b1a38b195123abb71bb46235831632dddc3ad1485",
+        "blind": 0
+      },
+      {
+        "name": "webkit-de",
+        "id": 15579494755,
+        "digest": "sha256:92e5177136643af9a8b59218a2179357e230a77b99ebe11889b1c4fbbac643e1",
+        "blind": 0
+      }
+    ]
+  },
+  "publisher": {
+    "cards": 36,
+    "pdfs": 96,
+    "publicFiles": 342,
+    "negativeTests": 3,
+    "sourceArtifact": 15580808218,
+    "digest": "sha256:f370db1b3faab389d9d2e82fe51b959cada5275d484a7aa6c45b14b95e295dbb"
+  },
+  "releaseGates": [
+    "Original audit exact disposition or explicit owner acceptance for locked preview",
+    "Date approved by owner",
+    "Exact release tree including append-only changelog tested",
+    "Exact main SHA approval and manual existing publication workflow",
+    "Verify successful deployment and live assets",
+    "Student use separately prohibited until physical devices, accessibility, language/pilot disposition"
+  ]
+}
