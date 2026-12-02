@@ -44,4 +44,7 @@ jobs:
       - name: Exercise the actual intro, lock, storage and media fallback
         env:
           CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          # Linux WebKit needs an audio output for its media clock in headless CI.
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
         run: node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs

@@ -17,7 +17,8 @@ const frameSelector='#cqVideoIntro iframe';
 const routes={
  ['/'+files.game]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.game))],
  ['/'+files.player]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.player))],
- ['/'+files.video]:['video/mp4',fs.readFileSync(path.join(repo,files.video))],
+ ['/'+files.mp4]:['video/mp4',fs.readFileSync(path.join(repo,files.mp4))],
+ ['/'+files.webm]:['video/webm',fs.readFileSync(path.join(repo,files.webm))],
  '/control':['text/html','<!doctype html><title>Control tab</title>']
 };
 
@@ -28,7 +29,7 @@ function serve(req,res){
  const bytes=Buffer.isBuffer(body)?body:Buffer.from(body);
  const headers={'Content-Type':type,'Cache-Control':'no-store','Content-Length':bytes.length};
  const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
- if(type==='video/mp4'){
+ if(type.startsWith('video/')){
   headers['Accept-Ranges']='bytes';
   if(range){
    const start=Number(range[1]),end=Math.min(Number(range[2]||bytes.length-1),bytes.length-1);
@@ -42,7 +43,7 @@ function serve(req,res){
 
 const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
- test('CQ cinematic intro through the real developer gate in '+name,{timeout:100000},async t=>{
+ test('CQ cinematic intro through the real developer gate in '+name,{timeout:180000},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const key=path.join(dir,'key.pem'),cert=path.join(dir,'cert.pem');
@@ -95,7 +96,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
    await page.goto(origin+'/'+files.player);
    assert.equal(await page.locator('#cq-intro').isVisible(),false);
-   assert.ok(requests.every(url=>!url.endsWith('.mp4')));
+   assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
   });
   await scenario('JavaScript disabled', {javaScriptEnabled:false},async({page,requests})=>{
    await page.goto(gameUrl);
@@ -131,11 +132,12 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    const frame=await open();
    const film=frame.locator('#film'),playWithSound=frame.locator('#start-sound');
    assert.equal(await film.evaluate(video=>video.paused&&video.muted),true);
-   assert.ok(requests.every(url=>!url.endsWith('.mp4')));
+   assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
    await film.evaluate(video=>video.addEventListener('ended',()=>{video.dataset.playbackEnded='true'},{once:true}));
    await playWithSound.press('Enter');
    await frame.locator('main[data-state=playing]').waitFor();
    assert.equal(await film.evaluate(video=>video.muted),false);
+   assert.ok(requests.some(url=>url.endsWith('/intro-v1.2.webm')));
    await checkLayout(frame);
    const begin=frame.locator('#begin');
    await begin.waitFor({timeout:20000});
@@ -171,16 +173,16 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
-  await scenario('preflight skip without downloading the MP4',{},async({requests,unlock,open,pass})=>{
+  await scenario('preflight skip without downloading video',{},async({requests,unlock,open,pass})=>{
    await unlock();
    const frame=await open();
    await frame.locator('#gate-skip').click();
    await frame.locator('#begin').click();
    await pass();
-   assert.ok(requests.every(url=>!url.endsWith('.mp4')));
+   assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
   });
   await scenario('missing media fallback',{},async({context,unlock,open,pass})=>{
-   await context.route('**/intro-v1.2.mp4',route=>route.fulfill({status:404}));
+   await context.route(/intro-v1\.2\.(mp4|webm)$/,route=>route.fulfill({status:404}));
    await unlock();
    const frame=await open();
    await frame.locator('#start-sound').click();

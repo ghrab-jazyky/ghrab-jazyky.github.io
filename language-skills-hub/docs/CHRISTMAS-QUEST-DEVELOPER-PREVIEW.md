@@ -34,4 +34,4 @@ Předchozí pokyny pro 0.11.0 jsou historické. Po migraci do v3 nepoužívat st
 
 ## Filmový úvod v1.2
 
-Nad kampaní 0.12.0 se při zahájení první výpravy zobrazí volba se zvukem, bez zvuku nebo s přeskočením. Pokračování rozehrané výpravy používá stávající postup v3. Publikační allowlist pro tuto revizi zahrnuje `index.html`, `intro-v1.2.html` a `intro-v1.2.mp4`. Podklady a identita schváleného média jsou v `docs/christmas-quest/cq-intro/INTRO_V12_RECOVERY_CHECKPOINT.md`.
+Nad kampaní 0.12.0 se při zahájení první výpravy zobrazí volba se zvukem, bez zvuku nebo s přeskočením. Pokračování rozehrané výpravy používá stávající postup v3. Publikační allowlist pro tuto revizi zahrnuje `index.html`, `intro-v1.2.html`, `intro-v1.2.webm` a `intro-v1.2.mp4`. Podklady a identita schváleného média jsou v `docs/christmas-quest/cq-intro/INTRO_V12_RECOVERY_CHECKPOINT.md`.
