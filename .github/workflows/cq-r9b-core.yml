@@ -1,0 +1,39 @@
+name: CQ R9-B1 language-first core and shortcut analysis (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9b-didactics']
+    paths:
+      - 'docs/christmas-quest/cq-r9b/**'
+      - '.github/workflows/cq-r9b-core.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  language-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9a-exact-pair
+          run-id: 46742638186
+          github-token: ${{ github.token }}
+          path: cq-r9a-build
+      - name: Exact R9-A baseline and exhaustive small-room semantic constraints
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '0c4fa39bea764c54104d638151c66aa379473cdfab65d6f375ee65c7e5fa0691  cq-r9a-build/candidate.html' | sha256sum -c -
+          mkdir -p cq-r9b-evidence
+          node --test docs/christmas-quest/cq-r9b/R9B_core.test.cjs 2>&1 | tee cq-r9b-evidence/core.log
+          git diff --exit-code -- language-skills-hub tools
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9b-core-evidence
+          path: cq-r9b-evidence/
+          if-no-files-found: warn
