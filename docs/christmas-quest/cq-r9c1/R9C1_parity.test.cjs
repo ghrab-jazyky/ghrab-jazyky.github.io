@@ -17,7 +17,7 @@ test('exact language-only changes preserve all task facts, accepted routes, answ
   const seq=Array.from(R.orderFor(seed,r)),b=old.create(seed,r,seq,lang,level,mode,revision),t=next.create(seed,r,seq,lang,level,mode,revision);
   for(const k of ['sequence','fragments','facts','records'])a.deepEqual(plain(t[k]),plain(b[k]),k);
   a.deepEqual(plain(t.questions.map(q=>({id:q.id,answer:q.answer,alternatives:q.alternatives}))),plain(b.questions.map(q=>({id:q.id,answer:q.answer,alternatives:q.alternatives}))));
-  a.deepEqual(t.notes.map(n=>n.id),b.notes.map(n=>n.id));for(const role of ['a','b'])a.deepEqual(plain(t.roles[role].map(n=>n.id)),plain(b.roles[role].map(n=>n.id)));
+  a.deepEqual(plain(t.notes.map(n=>n.id)),plain(b.notes.map(n=>n.id)));for(const role of ['a','b'])a.deepEqual(plain(t.roles[role].map(n=>n.id)),plain(b.roles[role].map(n=>n.id)));
   const ans=Object.fromEntries(t.questions.map(q=>[q.id,q.answer]));a.equal(next.evaluate(t,seq,ans),'accepted');a.equal(next.evaluate(t,[],ans),'incomplete');
   const wrong=[...seq];[wrong[0],wrong[1]]=[wrong[1],wrong[0]];a.equal(next.evaluate(t,wrong,ans),'review');
   for(const q of t.questions){a.equal(new Set(q.options.map(o=>o.text)).size,3);a.equal(next.evaluate(t,seq,{...ans,[q.id]:q.options.find(o=>o.id!==q.answer).id}),'review');questions++}
