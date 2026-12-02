@@ -1,0 +1,18 @@
+/* R9-B2-B01: bound intrinsic fieldset/select sizing in mobile WebKit.
+   Keep native form semantics, keyboard/touch controls and visible focus.
+   Do not conceal horizontal overflow to make the test pass. */
+.r9-plan{width:100%;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.r9-plan>fieldset{display:block;width:100%;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%}
+/* WebKit's fieldset/legend anonymous box can retain a min-content width.
+   A full-width floated legend stays semantic but participates in the bounded
+   content flow instead of the special border-straddling legend layout. */
+.r9-plan legend{display:block;float:left;width:100%;min-width:0;max-width:100%;margin:0 0 8px;padding:0;white-space:normal;overflow-wrap:anywhere}
+.r9-route-grid,.r9-question>.r9-option:first-of-type{clear:both}
+.r9-question>.r9-option+.r9-option{margin-block-start:6px}
+.r9-route-grid,.r9-position,.r9-option,.r9-option span,.r9-reference,.r9-reference summary{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.r9-position{grid-template-columns:minmax(0,1fr)}
+/* Keep the actual select element and system picker. Remove only native
+   presentation's intrinsic menu width, with a visible dropdown chevron. */
+.r9-position select{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-inline-size:0;max-inline-size:100%;width:100%;min-height:44px;padding-inline-end:30px;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 9px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.r9-position select:focus-visible{outline-offset:-3px}
+.r9-reference summary:focus-visible,.r9-option:focus-within{outline-offset:-2px}

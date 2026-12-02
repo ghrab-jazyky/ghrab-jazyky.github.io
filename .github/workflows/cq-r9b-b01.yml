@@ -1,0 +1,75 @@
+name: CQ R9-B2 B01 exact CSS repair and targeted browser regression (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9b-didactics']
+    paths:
+      - 'docs/christmas-quest/cq-r9b-b01/**'
+      - '.github/workflows/cq-r9b-b01.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9b-ui-exact-pair
+          run-id: 46818030730
+          github-token: ${{ github.token }}
+          path: cq-r9b-ui-build
+      - name: Apply exact reversible CSS-only fix on both builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          node docs/christmas-quest/cq-r9b-b01/R9B_B01_build.cjs cq-r9b-ui-build/candidate.html cq-r9b-ui-build/rollback.html cq-r9b-b01-build
+          git diff --exit-code -- language-skills-hub tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r9b-b01-exact-pair
+          path: cq-r9b-b01-build/
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9b-ui-exact-pair
+          run-id: 46818030730
+          github-token: ${{ github.token }}
+          path: cq-r9b-ui-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9b-b01-exact-pair
+          path: cq-r9b-b01-build
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: All affected plan forms, strict geometry and three formerly blocked gameplay paths
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r9b-b01/R9B_B01_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9b-b01-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r9b-b01-matrix/
+          if-no-files-found: warn
