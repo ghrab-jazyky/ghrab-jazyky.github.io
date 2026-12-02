@@ -1,6 +1,6 @@
 # CQ-INTRO v1.2 — integration recovery checkpoint (2026-12-02)
 
-Status: HOLD on original source recovery; no integration or new CI success claimed.
+Historical checkpoint: HOLD on original source recovery. The recovery and candidate implementation are recorded below.
 Owner previously approved the intro design and its production deployment, with developer lock retained. The earlier conversation reported 64/64 Chromium regression checks for the standalone v1.2 prototype, including a correction for overlapping controls at 1280×500 and a sound-readiness screen. Original proof and prototype bytes are not available in the current context; the reported checks are historical, not verified here.
 
 ## Verified baseline
@@ -22,3 +22,11 @@ Recover original approved CQ-INTRO v1.2 source (HTML/ZIP or equivalent) and actu
 5. Update the changelog append-only under the existing schema, preserving prior entries and release gates; verify candidate static/browser checks, publication manifest, exact PR head, and rollback. Merge and publish only through existing gates. Verify actual live runtime/asset and guest lock after publication.
 
 This checkpoint is documentation only, not a release, not approval of any unknown candidate SHA, and not a substitute for missing approved source.
+
+## Obnovený zdroj a integrace
+
+Zdroj `Christmas_Quest_Premium_Intro_v1.2.html` má SHA-256 `8c66fed4baec0c8fbbd920837216dbf037f037cb3aa79cafa033019700715190`. Původní přiložený export Kling má SHA-256 `2532387134ea55a91b1b6c930cee35825dacd02f7362ae933549fd256dd700ec`. Integrovaný klip je přesně video vložené do schváleného HTML. Má 4 993 786 bajtů, trvá 10,041667 s a obsahuje H.264 (1920 × 1080) a AAC. Jeho SHA-256 je `7e3d62e2efddabb44017501f305c305595b0716429cc0c58f3c22382fbc76cd7`.
+
+Přehrávač se načte po volbě zahájit první výpravu v aktivní vývojářské relaci. MP4 se vyžádá po volbě přehrávání. Ukončení intra přejde na mapu přes stávající akci `intro` a stávající ukládání v3. Rozpracovanou výpravu lze dál otevřít tlačítkem pro pokračování. Při chybě média zůstává dostupné tlačítko pro otevření mapy. Při výpadku přehrávače přejde hra na mapu po uplynutí časového limitu. Odebrání zámku zavře přehrávač i relaci. Publikační allowlist přidává přesné cesty `intro-v1.2.html` a `intro-v1.2.mp4`.
+
+Návrat k dřívějšímu úvodu může použít herní HTML z nasazeného commitu `ebc0b08961aede42133271f5d98c57cc78f1437a`. Tento commit používá stejné ukládání v3. Zachovejte historii a sekvenci changelogu a proveďte návrat jako vlastní zkontrolované vydání přes ruční publikační workflow.

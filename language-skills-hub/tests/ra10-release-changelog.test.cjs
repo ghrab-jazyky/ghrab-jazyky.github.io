@@ -20,7 +20,7 @@ test('RA10 release 16 appends exactly two reviewed notes, retains all fifteen fo
  a.match(note.changes[1].description,/48 PDF pracovních listů/);a.match(note.changes[1].description,/48 čtecích PDF/);a.match(note.changes[1].description,/96 PDF/);
  a.ok(note.publishedAt<=new Date().toISOString().slice(0,10));
  a.equal(CQ9.historicalVersion(),at('d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451','version.json'));
- a.equal(read('version.json'),CQ9.successorVersion(CQ9.historicalVersion()));
+ a.equal(read('version.json'),CQ9.currentVersion(CQ9.successorVersion(CQ9.historicalVersion())));
  a.equal(sha(read('cteni/asteroids/index.html')),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
  a.equal(sha(read('printouts/rl-asteroids/manifest-all.json')),'5d1d3914fe3787d250c2c7cb35e21534d55dc550c25c240347d862e563cebeae');
  a.equal(CQ9.historicalGame(),at('03520f1e8abd241b25eab46bf69af0972bb86edd','konverzace/christmas-quest/index.html'));

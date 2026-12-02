@@ -1,9 +1,25 @@
 {
   "kind": "LSH_TEACHER_CHANGELOG_V1",
   "schemaVersion": 1,
-  "latestAnnouncementSequence": 17,
-  "contentRevision": 13,
+  "latestAnnouncementSequence": 18,
+  "contentRevision": 14,
   "releases": [
+    {
+      "id": "lsh-2026-12-02-christmas-quest-cinematic-intro",
+      "sequence": 18,
+      "publishedAt": "2026-12-02",
+      "title": "Christmas Quest: filmový úvod",
+      "changes": [
+        {
+          "id": "conversation-cq-cinematic-intro",
+          "area": "conversation",
+          "category": "interface",
+          "title": "Desetisekundový úvod s volitelným zvukem",
+          "description": "Před první výpravou si hráč může připravit sluchátka, přehrát krátký film se zvukem nebo potichu, případně ho přeskočit. Karta je dostupná ve vývojářském náhledu. Sdílení se studenty je vypnuté.",
+          "teacherBenefit": "Přehrávání začíná až po volbě hráče. Při nedostupnosti videa lze rovnou pokračovat do hry."
+        }
+      ]
+    },
     {
       "id": "lsh-2026-12-02-christmas-quest-v012-audit",
       "sequence": 17,

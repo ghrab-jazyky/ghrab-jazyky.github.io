@@ -2,6 +2,7 @@
 // Preserve exact approved sequence 16 on immutable main. Permit only the
 // owner-dated append of the already reviewed R9 draft; no arbitrary sequence 17.
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),a=require('node:assert/strict');
+const intro=require('../../tools/cq-intro-release.cjs');
 const root=path.resolve(__dirname,'../..'),rel='language-skills-hub/data/teacher-changelog.json';
 const BASE='b0b5c6a2b432f4530954a660956e991a4ecf96e5',DRAFT_HEAD='406f9b168f50f849fa3c71c93e600bca62ffce3f',DATE='2026-12-02';
 const at=(r,p)=>cp.execFileSync('git',['show',r+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
@@ -21,6 +22,25 @@ function expected(){
  return JSON.stringify(n,null,2)+'\n';
 }
 function assertExact(raw){a.equal(raw,expected(),'exact owner-dated append only');return true}
-function assertLive(){return assertExact(read(rel))}
-function acceptHistoricalOr17(data,permitted){if(data.latestAnnouncementSequence===17){a.equal(JSON.stringify(data,null,2)+'\n',expected(),'exact approved CQ R9 successor');return}a.ok(permitted.includes(data.latestAnnouncementSequence),'unexpected release sequence')}
-module.exports={BASE,DATE,historical,expected,assertExact,assertLive,acceptHistoricalOr17};
+function assertIntro(raw){
+ const previous=at(intro.historicalCommit,rel);
+ assertExact(previous);
+ a.equal(crypto.createHash('sha256').update(raw).digest('hex'),intro.sha256.changelog,'exact CQ intro announcement');
+ const data=JSON.parse(raw),old=JSON.parse(previous);
+ a.equal(valid(data),true);
+ a.equal(data.latestAnnouncementSequence,old.latestAnnouncementSequence+1);
+ a.equal(data.contentRevision,old.contentRevision+1);
+ a.deepEqual(data.releases.slice(1),old.releases,'prior announcements preserved');
+ return true;
+}
+function assertLive(){
+ const raw=read(rel);
+ return JSON.parse(raw).latestAnnouncementSequence===18?assertIntro(raw):assertExact(raw);
+}
+function acceptPublished(data,permitted){
+ const raw=JSON.stringify(data,null,2)+'\n';
+ if(data.latestAnnouncementSequence===18)return assertIntro(raw);
+ if(data.latestAnnouncementSequence===17)return assertExact(raw);
+ a.ok(permitted.includes(data.latestAnnouncementSequence),'unexpected release sequence');
+}
+module.exports={BASE,DATE,historical,expected,assertExact,assertIntro,assertLive,acceptPublished};

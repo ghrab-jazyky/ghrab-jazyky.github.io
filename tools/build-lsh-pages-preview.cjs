@@ -4,6 +4,7 @@
 // a publication boundary, NOT confidentiality or access control.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
+const cqIntro=require('./cq-intro-release.cjs');
 const root=path.resolve(__dirname,'..');
 const output=path.join(root,'release-preview','site'),evidence=path.join(root,'release-preview','evidence');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -26,7 +27,7 @@ const forbiddenPart=/(^|\/)(?:\.git(?:hub)?|docs|tests|authoring|scripts|qa|node
 function allowed(p){
  if(p.includes('\\')||p.startsWith('/')||p.split('/').some(x=>!x||x==='.'||x==='..')||forbiddenPart.test(p))return false;
  if(/(^|\/)city-quest-f[01](\/|$)/.test(p))return false;
- if(p.startsWith('language-skills-hub/konverzace/christmas-quest/')&&p!=='language-skills-hub/konverzace/christmas-quest/index.html')return false;
+ if(p.startsWith('language-skills-hub/konverzace/christmas-quest/')&&!cqIntro.publicPaths.includes(p))return false;
  if(roots.has(p))return true;
  return prefixes.some(prefix=>p.startsWith(prefix))&&assetExtension.test(p);
 }
@@ -40,7 +41,8 @@ const checked=[
  ['language-skills-hub/konverzace/city-quest-f0/index.html',false],
  ['Language_Skills_Hub_E1_ZKUSEBNI_2026-11-04/zkusebni/index.html',false],
  ['language-skills-hub/konverzace/city-quest-f2/index.html',true],
- ['language-skills-hub/konverzace/christmas-quest/index.html',true],
+ ...cqIntro.publicPaths.map(p=>[p,true]),
+ ['language-skills-hub/konverzace/christmas-quest/other.mp4',false],
  ['language-skills-hub/konverzace/christmas-quest/original.html',false],
  ['language-skills-hub/printouts/rl-asteroids/en/A1/test-all.pdf',true],
  ['zkusebni/index.html',true]];
@@ -118,10 +120,13 @@ const cardChecks=cards.entries.map(c=>{
  const actual=sha(read(p));assert.equal(actual,manifest.contentHashes[c.id],c.id+' SHA256');
  return {id:c.id,path:p,sha256:actual};
 });
-// CQ R9-E: independent exact forward identity. A compatible rollback requires its own approved release.
-const cqR9Forward='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
-assert.equal(sha(read(src+'konverzace/christmas-quest/index.html')),cqR9Forward,'CQ R9 exact certified forward mismatch; re-certify before publication');
-assert.equal(manifest.contentHashes['cl-christmas-quest'],cqR9Forward,'CQ R9 exact forward manifest mismatch');
+// Keep the published R9 game independently pinned while certifying the intro successor.
+assert.equal(sha(pinnedBytes(cqIntro.historicalCommit,cqIntro.files.game)),cqIntro.historicalGameSha256,'CQ R9 historical runtime');
+for(const [kind,p] of Object.entries(cqIntro.files)){
+ assert.ok(tracked.includes(p),'Untracked CQ release file: '+p);
+ assert.equal(sha(read(p)),cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
+}
+assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.sha256.game,'CQ intro manifest mismatch');
 const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
 const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
 assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');

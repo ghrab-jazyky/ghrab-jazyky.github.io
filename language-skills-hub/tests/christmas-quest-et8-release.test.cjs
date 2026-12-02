@@ -34,7 +34,7 @@ test('ET8 actual release bytes and exact historical payloads',()=>{
 test('ET8 proposed changelog, exact previous 13 announcements',()=>{
  const published=JSON.parse(read('language-skills-hub/data/teacher-changelog.json')),draft=JSON.parse(read('language-skills-hub/docs/christmas-quest-et7-changelog-draft.json'));
  const {valid}=require('../assets/whats-new-data.js');a.equal(valid(published),true);
- CQLOG.acceptHistoricalOr17(published,[14,15,16]);a.equal(published.contentRevision,published.latestAnnouncementSequence-4);
+ CQLOG.acceptPublished(published,[14,15,16]);a.equal(published.contentRevision,published.latestAnnouncementSequence-4);
  const throughET={...published,latestAnnouncementSequence:14,contentRevision:10,releases:published.releases.filter(r=>r.sequence<=14)};
  a.equal(blob(JSON.stringify(throughET,null,2)+'\n'),'3fbbc174a92b7905f6216874397950027a13852d','immutable exact ET8 changelog');
  const previous={...throughET,latestAnnouncementSequence:13,contentRevision:9,releases:throughET.releases.slice(1)};

@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - 'tools/build-lsh-pages-preview.cjs'
+      - 'tools/cq-intro-release.cjs'
+      - 'language-skills-hub/konverzace/christmas-quest/**'
       - '.github/workflows/lsh-pages-approved-publish.yml'
       - '.github/workflows/lsh-pages-publication-preflight.yml'
       - 'language-skills-hub/cteni/asteroids/index.html'
@@ -68,7 +70,8 @@ jobs:
            assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),record.sha256,record.path);
            assert.ok(!/(^|\/)(docs|tests|authoring|scripts|qa|node_modules|\.github)(\/|$)/i.test(record.path),record.path);
           }
-          assert.ok(!report.files.some(f=>f.path.startsWith('language-skills-hub/konverzace/christmas-quest/')&&f.path!=='language-skills-hub/konverzace/christmas-quest/index.html'));
+          const cq=require('./tools/cq-intro-release.cjs');
+          assert.deepEqual(report.files.filter(f=>f.path.startsWith('language-skills-hub/konverzace/christmas-quest/')).map(f=>f.path).sort(),[...cq.publicPaths].sort());
           console.log('PASS complete allowlisted artifact: '+report.included+' files');
           NODE
       - uses: actions/upload-artifact@v4
