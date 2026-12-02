@@ -1,0 +1,33 @@
+name: CQ R9-D evidence and draft changelog verification (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9c-language-accessibility']
+    paths:
+      - 'docs/christmas-quest/cq-r9d/**'
+      - '.github/workflows/cq-r9d.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9c2-exact-pair
+          run-id: 46831226890
+          github-token: ${{ github.token }}
+          path: cq-r9c2-build
+      - name: Validate exact evidence, current main baseline and unapproved draft
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node docs/christmas-quest/cq-r9d/R9D_verify.cjs cq-r9c2-build
+          git diff --exit-code -- language-skills-hub tools

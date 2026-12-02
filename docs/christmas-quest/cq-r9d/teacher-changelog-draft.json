@@ -1,0 +1,33 @@
+{
+  "idSuffix": "christmas-quest-v012-audit",
+  "sequence": 17,
+  "contentRevision": 13,
+  "publishedAt": null,
+  "title": "Christmas Quest: jazyková revize a přehlednější expedice",
+  "changes": [
+    {
+      "id": "conversation-cq-v012-didactics",
+      "area": "conversation",
+      "category": "methodology",
+      "title": "Jazykový plán před hrou v Etiopii",
+      "description": "V misi Ztracený kalendář žáci nejprve sestaví trasu podle jazykových indicií a odpovědí na otázky k porozumění. Úlohy mají různé typy vztahů a instrukcí podle cílových úrovní A1–C2 v angličtině, španělštině, němčině a francouzštině. Ve dvojici mají hráči rozdílné indicie. Při chybě se mohou vrátit k zadání a zkusit plán znovu bez ztráty herních bodů. Karta zůstává uzamčena pro běžné použití a nelze ji sdílet se studenty.",
+      "teacherBenefit": "Po budoucím zpřístupnění lze využít čtení, vysvětlování indicií a společné rozhodování. Herní skóre není známka z jazyka."
+    },
+    {
+      "id": "conversation-cq-v012-interface",
+      "area": "conversation",
+      "category": "interface",
+      "title": "Přehlednější ovládání a kulturní obsah",
+      "description": "Upraveno rozložení dialogů a herních údajů pro malé displeje, klávesnicový posun jazykových podkladů a lokalizace cestovního pasu. Upřesněny byly informace o etiopských Vánocích. Závěr expedice zobrazuje získané artefakty a nabízí dobrovolnou jazykovou reflexi.",
+      "teacherBenefit": "Přehlednější orientace v zadání a prostor pro navazující kulturní diskusi."
+    },
+    {
+      "id": "conversation-cq-v012-save",
+      "area": "conversation",
+      "category": "functionality",
+      "title": "Srozumitelnější ochrana uloženého postupu",
+      "description": "Hra ověřuje lokální zápisy a omezuje souběžné ukládání z více záložek. Při nepotvrzeném zápisu relaci zastaví a vysvětlí, že poslední akce nemusela být uložena. Pokyny vedou k bezpečnému obnovení hry bez mazání dat prohlížeče.",
+      "teacherBenefit": "Učitel a žáci získají jasnější informaci při problémech s uložením. Úspěšný zápis se neslibuje, pokud jej nelze potvrdit."
+    }
+  ]
+}
