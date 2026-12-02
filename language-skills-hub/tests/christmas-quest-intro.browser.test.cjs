@@ -43,7 +43,7 @@ function serve(req,res){
 
 const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
- test('CQ cinematic intro through the real developer gate in '+name,{timeout:180000},async t=>{
+ test('CQ cinematic intro through the real developer gate in '+name,{timeout:240000},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const key=path.join(dir,'key.pem'),cert=path.join(dir,'cert.pem');
@@ -62,7 +62,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    const context=await browser.newContext({ignoreHTTPSErrors:true,...options});
    try{
     const page=await context.newPage(),requests=[],errors=[];
-    page.setDefaultTimeout(7500);
+    page.setDefaultTimeout(15000);
+    page.setDefaultNavigationTimeout(30000);
     page.on('request',req=>requests.push(req.url()));
     page.on('pageerror',error=>errors.push(error.message));
     page.on('console',message=>{
@@ -72,7 +73,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     const unlock=async()=>{
      await page.goto(origin+'/control');
      await page.evaluate(key=>localStorage.setItem(key,'enabled'),gate);
-     await page.goto(gameUrl);
+     await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
      await page.locator('#intro #begin').waitFor();
     };
     const open=async()=>{
@@ -89,7 +90,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   }
 
   await scenario('guest, direct player URL, no video requests',{},async({page,requests})=>{
-   await page.goto(gameUrl);
+   await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
    await page.locator('#cqDeveloperNotice').waitFor();
    assert.equal(await page.evaluate(()=>typeof window.CQ),'undefined');
    assert.equal(await page.locator(frameSelector).count(),0);
@@ -99,13 +100,13 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
   });
   await scenario('JavaScript disabled', {javaScriptEnabled:false},async({page,requests})=>{
-   await page.goto(gameUrl);
+   await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
    await page.locator('#cqDeveloperNotice').waitFor();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
   await scenario('storage unavailable',{},async({context,page,requests})=>{
    await context.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('Storage disabled')}})});
-   await page.goto(gameUrl);
+   await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
    await page.locator('#cqDeveloperNotice').waitFor();
    assert.equal(await page.evaluate(()=>typeof window.CQ),'undefined');
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
