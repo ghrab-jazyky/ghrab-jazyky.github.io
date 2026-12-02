@@ -128,7 +128,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    }
   }
 
-  await scenario('1280×500 audible, keyboard, full clip, atlas and reload',{viewport:{width:1280,height:500}},async({page,requests,unlock,open,pass})=>{
+  await scenario('1280×500 audible, keyboard, atlas and replay without changing progress',{viewport:{width:1280,height:500}},async({page,requests,unlock,open,pass})=>{
    await unlock();
    const frame=await open();
    const film=frame.locator('#film'),playWithSound=frame.locator('#start-sound');
@@ -153,6 +153,16 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').click();
    await pass();
    assert.equal(await page.locator(frameSelector).count(),0);
+
+   await page.reload();
+   const replay=page.getByRole('button',{name:'Play cinematic intro',exact:true});
+   const saved=await page.evaluate(key=>localStorage.getItem(key),progress);
+   await replay.click();
+   await frame.locator('#start-sound').waitFor();
+   await frame.locator('#gate-skip').click();
+   await frame.locator('#begin').click();
+   await pass();
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
   });
 
   for(const [label,width,height] of [['phone portrait',390,844],['phone landscape',844,390],['tablet portrait',768,1024]]){
