@@ -1,0 +1,8 @@
+/* CQ-R9-C1: retain the room heading in the accessibility tree in compact play.
+   The original h1 remains the only room heading; no extra layout space. */
+@media(max-height:500px) and (orientation:landscape) and (min-width:480px),
+       (orientation:portrait) and (max-width:850px) and (min-height:540px){
+ .hero{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .hero .route,.hero .sub,.hero .chapter{display:none}
+}
+#r9Dossier:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}

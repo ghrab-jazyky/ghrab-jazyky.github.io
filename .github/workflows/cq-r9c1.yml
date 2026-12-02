@@ -1,0 +1,38 @@
+name: CQ R9-C1 exact language and accessibility build (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9c-language-accessibility']
+    paths:
+      - 'docs/christmas-quest/cq-r9c1/**'
+      - '.github/workflows/cq-r9c1.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9b-b01-exact-pair
+          run-id: 46818728029
+          github-token: ${{ github.token }}
+          path: cq-r9b-b01-build
+      - name: Exact reversible language and accessibility patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          node docs/christmas-quest/cq-r9c1/R9C1_build.cjs cq-r9b-b01-build/candidate.html cq-r9b-b01-build/rollback.html cq-r9c1-build
+          node --test docs/christmas-quest/cq-r9c1/R9C1_parity.test.cjs 2>&1 | tee cq-r9c1-build/parity.log
+          git diff --exit-code -- language-skills-hub tools
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9c1-exact-pair
+          path: cq-r9c1-build/
+          if-no-files-found: warn
