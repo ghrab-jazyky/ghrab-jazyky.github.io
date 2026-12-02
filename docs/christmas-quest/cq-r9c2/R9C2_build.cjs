@@ -61,7 +61,9 @@ function transform(doc,expected){
    for(const [i,l] of levels.entries()){a.match(bank.variants[lang][l].culture[0],/Genna/);bank.variants[lang][l].culture[0]=texts[i]}
  }
  bank.sources.push({url:church,scope:'Ethiopian Orthodox parish calendar: 29 Tahsas and 28 Tahsas in leap-year reckoning; checked 2026-12-02. Gregorian conversion not asserted.'});
- const nextScript=edit(oldScript,[[bankRaw,JSON.stringify(bank)],[JSON.stringify(oldB1),JSON.stringify(facts.en[2])],['"reward":"07 JAN"','"reward":"GENNA"']]);
+ const levelRaw=oldScript.match(/^const LEVELS=(\[.*\]);$/m)[1],levelData=JSON.parse(levelRaw);
+ a.equal(levelData[0].culture,oldB1);a.equal(levelData[0].reward,'07 JAN');levelData[0].culture=facts.en[2];levelData[0].reward='GENNA';
+ const nextScript=edit(oldScript,[[bankRaw,JSON.stringify(bank)],[levelRaw,JSON.stringify(levelData)]]);
  new vm.Script(nextScript);
  const nextChild=edit(child,[[oldScript,nextScript],[token(oldScript),token(nextScript)]]);
  const journalRaw=rt.match(/^window\.CQ_CONTENT\.registerJournal\("ET",(.*)\);$/m)[1],journal=JSON.parse(journalRaw);
