@@ -1,0 +1,121 @@
+{
+  "schema": "cq-r9-evidence-ledger-v1",
+  "status": "HOLD",
+  "purpose": "R9-D evidence and release preparation only",
+  "productionAuthorized": false,
+  "studentAccessAuthorized": false,
+  "ownerApprovedDate": null,
+  "independentReview": "OPEN",
+  "originalR8Audit": "exact archive unavailable; do not mark every finding closed",
+  "baseline": {
+    "main": "b0b5c6a2b432f4530954a660956e991a4ecf96e5",
+    "cq": "d1a814e738809864e49e33a97699d8d76b3bf27b",
+    "manifestBlob": "eb3ca5954065d6a1ecda6e3ec24f1ba4d0d8f863",
+    "changelogBlob": "f3f869ba12400d896dd43940c8658b8e283cf4c4",
+    "publisherBlob": "31e6edf181a38f4388623d78eac801d282b86e68",
+    "asteroids": "a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1",
+    "existingCQ": "4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142",
+    "sequence": 16,
+    "revision": 12
+  },
+  "candidate": {
+    "run": 46831226890,
+    "artifact": 15580765307,
+    "name": "cq-r9c2-exact-pair",
+    "artifactDigest": "sha256:bcd9af1dc710aa9d4e3c4175f515bfbea360b5cb2c9e83519bc30cdbf5ab6682",
+    "expiresAt": "2027-03-02T07:15:51Z",
+    "forward": "0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939",
+    "rollback": "1736f35b88962b47bf432078be658c6b6ecc52af8adaf45704137038d1a5e58c",
+    "child": "6a6768bd697104b0383bfec298162c48d91ab15a288875a3d50a3478a866d248"
+  },
+  "runs": [
+    {
+      "stage": "R9-A original",
+      "id": 46742638186,
+      "head": "ed55384e73b372f426d3c185106f4b6dde20209f",
+      "result": "failure",
+      "pass": 5,
+      "fail": 4,
+      "scope": "Build + Chromium pass; WebKit failure, superseded only by targeted WebKit follow-up"
+    },
+    {
+      "stage": "R9-A B01",
+      "id": 46816478534,
+      "head": "c15d9414f19aaa6370a74952eb1ac23dd0d296f5",
+      "result": "success",
+      "pass": 4,
+      "fail": 0,
+      "scope": "WebKit supplemental acceptance"
+    },
+    {
+      "stage": "R9-B2 B01",
+      "id": 46818728029,
+      "head": "20f3f8da5d6b85d6479cb970e9fa98e07dac2e35",
+      "result": "success",
+      "pass": 9,
+      "fail": 0,
+      "scope": "Build + targeted actual plan and geometry"
+    },
+    {
+      "stage": "R9-C1 build",
+      "id": 46822463699,
+      "head": "676d072c8a52171c86662e7391a9902a229c755b",
+      "result": "success",
+      "pass": 1,
+      "fail": 0,
+      "scope": "9216 source task parity; not a native-speaker or actual browser certificate"
+    },
+    {
+      "stage": "R9-C1 browser initial",
+      "id": 46822666608,
+      "head": "041b5bd849cf4caa24ab9a12ede3eba4a0148047",
+      "result": "failure",
+      "pass": 0,
+      "fail": 8,
+      "scope": "Historical selector and keyboard failure"
+    },
+    {
+      "stage": "R9-C1 B01",
+      "id": 46829462897,
+      "head": "f96de1168b2cc52ad3156cfd09b02557bad8a3e8",
+      "result": "failure",
+      "pass": 4,
+      "fail": 4,
+      "scope": "WebKit pass; Chromium native scroll failure"
+    },
+    {
+      "stage": "R9-C1 B02",
+      "id": 46829907895,
+      "head": "70173dae2ca5fc4157a7d3d5ed9e8f341599014f",
+      "result": "success",
+      "pass": 9,
+      "fail": 0,
+      "scope": "Build and explicit focused scrolling, passport and targeted axe regression"
+    },
+    {
+      "stage": "R9-C2",
+      "id": 46831226890,
+      "head": "d1a814e738809864e49e33a97699d8d76b3bf27b",
+      "result": "success",
+      "pass": 9,
+      "fail": 0,
+      "scope": "Exact pair, localized data and fault-injection in 8 browser configurations; not rendered full campaign"
+    }
+  ],
+  "openGates": [
+    "R9-E blind/informed actual play comparison",
+    "R9-E exact integration against current main and protected Asteroids/96 PDFs",
+    "R9-E gate and targeted save/rollback migration, publication allowlist",
+    "R9-E final independent audit on exact integration commit and disposition of remaining audit findings",
+    "Owner-confirmed publication date and exact main SHA",
+    "Physical device and native-speaker / screen-reader assessment before student release",
+    "Student release separate decision"
+  ],
+  "monitoring": {
+    "appTelemetry": false,
+    "externalRequests": false,
+    "statusSource": "GitHub Actions exact run and artifact metadata; no inference from job name or elapsed time",
+    "productionHealth": "NOT_VERIFIED_BY_THIS_LEDGER",
+    "studentData": "Do not collect progress JSON, storage keys/values, identities, or answer data in incident reports; only synthetic fixtures in CI"
+  }
+}

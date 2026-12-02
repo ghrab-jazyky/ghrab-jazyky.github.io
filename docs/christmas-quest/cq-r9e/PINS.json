@@ -1,0 +1,17 @@
+{
+  "main": "b0b5c6a2b432f4530954a660956e991a4ecf96e5",
+  "prior": "b3b4aa87fda86476e357aeb629b552d143de3895",
+  "c2Commit": "d1a814e738809864e49e33a97699d8d76b3bf27b",
+  "c2Run": 46831226890,
+  "dRun": 46831795305,
+  "artifact": 15580765307,
+  "old": "4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142",
+  "forward": "0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939",
+  "rollback": "1736f35b88962b47bf432078be658c6b6ecc52af8adaf45704137038d1a5e58c",
+  "child": "6a6768bd697104b0383bfec298162c48d91ab15a288875a3d50a3478a866d248",
+  "asteroids": "a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1",
+  "manifestBlob": "eb3ca5954065d6a1ecda6e3ec24f1ba4d0d8f863",
+  "changelogBlob": "f3f869ba12400d896dd43940c8658b8e283cf4c4",
+  "publisherBlob": "31e6edf181a38f4388623d78eac801d282b86e68",
+  "branch": "cq/v0.12.0-r9e-final-integration"
+}
