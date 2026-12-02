@@ -212,7 +212,10 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    const saved=await page.evaluate(key=>localStorage.getItem(key),progress);
    const other=await context.newPage();
    await other.goto(origin+'/control');
-   await other.evaluate(key=>localStorage.removeItem(key),gate);
+   await Promise.all([
+    page.waitForEvent('domcontentloaded',{timeout:30000}),
+    other.evaluate(key=>localStorage.removeItem(key),gate)
+   ]);
    await page.locator('#cqDeveloperNotice').waitFor();
    assert.equal(await page.locator(frameSelector).count(),0);
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
