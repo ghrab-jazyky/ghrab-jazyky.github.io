@@ -1,0 +1,83 @@
+name: CQ R9-B2 actual language gate and real browser retest (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9b-didactics']
+    paths:
+      - 'docs/christmas-quest/cq-r9b-ui/**'
+      - '.github/workflows/cq-r9b-ui.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require immutable R9-A and core certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for spec in '46816478534 c15d9414f19aaa6370a74952eb1ac23dd0d296f5' '46817603125 9b2574c37193bce46b27db55ad3e03872338ce18'; do
+            read -r run sha <<< "$spec"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .head_sha)" = "$sha"
+          done
+          git diff --exit-code 9b2574c37193bce46b27db55ad3e03872338ce18 HEAD -- docs/christmas-quest/cq-r9b/R9B_core.cjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9a-exact-pair
+          run-id: 46742638186
+          github-token: ${{ github.token }}
+          path: cq-r9a-build
+      - name: Exact reversible child-only integration on both compatible builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          node docs/christmas-quest/cq-r9b-ui/R9B_build.cjs cq-r9a-build/candidate.html cq-r9a-build/rollback.html cq-r9b-ui-build
+          git diff --exit-code -- language-skills-hub tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cq-r9b-ui-exact-pair
+          path: cq-r9b-ui-build/
+          if-no-files-found: error
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9b-ui-exact-pair
+          path: cq-r9b-ui-build
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Actual reading-plan gate, negative submissions, privacy, geometry, reset and gameplay
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r9b-ui/R9B_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9b-ui-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r9b-ui-matrix/
+          if-no-files-found: warn
