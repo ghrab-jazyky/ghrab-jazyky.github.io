@@ -5,6 +5,12 @@ on:
     paths:
       - 'docs/christmas-quest/cq-r9e/R9E_OWNER_APPROVAL.json'
       - '.github/workflows/cq-r9e-dated-release.yml'
+      - 'language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs'
+      - 'language-skills-hub/tests/teacher-changelog-stage-f.browser.test.cjs'
+      - 'language-skills-hub/tests/christmas-quest-au6-gameplay.e2e.cjs'
+      - '.github/workflows/lsh-temporary-test-lock.yml'
+      - '.github/workflows/lsh-teacher-changelog-stage-d.yml'
+      - '.github/workflows/cq-au6-integration.yml'
 permissions:
   contents: read
   actions: read
