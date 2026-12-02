@@ -1,0 +1,51 @@
+name: CQ R9-C1 actual language and accessibility targeted retest (NO DEPLOY)
+on:
+  push:
+    branches: ['cq/v0.12.0-r9c-language-accessibility']
+    paths:
+      - 'docs/christmas-quest/cq-r9c1-browser/**'
+      - '.github/workflows/cq-r9c1-browser.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        lang: [en, es, de, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9b-b01-exact-pair
+          run-id: 46818728029
+          github-token: ${{ github.token }}
+          path: cq-r9b-b01-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: cq-r9c1-exact-pair
+          run-id: 46822463699
+          github-token: ${{ github.token }}
+          path: cq-r9c1-build
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+      - name: Real localized dossier, plan layout, keyboard scroll and targeted accessibility audit
+        env:
+          CQ_ENGINE: ${{ matrix.engine }}
+          CQ_LANG: ${{ matrix.lang }}
+        run: node docs/christmas-quest/cq-r9c1-browser/R9C1_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-r9c1-${{ matrix.engine }}-${{ matrix.lang }}
+          path: cq-r9c1-browser-matrix/
+          if-no-files-found: warn
