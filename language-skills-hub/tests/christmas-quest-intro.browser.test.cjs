@@ -86,7 +86,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     };
     await exercise({context,page,requests,unlock,open,pass});
     assert.deepEqual(errors,[],label+' browser errors');
-    assert.ok(requests.every(url=>url.startsWith(origin+'/')||/^(about|data):/.test(url)),label+' external request');
+    const external=requests.filter(url=>!url.startsWith(origin+'/')&&!/^(about|data):/.test(url));
+    assert.deepEqual(external,[],label+' external requests');
     console.log('PASS '+name+' '+label);
    }finally{await context.close()}
   }
