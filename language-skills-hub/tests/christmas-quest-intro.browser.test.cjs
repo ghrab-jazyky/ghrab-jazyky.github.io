@@ -23,6 +23,7 @@ const routes={
  ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
  ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
  ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
+ ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
  '/control':['text/html','<!doctype html><title>Control tab</title>']
 };
 
@@ -33,7 +34,7 @@ function serve(req,res){
  const bytes=Buffer.isBuffer(body)?body:Buffer.from(body);
  const headers={'Content-Type':type,'Cache-Control':'no-store','Content-Length':bytes.length};
  const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
- if(type.startsWith('video/')){
+ if(type.startsWith('video/')||type.startsWith('audio/')){
   headers['Accept-Ranges']='bytes';
   if(range){
    const start=Number(range[1]),end=Math.min(Number(range[2]||bytes.length-1),bytes.length-1);
@@ -152,8 +153,19 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(playback.ended,'true',JSON.stringify(playback));
    assert.ok(playback.duration>=10&&playback.duration<10.1,JSON.stringify(playback));
    await checkLayout(frame);
+   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
    await begin.press('Enter');
    await pass();
+   await page.waitForFunction(()=>document.querySelector('#cqAtlasJingle')?.currentTime>0.15);
+   assert.ok(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')));
+   await page.locator('#travel').click();
+   await page.locator('#cqAtlasJingle').waitFor({state:'detached',timeout:1700});
+   await page.locator('#scene').waitFor();
+   const playedRequests=requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length;
+   await page.locator('nav [data-go="atlas"]').click();
+   await pass();
+   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
+   assert.equal(await page.locator('#cqAtlasJingle').count(),0);
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),true);
    await page.reload();
    await page.locator('#intro #begin').click();
@@ -172,7 +184,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   });
 
   for(const [label,width,height] of [['phone portrait',390,844],['phone landscape',844,390],['tablet portrait',768,1024]]){
-   await scenario(label+' muted, pause, resume and skip',{viewport:{width,height},hasTouch:true},async({unlock,open,pass})=>{
+   await scenario(label+' muted, pause, resume and skip',{viewport:{width,height},hasTouch:true},async({page,requests,unlock,open,pass})=>{
     await unlock();
     const frame=await open(),film=frame.locator('#film');
     await frame.locator('#start-muted').tap();
@@ -187,6 +199,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await checkLayout(frame);
     await frame.locator('#begin').tap();
     await pass();
+    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+    assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
    });
   }
 
