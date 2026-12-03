@@ -48,4 +48,4 @@ Při prvním dokončení filipínské mise hra po třetím lampionu uloží hrá
 
 ## Znělka při prvním otevření atlasu
 
-Po dokončení prvního intra se v atlasu přehraje přibližně desetisekundová znělka, pokud hráč ponechal zvuk intra zapnutý. Znělka postupně dozní a při odchodu z atlasu se ztiší dříve. Při ztlumeném intru, přeskočení bez zvolení zvuku nebo opakovaném otevření atlasu se znělka nenačítá. Zvukový soubor `atlas-jingle-v1.mp3` se načítá místně.
+Intro plynule dozní a automaticky otevře atlas. Po prvním přechodu zazní přibližně desetisekundová znělka, pokud byl film přehráván se zvukem. Znělka postupně dozní a při odchodu z atlasu se ztiší dříve. Při ztlumeném intru, přeskočení bez zvolení zvuku nebo opakovaném otevření atlasu se znělka nenačítá. Zvukový soubor `atlas-jingle-v1.mp3` se načítá místně.
