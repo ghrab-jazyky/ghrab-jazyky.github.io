@@ -1,0 +1,27 @@
+# Matice CQ-CINE-00 a příštích bran
+
+| ID | Priorita | Předpoklad a očekávaný výsledek | Výsledek baseline a důkaz |
+|---|---|---|---|
+| BASE-01 | Povinné | Produkční HTML, média, manifest a changelog odpovídají výchozímu commitu. | PASS, 12/12 SHA-256 podle tools/cq-intro-release.cjs. |
+| ACC-01 | Povinné | Bez aktivace se hra nespustí ani přímou cestou. Zamítnuté úložiště, vypnuté JS a odvolání aktivace zachovají blokaci/postup. | PASS v cílených scénářích; přímá produkční cesta ukázala zámek. |
+| AUD-01 | Povinné | První explicitní volba zvuku nastaví hudbu i efekty; přetrvá reload a hráč ji nezmění replayem nebo přeskočením před volbou. Bez samočinného zvuku. | PASS v 19scénářové sadě, vlastní Chromium a předchozí CI Chromium + WebKit. |
+| VID-01 | Povinné | Intro vede jednou na atlas, znělka jen při prvním povoleném přehrání, přechod PH→CO a finále mají skip/fallback. | PASS v cílených scénářích včetně reduced motion, chybějících médií a uložené sbírky. |
+| SAVE-01 | Povinné | Stávající postup v3, přerušení a návrat, odměny bez duplikace. | Cílené uložení a návrat PASS (AUD-01/VID-01). Celý rozsah migrace a všech osmi destinací NOT RUN v CQ-CINE-00. |
+| GAME-01 | Povinné | Osm destinací funkčních v EN/ES/DE/FR, A1–C2 a SOLO/PAIR. | Obsah zjištěn v kódu a dokumentaci. Vlastní celokampaňový E2E průchod/GAME-01 NOT RUN. |
+| EDU-01 | Povinné | Učitelem předvolená varianta se respektuje, žák ji nemění; studijní obsah, hodnocení a podpora zůstávají. | Výchozí sdílení a QR zablokováno (CQ-A08). Žákovská cesta BLOCKED při výchozím režimu. |
+| VOC-01 | Povinné | Uložit slovo přes sdílené LSH úložiště, reload a otevření v hlavním slovníčku. | Cesta v kódu ověřena. Nový E2E a fyzické iOS/iPadOS NOT RUN. |
+| UX-01 | Povinné | Klávesnice, dotyk, viditelný fokus, orientace a reduced motion přes relevantní šířky 320, 375/390, 768, 1024 a 1440. | Cílený test intra na desktopu, telefonu na výšku/šířku a tabletu PASS. Celá kampaň a fyzická zařízení NOT RUN. |
+| NET-01 | Povinné | Žádné externí požadavky ani CSP chyby při cílených tocích. | PASS cílená sada. Znovu ověřit v plném běhu kandidáta. |
+| PERF-01 | Povinné | Přenos, cache, čas do interaktivity, plynulost a odolnost při souběhu. | Základ přenosu a laboratorního načtení naměřen, návrh limitů čeká na S1. 30 klientů školní Wi-Fi NOT RUN. |
+| CLASS-01 | Povinné | Vyučovací průchod do 45 min, zohledněny tři pásma a SOLO/PAIR, slabší žáci využijí stávající nápovědy, silnější mohou dokončit reflexi a bonus. | Délka filmových souborů naměřena, čas lidí a úplný průchod NOT RUN. |
+| REL-01 | Povinné | Kandidát projde všemi povinnými testy, třemi prohlížeči, nezávislou revizí, schválením SHA a přístupu. | Gate A/B a vydání čekají na budoucí etapy. Firefox a fyzická zařízení NOT RUN. |
+
+Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs`, analogicky WebKit. Místní běh 3. 12. na Node 24 a Chromium 143.0.7499.0, lokální HTTPS a bajty shodné s produkcí, volitelný CQ_CHROMIUM_PATH. PR #214 běh 47154367127 má 19 scénářů pro každý testovaný prohlížeč, navíc statickou regresi a publikační preflight. Evidence pro kandidáta Aurora musí být znovu pořízená na jeho vlastním SHA.
+
+## Výkonnost 3. 12. 2026 a návrh rozpočtu
+
+- Produkční HTTP měření: třikrát `curl --compressed` na index.html přes dostupný síťový segment. Přenesené tělo 9 945 131 B ve všech bězích, TTFB 3,38–8,06 s, celkem 3,84–8,29 s. Samostatné curl požadavky netestují prohlížečovou cache. Pouhý souběžný start 30 zařízení představuje cca 298 MB pro tento jeden soubor, bez videa a dalších požadavků.
+- Laboratoř: Chromium 143.0.7499.0, stejné herní bajty, lokální HTTP, gzip, 5 nových kontextů na profil. Čas do viditelného tlačítka ověřeného Playwrightem. Desktop 1440×900 bez omezení: medián 0,51 s při prvním načtení, 0,53 s při opakovaném. Mobil 390×844, 10 Mb/s dolů, 2 Mb/s nahoru, 80 ms, 4× pomalejší CPU: 10,15 s první, 9,68 s opakované. Každé opakované načtení v tomto běhu přeneslo stejných 9 887 019 B podle Navigation Timing. Ověřená cache s nulovým přenosem zůstává k měření.
+- Vstup na Island, samostatný nesíťově omezený běh 390×844 s reduced motion: 301 intervalů za 5 s, p95 16,8 ms. Výsledek platí pro krátký klidový vzorek, plynulost při aktivní scéně a běžném pohybu je samostatná kontrola.
+- Filmové stopáže z ffprobe: intro 10,05 s + Filipíny–Kolumbie 4,58 s + finále 9,02 s = přibližně 23,65 s. Znělka atlasu 9,64 s může hrát pod atlasem. Čas nezahrnuje čekání na volbu, přenos, přechody ani práci žáka.
+- Návrh pro Gate B: hlavní cesta do prvního ovládání před výběrem filmu ≤2,0 MB přenesených a medián ≤3,5 s na uvedeném mobilním profilu. Aktivně zvolené schválené intro včetně cesty před filmem celkem ≤8 MB, média misí načítat po vstupu nebo v neblokujícím fallbacku. Na scénách bez filmů cíl p95 intervalu ≤33,3 ms při běžné interakci v určeném měření. Pro souběh 30 izolovaných studených startů při 100 Mb/s sdíleném limitu ověřit p95 do prvního ovládání ≤10 s, bez hromadného okamžitého stahování filmů. Měření na školní síti odděleně podle možností. Výukový cíl 45 min potvrdit kontrolovaným lidským průchodem, s technickým testem dokončitelnosti všech misí jako samostatnou kontrolou.
