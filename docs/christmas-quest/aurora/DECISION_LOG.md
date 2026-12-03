@@ -4,7 +4,7 @@
 | D00 | Vlastník 3. 12. 2026 schválil zahájení výchozího auditu CQ-CINE-00, izolovanou větev a report S1. | Schváleno |
 | AUR-DEC-01 | Termín výuky 14.–18. 12., termíny Gate B a vydání, zmrazení. | K rozhodnutí na S1 |
 | AUR-DEC-02 | Dodat prototyp The Frozen Workshop nebo výslovně schválit náhradní referenci. | Otevřeno před výtvarnou částí Gate A |
-| AUR-DEC-03 | Zdroj/licence/náklady, poslechová dávka S01, S03, S04, A1 a I02 po dvou, hudba H01 a výchozí stav zvuku. | Částečně: D02–D04, H01 a výchozí stav otevřeny |
+| AUR-DEC-03 | Zdroj/licence/náklady, poslechová dávka S01, S03, S04, A1 a I02 po dvou, hudba H01 a výchozí stav zvuku. | Částečně: D02–D05, H01 a výchozí stav otevřeny |
 | AUR-DEC-04 | Zámek pro vlastníka, pilot pro vybraný okruh nebo přístup žákům. Sdílení žákům a QR jsou dnes vypnuté. | Samostatná autorizace před změnou přístupu |
 | AUR-DEC-05 | Výkonnostní rozpočet, výsledky měření, rozsah a pořadí destinací. | K rozhodnutí na S1 |
 | AUR-DEC-06 | Nezávislý oponent Gate A/B. | Otevřeno |
@@ -12,3 +12,4 @@
 | D02 | Rozpočet zvuku 0 Kč. Podkladem první dávky jsou vybrané nahrávky CC0. | Potvrzeno vlastníkem |
 | D03 | Vlastník vybral S01 A, S03 B, S04 A, A1 A a I02 B a schválil jejich zapojení do vývojové větve. | Potvrzeno, viz D04 |
 | D04 | Vlastník 3. 12. 2026 odpověděl na přejímku kandidáta ee8af15 (S01, S03, S04, A1, I02) „souhlasím se vším“. První dávku ponechat bez požadavku na změnu hlasitosti či zdroje, pokračovat přípravou zbývajících šesti povinných zvuků s rozpočtem 0 Kč. | Schváleno vlastníkem; konkrétní poslechový protokol a fyzický iPad nejsou doloženy; S2 ani release tím nejsou uzavřeny. |
+| D05 | Vlastník schválil druhou dávku: S02 A, S05 B, S06 A, S07 B, A2 A, A3 A; pokračovat podle výběru. Zachovat první dávku a rozpočet 0 Kč. | Výběr schválen. Pět zdrojových stránek CC0 ověřeno 3. 12. 2026; S06 odvozenina S04. Binární stažení, zpracování, integrace a přejímka čekají; nejde o schválení GATE A, S2 nebo release. |
