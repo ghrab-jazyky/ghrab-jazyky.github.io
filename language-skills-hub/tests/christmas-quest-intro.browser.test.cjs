@@ -136,6 +136,23 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    }
   }
 
+  async function checkGameSound(page,music,effects){
+   const settings=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).settings,progress);
+   assert.deepEqual([settings.music,settings.effects],[music,effects]);
+   for(const [key,value] of [['music',music],['effects',effects]]){
+    const button=page.locator(`#graphicsConfig [data-setting="${key}"][data-value="${value}"]`);
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+   }
+  }
+  async function seedGameSound(page,music,effects){
+   await page.evaluate(({key,music,effects})=>{
+    const save=JSON.parse(localStorage.getItem(key));
+    Object.assign(save.settings,{music,effects});
+    if(!window.CQ.save(localStorage,save,key))throw Error('Could not write sound fixture');
+   },{key:progress,music,effects});
+   await page.reload();
+  }
+
   await scenario('1280×500 audible, keyboard, atlas and replay without changing progress',{viewport:{width:1280,height:500}},async({page,requests,unlock,open,pass})=>{
    await unlock();
    const frame=await open();
@@ -165,6 +182,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.ok(played?.[0]>=10&&played[1]<10.1,JSON.stringify(played));
    assert.equal(await page.locator(frameSelector).count(),0);
    await page.waitForFunction(()=>document.querySelector('#cqAtlasJingle')?.currentTime>0.15);
+   await checkGameSound(page,true,true);
    assert.ok(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')));
    await page.locator('#travel').click();
    await page.locator('#cqAtlasJingle').waitFor({state:'detached',timeout:1700});
@@ -179,14 +197,17 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').click();
    await pass();
    assert.equal(await page.locator(frameSelector).count(),0);
+   await checkGameSound(page,true,true);
 
    await page.reload();
    const replay=page.getByRole('button',{name:'Play cinematic intro',exact:true});
    const saved=await page.evaluate(key=>localStorage.getItem(key),progress);
    await replay.click();
-   await frame.locator('#start-sound').waitFor();
-   await frame.locator('#gate-skip').click();
+   await frame.locator('#start-muted').click();
+   await frame.locator('main[data-state=playing]').waitFor();
+   await frame.locator('#skip').click();
    await pass();
+   await checkGameSound(page,true,true);
    assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
   });
@@ -194,6 +215,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   for(const [label,width,height] of [['phone portrait',390,844],['phone landscape',844,390],['tablet portrait',768,1024]]){
    await scenario(label+' muted, pause, resume and skip',{viewport:{width,height},hasTouch:true},async({page,requests,unlock,open,pass})=>{
     await unlock();
+    if(label==='phone portrait')await seedGameSound(page,true,true);
     const frame=await open(),film=frame.locator('#film');
     await frame.locator('#start-muted').tap();
     await frame.locator('main[data-state=playing]').waitFor();
@@ -205,24 +227,29 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await frame.locator('main[data-state=playing]').waitFor();
     await frame.locator('#skip').tap();
     await pass();
+    await checkGameSound(page,false,false);
     assert.equal(await page.locator('#cqAtlasJingle').count(),0);
     assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
    });
   }
 
-  await scenario('preflight skip without downloading video',{},async({requests,unlock,open,pass})=>{
+  await scenario('preflight skip preserves sound settings without downloading video',{},async({page,requests,unlock,open,pass})=>{
    await unlock();
+   await seedGameSound(page,true,false);
    const frame=await open();
    await frame.locator('#gate-skip').click();
    await pass();
+   await checkGameSound(page,true,false);
    assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
   });
-  await scenario('missing media fallback',{},async({context,unlock,open,pass})=>{
+  await scenario('missing media falls back while retaining the sound choice',{},async({context,page,unlock,open,pass})=>{
    await context.route(/intro-v1\.2\.(mp4|webm)(\?|$)/,route=>route.fulfill({status:404}));
    await unlock();
    const frame=await open();
    await frame.locator('#start-sound').click();
    await pass();
+   await checkGameSound(page,true,true);
+   assert.equal(await page.locator('#cqAtlasJingle').count(),0);
   });
   await scenario('missing player fallback',{},async({context,page,unlock,pass})=>{
    await context.route(/intro-v1\.2\.html(\?|$)/,route=>route.fulfill({status:404}));
