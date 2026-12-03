@@ -16,8 +16,8 @@ const files=Object.freeze({
   "version": "language-skills-hub/version.json"
 });
 const sha256=Object.freeze({
-  "game": "8accee5532cc5a1bb39b6f62f3209a4a9b3a921833e5b532ff7458229df609d8",
-  "player": "956ae0fcfbda9c2e6d3901d0c38939cfa2f08d4f9d1b822fee94a25eeb8857f4",
+  "game": "2f8e42bbb640e93627e0d1dbbd7e45ad4cb58130e7becfdddd1b463154e2bc0f",
+  "player": "aa4e47e435c087f92e4367a660ebbec1236511e2db83bb872488aec8a4af4566",
   "mp4": "3c31e3b8bb7b6691ed39da9bd03f9d818731c8c3b28cba92f1e192a6413479e6",
   "webm": "feaa566c729f6d950f218b46b021238ac85a8300abc37c35dbeec335f98d56be",
   "finaleMp4": "2473fe0b0b62323f02896947056db0edcc7e8a6a6568853b14b67eaf4e07e0ba",
@@ -27,7 +27,7 @@ const sha256=Object.freeze({
   "introAudioPrime": "7a1677bbe28e45e514f41fb8bb558461bcebee2d9b4adaaf4caced5bf886750f",
   "atlasJingle": "c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b",
   "changelog": "b7ca87a29b05f43be22e6a51cf8d54a6ebf236647d8fb363a7ebecd4ea6f9c60",
-  "version": "9475d3eeb28b93017551cf56390705d62f4d987bff3ed4e45e0321f8a8500b1c"
+  "version": "36e63cab3d3e5cf7ce32301f816ae0e4a297afa5e05e17da9c76c44ead03611a"
 });
 const historicalCommit='ebc0b08961aede42133271f5d98c57cc78f1437a';
 const historicalGameSha256='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
