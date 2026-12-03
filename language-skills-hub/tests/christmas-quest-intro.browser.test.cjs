@@ -86,7 +86,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     };
     await exercise({context,page,requests,unlock,open,pass});
     assert.deepEqual(errors,[],label+' browser errors');
-    const external=requests.filter(url=>!url.startsWith(origin+'/')&&!/^(about|data):/.test(url));
+    // WebKit reports media-control resources as same-origin blob URLs.
+    const external=requests.filter(url=>!url.startsWith(origin+'/')&&!url.startsWith('blob:'+origin+'/')&&!/^(about|data):/.test(url));
     assert.deepEqual(external,[],label+' external requests');
     console.log('PASS '+name+' '+label);
    }finally{await context.close()}
