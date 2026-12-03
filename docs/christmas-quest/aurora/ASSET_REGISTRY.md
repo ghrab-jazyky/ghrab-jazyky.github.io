@@ -24,3 +24,18 @@ Identita publikovaných souborů a jejich alternativy jsou v `tools/cq-intro-rel
 | I02 B | [Footsteps in Snow, SoundBiterSFX](https://freesound.org/people/SoundBiterSFX/sounds/730914/) | I02_kroky_snih.mp3, 1,42 s | Potvrzená správná stopa, jedna zvuková reakce za interakci. |
 
 Vše MP3, 44,1 kHz, ze schválených MP3 předposlechů. Efekty jsou mono, A1 má uvnitř souboru 2s prolínání. Původní WAV vyžadují přihlášení ke stažení. Kontrolní součty a přesné cesty jsou v `tools/cq-intro-release.cjs`. Při selhání média hra zachovává textovou a vizuální odezvu a pokračuje. Náklady 0 Kč. Test plynulosti fyzického iPadu a poslech v kandidátovi vlastníkem čekají na přejímku.
+
+## Druhá dávka – D05, schválený výběr, zatím nezapojeno
+
+Zdrojové stránky všech pěti externích nahrávek byly ověřeny 3. 12. 2026: licence Creative Commons 0 (CC0), náklady 0 Kč. Přímý binární přístup z aktuálního prostředí selhal (DNS); žádné nové MP3 zatím nejsou přidané, zpracování a poslech nejsou doloženy. Následující délky a názvy výstupu jsou návrh realizátora v mezích inventáře, nikoliv naměřené parametry.
+
+| ID | Schválený zdroj a původní délka | Plánovaný výstup a použití |
+|---|---|---|
+| S02 A | [Chime, schreibsel](https://freesound.org/people/schreibsel/sounds/539915/) (MP3 1,416 s) | S02_splneno.mp3, cca 1–1,5 s; správně dokončený dílčí úkol, ne každé kliknutí. |
+| S05 B | [Wax seal, Cerise_Virtuelle](https://freesound.org/people/Cerise_Virtuelle/sounds/759526/) (WAV 1,311 s) | S05_razitko.mp3, cca 0,5–1 s; jednou při nově získaném razítku, ne při opakovaném otevření pasu. |
+| S06 A | Odvozenina schváleného S04 A (johnnyguitar01, CC0; identita původního MP3 dle release manifestu). | S06_tajemstvi.mp3, cca 1–1,5 s; pouze první nalezení skrytého bonusu, odlišit od odměny S04. |
+| S07 B | [Opening and closing a letter, Aurelon](https://freesound.org/people/Aurelon/sounds/698199/) (MP3 36,965 s) | S07_dopis.mp3, cca 1–1,5 s; vybrat skutečný úsek otevírání, ne vkládání dopisu zpět; spustit po potvrzeném otevření. |
+| A2 A | [Crickets – Warm Summer Night – Ambient.wav, Speziax](https://freesound.org/people/Speziax/sounds/645329/) (WAV 115,885 s) | A2_teple_prostredi.mp3, 30–60 s; klidná smyčka pro vhodné venkovní scény podle Art Bible. |
+| A3 A | [Fireplace Fire Crackling, RyanKingArt](https://freesound.org/people/RyanKingArt/sounds/717579/) (M4A 60,836 s) | A3_ohen.mp3, 30–60 s; pouze pro vhodné interiéry podle Art Bible. |
+
+Před integrací získat autorizované originály nebo veřejné CC0 předposlechy, uchovat původ, SHA-256 a skutečné parametry, otestovat dekódování, střih, přechody smyček a hlasitost. Při absenci vzorku nebo selhání audio dekodéru nesmí vzniknout překážka ve hře. S04 má přednost před slabšími efekty; nedoplnit druhou souběžnou ambientní vrstvu. Původní média první dávky se nemění. H01 nadále není schváleno.
