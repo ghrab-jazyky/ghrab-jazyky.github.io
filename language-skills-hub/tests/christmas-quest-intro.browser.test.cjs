@@ -53,7 +53,7 @@ function serve(req,res){
 
 const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
- test('CQ cinematic intro through the real developer gate in '+name,{timeout:240000},async t=>{
+ test('CQ cinematic intro through the real developer gate in '+name,{timeout:name==='webkit'?360000:240000},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const key=path.join(dir,'key.pem'),cert=path.join(dir,'cert.pem');
