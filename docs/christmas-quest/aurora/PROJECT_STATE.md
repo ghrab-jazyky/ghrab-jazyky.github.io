@@ -20,3 +20,5 @@ Další autorizovaný krok závisí na S1. Pro termín výuky 14.–18. 12. plat
 ## CQ-CINE-01 · kandidát první dávky
 
 První zvuky jsou připojené na Islandu a atlasu. Obsah ostatních misí, vývojářský zámek, uložený postup v3 a přístup ke hře zůstávají z výchozího stavu. Prostředí čte stávající volbu hudby, krátké zvuky stávající volbu efektů. Schválené položky a vazby jsou v ASSET_REGISTRY. Nasazení v této etapě není autorizované.
+
+Přejímka dávky: ověřit hlasitost S03, S04 a A1 s ostatními zvuky přímo v kandidátovi. Poté zopakovat poslech ztlumení, pauzy, návratu a švu smyčky v Safari na skutečném iPadu. Cílené automatizované scénáře v Chromiu a linuxovém WebKitu pokryly všech pět zvuků, přechod na atlas, ztlumenou hru bez nových zvukových požadavků a dokončení části mise při chybě média. Lokální publikační preflight ověřil 36 karet a 96 PDF.
