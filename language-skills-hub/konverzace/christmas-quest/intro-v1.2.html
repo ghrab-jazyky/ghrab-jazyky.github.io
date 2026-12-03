@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3Q27s4yC+CypdsjMRlTAms7uIh1HrRDjffIWGtvKlxk='; style-src 'sha256-fZKFlt4n+lSNsguLyDfFpv69zVs8mr9QRTp6aqylXBw='; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U7VW56hQ7RdGvnG6a4YHMM5VKYA8ku5Lr7FwUlYo118='; style-src 'sha256-fZKFlt4n+lSNsguLyDfFpv69zVs8mr9QRTp6aqylXBw='; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b12">
@@ -117,9 +117,9 @@
 <div class="sound-medallion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a1 1 0 0 1-1-1v-6ZM21 13h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1v-6Z"/></svg></div>
 <div class="eyebrow">Christmas Quest &middot; Cinematic prologue</div>
 <h2 id="gate-title">Before the journey begins</h2>
-<p id="gate-copy">For the full experience, <strong>turn up your volume or put on your headphones</strong> before you start.</p>
+<p id="gate-copy">Choose whether to hear <strong>the intro and the game</strong>. You can change music and sound effects in Settings.</p>
 <div class="gate-actions">
-<button class="begin" type="button" id="start-sound"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5L6 9H3V15H6L11 19Z M15 8Q20 12 15 16M18 5Q25 12 18 19"/></svg>Play intro with sound</button>
+<button class="begin" type="button" id="start-sound"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5L6 9H3V15H6L11 19Z M15 8Q20 12 15 16M18 5Q25 12 18 19"/></svg>Continue with sound</button>
 <button class="control" type="button" id="start-muted"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5L6 9H3V15H6L11 19Z M16 9L22 15M22 9L16 15"/></svg>Continue without sound</button>
 </div>
 <div class="gate-meta"><span>10-second intro &middot; Starts when you're ready</span><button class="control" type="button" id="gate-skip">Skip intro</button></div>
@@ -146,8 +146,13 @@
 const root=document.getElementById('cq-intro'),$=id=>document.getElementById(id),film=$('film'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 if(window.parent===window)return;
 root.hidden=false;
-let state='preflight',sound=false,played=false,run=0,raf=0,watchdog=0,lastPct=-1;
-function tell(type,smooth=false){window.parent.postMessage({cqIntro:'1.2',type,smooth,withSound:type==='complete'&&sound&&played},'*')}
+const replay=new URLSearchParams(location.search).has('replay');
+if(replay)$('gate-copy').textContent='Choose whether to hear this replay of the intro.';
+let state='preflight',sound=false,soundChosen=false,played=false,run=0,raf=0,watchdog=0,lastPct=-1;
+function tell(type,smooth=false){
+ window.parent.postMessage({cqIntro:'1.2',type,smooth,withSound:type==='complete'&&sound&&played,
+  gameSound:type==='complete'&&!replay&&soundChosen?sound:null},'*');
+}
 function loadClip(){
  if(film.hasAttribute('src'))return;
  const supportsWebm=film.canPlayType('video/webm; codecs="vp9, opus"');
@@ -182,7 +187,7 @@ function tick(id){
 function armWatchdog(id){clearTimeout(watchdog);let t=film.currentTime;watchdog=setTimeout(()=>{if(id===run&&(state==='playing'||state==='loading')){if(film.currentTime<=t+.03)finish('error');else armWatchdog(id)}},4500)}
 async function start(reset=true){const id=++run;stopTimers();$('notice').textContent='';if(reset){try{film.currentTime=0}catch{}setProgress(0);reveal(0)}updateSound();stateUI('loading');loadClip();armWatchdog(id);try{await film.play();if(id!==run)return;played=true;stateUI('playing');tick(id);armWatchdog(id)}catch(e){if(id===run)finish(film.error?'error':'blocked')}}
 function pause(){if(state!=='playing')return;run++;stopTimers();film.pause();stateUI('paused');$('notice').textContent='Intro paused.'}
-function launch(withSound){if(state!=='preflight')return;sound=withSound;start(true);$('play').focus({preventScroll:true})}
+function launch(withSound){if(state!=='preflight')return;soundChosen=true;sound=withSound;start(true);$('play').focus({preventScroll:true})}
 $('start-sound').addEventListener('click',()=>launch(true));
 $('start-muted').addEventListener('click',()=>launch(false));
 $('gate-skip').addEventListener('click',()=>{if(state==='preflight')finish('skipped')});
