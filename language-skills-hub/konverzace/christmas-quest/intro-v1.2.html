@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lHMvZwtqU4vnSbdVXg0yYSNCNnpqEyIoO7AmQvYPd0Q='; style-src 'sha256-xJNnqGl8YBtYe6N0P601uzP2GogYpwHqK71bDpgi3sI='; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2BQVhEr69sGhOYFVoKElslBtv5U2VtvMs9pTwNlZeXw='; style-src 'sha256-xJNnqGl8YBtYe6N0P601uzP2GogYpwHqK71bDpgi3sI='; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b12">
@@ -147,7 +147,7 @@ const root=document.getElementById('cq-intro'),$=id=>document.getElementById(id)
 if(window.parent===window)return;
 root.hidden=false;
 let state='preflight',sound=false,run=0,raf=0,watchdog=0,lastPct=-1;
-function tell(type){window.parent.postMessage({cqIntro:'1.2',type},'*')}
+function tell(type){window.parent.postMessage({cqIntro:'1.2',type,withSound:type==='complete'&&sound},'*')}
 function loadClip(){
  if(film.hasAttribute('src'))return;
  const supportsWebm=film.canPlayType('video/webm; codecs="vp9, opus"');

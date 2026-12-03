@@ -45,3 +45,7 @@ Vydání přidává do publikačního seznamu `finale-v1.mp4` a `finale-v1.webm`
 ## Přechod z Filipín do Kolumbie
 
 Při prvním dokončení filipínské mise hra po třetím lampionu uloží hráčův vlastní parol a přehraje krátký film s otevírajícím se atlasem. Po přehrání se v atlasu předvybere Kolumbie. Při omezeném pohybu, výkonovém nastavení nebo nedostupnosti média vede hra do stejného atlasu i bez filmu. Spojení používá místní soubory `parol-atlas-v1.mp4` a `parol-atlas-v1.webm`.
+
+## Znělka při prvním otevření atlasu
+
+Po dokončení prvního intra se v atlasu přehraje přibližně desetisekundová znělka, pokud hráč ponechal zvuk intra zapnutý. Znělka postupně dozní a při odchodu z atlasu se ztiší dříve. Při ztlumeném intru, přeskočení bez zvolení zvuku nebo opakovaném otevření atlasu se znělka nenačítá. Zvukový soubor `atlas-jingle-v1.mp3` se načítá místně.
