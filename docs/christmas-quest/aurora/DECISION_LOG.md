@@ -9,3 +9,5 @@
 | AUR-DEC-05 | Výkonnostní rozpočet, výsledky měření, rozsah a pořadí destinací. | K rozhodnutí na S1 |
 | AUR-DEC-06 | Nezávislý oponent Gate A/B. | Otevřeno |
 | D01 | Název větve cq/aurora-cinematic a dokumentace docs/christmas-quest/aurora podle existující struktury. | Provozní volba realizátora v rámci CQ-CINE-00 |
+| D02 | Rozpočet zvuku 0 Kč. Podkladem první dávky jsou vybrané nahrávky CC0. | Potvrzeno vlastníkem |
+| D03 | Vlastník vybral S01 A, S03 B, S04 A, A1 A a I02 B a schválil jejich zapojení do vývojové větve. | Potvrzeno pro první dávku, přejímka zvuku ve hře následuje |

@@ -25,6 +25,10 @@ const routes={
  ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
  ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
  ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
+ ...Object.fromEntries(
+  [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02]
+   .map(file=>['/'+file,['audio/mpeg',fs.readFileSync(path.join(repo,file))]])
+ ),
  '/control':['text/html','<!doctype html><title>Control tab</title>']
 };
 
@@ -102,7 +106,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#cqDeveloperNotice').waitFor();
    assert.equal(await page.evaluate(()=>typeof window.CQ),'undefined');
    assert.equal(await page.locator(frameSelector).count(),0);
-   assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
+   assert.ok(requests.every(url=>!url.includes('intro-v1.2')&&!url.includes('/christmas-quest/audio/')));
    await page.goto(origin+'/'+files.player);
    assert.equal(await page.locator('#cq-intro').isVisible(),false);
    assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
@@ -262,6 +266,89 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').click();
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
+  });
+  const auroraMedia=url=>new URL(url).pathname.includes('/christmas-quest/audio/');
+  async function seedIceland(page,music,effects){
+   const puzzle=await page.evaluate(({key,music,effects})=>{
+    const core=window.CQ,save=core.fresh(42);
+    save.settings.music=music;save.settings.effects=effects;
+    save.visitedIntro=true;save.currentCountry='IS';
+    if(!core.save(localStorage,save,key))throw Error('Could not write Iceland fixture');
+    return core.rules('IS').puzzle(save.checkpoints.IS.seed);
+   },{key:progress,music,effects});
+   await page.reload();
+   await page.locator('#intro #resume').click();
+   await page.locator('#scene').waitFor();
+   return puzzle;
+  }
+  async function openFrost(page){
+   await page.locator('.h-window').click();
+   for(let i=0;i<12;i++)await page.locator('#frostGrid [data-cell="'+i+'"]').press('Enter');
+   await page.locator('#detailContinue').waitFor();
+  }
+  function waitForSound(page,file){
+   const basename=file.split('/').at(-1);
+   return page.waitForFunction(name=>[...document.querySelectorAll('audio')].some(audio=>
+    audio.currentSrc.endsWith('/'+name)&&audio.currentTime>0&&!audio.paused
+   ),basename);
+  }
+  await scenario('Aurora Iceland cues, ambience, pause and atlas',{reducedMotion:'reduce'},async({page,unlock})=>{
+   await unlock();
+   const puzzle=await seedIceland(page,true,true);
+   const ambient=page.locator('audio[loop]');
+   await waitForSound(page,files.auroraA1);
+   await page.locator('#pause').click();
+   await ambient.waitFor({state:'detached'});
+   await page.locator('#resumePlay').click();
+   await waitForSound(page,files.auroraA1);
+   await openFrost(page);
+   await waitForSound(page,files.auroraS01);
+   await page.locator('#detailContinue').click();
+   const tracks=page.locator('#trailLayer');
+   await tracks.locator('[data-track="near"]').click();
+   await page.locator('#sampleConfirm').click();
+   await waitForSound(page,files.auroraS03);
+   for(let i=0;i<3;i++){
+    await tracks.locator('[data-track="match"]').click();
+    await page.locator('#sampleConfirm').click();
+    if(i===0)await waitForSound(page,files.auroraI02);
+   }
+   await page.locator('.h-sled').click();
+   for(let i=0;i<3;i++)await page.locator('#ribbonAction').press('Enter');
+   for(let i=0;i<(puzzle.dial-puzzle.startDial+4)%4;i++)await page.locator('#turnAction').click();
+   await page.locator('#alignAction').click();
+   await page.locator('#detailContinue').click();
+   await page.locator('.mailbox-marker[data-shape="'+puzzle.target+'"]').click();
+   await page.locator('#rewardCollect').click();
+   await waitForSound(page,files.auroraS04);
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).artifacts[0].countryId,progress),'IS');
+   await page.locator('#rewardClose').click();
+   await page.locator('nav [data-go="atlas"]').click();
+   await waitForSound(page,files.auroraA1);
+   assert.equal(await ambient.count(),1);
+   assert.equal(await page.locator('audio[src$="S04_artefakt.mp3"]').count(),0);
+   await page.locator('nav [data-go="settings"]').click();
+   await ambient.waitFor({state:'detached'});
+   await page.locator('#graphicsConfig [data-setting="music"][data-value="false"]').click();
+   await page.locator('#graphicsConfig [data-setting="effects"][data-value="false"]').click();
+   await page.locator('#settingsBack').click();
+   await page.locator('#atlas').waitFor();
+   assert.equal(await page.locator('audio').count(),0);
+  });
+  await scenario('Aurora muted Iceland progress needs no audio requests',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+   await unlock();
+   await seedIceland(page,false,false);
+   await openFrost(page);
+   assert.equal(requests.some(auroraMedia),false);
+  });
+  await scenario('Aurora missing ambience and cue preserve feedback and save',{reducedMotion:'reduce'},async({context,page,requests,unlock})=>{
+   await context.route(auroraMedia,route=>route.fulfill({status:404}));
+   await unlock();
+   await seedIceland(page,true,true);
+   await Promise.all([page.waitForRequest(request=>request.url().endsWith(files.auroraS01)),openFrost(page)]);
+   await page.locator('audio').first().waitFor({state:'detached'});
+   assert.equal(requests.filter(url=>url.endsWith(files.auroraA1)).length,1);
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.IS.payload.window,progress),true);
   });
   async function seedParol(page){
    const design=await page.evaluate(key=>{

@@ -16,3 +16,7 @@
 ## Předání
 
 Další autorizovaný krok závisí na S1. Pro termín výuky 14.–18. 12. platí teprve po potvrzení rozpočtů a termínů Gate B do 12. 12., produkční vydání do 13. 12. 18:00 a zmrazení do 18. 12. Při skluzu má přednost funkčnost osmi destinací, audio, Island a atlas. Studentské využití vyžaduje samostatné rozhodnutí o přístupu.
+
+## CQ-CINE-01 · kandidát první dávky
+
+První zvuky jsou připojené na Islandu a atlasu. Obsah ostatních misí, vývojářský zámek, uložený postup v3 a přístup ke hře zůstávají z výchozího stavu. Prostředí čte stávající volbu hudby, krátké zvuky stávající volbu efektů. Schválené položky a vazby jsou v ASSET_REGISTRY. Nasazení v této etapě není autorizované.
