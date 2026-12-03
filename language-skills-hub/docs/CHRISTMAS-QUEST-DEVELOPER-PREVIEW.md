@@ -41,3 +41,7 @@ Nad kampaní 0.12.0 se při zahájení první výpravy zobrazí volba se zvukem,
 Po získání osmého artefaktu se při prvním otevření závěru automaticky přehraje devítisekundový klip se závěrečným titulkem. Zvuk respektuje nastavení hudby; pokud prohlížeč automatický zvuk nepovolí, klip se spustí ztlumeně. Hráč ho může přeskočit rovnou ke sbírce. Po přehrání se zobrazí stávajících osm artefaktů a volitelná jazyková reflexe. V režimu omezeného pohybu nebo výkonu vede první otevření rovnou ke sbírce. Každý dokončený postup umožňuje ruční přehrání ze závěrečné obrazovky. Přehrání nemění uložené artefakty.
 
 Vydání přidává do publikačního seznamu `finale-v1.mp4` a `finale-v1.webm`. Schválení produkční publikace nadále probíhá přes ruční workflow pro konkrétní SHA.
+
+## Přechod z Filipín do Kolumbie
+
+Při prvním dokončení filipínské mise hra po třetím lampionu uloží hráčův vlastní parol a přehraje krátký film s otevírajícím se atlasem. Po přehrání se v atlasu předvybere Kolumbie. Při omezeném pohybu, výkonovém nastavení nebo nedostupnosti média vede hra do stejného atlasu i bez filmu. Spojení používá místní soubory `parol-atlas-v1.mp4` a `parol-atlas-v1.webm`.

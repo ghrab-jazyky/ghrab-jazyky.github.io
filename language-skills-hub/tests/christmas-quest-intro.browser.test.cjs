@@ -21,6 +21,8 @@ const routes={
  ['/'+files.webm]:['video/webm',fs.readFileSync(path.join(repo,files.webm))],
  ['/'+files.finaleMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.finaleMp4))],
  ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
+ ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
+ ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
  '/control':['text/html','<!doctype html><title>Control tab</title>']
 };
 
@@ -218,6 +220,68 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
+  async function seedParol(page){
+   const design=await page.evaluate(key=>{
+    const core=window.CQ,save=core.fresh(42),rules=core.rules('PH');
+    save.visitedIntro=true;save.currentCountry='PH';
+    save.completed=core.CHAPTERS.slice(0,3);
+    save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));
+    let checkpoint=rules.reduce(rules.initial(777),{type:'begin',band:'mid',level:'B1'}).checkpoint;
+    for(let slot=0;slot<5;slot++)checkpoint=rules.reduce(checkpoint,{type:'frame',slot}).checkpoint;
+    for(let combination=0;combination<243;combination++){
+     checkpoint.payload.design=Array.from({length:5},(_,i)=>rules.patterns[Math.floor(combination/3**i)%3]);
+     if(rules.orderCheck(checkpoint))break;
+    }
+    for(const action of [{type:'light'},{type:'hang'},{type:'festivalLight',index:0},{type:'festivalLight',index:1}]){
+     const next=rules.reduce(checkpoint,action);
+     if(next.result==='stale')throw Error('Invalid parol setup');
+     checkpoint=next.checkpoint;
+    }
+    save.checkpoints.PH=checkpoint;
+    if(!core.save(localStorage,save,key))throw Error('Could not write parol fixture');
+    return checkpoint.payload.design;
+   },progress);
+   await page.reload();
+   await page.locator('#intro #resume').click();
+   return design;
+  }
+  function parolMedia(url){return /parol-atlas-v1\.(?:mp4|webm)$/.test(url)}
+  async function assertColombia(page,design){
+   await page.locator('#atlas').waitFor();
+   await page.locator('#cqParolAtlas').waitFor({state:'hidden'});
+   assert.equal(await page.locator('.route-pin[data-country="CO"]').getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('#travel').innerText(),'Travel to Colombia');
+   const state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+   assert.equal(state.artifacts.length,4);
+   assert.deepEqual(state.artifacts.find(artifact=>artifact.countryId==='PH').data.design,design);
+  }
+  await scenario('the third lamp saves the parol, plays the film, and selects Colombia',{},async({page,requests,unlock})=>{
+   await unlock();
+   const design=await seedParol(page);
+   const lamp=page.locator('[data-ph-lamp-button="2"]');
+   await lamp.waitFor();
+   assert.equal(requests.some(parolMedia),false);
+   await lamp.click();
+   await page.locator('#cqParolAtlas[data-stage="playing"]').waitFor();
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).artifacts.length,progress),4);
+   await assertColombia(page,design);
+   assert.ok(requests.some(parolMedia));
+  });
+  await scenario('the parol transition skips media under reduced motion',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+   await unlock();
+   const design=await seedParol(page);
+   await page.locator('[data-ph-lamp-button="2"]').click();
+   await assertColombia(page,design);
+   assert.equal(requests.some(parolMedia),false);
+  });
+  await scenario('unavailable parol media still selects Colombia',{},async({context,page,unlock})=>{
+   await context.route(/parol-atlas-v1\.(mp4|webm)$/,route=>route.fulfill({status:404}));
+   await unlock();
+   const design=await seedParol(page);
+   await page.locator('[data-ph-lamp-button="2"]').click();
+   await assertColombia(page,design);
+  });
+
   async function seedCompletedFinale(page, seen=false, beforeLastRound=false){
    const lastRound=await page.evaluate(({key,seen,beforeLastRound})=>{
     const core=window.CQ;
