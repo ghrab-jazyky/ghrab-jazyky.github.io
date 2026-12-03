@@ -19,6 +19,8 @@ const routes={
  ['/'+files.player]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.player))],
  ['/'+files.mp4]:['video/mp4',fs.readFileSync(path.join(repo,files.mp4))],
  ['/'+files.webm]:['video/webm',fs.readFileSync(path.join(repo,files.webm))],
+ ['/'+files.finaleMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.finaleMp4))],
+ ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
  '/control':['text/html','<!doctype html><title>Control tab</title>']
 };
 
@@ -214,6 +216,98 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
+  async function seedCompletedFinale(page, seen=false, beforeLastRound=false){
+   const lastRound=await page.evaluate(({key,seen,beforeLastRound})=>{
+    const core=window.CQ;
+    const save=core.fresh(42);
+    save.visitedIntro=true;
+    save.completed=core.CHAPTERS.slice(0,beforeLastRound?7:8);
+    save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId,
+     ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+    if(seen)save.finalesSeen=['grand'];
+    let lastRound;
+    if(beforeLastRound){
+     save.currentCountry='ET';
+     const rules=core.rules('ET'),action={lang:'en',level:'B1',mode:'solo'};
+     let checkpoint=rules.initial(777);
+     for(const [round,score] of [700,1500,2300].entries()){
+      const stats={score,hearts:3,fragments:window.CQ_ET_R2.orderFor(777,round),mistakes:0};
+      checkpoint=rules.reduce(checkpoint,{type:'start',round}).checkpoint;
+      if(round===2){lastRound={type:'finishRound',round,stats};break}
+      const result=rules.reduce(checkpoint,{type:'finishRound',round,stats,...action});
+      if(result.result!=='ok')throw Error('Invalid finale setup');
+      checkpoint=result.checkpoint;
+     }
+     save.checkpoints.ET=checkpoint;
+    }
+    if(!core.save(localStorage,save,key))throw Error('Could not write finale fixture');
+    return lastRound;
+   },{key:progress,seen,beforeLastRound});
+   await page.reload();
+   if(beforeLastRound)return lastRound;
+   await page.locator('#intro #begin').click();
+   await page.locator('#atlasFinale').click();
+  }
+  const finaleMedia=url=>/finale-v1\.(?:mp4|webm)$/.test(url);
+  await scenario('the eighth artifact opens the film without a second navigation click',{},async({page,requests,unlock})=>{
+   await unlock();
+   const lastRound=await seedCompletedFinale(page,false,true);
+   await page.evaluate(()=>window.addEventListener('message',event=>{
+    const child=document.querySelector('#etArcade');
+    if(child&&event.source===child.contentWindow&&event.data?.cqET===true&&event.data.type==='ready')window.etReadyForTest=true;
+   }));
+   await page.locator('#intro #resume').click();
+   await page.waitForFunction(()=>window.etReadyForTest===true);
+   assert.equal(requests.some(finaleMedia),false);
+   const child=await (await page.locator('#etArcade').elementHandle()).contentFrame();
+   await child.evaluate(action=>parent.postMessage({cqET:true,session:1,type:'action',requestId:1,action},'*'),lastRound).catch(error=>{
+    if(!/detached|destroyed/i.test(error.message))throw error;
+   });
+   await page.locator('#cqFinaleFilm').waitFor();
+   await page.waitForFunction(()=>document.querySelector('#cqFinaleVideo').currentTime>0.15);
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).artifacts.length,progress),8);
+   await page.locator('#cqFinaleContinue').click();
+   assert.equal(await page.locator('#grandArtifacts li').count(),8);
+  });
+  await scenario('finale autoplays, ends at the collection and can replay without rewriting the save',{},async({page,requests,unlock})=>{
+   await unlock();
+   assert.equal(requests.some(finaleMedia),false);
+   await seedCompletedFinale(page);
+   const modal=page.locator('#cqFinaleFilm'),film=page.locator('#cqFinaleVideo');
+   await modal.waitFor();
+   await page.waitForFunction(()=>document.querySelector('#cqFinaleVideo').currentTime>0.15);
+   assert.equal(await film.evaluate(video=>video.muted),true);
+   assert.ok(Math.abs(await film.evaluate(video=>video.duration)-9)<0.05);
+   assert.ok(requests.some(finaleMedia));
+   await modal.waitFor({state:'hidden',timeout:20000});
+   assert.equal(await page.locator('#grandArtifacts li').count(),8);
+   const saved=await page.evaluate(key=>localStorage.getItem(key),progress);
+   assert.deepEqual(JSON.parse(saved).finalesSeen,['grand']);
+   await page.locator('#grandFilm').click();
+   await modal.waitFor();
+   await page.locator('#cqFinaleContinue').click();
+   await modal.waitFor({state:'hidden'});
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
+  });
+  await scenario('mobile finale skip and missing media preserve the collection',{
+   viewport:{width:390,height:844},hasTouch:true
+  },async({context,page,unlock})=>{
+   await context.route(/finale-v1\.(mp4|webm)$/,route=>route.fulfill({status:404}));
+   await unlock();
+   await seedCompletedFinale(page);
+   await page.getByText('The closing film is unavailable.',{exact:false}).waitFor();
+   await page.locator('#cqFinaleContinue').tap();
+   await page.locator('#cqFinaleFilm').waitFor({state:'hidden'});
+   assert.equal(await page.locator('#grandArtifacts li').count(),8);
+  });
+  await scenario('previously completed expedition goes directly to keepsakes',{},async({page,requests,unlock})=>{
+   await unlock();
+   await seedCompletedFinale(page,true);
+   await page.locator('#grandArtifacts li').first().waitFor();
+   assert.equal(await page.locator('#cqFinaleFilm').isVisible(),false);
+   assert.equal(requests.some(finaleMedia),false);
+  });
+
   await scenario('revocation closes player and preserves the save',{},async({context,page,unlock,open})=>{
    await unlock();
    const frame=await open();
