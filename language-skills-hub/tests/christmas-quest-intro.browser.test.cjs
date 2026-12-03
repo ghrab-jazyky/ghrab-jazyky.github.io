@@ -24,6 +24,7 @@ const routes={
  ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
  ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
  ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
+ ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
  '/control':['text/html','<!doctype html><title>Control tab</title>']
 };
 
@@ -141,21 +142,28 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    const film=frame.locator('#film'),playWithSound=frame.locator('#start-sound');
    assert.equal(await film.evaluate(video=>video.paused&&video.muted),true);
    assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
-   await film.evaluate(video=>video.addEventListener('ended',()=>{video.dataset.playbackEnded='true'},{once:true}));
+   assert.equal(await frame.locator('#begin').count(),0);
+   await film.evaluate(video=>video.addEventListener('ended',()=>{
+    parent.postMessage({cqTestIntroEnded:video.currentTime,cqTestIntroDuration:video.duration},'*');
+   },{once:true}));
+   await page.evaluate(()=>window.addEventListener('message',event=>{
+    if(event.source===document.querySelector('#cqVideoIntro iframe')?.contentWindow&&event.data?.cqTestIntroEnded){
+     window.cqTestIntroEnd=[event.data.cqTestIntroEnded,event.data.cqTestIntroDuration];
+    }
+   }));
    await playWithSound.press('Enter');
    await frame.locator('main[data-state=playing]').waitFor();
    assert.equal(await film.evaluate(video=>video.muted),false);
-   assert.ok(requests.some(url=>url.endsWith('/intro-v1.2.webm')));
-   await checkLayout(frame);
-   const begin=frame.locator('#begin');
-   await begin.waitFor({timeout:20000});
-   const playback=await film.evaluate(video=>({time:video.currentTime,duration:video.duration,ended:video.dataset.playbackEnded,error:video.error?.code}));
-   assert.equal(playback.ended,'true',JSON.stringify(playback));
-   assert.ok(playback.duration>=10&&playback.duration<10.1,JSON.stringify(playback));
+   assert.ok(requests.some(url=>new URL(url).pathname.endsWith('/intro-v1.2.webm')));
    await checkLayout(frame);
    assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
-   await begin.press('Enter');
+   await page.locator('#cqVideoIntro[data-stage="atlas"]').waitFor({timeout:20000});
+   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
    await pass();
+   await page.locator(frameSelector).waitFor({state:'detached'});
+   const played=await page.evaluate(()=>window.cqTestIntroEnd);
+   assert.ok(played?.[0]>=10&&played[1]<10.1,JSON.stringify(played));
+   assert.equal(await page.locator(frameSelector).count(),0);
    await page.waitForFunction(()=>document.querySelector('#cqAtlasJingle')?.currentTime>0.15);
    assert.ok(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')));
    await page.locator('#travel').click();
@@ -178,8 +186,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await replay.click();
    await frame.locator('#start-sound').waitFor();
    await frame.locator('#gate-skip').click();
-   await frame.locator('#begin').click();
    await pass();
+   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
   });
 
@@ -196,8 +204,6 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await frame.locator('#play').tap();
     await frame.locator('main[data-state=playing]').waitFor();
     await frame.locator('#skip').tap();
-    await checkLayout(frame);
-    await frame.locator('#begin').tap();
     await pass();
     assert.equal(await page.locator('#cqAtlasJingle').count(),0);
     assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
@@ -208,22 +214,18 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await unlock();
    const frame=await open();
    await frame.locator('#gate-skip').click();
-   await frame.locator('#begin').click();
    await pass();
    assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
   });
   await scenario('missing media fallback',{},async({context,unlock,open,pass})=>{
-   await context.route(/intro-v1\.2\.(mp4|webm)$/,route=>route.fulfill({status:404}));
+   await context.route(/intro-v1\.2\.(mp4|webm)(\?|$)/,route=>route.fulfill({status:404}));
    await unlock();
    const frame=await open();
    await frame.locator('#start-sound').click();
-   await frame.locator('#begin').waitFor();
-   assert.match(await frame.locator('#notice').innerText(),/Video unavailable|Playback could not start/);
-   await frame.locator('#begin').click();
    await pass();
   });
   await scenario('missing player fallback',{},async({context,page,unlock,pass})=>{
-   await context.route('**/intro-v1.2.html',route=>route.fulfill({status:404}));
+   await context.route(/intro-v1\.2\.html(\?|$)/,route=>route.fulfill({status:404}));
    await unlock();
    await page.locator('#intro #begin').click();
    await pass();
