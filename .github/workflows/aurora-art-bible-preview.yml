@@ -1,0 +1,91 @@
+name: Aurora CQ-CINE-02 reference mockups (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-art-bible-preview.yml'
+      - 'docs/christmas-quest/aurora/ART_BIBLE_REFERENCE_DRAFT.html'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c73d2835a1965c92ca8a6b9466c14ebd3afe1be2
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/ART_BIBLE_REFERENCE_DRAFT.html
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble reference using only three exact existing allowlisted assets
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/aurora-art-bible-reference"
+          mkdir -p "$P/assets"
+          export PREVIEW="$P"
+          node - <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),a=require('node:assert/strict');
+          const r=require('./tools/cq-intro-release.cjs'),prefix='language-skills-hub/konverzace/christmas-quest/media/images/';
+          const map={'compass.svg':'dd27983fa2d333dd9ee48a76473d82a9d9aa7ad9a2b01208cf7ab004d60682a7.svg','village.webp':'5d12305f6c71536685c564a505c0a20be45848f5b40d428dcde02859a93984d4.webp','shoe.webp':'65848808817b7f809add5f4a1a26c174ab19d9f4c9c322ce2e13e0e4378a9d87.webp'};
+          for(const [name,hashed] of Object.entries(map)){
+           const src=prefix+hashed,b=fs.readFileSync(src),sha=crypto.createHash('sha256').update(b).digest('hex');
+           a.equal(sha,hashed.split('.')[0]);
+           a.ok(r.publicPaths.includes(src));fs.writeFileSync(path.join(process.env.PREVIEW,'assets',name),b);
+          }
+          console.log('Three existing published assets verified; no generated images.');
+          NODE
+          cp "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/ART_BIBLE_REFERENCE_DRAFT.html" "$P/OTEVRIT_REFERENCE.html"
+          printf '%s\n' 'Rozbalte ZIP. OTEVRIT_REFERENCE.html otevřete přímo v prohlížeči. Jde pouze o výtvarný návrh, nikoli hru. PNG ukazují jednotlivé viewporty; žádný nový herní runtime, zvuk ani nasazení.' > "$P/README.txt"
+      - name: Install browser only in runner
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render visual layout and test file preview on five viewport sizes
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),a=require('node:assert/strict');
+          (async()=>{
+           const root=path.join(process.env.RUNNER_TEMP,'aurora-art-bible-reference'),browser=await chromium.launch();
+           try{
+            const results=[];
+            for(const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844],['min320',320,640],['tablet-landscape',1024,768]]){
+             const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+             const errors=[],requests=[];page.on('pageerror',e=>errors.push(String(e.message).slice(0,120)));page.on('request',req=>requests.push(req.url()));
+             await page.goto(pathToFileURL(path.join(root,'OTEVRIT_REFERENCE.html')).href);
+             const state=await page.evaluate(async()=>{await Promise.all([...document.images].map(x=>x.decode()));return {overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.images].every(x=>x.naturalWidth>0),bodyWidth:document.documentElement.scrollWidth};});
+             a.equal(state.overflow,false,label+' horizontal overflow');a.equal(state.images,true);a.deepEqual(errors,[]);
+             a.ok(requests.every(x=>x.startsWith('file:')),'no external requests');
+             await page.locator('#calm').check();
+             a.equal(await page.locator('.light').evaluate(x=>getComputedStyle(x).animationName),'none');
+             await page.locator('#calm').uncheck();
+             await page.locator('.hint summary').click();a.equal(await page.locator('.hint').getAttribute('open'),'');
+             await page.locator('.hint summary').click();
+             if(['desktop','tablet','mobile'].includes(label))await page.screenshot({path:path.join(root,label+'.png'),fullPage:true,animations:'disabled'});
+             results.push({label,width,height,layout:'PASS',images:'PASS',reducedMotion:'PASS',details:'PASS',externalRequests:0});
+             await page.close();
+            }
+            fs.writeFileSync(path.join(root,'LAYOUT_QA.json'),JSON.stringify(results,null,2));console.log(JSON.stringify(results));
+           }finally{await browser.close()}
+          })().catch(e=>{console.error(String(e.message).slice(0,400));process.exitCode=1;});
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_ART_BIBLE_REFERENCE_DRAFT
+          path: ${{ runner.temp }}/aurora-art-bible-reference/
+          if-no-files-found: error
+          retention-days: 14
