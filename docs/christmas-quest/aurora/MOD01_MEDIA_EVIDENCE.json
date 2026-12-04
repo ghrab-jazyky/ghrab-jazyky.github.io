@@ -1,0 +1,758 @@
+{
+  "schema": 1,
+  "baseline": "fc49f351da467a9a4dca79f15db689225a19d0bb",
+  "stage": "MOD-01",
+  "sourcePath": "language-skills-hub/konverzace/christmas-quest/index.html",
+  "sourceBytes": 14098383,
+  "sourceSha256": "0d1ec0e3586424f3aaa3fe735a9d6ba50f9d95c09bf68e51b906f0dbb602346e",
+  "candidateBytes": 2286884,
+  "candidateSha256": "b2d4c627fa4a399b348844ee4e4fc0a6a403da7043d382382e51cb32d6355a43",
+  "occurrences": 106,
+  "uniqueAssets": 105,
+  "uniqueAssetBytes": 8862453,
+  "roundtripExact": true,
+  "csp": {
+    "onlyImageDirectiveAndGatedRuntimeHashChanged": true,
+    "oldRuntimeSha256": "7l0F4Lp80LjsadMvEeDsj/Jd+eYwSxcrggpZAAUkuqc=",
+    "newRuntimeSha256": "v9cC+u5rYWkcMVD8sN/Ey6W4wNrflfAVvRYwqzhH1Sg="
+  },
+  "media": [
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/cca7c40e43a989d378aeb3e13ccff8e03087882ec997f7e6c88c42f6f09c597f.webp",
+      "sha256": "cca7c40e43a989d378aeb3e13ccff8e03087882ec997f7e6c88c42f6f09c597f",
+      "bytes": 79338,
+      "gitBlob": "6c8321c68a03982e131546c64fc50f2e24a0e8cb",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/cb8224cf84a26b429013fb16af32e8402d9b139add44632726a63ce92c5062be.svg",
+      "sha256": "cb8224cf84a26b429013fb16af32e8402d9b139add44632726a63ce92c5062be",
+      "bytes": 739,
+      "gitBlob": "517aedc7413bf0e0a43585a6d96c6108bbf3249b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/6148a1a59ee8039395a4e7e785579605e2637a18541962c41dc2ac8d8e6f1003.svg",
+      "sha256": "6148a1a59ee8039395a4e7e785579605e2637a18541962c41dc2ac8d8e6f1003",
+      "bytes": 567,
+      "gitBlob": "2f0b019c0c6668b4fbc556fce358dd39905efae5",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/f246d149c1e485e21cd8c68be142438362936ea618447146984317ae15cbda28.svg",
+      "sha256": "f246d149c1e485e21cd8c68be142438362936ea618447146984317ae15cbda28",
+      "bytes": 55760,
+      "gitBlob": "187507e8f7c442412d34ec32d39162ca1c9b83d5",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/dd27983fa2d333dd9ee48a76473d82a9d9aa7ad9a2b01208cf7ab004d60682a7.svg",
+      "sha256": "dd27983fa2d333dd9ee48a76473d82a9d9aa7ad9a2b01208cf7ab004d60682a7",
+      "bytes": 1014,
+      "gitBlob": "53232f513e91ed23e6cea36b45b958805c824cb5",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/39291ed07d0454deee1effff3b86447332cdd82bc1286d3e39ebb0f08d300c96.webp",
+      "sha256": "39291ed07d0454deee1effff3b86447332cdd82bc1286d3e39ebb0f08d300c96",
+      "bytes": 96548,
+      "gitBlob": "ded7072f23e97043e9985a18aa52bcbf5ca6e8e0",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/8553de2684ae4b52e50cf57ce80858e72a5605fc3bd3c5cd84fc9f9b904efd5c.webp",
+      "sha256": "8553de2684ae4b52e50cf57ce80858e72a5605fc3bd3c5cd84fc9f9b904efd5c",
+      "bytes": 126146,
+      "gitBlob": "214c15ed9fbd7d44d543f1c1e959bbd256760a5d",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/7d47b02cafdb7df02e1fe3d7bec7f772f70494d829a61f3f77399f490ce7b093.webp",
+      "sha256": "7d47b02cafdb7df02e1fe3d7bec7f772f70494d829a61f3f77399f490ce7b093",
+      "bytes": 89654,
+      "gitBlob": "74c3f06e5b3b8dd1b1ff13f3e7ff61e405267976",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/aa1972d39abf99d14ba88c302ede26a913b247f5ca43fc038ee1cd925ca3e228.webp",
+      "sha256": "aa1972d39abf99d14ba88c302ede26a913b247f5ca43fc038ee1cd925ca3e228",
+      "bytes": 415104,
+      "gitBlob": "bdb6f55498f6f19d97b0662be2910ad74d4afd5c",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/1ba3b77d230da80640a9475fa8896e1f7f2eefad478eef0b4b34db8c375b4ef2.webp",
+      "sha256": "1ba3b77d230da80640a9475fa8896e1f7f2eefad478eef0b4b34db8c375b4ef2",
+      "bytes": 132854,
+      "gitBlob": "08d7d972c68b86fb250cabb6d549f55b38d6bced",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/5d47ba7ef6dfb4ac0e7840d2b784d44cec3a543ae4717a8231032ca8d73ce52a.webp",
+      "sha256": "5d47ba7ef6dfb4ac0e7840d2b784d44cec3a543ae4717a8231032ca8d73ce52a",
+      "bytes": 473514,
+      "gitBlob": "940c2c721035ef2755505e544060e90698cedb12",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/a52556bc2af539b1d4b0fa4335263d08dce9b130e3a9c1464038e23bddb70ad4.webp",
+      "sha256": "a52556bc2af539b1d4b0fa4335263d08dce9b130e3a9c1464038e23bddb70ad4",
+      "bytes": 99800,
+      "gitBlob": "892db33b44e10776131de99fa87352875c443751",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/5d3e5a266633f5cf9c1f9f3b0b51f68c03bd9f4110b41b244c2e0f204676980c.webp",
+      "sha256": "5d3e5a266633f5cf9c1f9f3b0b51f68c03bd9f4110b41b244c2e0f204676980c",
+      "bytes": 21004,
+      "gitBlob": "d180003fbe9926b3eb0ed14c4e8dc430c96596ef",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/a7e9dae1cf1de05c3bc56965c060cb46fb6af9033389a7b9b56cd342ea98bee1.webp",
+      "sha256": "a7e9dae1cf1de05c3bc56965c060cb46fb6af9033389a7b9b56cd342ea98bee1",
+      "bytes": 42032,
+      "gitBlob": "f2dc727f7105f8482b6ee2fcd3e28a4e4909a6f1",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/c9a6b944ffb550d14d02e8cf9974175276213e6ca3dfd73e0b5ef0bdb6f71ab3.webp",
+      "sha256": "c9a6b944ffb550d14d02e8cf9974175276213e6ca3dfd73e0b5ef0bdb6f71ab3",
+      "bytes": 29544,
+      "gitBlob": "647d531b9d4506241f6be48a97482ee30afb1f58",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/05dbb79d61ff31e615f8ea871966bd6eb66cf6c73c033764415644410ef7eec9.webp",
+      "sha256": "05dbb79d61ff31e615f8ea871966bd6eb66cf6c73c033764415644410ef7eec9",
+      "bytes": 62482,
+      "gitBlob": "6256d354fc91fbf16d91894112642d1508aa9c68",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/9458f5fa4d7ec87b2c158a28c21532d95c4e073493c1d0135560a3c45e4ea223.webp",
+      "sha256": "9458f5fa4d7ec87b2c158a28c21532d95c4e073493c1d0135560a3c45e4ea223",
+      "bytes": 19030,
+      "gitBlob": "13d23bdc47c394ef1e85ee9fd8eda6a2df367c56",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/d98ca74e46391a4d0d8382bfdf4445792ac38d60a4ea2edc98a7692e0e768c85.webp",
+      "sha256": "d98ca74e46391a4d0d8382bfdf4445792ac38d60a4ea2edc98a7692e0e768c85",
+      "bytes": 38600,
+      "gitBlob": "4a72d5e313b69eec66c889ed977637b16b25652b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/142f725e667c1958b12df9638a025e5f8dc95498b583bf976bc8af70709def95.webp",
+      "sha256": "142f725e667c1958b12df9638a025e5f8dc95498b583bf976bc8af70709def95",
+      "bytes": 23672,
+      "gitBlob": "bf046a5b4987183206e71dbc084ec58ddc6b0d13",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/c25cda056a04d014e3e7f49ba9bd4dfeed8f5751d3c3b690ce890be5846eefe8.webp",
+      "sha256": "c25cda056a04d014e3e7f49ba9bd4dfeed8f5751d3c3b690ce890be5846eefe8",
+      "bytes": 48838,
+      "gitBlob": "c2101eb8fc760156310d12c6f0bf0d070f093b3b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/6ca079d70bef23db77a4166a8ab8b0523a6b04e1b55a729d76765eace3efc2cb.webp",
+      "sha256": "6ca079d70bef23db77a4166a8ab8b0523a6b04e1b55a729d76765eace3efc2cb",
+      "bytes": 29100,
+      "gitBlob": "052827bd51677e4962617aa47a53a63b0af463fe",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/b6aa8834be462fbb33ba94140f1cef336e729524175301918ac53a92ca6763a2.webp",
+      "sha256": "b6aa8834be462fbb33ba94140f1cef336e729524175301918ac53a92ca6763a2",
+      "bytes": 70934,
+      "gitBlob": "67ff0915f1622b57a0de2f0774817e6efac9aa4a",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/0f34c043dbca327c714c8bcadf90fb36e0d5455e13278d588498145804ffa402.webp",
+      "sha256": "0f34c043dbca327c714c8bcadf90fb36e0d5455e13278d588498145804ffa402",
+      "bytes": 73860,
+      "gitBlob": "54ff8a59287e1a94a60276859e8f340891bc0f2d",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/14812f89749aecd6505a6d32d8cdd4174a1f515398693295d27a70c8b1463f42.webp",
+      "sha256": "14812f89749aecd6505a6d32d8cdd4174a1f515398693295d27a70c8b1463f42",
+      "bytes": 67050,
+      "gitBlob": "644bf57915356e69251663b7648d69d82a115838",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/5ce5ef400a102b6a046505d969576fbd977b8acf49bc11f55fc03e5c651d6b0c.webp",
+      "sha256": "5ce5ef400a102b6a046505d969576fbd977b8acf49bc11f55fc03e5c651d6b0c",
+      "bytes": 40996,
+      "gitBlob": "56b6a8ffd429159e0a555529b95c24727d90ada8",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/5ab49308cb902cba3b896606c5ded641f247f81f5ff95f706de23ea4ebde81f6.webp",
+      "sha256": "5ab49308cb902cba3b896606c5ded641f247f81f5ff95f706de23ea4ebde81f6",
+      "bytes": 72802,
+      "gitBlob": "56b78e1030934727ffdab903baff1938cd0d445e",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/1ea53af03c550cd0f9dba996825c0f1c91a2e646a8a8568bade51d67c6d14a2e.webp",
+      "sha256": "1ea53af03c550cd0f9dba996825c0f1c91a2e646a8a8568bade51d67c6d14a2e",
+      "bytes": 75782,
+      "gitBlob": "9f1525111a391635be9bf9f424348a69c5b5d875",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/5ed8d733785a9ac976b239094764fde0f7a34f4e205c183f3d52b3f1cc7a84d6.svg",
+      "sha256": "5ed8d733785a9ac976b239094764fde0f7a34f4e205c183f3d52b3f1cc7a84d6",
+      "bytes": 437,
+      "gitBlob": "dfc92411a666291647cfae9468cf4193956af34f",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/89139a25813d6f59600c42483b4fbcb12b443f11690d943df4468b832944c64c.svg",
+      "sha256": "89139a25813d6f59600c42483b4fbcb12b443f11690d943df4468b832944c64c",
+      "bytes": 375,
+      "gitBlob": "4d76cbc940b4820050b9ed6ebbc0d531087f922f",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/0d4f451a688b2d07be35c58803afe76fc11254466fe8886738b94cdf811369d1.svg",
+      "sha256": "0d4f451a688b2d07be35c58803afe76fc11254466fe8886738b94cdf811369d1",
+      "bytes": 590,
+      "gitBlob": "ac1d51de98a727865348b25aa4f334e5f1690a0a",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/40d8fb4cea1fd9d70c2faa90d9fbdab139022517a25c00f17df9c9b2e6583396.svg",
+      "sha256": "40d8fb4cea1fd9d70c2faa90d9fbdab139022517a25c00f17df9c9b2e6583396",
+      "bytes": 413,
+      "gitBlob": "2d665a32b275146f521ed6ff9d383e1b12135e82",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/1235f183f6037a0b8a20a13b31f531ab58a169fb9eea9b934f5283a8c58b79ff.svg",
+      "sha256": "1235f183f6037a0b8a20a13b31f531ab58a169fb9eea9b934f5283a8c58b79ff",
+      "bytes": 388,
+      "gitBlob": "e345d230b5262abfad2bb4c8ba3eba85ee2f2398",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/206ebe77bbca2ba32e951b96c19d3768ac511642ef733c8aba4595ba318eff6f.svg",
+      "sha256": "206ebe77bbca2ba32e951b96c19d3768ac511642ef733c8aba4595ba318eff6f",
+      "bytes": 549,
+      "gitBlob": "e27af88fb3601a10058e48ba015d0d0208d2e417",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/c053734db66c62e41e5efb528f3a7c96abb8c4ec6318129ee4ee7e9902f101b8.webp",
+      "sha256": "c053734db66c62e41e5efb528f3a7c96abb8c4ec6318129ee4ee7e9902f101b8",
+      "bytes": 138196,
+      "gitBlob": "2569d355f8b9ba4cdc8c879e28cb8b5c74811186",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/04d1970440b4b380f61d0c347af0a609a817735a0cd65aabed42f2415ec3c393.webp",
+      "sha256": "04d1970440b4b380f61d0c347af0a609a817735a0cd65aabed42f2415ec3c393",
+      "bytes": 33096,
+      "gitBlob": "b596c63da05714d171565ca4c04b637cf0fba305",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/4effc047cfdc8fde5c3863852522cbf27a289f435838fe05b3fee07c41c3a97d.webp",
+      "sha256": "4effc047cfdc8fde5c3863852522cbf27a289f435838fe05b3fee07c41c3a97d",
+      "bytes": 109312,
+      "gitBlob": "e1f1f72e242d9e6ecfc97cedfb34456874f41039",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/7be66aaf68c0f40d9402538b73ef76b6cc3ebedff617626f756ad961b8234633.webp",
+      "sha256": "7be66aaf68c0f40d9402538b73ef76b6cc3ebedff617626f756ad961b8234633",
+      "bytes": 331180,
+      "gitBlob": "78404e8c9d918fa29727580dfc6925086872ee3b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/5438e4b75ccb1d6ab8f4cd5957553e40f9c2dd887510bbd8f1fd12d5fe67d214.webp",
+      "sha256": "5438e4b75ccb1d6ab8f4cd5957553e40f9c2dd887510bbd8f1fd12d5fe67d214",
+      "bytes": 222248,
+      "gitBlob": "9e85730ae41146fe2b4d6eb62613ce72226ed3c1",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/525af2588e43fd19f501d100816d34721f710373c471eac141d328332343cc83.svg",
+      "sha256": "525af2588e43fd19f501d100816d34721f710373c471eac141d328332343cc83",
+      "bytes": 325,
+      "gitBlob": "5596bca8cadb7b764033ac2b8447429363e202e1",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/484c342b82626113143bd5ff7471d5b80fdbf864d5bf95b78a0337a59310d3d3.webp",
+      "sha256": "484c342b82626113143bd5ff7471d5b80fdbf864d5bf95b78a0337a59310d3d3",
+      "bytes": 68024,
+      "gitBlob": "93cfcfa83ad4e623a4424f5474a755a2653c624a",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/f888a6719da5f3f6859020307f2ca981636d03aba330305f37b51f3b5a531a0f.webp",
+      "sha256": "f888a6719da5f3f6859020307f2ca981636d03aba330305f37b51f3b5a531a0f",
+      "bytes": 136144,
+      "gitBlob": "6787eeecf5ce341e50c03fc2f9b553fb39098215",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/e1a98448416f7964d3ee3538cf8d59ded7890247238edc0e083bba051d6c00ee.webp",
+      "sha256": "e1a98448416f7964d3ee3538cf8d59ded7890247238edc0e083bba051d6c00ee",
+      "bytes": 176212,
+      "gitBlob": "35ded84f0119d31a0b4ecf749beb24f854e31bc3",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/931b9b8151ecc615ec3e6d03de453c498bce992ae8bd4cc5545b15886552810a.webp",
+      "sha256": "931b9b8151ecc615ec3e6d03de453c498bce992ae8bd4cc5545b15886552810a",
+      "bytes": 76020,
+      "gitBlob": "4041b94322ea358a28907b2a342700b463a96823",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/939b03ff2e435d585c528f01b24238a9dcf2da2dd97c6ef8cc6a261e3cd1c621.webp",
+      "sha256": "939b03ff2e435d585c528f01b24238a9dcf2da2dd97c6ef8cc6a261e3cd1c621",
+      "bytes": 164186,
+      "gitBlob": "516b10be1e534dcd13fc537f5b91c7bb47efc9a4",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/451b02e6e03d1f1037d762e1fd73fd827026fba04ca167e969c65f4527bcd227.webp",
+      "sha256": "451b02e6e03d1f1037d762e1fd73fd827026fba04ca167e969c65f4527bcd227",
+      "bytes": 59674,
+      "gitBlob": "ad64cf712bf124c5d04f3f480915e3086a327180",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/b76bb5e43b60e407fa6803ed18de1e78ffcc9763fca608fabf11766f810bed02.webp",
+      "sha256": "b76bb5e43b60e407fa6803ed18de1e78ffcc9763fca608fabf11766f810bed02",
+      "bytes": 124120,
+      "gitBlob": "67d4866c066f41e5c5da88ee40c71c27d55711f1",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/8e5f7598d377a23393f12cd514d9420770672bddb59cb57a3f65e2481c8b3838.webp",
+      "sha256": "8e5f7598d377a23393f12cd514d9420770672bddb59cb57a3f65e2481c8b3838",
+      "bytes": 70880,
+      "gitBlob": "104c39e225d9311588dcf62bf6f771e5758dfa85",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/3c6d0779aaccb20cb2b40464224ac9addde8fe58387f136e9f214ed0e2cc1125.webp",
+      "sha256": "3c6d0779aaccb20cb2b40464224ac9addde8fe58387f136e9f214ed0e2cc1125",
+      "bytes": 150594,
+      "gitBlob": "3e515b9f7e9c0ea2f002cfcbb13065a68d663201",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/350cc28941ab576fb42e76b6b611c0f0958e2ad6c1871c6264f31bac9f5ef543.webp",
+      "sha256": "350cc28941ab576fb42e76b6b611c0f0958e2ad6c1871c6264f31bac9f5ef543",
+      "bytes": 86372,
+      "gitBlob": "1bc37582c3acbe55c4dbd5748b10de4ebd75f740",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/d9054e91fd5883763cd6808adaf8fc4e168f024025374c3389c4a25354e79f3e.webp",
+      "sha256": "d9054e91fd5883763cd6808adaf8fc4e168f024025374c3389c4a25354e79f3e",
+      "bytes": 253870,
+      "gitBlob": "b281a9c098cc4e0ae5fd9ec5b2b9a7320b998141",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/8ec6e8f248d18d55895e32d8c29f86e41c79c0734864e31e2d6445b7a956d0a1.svg",
+      "sha256": "8ec6e8f248d18d55895e32d8c29f86e41c79c0734864e31e2d6445b7a956d0a1",
+      "bytes": 601,
+      "gitBlob": "ff9b2fa5b7ebe888cfc74f22502e5eae1be9f904",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/a8b93de77a5e431a39b7f8f23a6ba43d980aea9491b0737d4270408e36f7f4ec.webp",
+      "sha256": "a8b93de77a5e431a39b7f8f23a6ba43d980aea9491b0737d4270408e36f7f4ec",
+      "bytes": 10520,
+      "gitBlob": "3bc4d6f142a05d96c4782f576632d5898d5cc9dd",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/2eff87747667fc04c8ca7823d132423a75dd32ce8574e9ef6d0b880ccf88c484.webp",
+      "sha256": "2eff87747667fc04c8ca7823d132423a75dd32ce8574e9ef6d0b880ccf88c484",
+      "bytes": 12336,
+      "gitBlob": "ceab351158cc44822b8b1269be026b376b7fe752",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/65848808817b7f809add5f4a1a26c174ab19d9f4c9c322ce2e13e0e4378a9d87.webp",
+      "sha256": "65848808817b7f809add5f4a1a26c174ab19d9f4c9c322ce2e13e0e4378a9d87",
+      "bytes": 120044,
+      "gitBlob": "6d305b196aa3957b29bad1628ae9a0eb18626de9",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/cfcf48dde6d50958a6e4cbbad3d1b5368ccccf7451995f2fb0d9b292db4739d0.webp",
+      "sha256": "cfcf48dde6d50958a6e4cbbad3d1b5368ccccf7451995f2fb0d9b292db4739d0",
+      "bytes": 11070,
+      "gitBlob": "39f5d132287a27e913dfaeb80f2ef5109e999d56",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/f39b10be67e97fe5cbdd240b91ec1bcd410b14d68172604623063af95ebcecd7.svg",
+      "sha256": "f39b10be67e97fe5cbdd240b91ec1bcd410b14d68172604623063af95ebcecd7",
+      "bytes": 476,
+      "gitBlob": "3749c5b57449e7ccc63d6d69ec1e9c2b6623e36e",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/aec61549a9ddd33a4e780f860b68ff371621baa26542ec1a974a6c21a61d013b.webp",
+      "sha256": "aec61549a9ddd33a4e780f860b68ff371621baa26542ec1a974a6c21a61d013b",
+      "bytes": 25488,
+      "gitBlob": "15b6c25ccaaa17cca9c7f747fa7df9923454d063",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/fad97330b218dabc77becdf664953375a3a8082ee8a46e7cfcf3280b2f19e688.webp",
+      "sha256": "fad97330b218dabc77becdf664953375a3a8082ee8a46e7cfcf3280b2f19e688",
+      "bytes": 25476,
+      "gitBlob": "f694527f9fecd684e80bbec84813e0defd957c9f",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/adaf600435875f5061c19b073fdf6f65ecffd210722f92f3c9090fcd816b816e.webp",
+      "sha256": "adaf600435875f5061c19b073fdf6f65ecffd210722f92f3c9090fcd816b816e",
+      "bytes": 25474,
+      "gitBlob": "2ae0459f0ac50cadf53c8a1bde3de703f9f2a814",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/9b5efe0082d489c848754558a74aac82b5e9542a1b2ec2555b24c0ad1d4d90f3.webp",
+      "sha256": "9b5efe0082d489c848754558a74aac82b5e9542a1b2ec2555b24c0ad1d4d90f3",
+      "bytes": 25512,
+      "gitBlob": "5608f3f152db2325830a2638df0b525de7ef10f0",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/654d5e9e25a1ccffa5feb12d6e6bba69d0d18a4cce716ab89cd3a63acc24c1a3.webp",
+      "sha256": "654d5e9e25a1ccffa5feb12d6e6bba69d0d18a4cce716ab89cd3a63acc24c1a3",
+      "bytes": 25634,
+      "gitBlob": "ecbed995561be0fd57aa9161baabc8be8664e7be",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/315d74e2042db46259b2bf8e7b30751ac2794de8359fe37b82a7313ae6cd9745.webp",
+      "sha256": "315d74e2042db46259b2bf8e7b30751ac2794de8359fe37b82a7313ae6cd9745",
+      "bytes": 25662,
+      "gitBlob": "28d43593f157a94b42100890706ba741d0b64594",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/b0c7b200722bde4f2b1301a342b51bd4be4834ab1393a65624ba52146594e369.webp",
+      "sha256": "b0c7b200722bde4f2b1301a342b51bd4be4834ab1393a65624ba52146594e369",
+      "bytes": 25674,
+      "gitBlob": "25058cdbeebffaa4d6f149d722607dd72ee2b526",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/a5b176803c6a77b8d1e9d8cd211d5dd8262ef2f3b9776583b7ae627997b4e2fd.webp",
+      "sha256": "a5b176803c6a77b8d1e9d8cd211d5dd8262ef2f3b9776583b7ae627997b4e2fd",
+      "bytes": 25708,
+      "gitBlob": "97c02585d35bcc1a8ac38cec04f2230a4ba223fb",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/088150b05ad7f25b041c450ce5982db287657cde15a8798fd6f68035ae30e3f5.webp",
+      "sha256": "088150b05ad7f25b041c450ce5982db287657cde15a8798fd6f68035ae30e3f5",
+      "bytes": 26422,
+      "gitBlob": "5876b080a5023993bf9eebf91309da8d2d6ceada",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/3aa80a8634b939f23886ef747e8f00b43503233d6b10a48288d3055a7ed964f5.webp",
+      "sha256": "3aa80a8634b939f23886ef747e8f00b43503233d6b10a48288d3055a7ed964f5",
+      "bytes": 26254,
+      "gitBlob": "f3ca987da3fd133dc9ad6b9d3928da45bea7f56f",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/c10768e8119d444f40f1772df9d3d517890b74041336a5d5ac9ddd672b4962bf.webp",
+      "sha256": "c10768e8119d444f40f1772df9d3d517890b74041336a5d5ac9ddd672b4962bf",
+      "bytes": 136172,
+      "gitBlob": "688b30adc8a7229971ed7664cc2d30699d2ec46b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/5d12305f6c71536685c564a505c0a20be45848f5b40d428dcde02859a93984d4.webp",
+      "sha256": "5d12305f6c71536685c564a505c0a20be45848f5b40d428dcde02859a93984d4",
+      "bytes": 338324,
+      "gitBlob": "78d0141e79acb3c64b3382cf89a999ce6637f259",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/bef898e2f64c19bcaf6e5194cb38460fa07fbeb79018bbb2d5d747333c5b646a.webp",
+      "sha256": "bef898e2f64c19bcaf6e5194cb38460fa07fbeb79018bbb2d5d747333c5b646a",
+      "bytes": 52648,
+      "gitBlob": "d0eb57f7af7980d2b668fcb0280c8b3a58c85ab4",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/a0a5f4b0cc057dfc474942d74ca20aba47e40a8a8821389fc539a35c2fc613b8.webp",
+      "sha256": "a0a5f4b0cc057dfc474942d74ca20aba47e40a8a8821389fc539a35c2fc613b8",
+      "bytes": 85944,
+      "gitBlob": "7a58a368e96314a84ace60e316ea6f68c1d58882",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/572cefc91c9b7c52fbbe476dd41cfec64dc669aa86a82724b1c72497ed216f88.webp",
+      "sha256": "572cefc91c9b7c52fbbe476dd41cfec64dc669aa86a82724b1c72497ed216f88",
+      "bytes": 197814,
+      "gitBlob": "a7dcc085a38d76b4213ae2130ab02ad32f0e8dc2",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/e0c0c2eaf7452f489f986088a33adfde4d6f59aae89b271368767ef0810bbde4.webp",
+      "sha256": "e0c0c2eaf7452f489f986088a33adfde4d6f59aae89b271368767ef0810bbde4",
+      "bytes": 97436,
+      "gitBlob": "4af3156e8978d51de3cbcd118f15a9978309f80d",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/3fd2cded3bc578a4e975a26c7e5d4c72e507f914e1f15429af67d9917afe481f.webp",
+      "sha256": "3fd2cded3bc578a4e975a26c7e5d4c72e507f914e1f15429af67d9917afe481f",
+      "bytes": 373166,
+      "gitBlob": "3232b59a71095b3df90665e22f6e6204476352c7",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/21767389cd1ee9a044cc06fbc6581af54063dc62d004563229c7c2e70ce8b85d.svg",
+      "sha256": "21767389cd1ee9a044cc06fbc6581af54063dc62d004563229c7c2e70ce8b85d",
+      "bytes": 1029,
+      "gitBlob": "1682d7d36eda8bcc196b5446a20b4d5c44e63d5a",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/302c0f353644422e97a0c952c9d25bfeac745e9a12343904562c22283316b5b9.webp",
+      "sha256": "302c0f353644422e97a0c952c9d25bfeac745e9a12343904562c22283316b5b9",
+      "bytes": 204764,
+      "gitBlob": "d34526bc673b1b2e31c7591537d9e66f4ba4f92b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/89de3a1033e8f8a4ca031c732bd754a3394cfd185e2f73f5624459dc8223ee13.webp",
+      "sha256": "89de3a1033e8f8a4ca031c732bd754a3394cfd185e2f73f5624459dc8223ee13",
+      "bytes": 204050,
+      "gitBlob": "bb71d2f36c7387dfc3f06b471778a25883b2c66f",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/b8b260d591bf3ca4d0b53a97f68819ed5a0bb9f8797175420317afe7731fdf30.webp",
+      "sha256": "b8b260d591bf3ca4d0b53a97f68819ed5a0bb9f8797175420317afe7731fdf30",
+      "bytes": 211572,
+      "gitBlob": "1ec7f6b8122d935f99bca42cdc745069f4064c15",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/d312045f74ac40084028f79a2c1571b90cd9b7213d5ce85378d11275ca7f02cc.webp",
+      "sha256": "d312045f74ac40084028f79a2c1571b90cd9b7213d5ce85378d11275ca7f02cc",
+      "bytes": 4526,
+      "gitBlob": "901a4ff497571800130265f947f8fa38df03603a",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/3984e5c829d904953eeb6a755a333bdd8a8c7befd6228e8edda03481a2d23fee.webp",
+      "sha256": "3984e5c829d904953eeb6a755a333bdd8a8c7befd6228e8edda03481a2d23fee",
+      "bytes": 10326,
+      "gitBlob": "89cf64c8b6b7282a2cf6250cae377904a30c51bd",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/20bfb5e7b56671e43ed1cce1fedbf39dedb7b07bfaa542af17ee3c410362a77b.webp",
+      "sha256": "20bfb5e7b56671e43ed1cce1fedbf39dedb7b07bfaa542af17ee3c410362a77b",
+      "bytes": 11134,
+      "gitBlob": "542c701784476142c8948602630469dfb5e68ebd",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/31d79790172cf8f71cce427d14b0503a260208a8bb5024abc9f6214a17c75577.webp",
+      "sha256": "31d79790172cf8f71cce427d14b0503a260208a8bb5024abc9f6214a17c75577",
+      "bytes": 9708,
+      "gitBlob": "7e0b4fab69fea61e3cf58d80d2f22488a3c4e1ca",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/968aeb24f74c85213f82787fcf59838d1fdc6e97012562457ed573b7605a0afc.webp",
+      "sha256": "968aeb24f74c85213f82787fcf59838d1fdc6e97012562457ed573b7605a0afc",
+      "bytes": 5282,
+      "gitBlob": "b69fcb69f3b08d3526bb19484e25ab517c8b32bd",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/58b3f96b00d62e23eeaad40a6b68678c7452506962b55370f5976300908492bb.webp",
+      "sha256": "58b3f96b00d62e23eeaad40a6b68678c7452506962b55370f5976300908492bb",
+      "bytes": 10338,
+      "gitBlob": "b09315971be3f4b2642dfcad00a3c34e674dfbfa",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/dfb162b432a987c926599976bf6ea6ced6a9dd361d94ffd29588abc9bfe6b49c.webp",
+      "sha256": "dfb162b432a987c926599976bf6ea6ced6a9dd361d94ffd29588abc9bfe6b49c",
+      "bytes": 11018,
+      "gitBlob": "f348d7ed14b7725d6119df5cad9b9c4275653c48",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/2f8fc4a5b7defe3dd1576c9cca29969d24ca2232e979f7a5833d636b4a888fb3.webp",
+      "sha256": "2f8fc4a5b7defe3dd1576c9cca29969d24ca2232e979f7a5833d636b4a888fb3",
+      "bytes": 4016,
+      "gitBlob": "a06ab7ad520a166d7bcca6aa95886a804d37806b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/bd2dbd710cdfd883a040b5cfc26dce22b0557cdab3270801326cd5ac9f71d686.webp",
+      "sha256": "bd2dbd710cdfd883a040b5cfc26dce22b0557cdab3270801326cd5ac9f71d686",
+      "bytes": 13936,
+      "gitBlob": "f8b993f1d96f98bea1c894b9f6f9df5b55ac844b",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/6fb658d646f71d96455745ca5079dd2cca2e283e04e21a69b063ffbd41dff5e6.svg",
+      "sha256": "6fb658d646f71d96455745ca5079dd2cca2e283e04e21a69b063ffbd41dff5e6",
+      "bytes": 466,
+      "gitBlob": "958c0f3c94c92945ab64ae2bf8bce6b74dccb0e8",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/94ebe820bfd31125bc10d48c9872c2016ce25d7ad413cd02140eb17feb217830.webp",
+      "sha256": "94ebe820bfd31125bc10d48c9872c2016ce25d7ad413cd02140eb17feb217830",
+      "bytes": 228948,
+      "gitBlob": "368487a292f015e7e738f9d8a80e43d192f4c973",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/fbe2827d8c7d3b7d913b3ffd2b8e47e73182588052c4d5ba611569d43181266b.webp",
+      "sha256": "fbe2827d8c7d3b7d913b3ffd2b8e47e73182588052c4d5ba611569d43181266b",
+      "bytes": 419482,
+      "gitBlob": "8694ad780f064bbd9d9533755706ad6e8861a6a6",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/b2b7d9fbe4bebf1ccfd00bb2cca26d3b7a503c345d465ac301a7a1a29d7f3d7a.webp",
+      "sha256": "b2b7d9fbe4bebf1ccfd00bb2cca26d3b7a503c345d465ac301a7a1a29d7f3d7a",
+      "bytes": 109462,
+      "gitBlob": "fd667369dd4af072a3105f74529b91b3fd6d7c39",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/7bc87aead9025a0cae4800a706e91cf0669d2983a7fbb791ae8e0b2657fe9116.webp",
+      "sha256": "7bc87aead9025a0cae4800a706e91cf0669d2983a7fbb791ae8e0b2657fe9116",
+      "bytes": 196562,
+      "gitBlob": "d0dc4566908693fac95173dd650af83b588bcd26",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/43d3a4367b9240fa79990a0f2e422572218220cd7df3879231237a0ac50f3913.svg",
+      "sha256": "43d3a4367b9240fa79990a0f2e422572218220cd7df3879231237a0ac50f3913",
+      "bytes": 6734,
+      "gitBlob": "4289094c873ae735005736ed74a614d12147b6eb",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/443108b8cf9919449c83262e74bed63a44611355b56de871c31854cd32907de4.svg",
+      "sha256": "443108b8cf9919449c83262e74bed63a44611355b56de871c31854cd32907de4",
+      "bytes": 271,
+      "gitBlob": "8147fcebf939c61b70766274b3abd1425bd62dc4",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/3f08c1a5a6a4431379e9f572d0da4500dcf143492887706748db8e149a76d455.svg",
+      "sha256": "3f08c1a5a6a4431379e9f572d0da4500dcf143492887706748db8e149a76d455",
+      "bytes": 424,
+      "gitBlob": "7e564d3f556c5f272e07bc62b18568749a3ff417",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/9525f8cd16659a2ac59fd56cdadb6d4ba900080b1151d251162ed90d51f14df9.webp",
+      "sha256": "9525f8cd16659a2ac59fd56cdadb6d4ba900080b1151d251162ed90d51f14df9",
+      "bytes": 169384,
+      "gitBlob": "1bfce57e08f26fd07eeee5885eff6cc73e56e009",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/2f7b6e86f842462b292a2088d7808761993a0e7d1dee1ba8b32627f1b16ddbf7.webp",
+      "sha256": "2f7b6e86f842462b292a2088d7808761993a0e7d1dee1ba8b32627f1b16ddbf7",
+      "bytes": 52366,
+      "gitBlob": "9f3252d8605ae36c55af694e0cfcdc8f6156a1aa",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/6ab90d215ce736108f1dca1d833b5c8579c23a17a7c6762833f5f7fb372b6c2e.webp",
+      "sha256": "6ab90d215ce736108f1dca1d833b5c8579c23a17a7c6762833f5f7fb372b6c2e",
+      "bytes": 387470,
+      "gitBlob": "838581066cc8876f42c398cea3033c1beafd80df",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0.webp",
+      "sha256": "0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0",
+      "bytes": 396856,
+      "gitBlob": "ea31418dff8a0e6c82d67c959310360185ce34d4",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/9bf1abcf6a3e338874cd9c4c3824456fbcffc64f06274484805ddd76a29b11f2.svg",
+      "sha256": "9bf1abcf6a3e338874cd9c4c3824456fbcffc64f06274484805ddd76a29b11f2",
+      "bytes": 684,
+      "gitBlob": "3ee67ef84d411c41cf6c19ae2fb92d21efa93e46",
+      "occurrences": 2
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/0bc39a129a0104b5cb141deb43a759d9350496da53fff486dd398f09adbd7947.svg",
+      "sha256": "0bc39a129a0104b5cb141deb43a759d9350496da53fff486dd398f09adbd7947",
+      "bytes": 1661,
+      "gitBlob": "de03284b064649ffa46bc125a6a15c6af0bab3df",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/615cfde56929d3c10cefe472cb4448482d780a434545cad4634ffc7899ee26ce.svg",
+      "sha256": "615cfde56929d3c10cefe472cb4448482d780a434545cad4634ffc7899ee26ce",
+      "bytes": 711,
+      "gitBlob": "f710bd63d6d6c3308850653e337610bf6c292254",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/38fd4f09a5ce7b122af9282ecab6eb9f6c82d16458ca7bf032f0f7b8d897b828.svg",
+      "sha256": "38fd4f09a5ce7b122af9282ecab6eb9f6c82d16458ca7bf032f0f7b8d897b828",
+      "bytes": 637,
+      "gitBlob": "462b7b86022409c328668f8ec1ed868e5577761d",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/09335f709db43f80e74c783e18fad58dfc8837969209b838c916c5beba65c4b7.svg",
+      "sha256": "09335f709db43f80e74c783e18fad58dfc8837969209b838c916c5beba65c4b7",
+      "bytes": 1911,
+      "gitBlob": "def13867585b682f422f805bcd0ba1eacfead4d5",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/f34e23310cddaea99a3d6ae5d0ca43b9f32fc39eccf2b32b91440122f5053a71.svg",
+      "sha256": "f34e23310cddaea99a3d6ae5d0ca43b9f32fc39eccf2b32b91440122f5053a71",
+      "bytes": 1542,
+      "gitBlob": "2cb9ce14314148b8bb52df5fc43a717e7d5cf112",
+      "occurrences": 1
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/media/images/055876e6853e33392ae2c00e6994e1e2aa7df7aef8a9919bcfcd5878bd2bcec3.svg",
+      "sha256": "055876e6853e33392ae2c00e6994e1e2aa7df7aef8a9919bcfcd5878bd2bcec3",
+      "bytes": 1359,
+      "gitBlob": "fbf1da20fba69843a518ecd55c51053c40ff0280",
+      "occurrences": 1
+    }
+  ],
+  "browserTests": "NOT RUN",
+  "residual": "nested mission documents and dynamic SVG retained"
+}
