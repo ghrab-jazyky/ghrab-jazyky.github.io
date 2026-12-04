@@ -1,38 +1,33 @@
-AURORA – KOMPAKTNÍ CHECKPOINT 4. 12. 2026
+AURORA – AKTUÁLNÍ KOMPAKTNÍ CHECKPOINT 4. 12. 2026
 Repo https://github.com/ghrab-jazyky/ghrab-jazyky.github.io
-Větev cq/aurora-media-modularization, ověř skutečný HEAD.
-Base CG1 e7232d854f8063f5968a524dc4d19c62c9192182
+PR #215 draft, cq/aurora-media-modularization; ověř aktuální HEAD.
+Herní kandidát D05.1 c73d2835a1965c92ca8a6b9466c14ebd3afe1be2
+Tree ea90d40c457ced140ba2d62a3596bb527ad8039d; další docs commity jen evidence.
 Main cd6f34c6289bd816902d7606d265ab8ee3d6e74b – neměnit.
-D07: modularizace před D05. Žádný merge/deploy.
+D07/CG1 technicky převzato (179bdf423, komentář 7404747916).
 AUTORITATIVNÍ ZDROJ language-skills-hub/authoring/christmas-quest/
-Nejprve README.md, build-spec.json, cílové fragmenty. Generované HTML a média
-rutinně nenačítat; nevypisovat Base64. Audio: runtime/30-audio.js (~6 kB),
-relevantní runtime adaptéry a content.
-MOD-01/02: 107 externích obrázků, původní bajty, 13/13 audio/video blobů
-nezměněno. Index 14.10 -> 2.29 MB, intro 514 -> 27.7 kB.
-MOD-03/04: 71 textových zdrojů, 4 child docs, JP WebP jen pro build.
-Výstupy přesně shodné s f22d263. Build:
-node tools/build-cq-modular.cjs --check
-Autorizovaná změna zdroje: --write jen ve vývojové cq/ větvi.
-node --test tools/build-cq-modular.test.cjs
-node tools/cq-context-guard.cjs
-node --test language-skills-hub/tests/christmas-quest-modular.test.cjs
-MOD-05: builder fixture 6/6 PASS; CG1 fixture 11/11 PASS; statický Git audit PASS.
-CI PASS na 2dd9c89d1598ec2bfe8914bde7357e951b55e43c:
-47288545872 static + Chromium + WebKit; 47288545786 Pages preflight.
-D07 opravuje CI path filtry pro zdrojové moduly a přidává CLI builder/guard.
-Ověř CI nového HEAD; merge/deploy neautorizován, retest je podmínka přejímky.
-Fyzický iPad a Gate A/B stále otevřené. Žádné deklarování PASS bez důkazu.
-Po přejímce: CQ-CINE-01/D05, rozpočet 0 Kč.
-D04 S01 A, S03 B, S04 A, A1 A, I02 B – zachovat.
-D05 S02 A, S05 B, S06 A, S07 B, A2 A, A3 A – výběr schválen.
-AURORA_DAVKA_02_INPUT.zip dodán, 6/6 hash/velikost PASS, S06 shodný S04.
-Dekódování, střih, smyčky, integrace a poslech čekají. ZIP mimo GitHub.
-Dokumenty PROJECT_STATE, DECISION_LOG, ACCEPTANCE_MATRIX, ASSET_REGISTRY.
-MOD01_MEDIA_EVIDENCE.json, MOD_SOURCE_EVIDENCE.json.
-Zachovat save v3, developer lock, CSP, obsah, 8 destinací, bez externích API.
-
-
-D07 acceptance / D05 candidate update
-D07/CG1 technical acceptance on 179bdf42321ac4a79f405990508a25f3d0356c96: PR #215 comment 7404747916; preflight 47289364566 and integration 47289364811 PASS; no release approval.
-D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A3 asset pins added; A3 intentionally not activated (no verified fireplace scene). S07 first cut tentative; alternative remains offline. All six from approved variants, 0 CZK. Isolated audio and Chromium fixture validation completed; child audio pause/resume is synchronized by session-checked messages in CO/JP/AU/ET; actual checkout, full browser regression, physical iPad, listening and Gate A/B remain unverified until separately recorded. No merge/deploy/access change.
+Nejprve README, build-spec, cílové fragmenty; generované HTML rutinně nenačítat.
+Nevypisovat Base64, media ani obrovské diffy; max 80 řádků / 8 KiB na výstup.
+D07: 107 externích obrázků, 71 textových autorských zdrojů, 4 child docs.
+D05.1 index 2 294 625 B; intro beze změny 27 663 B; 13/13 frozen A/V.
+SHA256 index 77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f
+CI 47308929735: 31/31 izol., 17/17 builder/CG, 550/550 statické, preflight PASS.
+CI 47309150022: Chromium + WebKit PASS, původní cílená browser sada.
+CI 47310196570: přenos identického tree a lokální preview PASS.
+D04 S01 A, S03 B, S04 A, A1 A, I02 B zachovat.
+D05.1 S02 A, S05 B, S06 A, S07 B, A2 A: OWNER PASS 5/5.
+D08: PR komentáře 7408157552, 7408171451. Bez připomínek.
+D09: A3 A DEFERRED, vlastník 4.12. schválil variantu B.
+A3 je připnuto (35 s), nepřehrávat bez schválené vhodné scény.
+H01 neschváleno; výchozí zvukové preference neměnit. Náklady 0 Kč.
+D05.2 cílená QA nových událostí běží CI 47312839379; ověř výsledek.
+7 celkových manuálních kontrol NEPOTVRZENO; fyzický iPad/iPhone NOT RUN.
+Další: CQ-CINE-02 ART_BIBLE_DRAFT.md, návrh výtvarné reference, STOP S2.
+The Frozen Workshop původní soubor nedohledán, náhradu musí schválit vlastník.
+S1 termín/limity/pořadí, S2, Gate A/B, S3/S4 a release stále otevřené.
+Firefox, kompletní kampaň, výkon cold/warm, školní síť a nezávislá revize čekají.
+Před další změnou zkontroluj PROJECT_STATE, DECISION_LOG, ACCEPTANCE_MATRIX.
+Build --check; node --test tools/build-cq-modular.test.cjs;
+node tools/cq-context-guard.cjs; --write jen autorizovaný CQ source commit.
+Zachovat save v3, developer lock, CSP, GARP, obsah, 8 zemí, EN/ES/DE/FR, A1–C2, SOLO/PAIR.
+Žádný merge/deploy/odemčení ani nová placená generace bez výslovného GO.

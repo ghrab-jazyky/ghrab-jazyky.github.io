@@ -48,7 +48,22 @@ Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test lan
 Důkazy MOD-05: CI na přesném SHA `2dd9c89d1598ec2bfe8914bde7357e951b55e43c`: [preflight 47288545786](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545786) a [CQ intro 47288545872](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545872), oba SUCCESS. Statická sada zahrnuje `christmas-quest-modular.test.cjs`: 3 integrační kontroly a import 6+11 fixture testů; `assertGenerated(root)` i `audit(root)` ověřeny na checkoutu. Chromium/WebKit cílené intro/lock/storage/media fallback SUCCESS. Preflight včetně allowlistu a negativních kontrol SUCCESS. Nejde o celokampaňovou certifikaci.
 
 
-## D07 acceptance / D05 candidate update
+## Historický checkpoint – D07 / příprava D05 (překonáno níže)
 
 D07/CG1 technical acceptance on 179bdf42321ac4a79f405990508a25f3d0356c96: PR #215 comment 7404747916; preflight 47289364566 and integration 47289364811 PASS; no release approval.
 D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A3 asset pins added; A3 intentionally not activated (no verified fireplace scene). S07 first cut tentative; alternative remains offline. All six from approved variants, 0 CZK. Isolated audio and Chromium fixture validation completed; child audio pause/resume is synchronized by session-checked messages in CO/JP/AU/ET; actual checkout, full browser regression, physical iPad, listening and Gate A/B remain unverified until separately recorded. No merge/deploy/access change.
+
+## D05.1 / D05.2 – aktuální přejímka (nadřazeno historickým stavům)
+| ID | Ověření | Stav a důkaz |
+|---|---|---|
+| D05-T01 | Přesné vstupy, zpracování, šest připnutých MP3 | PASS; D05_CANDIDATE_MEASUREMENTS.json, ASSET_REGISTRY |
+| D05-T02 | Builder, Context Guard, frozen A/V, statická sada, preflight | PASS 31/31 + 17/17 + 550/550, CI 47308929735; 13/13 frozen A/V |
+| D05-T03 | Stávající cílená Chromium/WebKit sada | PASS oba, CI 47309150022; ne celý herní průchod |
+| D05-T04 | Pět aktivních nových vzorků v kontextu | OWNER PASS 5/5, komentáře 7408157552 a 7408171451 |
+| D05-T05 | A3 vhodný interiér | DEFERRED rozhodnutím vlastníka; soubor zachovat, neaktivovat |
+| D05-T06 | Cílené nové události S02/S05/S06/S07, A2, mute, pause, A3 | IN PROGRESS; CI 47312839379, výsledek nepředjímat |
+| D05-T07 | Celkové ruční posouzení kvality, hlasitosti, nerušivosti, přechodů, pauzy, mute, původních médií | 7/7 položek dosud NEPOTVRZENO; není FAIL; automatické důkazy evidovat odděleně |
+| D05-T08 | Fyzické iOS/iPadOS, opakované přerušení a poslech švu | NOT RUN |
+| D05-T09 | H01 a výchozí režim zvuku | Beze změny; H01 neschváleno, rozhodnutí před S2 |
+
+PR #215: #issuecomment-7407911509, #issuecomment-7408157552, #issuecomment-7408171451; následný výslovný souhlas vlastníka 4. 12. 2026 s variantou B pro A3.

@@ -13,3 +13,6 @@
 
 ## CQ-A03 – retest D07
 Odlehčení HTML potvrzeno: 14 098 383 -> 2 286 884 B, intro 513 746 -> 27 663 B. Autoritativní editovatelné zdroje bez velkých opaque Base64, generované srcdoc záměrně zachovány. Cíl 2 MB přenosu, cache, cold/warm, 30 klientů, CSP a fallback ověřit v MOD-05; nelze odvodit z velikosti HTML.
+
+## Retest D05.1
+CQ-A03: přesné modulární HTML 2 294 625 B (+7 741 B vůči D07); ne tvrzení o síťovém přenosu. CG PASS 13/13, 0 nových inline payloadů. CQ-A04: pět nových aktivních zvuků schváleno vlastníkem; A3 DEFERRED. Legacy syntetická hudba/chime v nemapovaných situacích zůstávají, jejich případná výměna vyžaduje samostatný návrh a přejímku. Úplná CQ-CINE-01 a fyzické zařízení nejsou certifikovány. CQ-A02, CQ-A05–08 a měření dle S1/Gate A/B zůstávají podle rozsahu otevřené. CI a přesné SHA viz PROJECT_STATE.

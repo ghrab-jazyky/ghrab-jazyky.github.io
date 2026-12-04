@@ -18,7 +18,16 @@
 | D07 | 4. 12. 2026 vlastník autorizoval skutečnou modularizaci před D05. MOD-01/02 vyčlenění obrázků; MOD-03/04 autorské zdroje, MOD-05 přejímka. Samostatná větev od CG1. Bez release/přístupového schválení. | Kandidát vytvořen, CI a přejímka otevřeny. |
 
 
-## D07 acceptance / D05 candidate update
+## Historický checkpoint – D07 / příprava D05 (překonáno níže)
 
 D07/CG1 technical acceptance on 179bdf42321ac4a79f405990508a25f3d0356c96: PR #215 comment 7404747916; preflight 47289364566 and integration 47289364811 PASS; no release approval.
 D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A3 asset pins added; A3 intentionally not activated (no verified fireplace scene). S07 first cut tentative; alternative remains offline. All six from approved variants, 0 CZK. Isolated audio and Chromium fixture validation completed; child audio pause/resume is synchronized by session-checked messages in CO/JP/AU/ET; actual checkout, full browser regression, physical iPad, listening and Gate A/B remain unverified until separately recorded. No merge/deploy/access change.
+
+## Novější rozhodnutí (4. 12. 2026)
+| ID | Rozhodnutí | Stav |
+|---|---|---|
+| D08 | Vlastník schválil S02, S05, S07 a A2; následně S06, bez uvedených připomínek. Všech pět aktivních nových zvuků přesného D05.1 kandidáta ponechat. | SCHVÁLENO 5/5; komentáře 7408157552, 7408171451. Nejde o potvrzení sedmi celkových kontrol. |
+| D09 | Vlastník výslovně schválil variantu B: A3 připravené, DEFERRED pro budoucí scénu s krbem; nemá blokovat dokončení D05. Bez nové generace, bez záměrného spouštění v neodpovídajících scénách. Pokračovat podle plánu. | SCHVÁLENO v konverzaci 4. 12. 2026. A3 poslechově neschváleno. |
+| D07-R | Technická přejímka D07/CG1 na 179bdf423, PR #215 komentář 7404747916. | PASS, historické čekání ukončeno; ne release. |
+
+D05.1 důkazy a otevřená rozhodnutí viz PROJECT_STATE a ACCEPTANCE_MATRIX. S1, S2, přístup, termíny, rozpočet výkonu, výtvarná reference a nezávislý oponent nezískávají implicitní GO.
