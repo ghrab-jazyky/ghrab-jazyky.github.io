@@ -57,7 +57,7 @@ func run()error{
  s:=&http.Server{Handler:handler(root,host),ReadHeaderTimeout:5*time.Second,ReadTimeout:10*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16384}
  fmt.Println("AURORA D11 - Island pilot local preview");fmt.Println("Exact game SHA-256 verified. No installation or external access.")
  fmt.Println("Open this URL in your browser:");fmt.Println(url);fmt.Println("Close this window (or press Ctrl+C) to stop the local server.")
- if runtime.GOOS=="windows"{
+ if runtime.GOOS=="windows"&&!(len(os.Args)==2&&os.Args[1]=="--no-browser"){
   win:=os.Getenv("SystemRoot");if win==""{win="C:\\Windows"}
   if err:=exec.Command(filepath.Join(win,"System32","rundll32.exe"),"url.dll,FileProtocolHandler",url).Start();err!=nil{fmt.Println("Automatic browser launch failed. Copy the URL above into your browser.")}
  }
