@@ -18,7 +18,10 @@ node --test tools/build-cq-modular.test.cjs
 node tools/cq-context-guard.cjs
 node --test language-skills-hub/tests/christmas-quest-modular.test.cjs
 MOD-05: builder fixture 6/6 PASS; CG1 fixture 11/11 PASS; statický Git audit PASS.
-Plný checkout lokálně BLOCKED DNS. Ověřit CI, browser, Pages preflight.
+CI PASS na 2dd9c89d1598ec2bfe8914bde7357e951b55e43c:
+47288545872 static + Chromium + WebKit; 47288545786 Pages preflight.
+D07 opravuje CI path filtry pro zdrojové moduly a přidává CLI builder/guard.
+Ověř CI nového HEAD; merge/deploy neautorizován, retest je podmínka přejímky.
 Fyzický iPad a Gate A/B stále otevřené. Žádné deklarování PASS bez důkazu.
 Po přejímce: CQ-CINE-01/D05, rozpočet 0 Kč.
 D04 S01 A, S03 B, S04 A, A1 A, I02 B – zachovat.

@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'language-skills-hub/konverzace/christmas-quest/**'
+      - 'language-skills-hub/authoring/christmas-quest/**'
+      - 'language-skills-hub/tests/christmas-quest-modular.test.cjs'
+      - 'tools/build-cq-modular*.cjs'
+      - 'tools/cq-context-guard*.cjs'
       - 'language-skills-hub/tests/christmas-quest-intro*.cjs'
       - 'tools/cq-intro-release.cjs'
       - '.github/workflows/cq-intro-v12.yml'
@@ -20,6 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Verify CQ modular source consistency and Context Guard
+        run: |
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
       - name: Validate release invariants and all static regressions
         run: |
           node --test $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs')

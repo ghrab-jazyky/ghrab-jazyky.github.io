@@ -30,7 +30,7 @@ Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test lan
 | ID | Ověření | Stav |
 |---|---|---|
 | CG-T01 | node --test tools/cq-context-guard.test.cjs; Node 22.16.0, izolované fixture repozitáře; shodné Git blob SHA s nahranými soubory | PASS 11/11 |
-| CG-T02 | node tools/cq-context-guard.cjs na plném checkoutu přesného kandidátního SHA | BLOCKED DNS; spustit před přejímkou |
+| CG-T02 | Context Guard na plném checkoutu (audit(root)) | PASS v CI 47288545872 na `2dd9c89`; samostatný CLI krok doplněn, retest nového HEAD čeká |
 | CG-T03 | Povinné herní/prohlížečové regrese Gate A/B | NOT RUN v CG1; požadavky zůstávají |
 
 ## MOD-05
@@ -40,6 +40,9 @@ Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test lan
 | MOD-T02 | Git tree, 107 obrázků, 13/13 audio/video blobů, explicitní allowlist | PASS |
 | MOD-T03 | Sestavení obou HTML ze zdrojů | PASS programově před commitem; shodná výstupní SHA |
 | MOD-T04 | Builder fixture Node 22.16.0 | PASS 6/6; přesné blob SHA |
-| MOD-T05 | Plný checkout, builder --check, Context Guard, statické regrese, Pages preflight | BLOCKED lokálně DNS; CI čeká |
-| MOD-T06 | Chromium/WebKit, zámek, dekódování, save, intro, atlas a finále | NOT RUN lokálně |
+| MOD-T05 | Plný checkout, sestavení obou HTML, Context Guard, statické regrese, Pages preflight | PASS na `2dd9c89`: CI 47288545872 + 47288545786; retest nového HEAD čeká |
+| MOD-T06 | Cílené Chromium/WebKit intro, zámek, storage, media fallback | PASS na `2dd9c89`: CI 47288545872, oba browser joby; není celokampaňový E2E; retest nového HEAD čeká |
 | MOD-T07 | Firefox, fyzický iPad, školní Wi-Fi, nezávislá revize | NOT RUN |
+| MOD-T08 | CI path filtry pokrývají authoring, builder, guard a modular test; samostatný --check a guard CLI | Změněno v D07; retest nového HEAD čeká |
+
+Důkazy MOD-05: CI na přesném SHA `2dd9c89d1598ec2bfe8914bde7357e951b55e43c`: [preflight 47288545786](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545786) a [CQ intro 47288545872](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545872), oba SUCCESS. Statická sada zahrnuje `christmas-quest-modular.test.cjs`: 3 integrační kontroly a import 6+11 fixture testů; `assertGenerated(root)` i `audit(root)` ověřeny na checkoutu. Chromium/WebKit cílené intro/lock/storage/media fallback SUCCESS. Preflight včetně allowlistu a negativních kontrol SUCCESS. Nejde o celokampaňovou certifikaci.
