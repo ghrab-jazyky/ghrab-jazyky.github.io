@@ -6,7 +6,6 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const {execFileSync}=require('node:child_process');
 const cqIntro=require('./cq-intro-release.cjs');
 const root=path.resolve(__dirname,'..');
-require('./build-cq-modular.cjs').assertGenerated(root); // CQ source/generated consistency; authoring stays excluded
 const output=path.join(root,'release-preview','site'),evidence=path.join(root,'release-preview','evidence');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=p=>fs.readFileSync(path.join(root,p));
@@ -128,6 +127,7 @@ for(const [kind,p] of Object.entries(cqIntro.files)){
  assert.equal(sha(read(p)),cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
 }
 assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.sha256.game,'CQ intro manifest mismatch');
+require('./build-cq-modular.cjs').assertGenerated(root); // CQ source/generated consistency; authoring stays excluded
 const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
 const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
 assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');
