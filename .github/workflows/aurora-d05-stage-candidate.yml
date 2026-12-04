@@ -1,0 +1,183 @@
+name: Aurora D05.1 stage exact certified candidate and local preview (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d05-stage-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurora-d05-stage
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      candidate: ${{ steps.commit.outputs.candidate }}
+    steps:
+      - name: Confirm exact successful static and browser evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in '47308929735 82681b269c06291d082c99680b998d4ac8da233e' '47309150022 799a69d0b77bb189babdca4a752040514560f426'; do
+            read -r run sha <<< "$pair"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.head_sha,.status,.conclusion]|@tsv' | grep -Fx "$sha"$'\t'completed$'\t'success
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47309150022/jobs" --jq '[.jobs[]|select(.conclusion=="success")|.name]|sort|join(",")' | grep -Fx 'browser (chromium),browser (webkit)'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15827152624" --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' | grep -Fx $'15827152624\tsha256:75c2f0a4a2d56305b897023bd642c706a87e66b4b31b9cc576f0acee9a872d55\tfalse\t47308929735'
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-media-modularization
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Retrieve exact validated candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: aurora-d05-validation
+          run-id: 47308929735
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d05-validated
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore exact verified tree and check scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=179bdf42321ac4a79f405990508a25f3d0356c96
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git branch --show-current)" = cq/aurora-media-modularization
+          test -z "$(git status --porcelain)"
+          E="$RUNNER_TEMP/aurora-d05-validated"
+          EXPECTED="$(cut -d ' ' -f 1 "$E/D05_CANDIDATE.sha256")"
+          printf '%s  %s\n' "$EXPECTED" "$E/D05_CANDIDATE.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/D05_CANDIDATE.patch"
+          TREE="$(git write-tree)"
+          test "$TREE" = "$(cat "$E/D05_CANDIDATE_TREE.txt")"
+          echo "D05 exact browser-tested tree $TREE"
+          echo '77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo '9e5f0cbec024b6b2385fc81a107c07ba1a9ac6ecc0b87c22c0a0e58c9facb1f7  language-skills-hub/konverzace/christmas-quest/intro-v1.2.html' | sha256sum --check
+          python3 - <<'PY'
+          import subprocess, re
+          paths=subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().split('\0')
+          allowed=r'(?:language-skills-hub/authoring/christmas-quest/[^\\]+|language-skills-hub/konverzace/christmas-quest/(?:index\.html|audio/(?:S02_splneno|S05_razitko|S06_tajemstvi|S07_dopis|A2_teple_prostredi|A3_ohen)\.mp3)|language-skills-hub/tests/(?:christmas-quest-[a-zA-Z0-9._-]+\.cjs|cq-r9-exact-successor(?:\.test)?\.cjs)|language-skills-hub/version\.json|tools/(?:cq-intro-release|cq-context-guard(?:\.test)?|build-cq-modular(?:\.test)?)\.cjs|docs/christmas-quest/aurora/[^\\]+\.(?:md|txt|json))'
+          actual=[x for x in paths if x]
+          assert actual and all(re.fullmatch(allowed,x) for x in actual),[x for x in actual if not re.fullmatch(allowed,x)]
+          print('Scope PASS: '+str(len(actual))+' candidate paths, no workflow or unrelated product changes.')
+          PY
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          git diff --cached --stat | tail -n 50
+      - name: Commit and fast-forward development branch only
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=179bdf42321ac4a79f405990508a25f3d0356c96
+          E="$RUNNER_TEMP/aurora-d05-validated"
+          test "$(git ls-remote origin refs/heads/cq/aurora-media-modularization | cut -f 1)" = "$BASE"
+          test "$(git write-tree)" = "$(cat "$E/D05_CANDIDATE_TREE.txt")"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'CQ Aurora D05.1: exact statically and browser validated audio candidate'
+          CANDIDATE="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git rev-parse HEAD^{tree})" = "$(cat "$E/D05_CANDIDATE_TREE.txt")"
+          test -z "$(git status --porcelain)"
+          git push origin "$CANDIDATE:refs/heads/cq/aurora-media-modularization"
+          test "$(git ls-remote origin refs/heads/cq/aurora-media-modularization | cut -f 1)" = "$CANDIDATE"
+          echo "candidate=$CANDIDATE" >> "$GITHUB_OUTPUT"
+          echo "D05.1 staged on development branch: $CANDIDATE"
+  preview:
+    needs: stage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.stage.outputs.candidate }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/D05_PREVIEW_SERVER.ps1
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Package exact allowlisted game only; never export credentials or authoring files
+        shell: bash
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/aurora-d05-listening"
+          mkdir -p "$P/site"
+          export PREVIEW="$P"
+          node - <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          const r=require('./tools/cq-intro-release.cjs'),prefix='language-skills-hub/konverzace/christmas-quest/';
+          const seen=new Set(),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+          for(const [key,file] of Object.entries(r.files)){
+            if(!r.publicPaths.includes(file))continue;
+            assert.ok(file.startsWith(prefix)&&!file.includes('..')&&!seen.has(file));seen.add(file);
+            const bytes=fs.readFileSync(file);assert.equal(sha(bytes),r.sha256[key]);
+            const dest=path.join(process.env.PREVIEW,'site',file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);
+          }
+          assert.equal(seen.size,r.publicPaths.length);
+          console.log('Exact local preview assets: '+seen.size+'; no authoring or credentials.');
+          NODE
+          cp "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/D05_PREVIEW_SERVER.ps1" "$P/D05_PREVIEW_SERVER.ps1"
+          printf '@echo off\r\ncd /d "%%~dp0"\r\npowershell.exe -NoProfile -File "%%~dp0D05_PREVIEW_SERVER.ps1"\r\nif errorlevel 1 pause\r\n' > "$P/START_PREVIEW.cmd"
+          cat > "$P/README.txt" <<'TXT'
+          AURORA D05.1 - LOCAL LISTENING CANDIDATE / NO DEPLOY
+          Extract the complete ZIP first. Run START_PREVIEW.cmd on Windows.
+          The server binds to 127.0.0.1 only, opens the exact game in your browser,
+          and writes no files. Close its console to stop it. No Node.js required.
+          If PowerShell execution is blocked by your institution, do not disable
+          security policy; report the error instead. No install or admin required.
+          The original game's localhost developer-preview rule remains unchanged.
+          Preview progress is local to this temporary port, separate from production.
+          This ZIP contains Christmas Quest only, not the entire LSH hub.
+          Listening: S02 task complete, S05 passport stamp, S06 secret,
+          S07 Spanish letter, A2 warm exterior scenes. A3 fireplace is not active
+          pending scene confirmation. Compare D04 effects and toggles as well.
+          No production approval is implied.
+          TXT
+          printf '\nExact candidate commit: %s\n' "$(git rev-parse HEAD)" >> "$P/README.txt"
+      - name: Smoke-test local server and MP3 range requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/aurora-d05-listening"
+          pwsh -NoProfile -File "$P/D05_PREVIEW_SERVER.ps1" -Port 18145 -NoBrowser > "$RUNNER_TEMP/aurora-local-preview.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          URL=http://127.0.0.1:18145/language-skills-hub/konverzace/christmas-quest
+          for i in $(seq 1 25); do
+            if curl -fsS "$URL/index.html" -o "$RUNNER_TEMP/aurora-preview-game.html" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          echo "77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f  $RUNNER_TEMP/aurora-preview-game.html" | sha256sum --check
+          curl -fsS -D "$RUNNER_TEMP/range.headers" -H 'Range: bytes=0-63' "$URL/audio/S02_splneno.mp3" -o "$RUNNER_TEMP/range.bin"
+          test "$(wc -c < "$RUNNER_TEMP/range.bin")" -eq 64
+          grep -q '^HTTP/1.1 206' "$RUNNER_TEMP/range.headers"
+          grep -qi '^Content-Type: audio/mpeg' "$RUNNER_TEMP/range.headers"
+          test "$(curl --path-as-is -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:18145/%2e%2e/D05_PREVIEW_SERVER.ps1')" = 403
+          echo 'Local preview server, exact game hash, media range and path boundary PASS.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_D05_1_LOCAL_LISTENING
+          path: ${{ runner.temp }}/aurora-d05-listening/
+          if-no-files-found: error
+          retention-days: 14
