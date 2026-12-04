@@ -1,0 +1,125 @@
+name: Aurora D13 R1 visual remediation build (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-island-remediation-r1.yml'
+      - 'docs/christmas-quest/aurora/REMEDIATION_R1_BUILD_OVERLAY.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: aurora-island-remediation-r1
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: |
+            docs/christmas-quest/aurora/REMEDIATION_R1_BUILD_OVERLAY.cjs
+            docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply exact authorized source overlay and canonical build
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 1b4d1ee88dac207e213e4e31f7562525e0326f58
+          echo '3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          node tools/build-cq-modular.cjs --check
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/REMEDIATION_R1_BUILD_OVERLAY.cjs" "$PWD"
+          git add language-skills-hub/authoring/christmas-quest/runtime/16-island-ui.js language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-is.css language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs .github/workflows/cq-intro-v12.yml docs/christmas-quest/aurora/ASSET_REGISTRY.md
+          node --check language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
+          node tools/build-cq-modular.cjs --write
+          git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json tools/cq-intro-release.cjs
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          git diff --exit-code
+          python3 - <<'PY'
+          import subprocess
+          expected=set('''language-skills-hub/authoring/christmas-quest/runtime/16-island-ui.js
+          language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-is.css
+          language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
+          .github/workflows/cq-intro-v12.yml
+          docs/christmas-quest/aurora/ASSET_REGISTRY.md
+          language-skills-hub/konverzace/christmas-quest/index.html
+          language-skills-hub/version.json
+          tools/cq-intro-release.cjs'''.split())
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only']).decode().splitlines())
+          assert expected==actual,sorted(expected^actual)
+          print('R1_SCOPE PASS exactly eight authorized paths, no media or other missions')
+          PY
+          E="$RUNNER_TEMP/aurora-r1-evidence"
+          mkdir -p "$E"
+          git diff --cached --binary --full-index > "$E/R1_CANDIDATE.patch"
+          git write-tree > "$E/R1_TREE.txt"
+          sha256sum "$E/R1_CANDIDATE.patch" > "$E/R1_PATCH.sha256"
+          sha256sum language-skills-hub/konverzace/christmas-quest/index.html > "$E/R1_GAME.sha256"
+          wc -c language-skills-hub/konverzace/christmas-quest/index.html
+          cat "$E/R1_TREE.txt" "$E/R1_GAME.sha256"
+      - name: Install Chromium in isolated runner only
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: R1 persistent gameplay tests and actual screenshot evidence
+        working-directory: candidate
+        shell: bash
+        env:
+          CQ_INTRO_ENGINE: chromium
+          CQ_R1_EVIDENCE: ${{ runner.temp }}/aurora-r1-evidence
+          PILOT_PHASE: pilot
+          PILOT_CAPTURE: '1'
+          PILOT_EVIDENCE: ${{ runner.temp }}/aurora-r1-evidence
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-r1-evidence"
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs > "$RUNNER_TEMP/r1.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/r1.log" "$E/R1_BROWSER.txt" <<'PY'
+          import sys,re
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          keep=[x for x in lines if re.search(r'R1_PASS|PASS chromium|^\s*(?:[✔✖ℹ]|AssertionError|Error:|test at)|Timeout|locator\.|Call log',x)]
+          out=('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',x)[:600] for x in keep[-60:]))[:7500]
+          Path(sys.argv[2]).write_text(out);print(out)
+          PY
+          rm -f "$RUNNER_TEMP/r1.log"
+          test "$status" -eq 0
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs" "$PWD"
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-pilot-evidence.browser.test.cjs > "$RUNNER_TEMP/r1-screens.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/r1-screens.log" "$E/R1_SCREENSHOTS.txt" <<'PY'
+          import sys,re
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          keep=[x for x in lines if re.search(r'PILOT_|PASS chromium|^\s*(?:[✔✖ℹ]|AssertionError|Error:|test at)|Timeout|locator\.|Call log',x)]
+          out=('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',x)[:600] for x in keep[-60:]))[:7500]
+          Path(sys.argv[2]).write_text(out);print(out)
+          PY
+          rm -f language-skills-hub/tests/christmas-quest-pilot-evidence.browser.test.cjs "$RUNNER_TEMP/r1-screens.log"
+          git diff --exit-code
+          test "$status" -eq 0
+          echo 'R1 BUILD+VISUAL SMOKE PASS; separate exact successor and full recertification required.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_D13_R1_EVIDENCE
+          path: ${{ runner.temp }}/aurora-r1-evidence/
+          if-no-files-found: warn
+          retention-days: 14
