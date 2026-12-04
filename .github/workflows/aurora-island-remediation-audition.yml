@@ -1,0 +1,40 @@
+name: Aurora D13 R2 offline audition (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-island-remediation-audition.yml'
+      - 'docs/christmas-quest/aurora/REMEDIATION_R2_AUDITION.py'
+permissions:
+  contents: read
+jobs:
+  audition:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bb7d3bd6aa9de1506bde766ca94897316db5f705
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/REMEDIATION_R2_AUDITION.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Produce independent listening alternatives, no runtime changes
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          python3 transport/docs/christmas-quest/aurora/REMEDIATION_R2_AUDITION.py candidate "$RUNNER_TEMP/aurora-d13-audition"
+          git -C candidate diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_D13_R2_POSLECH
+          path: ${{ runner.temp }}/aurora-d13-audition/
+          if-no-files-found: error
+          retention-days: 14
