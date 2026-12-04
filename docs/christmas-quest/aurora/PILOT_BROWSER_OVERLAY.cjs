@@ -50,7 +50,7 @@ const cases=String.raw`
     assert.deepEqual(allowed.messages,[],'no CSP console error with regular screenshot');
     // A diagnostic may reproduce the tooling violation; never accept violations in gameplay.
     for(const ev of disabled.events)assert.match(ev.effective,/^style-src/,'screenshot-only stylesheet event');
-   }finally{await context.close()}
+   } finally { await context.close(); }
   }
   for(const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844],['min320',320,640],['tablet-landscape',1024,768]]){
    await scenario('Pilot: '+phase+' '+label,{viewport:{width,height},hasTouch:label!=='desktop',reducedMotion:'no-preference'},async({page,requests,unlock})=>{
