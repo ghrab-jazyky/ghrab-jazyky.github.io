@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 12e74c1da892cb560d8d907a5c93b6efa574e9dd
+          ref: b818359acf76c0d6f562948710ad5250db0dc8d3
           path: transport
           sparse-checkout: |
             docs/christmas-quest/aurora/D15_FINAL_PROOF_OVERLAY.cjs
