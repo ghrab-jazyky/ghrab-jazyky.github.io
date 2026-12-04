@@ -25,7 +25,11 @@ ZIP https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47326459
 Nepodepsaný EXE; nevypínat ochranu. Browser auto-open a uživatelův PC neověřeny.
 D12: vlastník celkově schválil pilot („za mě dobré“), bez připomínek.
 STOP PRE-GATE A. 7 jednotlivých ručních audio položek a fyzické iOS/iPadOS nepotvrzeny.
-Nezávislý audit Claude a zbývající A1–A8 otevřeny. Viz PILOT_GATE_A_REVIEW.md.
+Claude audit D11 dodán: technicky CONDITIONAL GO, 557/557 statické vlastní běhy.
+0 Critical / 1 High H1 / 2 Medium / 7 Low; A1–A8: 3 PASS, 5 CONDITIONAL.
+H1: doporučena B (výraznější filmové prvky), autorizace čeká.
+PILOT_GATE_A_REMEDIATION_PLAN.md – návrh opravných etap. STOP před implementací H1.
+Celý audit je v konverzaci; v repo pouze stručná evidence. GATE A neudělena.
 Firefox, úplná kampaň, reálná síť a cache a Gate B/S3/S4/release otevřené.
 AUTORITATIVNÍ ZDROJ language-skills-hub/authoring/christmas-quest/
 Nejprve README/build-spec, cílové fragmenty; nevypisovat generované HTML, media, Base64.
