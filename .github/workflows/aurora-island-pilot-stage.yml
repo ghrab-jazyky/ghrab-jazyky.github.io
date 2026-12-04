@@ -1,0 +1,93 @@
+name: Aurora D11 stage exact verified Island candidate (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-island-pilot-stage.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Confirm independent exact evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in '47316970118 9c06ed88105a8a717facb1dcc1f076fcf43c1ee1' '47326167694 9e3ee4122b5bd899028de20b97051bfcc145b65d' '47318148533 98122c0ddfd84a779f3a66733e2af5e4b0ed42ca'; do
+            read -r run sha <<< "$pair"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.head_sha,.status,.conclusion]|@tsv' | grep -Fx "$sha"$'\t'completed$'\t'success
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47317368117" --jq '.head_sha' | grep -Fx '1d868abbcf75ac66cc60c519ba48beb080c5e37f'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47317368117/jobs" --jq '[.jobs[]|select(.conclusion=="success")|.name]|sort|join(",")' | grep -Fx 'browser (chromium),static'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15831846147" --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' | grep -Fx $'15831846147\tsha256:9a8fc330ce47bd47180dc8199b0d5b9c0243a0cf2565d0856f52800608f65543\tfalse\t47317368117'
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-pilot
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_ISLAND_P3_STATIC
+          run-id: 47317368117
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-pilot-p3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage exact verified tree on isolated Island pilot only
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=5d80863ba65fc2a63d3348908bdc9a6a83ae3673
+          E="$RUNNER_TEMP/aurora-pilot-p3"
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git branch --show-current)" = cq/aurora-island-pilot
+          test -z "$(git status --porcelain)"
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$E/PILOT_PATCH.sha256")" "$E/PILOT_P3.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/PILOT_P3.patch"
+          test "$(git write-tree)" = 23d75aac866bae2d538f40d08ca60323e6a58890
+          test "$(git write-tree)" = "$(cat "$E/PILOT_TREE.txt")"
+          echo '3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo '9e5f0cbec024b6b2385fc81a107c07ba1a9ac6ecc0b87c22c0a0e58c9facb1f7  language-skills-hub/konverzace/christmas-quest/intro-v1.2.html' | sha256sum --check
+          python3 - <<'PY'
+          import subprocess
+          expected=set('''language-skills-hub/authoring/christmas-quest/build-spec.json
+          language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          language-skills-hub/authoring/christmas-quest/runtime/16-island-ui.js
+          language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-is.css
+          language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          language-skills-hub/tests/cq-r9-exact-successor.cjs
+          language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+          language-skills-hub/konverzace/christmas-quest/index.html
+          language-skills-hub/version.json
+          tools/cq-intro-release.cjs'''.split())
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only']).decode().splitlines())
+          assert expected==actual, sorted(expected^actual)
+          print('STAGE_SCOPE PASS exactly ten authorized paths')
+          PY
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+          git diff --exit-code
+          test "$(git ls-remote origin refs/heads/cq/aurora-island-pilot | cut -f 1)" = "$BASE"
+          test "$(git ls-remote origin refs/heads/cq/aurora-media-modularization | cut -f 1)" = "$BASE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'CQ Aurora D11: exact verified Island pilot, cinematic lifecycle and scoped presentation'
+          CANDIDATE="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git rev-parse HEAD^{tree})" = 23d75aac866bae2d538f40d08ca60323e6a58890
+          test -z "$(git status --porcelain)"
+          git push origin "$CANDIDATE:refs/heads/cq/aurora-island-pilot"
+          test "$(git ls-remote origin refs/heads/cq/aurora-island-pilot | cut -f 1)" = "$CANDIDATE"
+          test "$(git ls-remote origin refs/heads/cq/aurora-media-modularization | cut -f 1)" = "$BASE"
+          echo "PILOT_STAGE PASS $CANDIDATE"
