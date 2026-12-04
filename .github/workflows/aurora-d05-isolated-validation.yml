@@ -4,6 +4,8 @@ on:
     branches: [cq/aurora-d05-validation]
     paths:
       - 'docs/christmas-quest/aurora/D05_CI_INPUT.zip'
+      - '.github/workflows/aurora-d05-isolated-validation.yml'
+      - 'docs/christmas-quest/aurora/D05_EXACT_PROOF_OVERLAY.cjs'
 permissions:
   contents: read
 concurrency:
@@ -22,7 +24,9 @@ jobs:
           path: transport
           fetch-depth: 1
           persist-credentials: false
-          sparse-checkout: docs/christmas-quest/aurora/D05_CI_INPUT.zip
+          sparse-checkout: |
+            docs/christmas-quest/aurora/D05_CI_INPUT.zip
+            docs/christmas-quest/aurora/D05_EXACT_PROOF_OVERLAY.cjs
           sparse-checkout-cone-mode: false
       - name: Verify the exact v1.8 package before extracting
         shell: bash
@@ -52,7 +56,22 @@ jobs:
           test "$(git branch --show-current)" = cq/aurora-media-modularization
           test "$(git rev-parse HEAD)" = 179bdf42321ac4a79f405990508a25f3d0356c96
           node "$INPUT/SELFTEST_D05.cjs" 2>&1 | tee "$EVIDENCE/SELFTEST_D05.txt"
-          node "$INPUT/APPLY_D05.cjs" "$PWD" --apply 2>&1 | tee "$EVIDENCE/D05_LOCAL_RESULT.txt"
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/D05_EXACT_PROOF_OVERLAY.cjs" "$PWD" "$INPUT"
+          # Keep output bounded even on an assertion failure; do not emit media or payloads.
+          status=0
+          node "$INPUT/APPLY_D05.cjs" "$PWD" --apply > "$RUNNER_TEMP/d05-full.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/d05-full.log" "$EVIDENCE/D05_LOCAL_RESULT.txt" <<'PY'
+          import sys, re
+          from pathlib import Path
+          lines = Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          relevant = [x for x in lines if re.search(r'PLAN PASS|"status":"(?:PASS|FAIL)"|^ℹ (?:tests|pass|fail|skipped)|^✖ |AssertionError|BLOCKED/FAIL|LOCAL STATIC|STAGED ONLY|D05 FAILED|^test at|^Error:|^  at ',x)]
+          relevant = [re.sub(r'[A-Za-z0-9+/=]{160,}', '[long payload omitted]', x)[:450] for x in relevant]
+          out = '\n'.join(relevant[-60:])[:7500] + '\n'
+          Path(sys.argv[2]).write_text(out)
+          print(out,end='')
+          PY
+          rm -f "$RUNNER_TEMP/d05-full.log"
+          test "$status" -eq 0
           git diff --cached --stat > "$EVIDENCE/D05_CHANGED_FILES.txt"
           git diff --cached --binary --full-index > "$EVIDENCE/D05_CANDIDATE.patch"
           git write-tree > "$EVIDENCE/D05_CANDIDATE_TREE.txt"
