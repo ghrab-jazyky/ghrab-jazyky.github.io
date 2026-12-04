@@ -1,0 +1,34 @@
+AURORA D11 – ISLAND PILOT / PRE-GATE A
+Herní kandidát SHA-256 3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d
+P3 tree 23d75aac866bae2d538f40d08ca60323e6a58890.
+Toto NENÍ release a nelze jej sdílet se žáky.
+
+Windows 64-bit: rozbalit celý ZIP; spustit START_AURORA.exe. Lokální server naslouchá
+jen na 127.0.0.1, ověřuje přesný hash HTML a otevře prohlížeč. Bez Node.js,
+PowerShellu nebo instalace. Zavřením konzole se ukončí. Spouštěč je nepodepsaný;
+pokud jej blokuje bezpečnostní politika školy/SmartScreen, ochranu nevypínat.
+Herní pravidla lokální vývojářské předvolby jsou původní. Postup ukládá prohlížeč
+v oddělené lokální origin; produkční save neměnit. Po restartu náhodný port může
+znamenat nový lokální postup. Reálný iPad/iPhone vyžaduje samostatné schválené
+testovací prostředí: tento loopback server není dostupný z jiného zařízení.
+
+PŘEJÍMKA ISLANDU (cca 10–15 min základní průchod):
+1. Spusť Island. Porovnej obraz se schválenou referencí D10 a případně D05.1.
+   Hodnoť atmosféru, čitelnost úkolu, LUMI, sníh, mlhu, světlo; při zoom/pan nesmí
+   interaktivní objekty měnit své relativní pozice. Otevři okno a řeš skutečné stopy.
+2. Vyzkoušej zoom, návrat kamery, nápovědu, pauzu/obnovení, odchod na atlas,
+   návrat do mise, režim sníženého pohybu / performance, znovunačtení a save.
+3. Dokonči misi, zkontroluj skutečnou odměnu a S04 -> S05, poprvé 3x zvonek S06.
+   Ověř ovládání klávesnicí, dotykem, malou výšku okna. Pokud možno SOLO i PAIR.
+4. Potvrď sedm dříve nepotvrzených položek: profesionální zvuky; vyvážená
+   hlasitost; nerušivé pozadí; přirozené přechody; pauza zastaví audio; vypnutí
+   obou zvukových voleb zajistí ticho; původní zvuky a filmy fungují jako dříve.
+   U původních dalších zemí použij normální přístup v izolované hře, ne změnu save.
+5. U každé položky PASS / FAIL / NOT RUN, u FAIL přesný krok a zařízení/prohlížeč.
+   A3 nehledej – D09 deferred. D04/D05 MP3 jsou nedotčené.
+
+GATE A: dosud NENÍ uděleno. Vyžaduje fyzická zařízení, ruční přejímku,
+nezávislý oponentský audit, úplnou evidenci A1–A8 z masteru a samostatný souhlas
+vlastníka. Laboratorní WebKit není fyzický iPad/iPhone. Školní síť měřit zvlášť.
+Větve: cq/aurora-island-pilot, cq/aurora-media-modularization (rollback D05.1).
+Žádný merge, deploy, změna přístupu ani přechod na další zemi bez GO.
