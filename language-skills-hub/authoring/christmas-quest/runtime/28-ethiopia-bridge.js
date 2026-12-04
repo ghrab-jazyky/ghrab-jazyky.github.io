@@ -35,10 +35,10 @@ window.CQ_CONTENT.registerMission("ET",(function createETMission(host,env){
   if(!active||disposed||!frame||e.source!==frame.contentWindow||e.origin!=='null'||host.view()!=='scene')return;
   const d=e.data;if(!d||d.cqET!==true)return;
   if(d.type==='ready'&&!ready&&d.session===null){
-   ready=true;env.clearTimeout(timeout);timeout=null;frame.focus({preventScroll:true});
+   ready=true;host.setMissionAudioPaused?.(false);env.clearTimeout(timeout);timeout=null;frame.focus({preventScroll:true});
    send('init',{...current(),lang:host.lang(),level:host.level(),mode:host.state().mode,effects:host.state().settings.effects,reduced:host.reduced()});return;
   }
-  if(!ready||d.session!==session||navigating)return;
+  if(!ready||d.session!==session||navigating)return;if(d.type==='audioPause'){if(typeof d.paused==='boolean')host.setMissionAudioPaused?.(d.paused);return;}
   if(d.type==='action'){
    const a=d.action,id=d.requestId;
    if(!idOK(id))return;
@@ -48,7 +48,7 @@ window.CQ_CONTENT.registerMission("ET",(function createETMission(host,env){
    lastRequest=id;
    const props=a.type==='start'?{round:a.round}:{round:a.round,stats:a.stats,lang:host.lang(),level:host.level(),mode:host.state().mode};
    const earnedBefore=current().earned;
-   const result=host.missionAct(a.type,props);
+   const result=host.missionAct(a.type,props,d.audio===true);
    const snapshot=current();
    send(result==='ok'?'ack':'resync',{...snapshot,action:a.type,requestId:id});
    if(result==='ok'&&!earnedBefore&&snapshot.earned)navigate('finale',true);
@@ -65,7 +65,7 @@ window.CQ_CONTENT.registerMission("ET",(function createETMission(host,env){
  return {
   enter(){active=true;mount()},leave(){active=false;stop()},
   dispose(){disposed=true;active=false;stop();env.removeEventListener('message',message);root.replaceChildren()},
-  refresh(){if(active&&config!==getConfig())mount();else if(active)send('prefs',{reduced:host.reduced()})},
+  refresh(){if(active&&config!==getConfig())mount();else if(active)send('prefs',{effects:host.state().settings.effects,reduced:host.reduced()})},
   reset(){if(active)mount()},visibility(){if(active&&doc.hidden)send('pause')},fullscreenChanged(){},
   snapshot:()=>({etCheckpoint:host.state().checkpoints.ET,etFrameReady:ready})
  };

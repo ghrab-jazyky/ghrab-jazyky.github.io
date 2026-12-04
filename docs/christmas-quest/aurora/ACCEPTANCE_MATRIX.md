@@ -46,3 +46,9 @@ Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test lan
 | MOD-T08 | CI path filtry pokrývají authoring, builder, guard a modular test; samostatný --check a guard CLI | Změněno v D07; retest nového HEAD čeká |
 
 Důkazy MOD-05: CI na přesném SHA `2dd9c89d1598ec2bfe8914bde7357e951b55e43c`: [preflight 47288545786](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545786) a [CQ intro 47288545872](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545872), oba SUCCESS. Statická sada zahrnuje `christmas-quest-modular.test.cjs`: 3 integrační kontroly a import 6+11 fixture testů; `assertGenerated(root)` i `audit(root)` ověřeny na checkoutu. Chromium/WebKit cílené intro/lock/storage/media fallback SUCCESS. Preflight včetně allowlistu a negativních kontrol SUCCESS. Nejde o celokampaňovou certifikaci.
+
+
+## D07 acceptance / D05 candidate update
+
+D07/CG1 technical acceptance on 179bdf42321ac4a79f405990508a25f3d0356c96: PR #215 comment 7404747916; preflight 47289364566 and integration 47289364811 PASS; no release approval.
+D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A3 asset pins added; A3 intentionally not activated (no verified fireplace scene). S07 first cut tentative; alternative remains offline. All six from approved variants, 0 CZK. Isolated audio and Chromium fixture validation completed; child audio pause/resume is synchronized by session-checked messages in CO/JP/AU/ET; actual checkout, full browser regression, physical iPad, listening and Gate A/B remain unverified until separately recorded. No merge/deploy/access change.

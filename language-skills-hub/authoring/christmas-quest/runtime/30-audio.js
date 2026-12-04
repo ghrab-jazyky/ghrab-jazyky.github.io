@@ -1,15 +1,20 @@
 const cueFiles=Object.freeze({
  S01:'audio/S01_nalez.mp3',
+ S02:'audio/S02_splneno.mp3',
+ S05:'audio/S05_razitko.mp3',
+ S06:'audio/S06_tajemstvi.mp3',
+ S07:'audio/S07_dopis.mp3',
  S03:'audio/S03_chyba.mp3',
  S04:'audio/S04_artefakt.mp3',
  I02:'audio/I02_kroky_snih.mp3'
 });
-const ambientFile='audio/A1_zimni_prostredi.mp3';
+const ambientFiles=Object.freeze({A1:'audio/A1_zimni_prostredi.mp3',A2:'audio/A2_teple_prostredi.mp3',A3:'audio/A3_ohen.mp3'});
 const lastCueAt=new Map(),legacyEffects=new Set();
 let ctx=null,musicTimer=null,musicIndex=0,legacyNote=null,atlasJingle=null;
-let ambience=null,activeCue=null,ambienceUnavailable=false;
+let ambience=null,activeCue=null,ambienceKey=null,pendingD05Award=null,childAudioPaused=false;
+const ambienceUnavailable=new Set();
 function gameAudioBlocked(){
- return document.hidden||document.documentElement.dataset.cqAccess!=='developer'||isPaused()||
+ return document.hidden||document.documentElement.dataset.cqAccess!=='developer'||isPaused()||(view==='scene'&&childAudioPaused)||
   cinemaFinish||$('cqVideoIntro')?.open||$('cqParolAtlas').open||$('cqFinaleFilm').open;
 }
 function releaseSample(sample){
@@ -35,16 +40,44 @@ function stopCue(){
  const previous=activeCue;
  activeCue=null;releaseSample(previous?.sample);
 }
-function playCue(key){
- if(!state.settings.effects||gameAudioBlocked()||!Object.hasOwn(cueFiles,key))return;
+function playCue(key,followUp=null){
+ if(!state.settings.effects||gameAudioBlocked()||!Object.hasOwn(cueFiles,key))return false;
  const now=performance.now();
- if(now-(lastCueAt.get(key)??-Infinity)<300||activeCue?.key==='S04')return;
+ if(now-(lastCueAt.get(key)??-Infinity)<300||['S04','S05'].includes(activeCue?.key))return false;
  lastCueAt.set(key,now);
- stopCue();
- const sample=startSample(cueFiles[key],false,failed=>{
-  if(activeCue?.sample===failed)stopCue();
+ stopCue();stopLegacyEffects();
+ const sample=startSample(cueFiles[key],false,finished=>{
+  if(activeCue?.sample!==finished)return;
+  const queued=activeCue.followUp;
+  stopCue();
+  if(queued)playCue(queued);
  });
- activeCue={key,sample};
+ activeCue={key,sample,followUp};return true;
+}
+function recordD05MissionAudio(previous,next,country,action,result,localEffects=true){
+ if(state.settings.effects&&localEffects&&view==='scene'&&!gameAudioBlocked()){
+  const cues=d05MissionCues(previous,next,country,action,result);
+  const destination=cues.length===2?d05AwardDestination(country):null;
+  if(destination){pendingD05Award={country,destination};}
+  else if(cues.length)playCue(cues[0],cues[1]);
+ }
+ // A state transition may move a scene between indoor/legacy and outdoor ambience.
+ if(state.settings.music&&d05AmbientKey(view,activeId,previous.checkpoints?.[activeId])!==d05AmbientKey(view,activeId,next.checkpoints?.[activeId]))startMusic();
+}
+function clearD05ChildPause(){childAudioPaused=false;}
+function setD05ChildPaused(paused){
+ if(typeof paused!=='boolean'||view!=='scene'||childAudioPaused===paused)return;
+ childAudioPaused=paused;
+ if(paused)stopGameAudio();else startMusic();
+}
+function cancelD05Award(){pendingD05Award=null;}
+function pruneD05Award(destination){if(pendingD05Award&&destination!==pendingD05Award.destination)cancelD05Award();}
+function flushD05Award(){
+ const award=pendingD05Award;
+ if(!award||view!==award.destination)return;
+ if(!state.settings.effects||!state.completed.includes(award.country)||state.currentCountry!==award.country||!writable()){cancelD05Award();return;}
+ if(gameAudioBlocked())return;
+ cancelD05Award();playCue('S04','S05');
 }
 function tone(freq,volume,duration,music=false){
  try{
@@ -60,44 +93,51 @@ function tone(freq,volume,duration,music=false){
   o.start();o.stop(now+duration+.02);
  }catch(_){}
 }
-function chime(f=523){if(state.settings.effects&&!gameAudioBlocked())tone(f,.055,.45)}
+function chime(f=523){if(state.settings.effects&&!gameAudioBlocked()&&!['S04','S05'].includes(activeCue?.key))tone(f,.055,.45)}
 function stopMusic(){
  clearInterval(musicTimer);musicTimer=null;
  legacyNote?.stop();legacyNote=null;
  const previous=ambience;
- ambience=null;releaseSample(previous);
+ ambience=null;ambienceKey=null;releaseSample(previous);
 }
-function stopEffects(){
- stopCue();
- for(const effect of legacyEffects)effect.stop();
+function stopLegacyEffects(){
+ for(const effect of legacyEffects){try{effect.stop()}catch(_){}}
  legacyEffects.clear();
 }
+function stopEffects(){stopCue();stopLegacyEffects()}
 function stopGameAudio(){stopMusic();stopEffects()}
 function startMusic(){
- if(gameAudioBlocked()||atlasJingle||musicTimer||ambience||!state.settings.music)return;
- if(view==='atlas'||view==='scene'&&activeId==='IS'){
-  if(ambienceUnavailable)return;
-  ambience=startSample(ambientFile,true,(failed,reason)=>{
+ if(gameAudioBlocked()||atlasJingle||!state.settings.music)return;
+ const key=d05AmbientKey(view,activeId,state.checkpoints?.[activeId]);
+ if(ambienceKey===key&&(ambience||musicTimer))return;
+ if(ambience||musicTimer)stopMusic();
+ if(key===null)return;
+ if(Object.hasOwn(ambientFiles,key)){
+  if(ambienceUnavailable.has(key))return;
+  ambienceKey=key;
+  ambience=startSample(ambientFiles[key],true,(failed,reason)=>{
    if(ambience!==failed)return;
-   ambience=null;releaseSample(failed);
-   if(reason==='mediaError'||reason==='NotSupportedError')ambienceUnavailable=true;
+   ambience=null;ambienceKey=null;releaseSample(failed);
+   if(reason==='mediaError'||reason==='NotSupportedError')ambienceUnavailable.add(key);
   });
   return;
  }
- if(view!=='scene')return;
+ if(key!=='legacy')return;
+ ambienceKey='legacy';
  const notes=[261.63,329.63,392,440,392,329.63,293.66,261.63];
  musicTimer=setInterval(()=>{
   if(!gameAudioBlocked()&&state.settings.music)tone(notes[musicIndex++%notes.length],.016,1.05,true);
  },1400);
 }
 function retryAmbience(event){
- if(event.isTrusted&&(view==='atlas'||view==='scene'&&activeId==='IS'))startMusic();
+ if(event.isTrusted&&(view==='atlas'||view==='scene'))startMusic();
 }
 document.addEventListener('click',retryAmbience);
 document.addEventListener('keydown',retryAmbience);
-window.addEventListener('pagehide',stopGameAudio);
+window.addEventListener('pagehide',()=>{cancelD05Award();stopGameAudio()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelD05Award()});
 new MutationObserver(()=>{
- if(document.documentElement.dataset.cqAccess!=='developer')stopGameAudio();
+ if(document.documentElement.dataset.cqAccess!=='developer'){cancelD05Award();stopGameAudio()}
 }).observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
 function prepareAtlasJingle(){
  // Safari may grant audible playback per media element. A short silent source

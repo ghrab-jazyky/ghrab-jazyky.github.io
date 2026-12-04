@@ -19,7 +19,7 @@ function showParolAtlas(){
   if(modal.open)modal.close();
   if(focus&&writable()&&view==='atlas'){
    const title=$('atlasH');title.tabIndex=-1;title.focus({preventScroll:true});
-   startMusic();
+   startMusic();flushD05Award();
   }
  }
  function finish(){
@@ -86,7 +86,7 @@ function showFinaleFilm(first){
   if(returnToCollection&&writable()&&view==='finale'){
    if(first)startGrandReveal();
    $(first?'grandTitle':'grandFilm').focus({preventScroll:true});
-   startMusic();
+   startMusic();flushD05Award();
   }
  }
  function unavailable(src){

@@ -18,6 +18,12 @@ const files=Object.freeze({
   "auroraS04": "language-skills-hub/konverzace/christmas-quest/audio/S04_artefakt.mp3",
   "auroraA1": "language-skills-hub/konverzace/christmas-quest/audio/A1_zimni_prostredi.mp3",
   "auroraI02": "language-skills-hub/konverzace/christmas-quest/audio/I02_kroky_snih.mp3",
+  "auroraS02": "language-skills-hub/konverzace/christmas-quest/audio/S02_splneno.mp3",
+  "auroraS05": "language-skills-hub/konverzace/christmas-quest/audio/S05_razitko.mp3",
+  "auroraS06": "language-skills-hub/konverzace/christmas-quest/audio/S06_tajemstvi.mp3",
+  "auroraS07": "language-skills-hub/konverzace/christmas-quest/audio/S07_dopis.mp3",
+  "auroraA2": "language-skills-hub/konverzace/christmas-quest/audio/A2_teple_prostredi.mp3",
+  "auroraA3": "language-skills-hub/konverzace/christmas-quest/audio/A3_ohen.mp3",
   "version": "language-skills-hub/version.json",
   "modImage_ba00e5ade1f03f20cea5043a9b471f221f03b6c9bb7c55dcdec41d6489e8952c": "language-skills-hub/konverzace/christmas-quest/media/images/ba00e5ade1f03f20cea5043a9b471f221f03b6c9bb7c55dcdec41d6489e8952c.jpg",
   "modImage_a08a4a34914b02a361daa28933e7bb460874b887b507f88d355c5ca05aebe325": "language-skills-hub/konverzace/christmas-quest/media/images/a08a4a34914b02a361daa28933e7bb460874b887b507f88d355c5ca05aebe325.jpg",
@@ -128,7 +134,7 @@ const files=Object.freeze({
   "modImage_055876e6853e33392ae2c00e6994e1e2aa7df7aef8a9919bcfcd5878bd2bcec3": "language-skills-hub/konverzace/christmas-quest/media/images/055876e6853e33392ae2c00e6994e1e2aa7df7aef8a9919bcfcd5878bd2bcec3.svg"
 });
 const sha256=Object.freeze({
-  "game": "b2d4c627fa4a399b348844ee4e4fc0a6a403da7043d382382e51cb32d6355a43",
+  "game": "77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f",
   "player": "9e5f0cbec024b6b2385fc81a107c07ba1a9ac6ecc0b87c22c0a0e58c9facb1f7",
   "mp4": "3c31e3b8bb7b6691ed39da9bd03f9d818731c8c3b28cba92f1e192a6413479e6",
   "webm": "feaa566c729f6d950f218b46b021238ac85a8300abc37c35dbeec335f98d56be",
@@ -144,7 +150,13 @@ const sha256=Object.freeze({
   "auroraS04": "3c03557098e93e667f67af07efab257e18251f1b1641e920eb3ab637925d778c",
   "auroraA1": "a37e49d4bb8d83fede0000c084ae38c9da390ee204c0a66f7897fa5fe95a2e89",
   "auroraI02": "7338fe22a45b0c141c3a38320c9b481cadcae269f9d8a22323246a6e0e4da5cb",
-  "version": "3168386895973733e5df42bbcf0bc2f6ddbff7d03683da293a485fb9fab6eccd",
+  "auroraS02": "aa74e2c20595a5f5ab717eb6403d6e1ee6885db4166286f89b1b8655bda0a6df",
+  "auroraS05": "cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a",
+  "auroraS06": "d087b23489905ad4ab9aebbe480b98d2fad58b0158e46008f76a61d668e7572e",
+  "auroraS07": "feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b",
+  "auroraA2": "49aeeee10acbff0b746725518f31039b9ba8a9d06be0b87ed7e3823b293e363a",
+  "auroraA3": "012d8ab75d77176a1346fd27f20ff0486f46611968f731c4763faba0ab583184",
+  "version": "74718c0003ad6a9bde4ba0a8e0f39de5ce3550d496f7305984938cbd3fe7d733",
   "modImage_ba00e5ade1f03f20cea5043a9b471f221f03b6c9bb7c55dcdec41d6489e8952c": "ba00e5ade1f03f20cea5043a9b471f221f03b6c9bb7c55dcdec41d6489e8952c",
   "modImage_a08a4a34914b02a361daa28933e7bb460874b887b507f88d355c5ca05aebe325": "a08a4a34914b02a361daa28933e7bb460874b887b507f88d355c5ca05aebe325",
   "modImage_cca7c40e43a989d378aeb3e13ccff8e03087882ec997f7e6c88c42f6f09c597f": "cca7c40e43a989d378aeb3e13ccff8e03087882ec997f7e6c88c42f6f09c597f",
@@ -255,5 +267,5 @@ const sha256=Object.freeze({
 });
 const historicalCommit='ebc0b08961aede42133271f5d98c57cc78f1437a';
 const historicalGameSha256='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
-const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.atlasJingle,files.introAudioPrime,files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,...Object.keys(files).filter(k=>k.startsWith('modImage_')).map(k=>files[k])]);
+const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.atlasJingle,files.introAudioPrime,files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3,...Object.keys(files).filter(k=>k.startsWith('modImage_')).map(k=>files[k])]);
 module.exports={files,sha256,historicalCommit,historicalGameSha256,publicPaths};

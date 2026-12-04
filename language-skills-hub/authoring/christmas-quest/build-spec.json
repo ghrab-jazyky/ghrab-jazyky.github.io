@@ -147,6 +147,7 @@
         "runtime/27-ethiopia-document.js",
         "runtime/28-ethiopia-bridge.js",
         "runtime/29-campaign-shell.js",
+        "runtime/30-audio-events.js",
         "runtime/30-audio.js",
         "runtime/31-cinematics-and-events.js"
       ]

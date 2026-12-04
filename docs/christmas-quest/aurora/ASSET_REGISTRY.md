@@ -45,3 +45,17 @@ Vlastník dodal AURORA_DAVKA_02_INPUT.zip. CG0: 6/6 velikostí a SHA-256 dle acq
 
 ## MOD – obrazová evidence
 107 unikátních původních obrázků (105 hra, 2 intro) bezeztrátově vyčleněno ze 109 výskytů. SHA-256 názvy a explicitní release pins v tools/cq-intro-release.cjs. MOD01_MEDIA_EVIDENCE.json a MOD_SOURCE_EVIDENCE.json dokládají identitu a rekonstrukci. JP WebP 396 856 B ve zdrojové složce jen pro build sandboxovaného dokumentu, není v publikačním allowlistu. Původ/licenční stav zděděn z původního balíku. 13/13 audio/video blobů nezměněno.
+
+
+## D05 - processed candidate (not a listening acceptance)
+
+| ID | Source | MP3 | Seconds | Bytes | SHA-256 |
+|---|---|---|---:|---:|---|
+| S02 A | schreibsel, CC0-1.0 (https://freesound.org/people/schreibsel/sounds/539915/) | S02_splneno.mp3 | 1.316 | 16657 | aa74e2c20595a5f5ab717eb6403d6e1ee6885db4166286f89b1b8655bda0a6df |
+| S05 B | Cerise_Virtuelle, CC0-1.0 (https://freesound.org/people/Cerise_Virtuelle/sounds/759526/) | S05_razitko.mp3 | 0.750 | 9761 | cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a |
+| S06 A | johnnyguitar01, CC0-1.0 (https://raw.githubusercontent.com/ghrab-jazyky/ghrab-jazyky.github.io/ee8af1517aeab85f3ce093a578e0138208a7f909/language-skills-hub/konverzace/christmas-quest/audio/S04_artefakt.mp3) | S06_tajemstvi.mp3 | 1.350 | 16971 | d087b23489905ad4ab9aebbe480b98d2fad58b0158e46008f76a61d668e7572e |
+| S07 B | Aurelon, CC0-1.0 (https://freesound.org/people/Aurelon/sounds/698199/) | S07_dopis.mp3 | 1.300 | 16344 | feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b |
+| A2 A | Speziax, CC0-1.0 (https://freesound.org/people/Speziax/sounds/645329/) | A2_teple_prostredi.mp3 | 40.000 | 641192 | 49aeeee10acbff0b746725518f31039b9ba8a9d06be0b87ed7e3823b293e363a |
+| A3 A | RyanKingArt, CC0-1.0 (https://freesound.org/people/RyanKingArt/sounds/717579/) | A3_ohen.mp3 | 35.000 | 560944 | 012d8ab75d77176a1346fd27f20ff0486f46611968f731c4763faba0ab583184 |
+
+D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A3 asset pins added; A3 intentionally not activated (no verified fireplace scene). S07 first cut tentative; alternative remains offline. All six from approved variants, 0 CZK. Isolated audio and Chromium fixture validation completed; child audio pause/resume is synchronized by session-checked messages in CO/JP/AU/ET; actual checkout, full browser regression, physical iPad, listening and Gate A/B remain unverified until separately recorded. No merge/deploy/access change.
