@@ -35,37 +35,7 @@ jobs:
               if($p.HasExited){throw "Launcher exited: $(Get-Content $stderr -Raw)"}
               if((Test-Path $stdout) -and (Get-Item $stdout).Length -gt 0){
                 foreach($line in [IO.File]::ReadAllLines($stdout)){
-                  if($line -match '^http://127\.0\.0\.1:[0-9]+/language-skills-hub/konverzace/christmas-quest/index\.html
-              Start-Sleep -Milliseconds 250
-            }
-            if(!$url){throw 'No loopback URL from actual Windows EXE'}
-            $game = Join-Path $env:RUNNER_TEMP 'pilot-game.html'
-            curl.exe -fsS $url -o $game
-            if($LASTEXITCODE -ne 0){throw 'HTTP game load failed'}
-            if((Get-FileHash $game -Algorithm SHA256).Hash.ToLowerInvariant() -ne '3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d'){throw 'Exact game hash mismatch'}
-            $base=$url.Substring(0,$url.LastIndexOf('/')+1)
-            $range=Join-Path $env:RUNNER_TEMP 'aurora-range.bin'
-            $code=curl.exe -fsS -H 'Range: bytes=0-63' -o $range -w '%{http_code}' ($base+'audio/S02_splneno.mp3')
-            if($LASTEXITCODE -ne 0 -or $code -ne '206' -or (Get-Item $range).Length -ne 64){throw 'Audio range failed'}
-            $code=curl.exe -sS -H 'Host: evil.example' -o NUL -w '%{http_code}' $url
-            if($code -ne '403'){throw 'Host boundary failed'}
-            $code=curl.exe -sS --path-as-is -o NUL -w '%{http_code}' ($base+'%2e%2e/README_PREJIMKA.txt')
-            if($code -ne '404'){throw 'Path boundary failed'}
-            $listeners=Get-NetTCPConnection -OwningProcess $p.Id -State Listen
-            if(@($listeners).Count -ne 1 -or $listeners.LocalAddress -ne '127.0.0.1'){throw 'Not loopback-only'}
-            "WINDOWS_EXE PASS actual amd64 process, exact game hash, MP3 range, host/path boundary and loopback-only listener."
-            "SHA256 EXE: $((Get-FileHash (Join-Path $root 'START_AURORA.exe') -Algorithm SHA256).Hash)" | Set-Content (Join-Path $root 'WINDOWS_QA.txt')
-            'Actual Windows 2025 runner: HTTP game hash, range 206, invalid host 403, traversal 404, loopback PASS. Browser auto-open not tested; unsigned EXE may be blocked by local policy.' | Add-Content (Join-Path $root 'WINDOWS_QA.txt')
-          } finally {
-            if(!$p.HasExited){Stop-Process -Id $p.Id -Force}
-          }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: AURORA_ISLAND_D11_LOCAL_PREVIEW
-          path: preview/
-          if-no-files-found: error
-          retention-days: 14
-){$url=$line.Trim();break}
+                  if($line -match '^http://127\.0\.0\.1:[0-9]+/language-skills-hub/konverzace/christmas-quest/index\.html$'){$url=$line.Trim();break}
                 }
                 if($url){break}
               }
