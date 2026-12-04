@@ -39,3 +39,6 @@ Zdrojové stránky všech pěti externích nahrávek byly ověřeny 3. 12. 2026:
 | A3 A | [Fireplace Fire Crackling, RyanKingArt](https://freesound.org/people/RyanKingArt/sounds/717579/) (M4A 60,836 s) | A3_ohen.mp3, 30–60 s; pouze pro vhodné interiéry podle Art Bible. |
 
 Před integrací získat autorizované originály nebo veřejné CC0 předposlechy, uchovat původ, SHA-256 a skutečné parametry, otestovat dekódování, střih, přechody smyček a hlasitost. Při absenci vzorku nebo selhání audio dekodéru nesmí vzniknout překážka ve hře. S04 má přednost před slabšími efekty; nedoplnit druhou souběžnou ambientní vrstvu. Původní média první dávky se nemění. H01 nadále není schváleno.
+
+## D05 – aktualizace akvizice 4. 12. 2026
+Vlastník dodal AURORA_DAVKA_02_INPUT.zip. CG0: 6/6 velikostí a SHA-256 dle acquisition.json souhlasí; S06 zdroj má hash schváleného S04. Cena 0 Kč. Zdroje nejsou finální audio, dekódování a zpracování NOT RUN. Surový archiv ponechat mimo veřejný GitHub. Odvozený AURORA_MEDIA_MANIFEST.json eviduje zmrazená média z připnutého release manifestu; nejedná se o novou binární verifikaci. Původ, licence a stav schválení nadále zde.
