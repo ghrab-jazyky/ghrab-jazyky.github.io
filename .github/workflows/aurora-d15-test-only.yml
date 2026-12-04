@@ -54,7 +54,7 @@ jobs:
           echo '0bf320be41bafbc7bc07f0371d1635d983d81b4b2e1573cb0da5a1b611377864  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
           proof_dir="$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora"
           node "$proof_dir/D15_FINAL_PROOF_OVERLAY.cjs" "$PWD" "$proof_dir/D05_TARGETED_BROWSER_OVERLAY.cjs"
-          git add .github/workflows/cq-intro-v12.yml language-skills-hub/tests/cq-r9-exact-successor.cjs language-skills-hub/tests/cq-r9-exact-successor.test.cjs language-skills-hub/tests/christmas-quest-intro.browser.test.cjs language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+          git add .github/workflows/cq-intro-v12.yml language-skills-hub/tests/cq-r9-exact-successor.cjs language-skills-hub/tests/cq-r9-exact-successor.test.cjs language-skills-hub/tests/christmas-quest-intro.browser.test.cjs language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
           diff -u <(cat <<'PATHS' | LC_ALL=C sort
           .github/workflows/cq-intro-v12.yml
           docs/christmas-quest/aurora/ASSET_REGISTRY.md
