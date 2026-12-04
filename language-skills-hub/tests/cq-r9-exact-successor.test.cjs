@@ -18,7 +18,7 @@ test('CQ R9: fail closed on historical, altered, coordinated repin and stale or 
 
 test('D05 exact successor keeps all historical proofs and rejects coordinated runtime repin',()=>{
  const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
- const html=read(game);
+ const html=C.d05Game();
  a.equal(C.assertD05Children(html,previous),true);
  a.throws(()=>C.assertD05Children(html+'\n<!-- unapproved -->',previous),/exact independent D05 runtime SHA/);
  a.throws(()=>C.assertD05Children(previous,previous),/exact independent D05 runtime SHA/);
@@ -26,4 +26,15 @@ test('D05 exact successor keeps all historical proofs and rejects coordinated ru
  const p=C.runtime(previous).match(/window\.CQ_AU_DOCUMENT="([^"]+)";/)[1];
  const drift=html.replace(/window\.CQ_AU_DOCUMENT="[^"]+";/,()=> 'window.CQ_AU_DOCUMENT="'+p+'";');
  a.throws(()=>C.assertD05Children(drift,previous),/exact independent D05 runtime SHA/);
+});
+
+test('D11 pilot exact successor keeps all D05 children and rejects repin or downgrade',()=>{
+ const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=read(game);
+ a.equal(C.assertPilot(html,previous),true);
+ a.throws(()=>C.assertPilot(html+'\n<!-- unapproved -->',previous),/exact independent D11 Island pilot SHA/);
+ a.throws(()=>C.assertPilot(C.d05Game(),previous),/exact independent D11 Island pilot SHA/);
+ const p=C.runtime(previous).match(/window\.CQ_AU_DOCUMENT="([^"]+)";/)[1];
+ const drift=html.replace(/window\.CQ_AU_DOCUMENT="[^"]+";/,()=> 'window.CQ_AU_DOCUMENT="'+p+'";');
+ a.throws(()=>C.assertPilot(drift,previous),/exact independent D11 Island pilot SHA/);
 });

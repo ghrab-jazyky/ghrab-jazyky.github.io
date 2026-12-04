@@ -124,6 +124,7 @@
         "content/common.js",
         "runtime/13-content-registry.js",
         "runtime/14-motion.js",
+        "runtime/14a-cinematic-presentation.js",
         "content/island.js",
         "runtime/15-island-motion.js",
         "runtime/16-island-ui.js",

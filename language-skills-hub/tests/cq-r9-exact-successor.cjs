@@ -76,6 +76,23 @@ function assertD05Children(html,previous){
  return true;
 }
 
+
+const D11_GAME='3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d';
+const D05_COMMIT='c73d2835a1965c92ca8a6b9466c14ebd3afe1be2';
+function d05Game(){const h=cp.execFileSync('git',['show',D05_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});a.equal(sha(h),D05_GAME,'immutable certified D05 runtime');return h}
+function assertPilot(html,previous){
+ a.equal(sha(html),D11_GAME,'exact independent D11 Island pilot SHA');
+ const baseline=d05Game();assertD05Children(baseline,previous);
+ a.deepEqual(childDigests(html),childDigests(baseline),'all four D05 child documents byte-identical');
+ const directives=h=>policy(h).replace(/'sha256-[^']+'/g,"'HASH'").replace(/\s+/g,' ').trim();
+ // Same policy directives, hash count, ordering and non-hash values; all four
+ // sandbox documents are byte-identical. Only the authoring change hashes rotate.
+ a.equal(directives(html),directives(baseline),'no CSP directive or hash count change');
+ for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+ a.match(html,/data-cq-access="locked"/);a.match(html,/lsh:temporary-test-lock:developer:v1/);a.match(html,/lsh\.cq\.progress\.v3/);
+ return true;
+}
+
 function assertLive(){
  const html=read(game),v=read(version);
  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
@@ -85,9 +102,9 @@ function assertLive(){
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}assertD05Children(html,previous);}
+ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;
 }
-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children};
+module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game};

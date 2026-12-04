@@ -211,3 +211,31 @@ html #scene.scene-focus .investigation .stack > button {
 #bonusDeduction summary{min-height:44px;display:list-item;padding:10px 0}.ornament-center{transition:transform .28s ease}.ribbon-cover{background:repeating-linear-gradient(86deg,#fff0 0 3px,#ffe3be10 4px 5px,#fff0 6px 9px),linear-gradient(170deg,#54212b,#ae5360 22%,#74323a 54%,#a64a54 82%,#4e242b);box-shadow:inset 0 4px 8px #f1be9440,inset 0 -5px 7px #230b17aa,0 6px 14px #0009;border-top:2px solid #c79378;border-bottom:2px solid #d5a07a}.ribbon-bow{filter:drop-shadow(0 3px 4px #0008)}
 .reward-dialog .reward-art .reward-shoe{max-width:31%;width:31%;height:38%;left:35%;top:14%;object-fit:contain}.reward-dialog.is-collected .reward-art .reward-shoe{height:46%;max-width:36%;width:36%;left:32%}
 @media(max-width:1000px){.scene-frame:not(.zoomed),.scene-frame:not(.zoomed) button{touch-action:pan-y}}@media(max-width:600px){.sample-dialog #sampleImage{max-height:calc(100dvh - 200px)}}@media(max-height:480px) and (orientation:landscape){.sample-dialog{width:min(650px,calc(100% - 20px))}.sample-dialog #sampleImage{max-height:calc(100dvh - 155px)}.sample-dialog>p{font-size:.8rem;margin:4px 0}}
+
+/* AURORA D11 / Island only. Approved v0.1 palette, existing camera geometry. */
+.aurora-island-pilot{--aurora-midnight:#0c1628;--aurora-panel:#142338;--aurora-winter:#27465d;--aurora-frost:#c0d6e4;--aurora-gold:#d4ae63;--aurora-line:#52677b}
+.aurora-island-pilot .page-head h1{color:#f3f6fa;letter-spacing:-.035em;font-weight:800}
+.aurora-island-pilot .page-head .eyebrow{color:var(--aurora-gold);letter-spacing:.13em}
+.aurora-island-pilot .page-head .tag{border-color:var(--aurora-line);color:var(--aurora-frost);background:var(--aurora-midnight)}
+.aurora-island-pilot .scene-frame{border-color:#73869b;border-radius:16px;background:var(--aurora-winter);box-shadow:0 12px 32px #0005}
+.aurora-island-pilot .field-task{background:linear-gradient(115deg,#182a40,#101d30);border-color:#52677b;border-left:3px solid var(--aurora-gold);border-radius:12px;color:#f3f6fa}
+.aurora-island-pilot #fieldStep{color:var(--aurora-gold);font-variant-numeric:tabular-nums}
+.aurora-island-pilot #fieldTask{color:#f3f6fa}
+.aurora-island-pilot .investigation{background:var(--aurora-panel);border-color:#35475e;border-radius:18px;box-shadow:0 12px 32px #0004}
+.aurora-island-pilot .north{background:linear-gradient(125deg,#20364d,#142338);border-color:#52677b}
+.aurora-island-pilot .north b{color:var(--aurora-gold)}
+.aurora-island-pilot .north p{color:#f3f6fa}
+.aurora-island-pilot .case-progress .chapter{border-color:#52677b}
+.aurora-island-pilot .case-progress .chapter.current{border-color:var(--aurora-gold);background:#d4ae6318}
+.aurora-island-pilot .camera-controls button,.aurora-island-pilot .access-areas,.aurora-island-pilot .investigation .stack button:not(.primary){border-color:#52677b}
+.aurora-island-pilot .access-areas{background:#142338;color:var(--aurora-frost)}
+.aurora-island-pilot .aurora{background:radial-gradient(ellipse at 75% -10%,#83d8c441,transparent 50%),linear-gradient(180deg,#0c16281e,transparent 45%,#0c162837);opacity:.62;animation:aurora-pilot-sky 9s ease-in-out infinite alternate}
+.aurora-island-pilot .aurora::after{content:"";position:absolute;inset:-3%;pointer-events:none;background:radial-gradient(ellipse at 18% 83%,#c0d6e41b,transparent 38%),radial-gradient(ellipse at 78% 92%,#a7bed321,transparent 44%);transform:translate(var(--aurora-drift-x,0%),var(--aurora-drift-y,0%));transition:transform .25s ease-out}
+@keyframes aurora-pilot-sky{from{opacity:.42}to{opacity:.78}}
+.aurora-island-pilot .window-glow.lit{background:radial-gradient(ellipse,#f7ca7252,transparent 70%)}
+.aurora-island-pilot .flake{opacity:.40}
+.aurora-island-pilot[data-aurora-motion="static"] .aurora,.aurora-island-pilot[data-aurora-motion="idle"] .aurora,.aurora-island-pilot[data-aurora-motion="paused"] .aurora{animation:none!important;opacity:.46}
+.aurora-island-pilot:not([data-aurora-motion="full"]) .aurora::after{transform:none;transition:none}
+.aurora-island-pilot:not([data-aurora-motion="full"]) .snow{display:none!important}
+.aurora-island-pilot :is(.camera-controls button,.access-areas summary,.investigation button,.hotspot,.trail-marker,.mailbox-marker):focus-visible{outline:3px solid #f3d58e;outline-offset:3px}
+@media(max-width:600px){.aurora-island-pilot .scene-frame{border-radius:12px}.aurora-island-pilot .investigation{border-radius:14px}}
