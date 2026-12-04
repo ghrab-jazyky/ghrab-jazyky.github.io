@@ -1,0 +1,6 @@
+# CG0 / CG1 audit
+2026-12-04. CG0 approved CG-01 through CG-08; last two roadmap only.
+Baseline main cd6f34c6289bd816902d7606d265ab8ee3d6e74b; Aurora 8927fd99d662e32124d2daef5652aaac17ff14a6.
+CQ-A03 historical main: 14,094,952 B HTML; 106 image URIs, 11,817,656 Base64 chars; compressed 9,945,131 B. CG0 player: 3 JPEG URIs, 486,264 payload chars. Video references external; 8 frozen film/technical audio hashes agree between declared main and candidate manifests. No proof of causal link to ChatGPT conversation limits.
+D05 input archive acquired; 6/6 sizes and SHA-256 verified locally against acquisition metadata (CG0); S06 source matches pinned S04. Decoding/processing not run.
+CG1: documentation and read-only scanner only; 11/11 fixture tests PASS Node 22.16.0, exact uploaded code/test blob hashes matched. Full checkout unavailable due DNS; real candidate scan BLOCKED, no browser/CI certification claimed. Existing Gate A/B criteria remain. CG-07/08 not implemented. Rollback: discard isolated branch or revert CG1 commits; do not reset/force-push Aurora or main. Before acceptance run fixture tests and scanner on exact candidate in full checkout, review compact output, verify diff and HEADs. No deployment.
