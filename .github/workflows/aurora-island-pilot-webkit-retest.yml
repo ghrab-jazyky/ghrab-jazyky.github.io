@@ -57,6 +57,7 @@ jobs:
         env:
           CQ_INTRO_ENGINE: webkit
           PILOT_PHASE: pilot
+          PILOT_CSP_DIAGNOSTIC: '1'
           PILOT_EVIDENCE: ${{ runner.temp }}/aurora-pilot-webkit
           GST_PLUGIN_FEATURE_RANK: openalsink:512
           ALSOFT_DRIVERS: "null"
