@@ -25,3 +25,10 @@ Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test lan
 - Vstup na Island, samostatný nesíťově omezený běh 390×844 s reduced motion: 301 intervalů za 5 s, p95 16,8 ms. Výsledek platí pro krátký klidový vzorek, plynulost při aktivní scéně a běžném pohybu je samostatná kontrola.
 - Filmové stopáže z ffprobe: intro 10,05 s + Filipíny–Kolumbie 4,58 s + finále 9,02 s = přibližně 23,65 s. Znělka atlasu 9,64 s může hrát pod atlasem. Čas nezahrnuje čekání na volbu, přenos, přechody ani práci žáka.
 - Návrh pro Gate B: hlavní cesta do prvního ovládání před výběrem filmu ≤2,0 MB přenesených a medián ≤3,5 s na uvedeném mobilním profilu. Aktivně zvolené schválené intro včetně cesty před filmem celkem ≤8 MB, média misí načítat po vstupu nebo v neblokujícím fallbacku. Na scénách bez filmů cíl p95 intervalu ≤33,3 ms při běžné interakci v určeném měření. Pro souběh 30 izolovaných studených startů při 100 Mb/s sdíleném limitu ověřit p95 do prvního ovládání ≤10 s, bez hromadného okamžitého stahování filmů. Měření na školní síti odděleně podle možností. Výukový cíl 45 min potvrdit kontrolovaným lidským průchodem, s technickým testem dokončitelnosti všech misí jako samostatnou kontrolou.
+
+## Context Guard CG1 (4. 12. 2026)
+| ID | Ověření | Stav |
+|---|---|---|
+| CG-T01 | node --test tools/cq-context-guard.test.cjs; Node 22.16.0, izolované fixture repozitáře; shodné Git blob SHA s nahranými soubory | PASS 11/11 |
+| CG-T02 | node tools/cq-context-guard.cjs na plném checkoutu přesného kandidátního SHA | BLOCKED DNS; spustit před přejímkou |
+| CG-T03 | Povinné herní/prohlížečové regrese Gate A/B | NOT RUN v CG1; požadavky zůstávají |
