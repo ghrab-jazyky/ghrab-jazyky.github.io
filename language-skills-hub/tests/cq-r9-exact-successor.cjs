@@ -126,21 +126,40 @@ function assertD16Vocabulary(html,previous){
  return assertD15(predecessor,previous);
 }
 
+const D17_GAME='657e4a6266a2f8c5078e70378017a5d9800d1965024241d4eb8917b9fa2cb9c1';
+const D16_COMMIT='eb88d6daf90e3e0c320d950fa98fd89b4e52e513';
+function d16Game(){
+ return cp.execFileSync('git',['show',D16_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+}
+function assertD17Atlas(html,previous){
+ a.equal(sha(html),D17_GAME,'exact independent D17 atlas runtime SHA');
+ const baseline=d16Game();assertD16Vocabulary(baseline,previous);
+ a.deepEqual(childDigests(html),childDigests(baseline),'destination documents byte-identical');
+ const directives=h=>policy(h).replace(/'sha256-[^']+'/g,"'HASH'");
+ a.equal(directives(html),directives(baseline),'no CSP directive or hash count change');
+ for(const id of ['cqSharedVocabulary','cqDeveloperGate']){
+  const script=new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>');
+  a.equal(html.match(script)[1],baseline.match(script)[1],id+' byte-identical');
+ }
+ for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+ return true;
+}
+
 function assertLive(){
  const html=read(game),v=read(version);
  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D16_GAME,'D16 cannot downgrade or repin runtime');}
- else a.notEqual(sha(html),D16_GAME,'D16 requires exact I01 media pins');
+ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D17_GAME,'D17 cannot downgrade or repin runtime');}
+ else a.notEqual(sha(html),D17_GAME,'D17 requires exact I01 media pins');
  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD16Vocabulary(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD17Atlas(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;
 }
-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary};
+module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas};

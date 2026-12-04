@@ -287,6 +287,28 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
+  await scenario('D17 atlas keeps route locks and resumes without replaying the travel transition',{},async({page,unlock,open,pass})=>{
+   await unlock();
+   const intro=await open();
+   await intro.locator('#gate-skip').click();
+   await pass();
+   assert.equal(await page.locator('#atlasMeter').evaluate(meter=>meter.value),0);
+   assert.equal(await page.locator('#atlasMeter').evaluate(meter=>meter.max),8);
+   await page.locator('#chapterList [data-country="MX"]').click();
+   await page.locator('#travel').waitFor({state:'hidden'});
+   assert.equal(await page.locator('#chapterList [data-country="MX"]').getAttribute('aria-pressed'),'true');
+   await page.locator('#chapterList [data-country="IS"]').click();
+   await page.locator('#travel').click();
+   await page.locator('#skipCinema').click();
+   await page.locator('#scene').waitFor();
+   await page.locator('nav [data-go="atlas"]').click();
+   await pass();
+   await page.locator('#travel').click();
+   await page.locator('#scene').waitFor();
+   await page.locator('#cinema').waitFor({state:'hidden'});
+   assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).artifacts,progress),[]);
+   console.log('CQ_D17_PASS locked chapters, first travel skip and direct resume');
+  });
   const auroraMedia=url=>new URL(url).pathname.includes('/christmas-quest/audio/');
   async function seedIceland(page,music,effects){
    const puzzle=await page.evaluate(({key,music,effects})=>{
@@ -356,6 +378,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).artifacts[0].countryId,progress),'IS');
    await page.locator('#rewardClose').click();
    await page.locator('nav [data-go="atlas"]').click();
+   assert.equal(await page.locator('#atlasMeter').evaluate(meter=>meter.value),1);
+   assert.ok((await page.locator('#atlasNextPath').getAttribute('d')).includes('Q'));
+   assert.equal(await page.locator('#chapterList [data-country="MX"]').getAttribute('aria-pressed'),'true');
    await waitForSound(page,files.auroraA1);
    assert.equal(await ambient.count(),1);
    assert.equal(await page.locator('audio[src$="S04_artefakt.mp3"]').count(),0);

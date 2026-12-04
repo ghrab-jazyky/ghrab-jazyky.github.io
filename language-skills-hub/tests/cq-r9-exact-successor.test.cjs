@@ -52,8 +52,16 @@ test('D15 exact remediation preserves D11 proof and rejects altered or downgrade
 
 test('D16 shared vocabulary adds only the canonical scripts and preserves exact D15',()=>{
  const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
- const html=read(game);
+ const html=C.d16Game();
  a.equal(C.assertD16Vocabulary(html,previous),true);
  a.throws(()=>C.assertD16Vocabulary(C.d15Game(),previous),/exact independent D16/);
  a.throws(()=>C.assertD16Vocabulary(html.replace('cqSharedVocabulary','cqUnverifiedVocabulary'),previous),/exact independent D16/);
+});
+
+test('D17 atlas has an exact pin and preserves the D16 game proof',()=>{
+ const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=read(game);
+ a.equal(C.assertD17Atlas(html,previous),true);
+ a.throws(()=>C.assertD17Atlas(C.d16Game(),previous),/exact independent D17/);
+ a.throws(()=>C.assertD17Atlas(html.replace('atlasNextPath','unverifiedPath'),previous),/exact independent D17/);
 });
