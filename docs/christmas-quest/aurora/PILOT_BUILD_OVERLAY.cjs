@@ -35,7 +35,7 @@ function create({motion,read,onMode,onAutoLow,requestFrame,cancelFrame}){
   }else reset();
   sync();
  }
- function mount(){if(mounted||disposed)return;motion.init();mounted=true;sync()}
+ function mount(){if(mounted||disposed)return;try{motion.init()}catch(_){failed=true}mounted=true;sync()}
  function dispose(){if(disposed)return;disposed=true;cancel();if(mounted)motion.set(false);mode='disposed';onMode(mode)}
  return Object.freeze({mount,sync,dispose});
 }
@@ -111,7 +111,6 @@ write(css,read(css)+String.raw`
 .aurora-island-pilot:not([data-aurora-motion="full"]) .snow{display:none!important}
 .aurora-island-pilot :is(.camera-controls button,.access-areas summary,.investigation button,.hotspot,.trail-marker,.mailbox-marker):focus-visible{outline:3px solid #f3d58e;outline-offset:3px}
 @media(max-width:600px){.aurora-island-pilot .scene-frame{border-radius:12px}.aurora-island-pilot .investigation{border-radius:14px}}
-@media(prefers-reduced-motion:reduce){.aurora-island-pilot:not(.motion-off) .aurora{animation:none!important}}
 `);
 const testPath='language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs';
 a.equal(fs.existsSync(path.join(root,testPath)),false);
