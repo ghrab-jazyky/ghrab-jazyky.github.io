@@ -46,7 +46,7 @@ const cases=String.raw`
     // Real interaction, do not change game selectors, rules, coordinates or save.
     await page.locator('.h-window').click();await page.locator('#frostGrid').waitFor();
     if(label==='desktop'){for(let i=0;i<12;i++)await page.locator('#frostGrid [data-cell="'+i+'"]').press('Enter');await page.locator('#detailContinue').click();assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.IS.payload.window,progress),true)}
-    else {await page.keyboard.press('Escape');if(await page.locator('#detailDialog').isVisible())await page.locator('#detailClose').click();}
+    // Other viewport cases end in the real open detail; isolated context is closed by the harness.
     // The test checks the actual app pause button, not an artificial state flag.
     if(label==='desktop'){
      await page.locator('#pause').click();await page.locator('#resumePlay').waitFor();
