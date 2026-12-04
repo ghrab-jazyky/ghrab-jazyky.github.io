@@ -78,3 +78,21 @@ D05.2: přesně šest nových cílených scénářů v oddělené QA kopii stáv
 | ART-03 | Přenos vizuálního směru do skutečné scény, přístupnost, kontrast, interakce, výkon | NOT RUN; CQ-CINE-03/04 a GATE A |
 
 S1/S2 zůstávají otevřené; viz návrh další autorizace. D10 – 4. 12. 2026 vlastník výslovně schválil výtvarný směr předložený v referenčním návrhu Aurora v0.1 (schvaluji). Náhradní reference za nedostupný The Frozen Workshop, Art Bible v0.1 a její kompozice, paleta, responzivní rozvržení; přesný HTML blob e7f47a16aa909ad847f37466d48d4e760966787b z cab950c02a9f36e3fa6e457a467e9bb0d26a5490. Automatická layout QA 5/5, CI 47313960234. Nejde o schválení hotové scény, S1/S2, implementace ani produkčního vydání.
+
+## D11 pilot – aktuální stav před GATE A
+| ID | Výsledek | Důkaz |
+|---|---|---|
+| PILOT-P0/P2 | PASS | CI 47316970118, 7/7 Chromium Island, 6/6 unit, 17/17 modular/CG |
+| PILOT-P3-STATIC | PASS | CI 47317368117; přesný P3 tree, plná static a preflight |
+| PILOT-P3-BROWSER | PASS cílené sady | Chromium + WebKit původních 23, D05 6, Island 7; WebKit Island retest 47326167694 |
+| PILOT-CSP | PASS cílené herní toky | Přesná screenshot diagnostika, bez změny CSP či filtrování herních chyb |
+| PILOT-PERF | LAB PASS 4/4 měřené cíle | CI 47318148533, omezení viz PROJECT_STATE. Cache 0/5, školní síť a úplná zátěžová plynulost neověřena |
+| PILOT-EXE | PASS skutečný Windows smoke | CI 47326459474; nepodepsané EXE; místní PC a automatické otevření nezaručeny |
+| PILOT-STAGE | PASS | CI 47326579162, exact tree commit bb7d3bd6aa9de1506bde766ca94897316db5f705, bez změny rollback větve |
+| PILOT-OWNER | NOT RUN | Přejímka skutečné hry, manuální audio, fyzická zařízení |
+| PILOT-OPPONENT | NOT RUN | Nezávislý audit před GATE A |
+
+P3 technické dílčí důkazy nejsou úplný GATE A. D11 pilot exact candidate bb7d3bd6aa9de1506bde766ca94897316db5f705, tree 23d75aac866bae2d538f40d08ca60323e6a58890, index SHA256 3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d, 2 299 686 B (+0,22 %). Staging CI 47326579162 PASS, pouze cq/aurora-island-pilot. PR #215 rollback D05.1 na 5d80863ba65fc2a63d3348908bdc9a6a83ae3673 draft, beze změny. P0/P2 CI 47316970118 PASS 6/6 unit, 17/17 modular/CG, 7/7 skutečné Chromium scénáře, 13/13 frozen A/V, p95 16,7–16,8 ms krátký neomezený vzorek, pět viewportů, bez overflow, stabilní hotspot 44x44. P3 CI 47317368117 static/preflight PASS 36/36 cards, 96/96 PDFs; Chromium původní 23 scénářů + 6 D05 + 7 Island PASS; WebKit původních 23 + 6 D05 PASS. WebKit cílený retest 47326167694 PASS 7/7 bez CSP chyb, screenshot A/B prokázal po 1 style-src-elem inline porušení pouze při screenshotu, nula před/po. Playwright v1.56.1 screenshotter.ts 51–60 a 253–257, webkit/wkPage.ts 1225–1227; screenshoty oddělené od certifikační sady, žádná změna CSP ani runtime, žádné potlačení herních chyb. P3 přesně 10 změněných paths, čtyři child docs a schválené MP3 byte-identical.
+Výkon CI 47318148533: 5 cold vzorků 390×844, 10/2 Mb/s, 80 ms, CPU4x; gzip response body 1 297 700 B před volbou, medián prvního ovládání 1 218 ms, konzervativní součet cold prechoice + repeat s explicitním filmem 6 740 745 B; 30/30 kontextů při sdíleném 100 Mb/s, p95 3 615 ms a 0 automatických filmových požadavků. Čtyři měřené cíle PASS v laboratorních podmínkách, warm game cache 0/5 (medián 1 158 ms); bez tvrzení o reálné školní síti či fyzickém iOS. Plynulost krátkého neomezeného vzorku není celý schválený zátěžový profil.
+Windows preview 47326459474 PASS actual Windows 2025 runner (EXE SHA256 3750407069207146aa2dee041d5958b7187b4c7e54c7db25109b53b281b9242f): přesný hash hry, audio HTTP 206 64 B, Host 403, traversal 404, loopback-only. 128 allowlisted souborů; ZIP artifact 15837043408, 33 219 917 B, 14 dnů. EXE nepodepsané; auto-open prohlížeče a uživatelův PC dosud neověřeny. Předchozí neúspěchy Windows smoke byly výhradně v testovací detekci stdout, finální ověření přes TCP listener na stejném binárním souboru.
+STOP PRE-GATE A: uživatelská hratelná přejímka Islandu, sedm ručních zvukových kontrol, fyzický iPad/iPhone ve schváleném izolovaném prostředí (loopback ZIP z jiného zařízení nepřístupný), nezávislý oponent, všechny zbývající povinné položky GATE A. Firefox a celý průchod, skutečná školní síť a reálná cache zvlášť. Bez merge/deploy, odemčení, dalších zemí, atlasu, placených služeb.
