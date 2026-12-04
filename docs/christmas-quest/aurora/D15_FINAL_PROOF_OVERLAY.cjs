@@ -57,7 +57,8 @@ for(const p of [browser,'language-skills-hub/tests/christmas-quest-intro.browser
 }
 let b=at(browser);
 b=once(b,'    window.d05Played=[];','    window.d05Played=[];window.d15Volumes=[];');
-b=once(b,"    document.addEventListener('playing',event=>{",String.raw`    document.addEventListener('volumechange',event=>{
+b=once(b,"    window.d05Played=[];window.d15Volumes=[];\n    document.addEventListener('playing',event=>{",String.raw`    window.d05Played=[];window.d15Volumes=[];
+    document.addEventListener('volumechange',event=>{
      const node=event.target;
      if(node instanceof HTMLAudioElement&&node.loop&&node.currentSrc.endsWith('/A2_teple_prostredi.mp3'))window.d15Volumes.push(node.volume);
     },true);
