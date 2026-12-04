@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 2840680fb5b8b5fc3e3a7094d543c0d277b11709
+          ref: 9e4c1a17abbf4190bbe6a31970077e0d4312787a
           path: transport
           sparse-checkout: docs/christmas-quest/aurora/D16_SHARED_VOCABULARY.patch
           sparse-checkout-cone-mode: false
@@ -35,7 +35,7 @@ jobs:
           node tools/build-cq-modular.cjs --write
           echo 'abb3507f1e0363cb0745535d3ee8237ec07cf02fd8cf511932bd65adf6a92da2  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
           git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json tools/cq-intro-release.cjs
-          test "$(git diff --cached --name-only | wc -l)" = 9
+          test "$(git diff --cached --name-only | wc -l)" = 11
           git diff --cached --check
           node tools/build-cq-modular.cjs --check
           node tools/cq-context-guard.cjs
