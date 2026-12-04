@@ -41,11 +41,19 @@ test('D11 pilot exact successor keeps all D05 children and rejects repin or down
 
 test('D15 exact remediation preserves D11 proof and rejects altered or downgraded runtime',()=>{
  const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
- const html=read(game);
+ const html=C.d15Game();
  a.equal(C.assertD15(html,previous),true);
  a.throws(()=>C.assertD15(html+'\n<!-- unapproved -->',previous),/exact independent D15 remediation runtime SHA/);
  a.throws(()=>C.assertD15(C.d11Game(),previous),/exact independent D15 remediation runtime SHA/);
  const p=C.runtime(previous).match(/window\.CQ_AU_DOCUMENT="([^"]+)";/)[1];
  const drift=html.replace(/window\.CQ_AU_DOCUMENT="[^"]+";/,()=> 'window.CQ_AU_DOCUMENT="'+p+'";');
  a.throws(()=>C.assertD15(drift,previous),/exact independent D15 remediation runtime SHA/);
+});
+
+test('D16 shared vocabulary adds only the canonical scripts and preserves exact D15',()=>{
+ const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=read(game);
+ a.equal(C.assertD16Vocabulary(html,previous),true);
+ a.throws(()=>C.assertD16Vocabulary(C.d15Game(),previous),/exact independent D16/);
+ a.throws(()=>C.assertD16Vocabulary(html.replace('cqSharedVocabulary','cqUnverifiedVocabulary'),previous),/exact independent D16/);
 });

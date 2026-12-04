@@ -20,7 +20,9 @@ test('R49: 34 original cards retain exactly one vocabulary bridge; City Quest is
    if(e.id==='cl-christmas-quest'){
     assert.match(html,/connect-src 'none'/);
     assert.match(html,/lsh\.cq\.progress\.v2/);
-    assert.doesNotMatch(html,/card-bridge\.js|card-vocabulary\.js|indexedDB/);
+    const vocabularyScript=/<script id="cqSharedVocabulary">[\s\S]*?<\/script>/g;
+    assert.equal([...html.matchAll(vocabularyScript)].length,1);
+    assert.doesNotMatch(html.replace(vocabularyScript,''),/card-bridge\.js|card-vocabulary\.js|indexedDB/);
     continue;
    }
    assert.equal(e.id,'cl-city-quest-f2');

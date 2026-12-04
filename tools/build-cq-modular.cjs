@@ -24,6 +24,11 @@ function assemble(root){
   assert.ok(Object.hasOwn(spec.slots,id),'Unknown slot '+id);active.add(id);used.add(id);const x=spec.slots[id];let value;
   if(x.kind==='text')value=expand(text(read(src,x.path)));
   else if(x.kind==='concat')value=x.paths.map(p=>expand(text(read(src,p)))).join('');
+  else if(x.kind==='shared-vocabulary'){
+   const assets='language-skills-hub/assets/lsh/v3/';
+   value=['model.js','store.js'].map(file=>text(read(root,assets+file))).join('\n');
+   assert.doesNotMatch(value,/<\/script/i,'Shared vocabulary scripts must be safe to inline');
+  }
   else if(x.kind==='base64')value=Buffer.from(expand(text(read(src,x.path))),'utf8').toString('base64');
   else if(x.kind==='data-uri'){
    assert.match(x.mime,/^image\/(?:webp|jpeg|png|svg\+xml)$/);const b=read(src,x.path);assert.equal(digest(b),x.sha256,'Source asset digest');value='data:'+x.mime+';base64,'+b.toString('base64');

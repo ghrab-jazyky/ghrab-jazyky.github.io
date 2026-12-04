@@ -557,3 +557,52 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   });
  });
 }
+
+for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
+ test('CQ shared vocabulary persists from the real LSH catalog in '+name,{timeout:90000},async t=>{
+  const http=require('node:http');
+  const hubRoot=path.join(repo,'language-skills-hub');
+  const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+   '.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg'};
+  const server=http.createServer((request,response)=>{
+   const pathname=new URL(request.url,'http://127.0.0.1').pathname;
+   const file=path.resolve(repo,'.'+pathname);
+   if(!file.startsWith(hubRoot+path.sep)){response.writeHead(404).end();return}
+   fs.readFile(file,(error,bytes)=>{
+    if(error){response.writeHead(404).end();return}
+    response.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream',
+     'Cache-Control':'no-store','Content-Length':bytes.length}).end(bytes);
+   });
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{server.closeAllConnections();server.close()});
+  const launch={headless:true};
+  if(name==='chromium'&&process.env.CQ_CHROMIUM_PATH)launch.executablePath=process.env.CQ_CHROMIUM_PATH;
+  const browser=await engines[name].launch(launch);
+  t.after(()=>browser.close());
+  const context=await browser.newContext({reducedMotion:'reduce',viewport:{width:390,height:844}});
+  const catalog=await context.newPage();
+  const origin='http://127.0.0.1:'+server.address().port;
+  await catalog.goto(origin+'/language-skills-hub/index.html?skill=konverzace&lang=en&level=B1');
+  await catalog.evaluate(key=>localStorage.setItem(key,'enabled'),gate);
+  const entry=catalog.locator('a.action.primary[href*="konverzace/christmas-quest/index.html"]').first();
+  const [game]=await Promise.all([context.waitForEvent('page'),entry.click()]);
+  await game.locator('#intro #begin').click();
+  await game.locator('#travel').click();
+  await game.locator('#scene').getByRole('button',{name:'My Vocabulary'}).click();
+  const row=game.locator('#vocabList .vocab-row').first();
+  const word=(await row.locator('b').textContent()).trim();
+  assert.ok(word,'The Island journal supplied a vocabulary item');
+  const save=row.getByRole('button',{name:'Save word'});
+  await save.click();
+  await game.getByText('Saved in this browser.',{exact:true}).waitFor();
+  await game.locator('#vocabLink').click();
+  await game.waitForURL(/\/slovnicek\/index\.html/);
+  const saved=game.locator('.word-row').filter({has:game.getByText(word,{exact:true})});
+  await saved.waitFor();
+  await game.reload();
+  await saved.waitFor();
+  assert.equal(await saved.count(),1);
+  console.log('CQ_VOCAB_PASS '+name+' catalog → Island → IndexedDB → shared vocabulary after reload');
+ });
+}

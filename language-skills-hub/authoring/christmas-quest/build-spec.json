@@ -153,6 +153,9 @@
         "runtime/31-cinematics-and-events.js"
       ]
     },
+    "shared_vocabulary": {
+      "kind": "shared-vocabulary"
+    },
     "game_gate": {
       "kind": "text",
       "path": "runtime/developer-gate.js"

@@ -26,7 +26,9 @@ test('R40: original 34 cards retain their shared vocabulary; City Quest stays st
    if(e.id==='cl-christmas-quest'){
     assert.match(source,/connect-src 'none'/);
     assert.match(source,/lsh\.cq\.progress\.v2/);
-    assert.doesNotMatch(source,/card-bridge\.js|card-vocabulary\.js|indexedDB/);
+    const vocabularyScript=/<script id="cqSharedVocabulary">[\s\S]*?<\/script>/g;
+    assert.equal([...source.matchAll(vocabularyScript)].length,1);
+    assert.doesNotMatch(source.replace(vocabularyScript,''),/card-bridge\.js|card-vocabulary\.js|indexedDB/);
     continue;
    }
    assert.equal(e.id,'cl-city-quest-f2');
