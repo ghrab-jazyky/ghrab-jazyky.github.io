@@ -1,0 +1,78 @@
+name: Aurora D15 accepted candidate to remediation branch
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d15-stage-accepted.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurora-d15-stage-accepted
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D15_CERTIFIED_STATIC
+          run-id: 47392909763
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d15-certified
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore and verify the exact accepted D15 tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-island-remediation'
+          base='1b4d1ee88dac207e213e4e31f7562525e0326f58'
+          tree='e7647fbcb18f9ad6ed20d24e20d91ca717cf8149'
+          evidence="$RUNNER_TEMP/aurora-d15-certified"
+
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD)" = "$base"
+          test -z "$(git status --porcelain)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47392909763" \
+            --jq '[.head_sha,.status,.conclusion]|@tsv' \
+            | grep -Fx $'ade94bdf14a61082fb38885ae590f5172b4efb86\tcompleted\tsuccess'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15870712514" \
+            --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' \
+            | grep -Fx $'15870712514\tsha256:d904e7ec6cca60e4f2b5a14bfd96ea612e378217566d6088c61a18d468128bd8\tfalse\t47392909763'
+
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$evidence/D15_CERTIFIED_PATCH.sha256")" \
+            "$evidence/D15_CERTIFIED.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$evidence/D15_CERTIFIED.patch"
+          test "$(git write-tree)" = "$tree"
+          echo '0bf320be41bafbc7bc07f0371d1635d983d81b4b2e1573cb0da5a1b611377864  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo 'a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd  language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3' | sha256sum --check
+          git diff --cached --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+          git diff --quiet
+
+          # Publish only the exact, tested tree and use a fast-forward push.
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$base"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'CQ Aurora D15: preserve the accepted Island pilot candidate'
+          commit="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$tree"
+          git push origin "$commit:refs/heads/$branch"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$commit"
+          echo "D15_STAGE PASS $commit $tree"
