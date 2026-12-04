@@ -46,10 +46,21 @@ const cases=String.raw`
     console.log('PILOT_CSP_AB '+JSON.stringify(evidenceRow).slice(0,2000));
     assert.deepEqual(before.events,[],'no CSP event before screenshot');
     assert.deepEqual(before.messages,[],'no CSP console error before screenshot');
-    assert.deepEqual(allowed.events,[],'no CSP violation with regular screenshot');
-    assert.deepEqual(allowed.messages,[],'no CSP console error with regular screenshot');
-    // A diagnostic may reproduce the tooling violation; never accept violations in gameplay.
-    for(const ev of disabled.events)assert.match(ev.effective,/^style-src/,'screenshot-only stylesheet event');
+    // Playwright v1.56.1 screenshotter.ts:51-60, :253-257 inserts body {} when
+    // shouldToggleStyleSheetToSyncAnimations() is true; wkPage.ts:1225 returns true.
+    // Diagnostic contexts only. The seven independent gameplay scenarios below
+    // still require zero errors; never ignore CSP violations in them.
+    for(const [kind,observed] of [['animations allow',allowed],['animations disabled',disabled]]){
+     assert.equal(observed.events.length,1,kind+' reproduces exactly one screenshot injection');
+     assert.equal(observed.events[0].effective,'style-src-elem');
+     assert.equal(observed.events[0].blocked,'inline');
+     assert.equal(observed.messages.length,1);
+     assert.match(observed.messages[0],/Refused to apply a stylesheet/);
+    }
+    const after=await drain();
+    assert.deepEqual(after.events,[],'no residual CSP error after screenshot');
+    assert.deepEqual(after.messages,[],'no residual console error after screenshot');
+    console.log('PILOT_CSP_CAUSE PASS exact Playwright WebKit stylesheet injection reproduced in diagnostic only');
    } finally { await context.close(); }
   }
   for(const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844],['min320',320,640],['tablet-landscape',1024,768]]){
