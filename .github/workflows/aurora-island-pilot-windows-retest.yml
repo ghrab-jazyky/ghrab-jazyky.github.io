@@ -30,18 +30,19 @@ jobs:
           $p = Start-Process -FilePath (Join-Path $root 'START_AURORA.exe') -ArgumentList '--no-browser' -WorkingDirectory $root -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
           try {
             $url = $null
-            for($i=0; $i -lt 40; $i++){
+            # Poll the actual TCP listener instead of reading a locked stdout file.
+            for($i=0; $i -lt 30; $i++){
               $p.Refresh()
               if($p.HasExited){throw "Launcher exited: $(Get-Content $stderr -Raw)"}
-              if((Test-Path $stdout) -and (Get-Item $stdout).Length -gt 0){
-                foreach($line in [IO.File]::ReadAllLines($stdout)){
-                  if($line -match '^http://127\.0\.0\.1:[0-9]+/language-skills-hub/konverzace/christmas-quest/index\.html$'){$url=$line.Trim();break}
-                }
-                if($url){break}
+              $listeners=@(Get-NetTCPConnection -OwningProcess $p.Id -State Listen -ErrorAction SilentlyContinue)
+              if($listeners.Count -gt 0){
+                if($listeners.Count -ne 1 -or $listeners[0].LocalAddress -ne '127.0.0.1'){throw 'Not loopback-only'}
+                $url="http://127.0.0.1:$($listeners[0].LocalPort)/language-skills-hub/konverzace/christmas-quest/index.html"
+                break
               }
               Start-Sleep -Milliseconds 250
             }
-            if(!$url){throw 'No loopback URL from actual Windows EXE'}
+            if(!$url){throw 'No loopback listener from actual Windows EXE'}
             $game = Join-Path $env:RUNNER_TEMP 'pilot-game.html'
             curl.exe -fsS $url -o $game
             if($LASTEXITCODE -ne 0){throw 'HTTP game load failed'}
