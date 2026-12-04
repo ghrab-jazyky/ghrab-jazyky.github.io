@@ -1,0 +1,37 @@
+'use strict';
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const {execFileSync,spawnSync} = require('node:child_process');
+const {audit,fingerprints,compact} = require('./cq-context-guard.cjs');
+const scope='language-skills-hub/konverzace/christmas-quest/';
+const game=scope+'index.html', media=scope+'film.mp4', release='tools/cq-intro-release.cjs';
+const manifest='docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json';
+const uri='data:image/png;base64,QUJDRA==';
+function fixture(t) {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'cq-guard-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:['ignore','pipe','pipe']}).toString().trim();
+  const put=(rel,data)=>{const p=path.join(root,rel);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data);};
+  const sha=crypto.createHash('sha256').update('fake-film').digest('hex');
+  const rel=(h=sha)=>`const files=Object.freeze(${JSON.stringify({mp4:media})});\nconst sha256=Object.freeze(${JSON.stringify({mp4:h})});\n`;
+  git('init','-q');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+  put(game,`<img src="${uri}"><img src="${uri}">`);put(media,'fake-film');put(release,rel());
+  git('add','.');git('commit','-qm','baseline');const baselineCommit=git('rev-parse','HEAD');
+  const data={baselineCommit,media:[{id:'mp4',path:media,sha256:sha,bytes:9}]};put(manifest,JSON.stringify(data));
+  return {root,put,data,rel};
+}
+test('legacy duplicates allowed and compact output does not leak payload',t=>{const f=fixture(t),r=audit(f.root);assert.equal(r.status,'PASS');assert.equal(r.total.duplicateOccurrences,1);assert.equal(r.frozenVerified,1);assert.ok(!compact(r).includes('QUJDRA=='));});
+test('different payload with same length is blocked',t=>{const f=fixture(t);f.put(game,`<img src="${uri.replace('QUJDRA','RkVERA')}">`);assert.equal(audit(f.root).status,'FAIL');});
+test('extra occurrence of legacy payload is blocked',t=>{const f=fixture(t);f.put(game,`<img src="${uri}"><img src="${uri}"><img src="${uri}">`);assert.equal(audit(f.root).total.newOccurrences,1);});
+test('new untracked file is scanned',t=>{const f=fixture(t);f.put(scope+'new.css',`a{background:url(${uri})}`);assert.equal(audit(f.root).status,'FAIL');});
+test('removing legacy inline image is permitted',t=>{const f=fixture(t);f.put(game,'<p>same scene</p>');assert.equal(audit(f.root).status,'PASS');});
+test('frozen media changed or missing is blocked',t=>{const f=fixture(t);f.put(media,'tampered!');assert.equal(audit(f.root).status,'FAIL');fs.unlinkSync(path.join(f.root,media));assert.equal(audit(f.root).status,'FAIL');});
+test('manifest edits cannot bypass pinned release hashes',t=>{const f=fixture(t);const h=crypto.createHash('sha256').update('tampered!').digest('hex');f.put(media,'tampered!');f.put(release,f.rel(h));f.data.media[0].sha256=h;f.put(manifest,JSON.stringify(f.data));assert.equal(audit(f.root).status,'FAIL');});
+test('current release hash drift is blocked',t=>{const f=fixture(t);f.put(release,f.rel('a'.repeat(64)));assert.equal(audit(f.root).status,'FAIL');});
+test('non-base64 media URI detected; CSP source token ignored',()=>{const r=fingerprints(Buffer.from('img-src data:; data:image/svg+xml,%3Csvg%3E'));assert.equal(r.occurrences,1);assert.equal(r.base64Chars,0);});
+test('missing baseline produces bounded BLOCKED exit code 2',t=>{const f=fixture(t);f.data.baselineCommit='a'.repeat(40);f.put(manifest,JSON.stringify(f.data));const r=spawnSync(process.execPath,[path.join(__dirname,'cq-context-guard.cjs'),f.root],{encoding:'utf8'});assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).status,'BLOCKED');assert.equal(r.stderr,'');});
+test('output budget never exceeded',()=>{const r={status:'FAIL',failures:999,issues:Array.from({length:12},()=>({file:'x'.repeat(4000)})),details:Array.from({length:12},()=>({file:'y'.repeat(4000)}))};assert.ok(Buffer.byteLength(compact(r))<=7900);});
