@@ -1,0 +1,79 @@
+'use strict';
+// Reuse the existing real developer-gate fixture. P0/P2 same browser, viewport,
+// scene and quality. Read-only QA outputs; not the Gate A full regression.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),a=require('node:assert/strict');
+const root=fs.realpathSync(process.argv[2]);
+const file=path.join(root,'language-skills-hub/tests/christmas-quest-intro.browser.test.cjs');
+const original=fs.readFileSync(file,'utf8');
+a.equal(crypto.createHash('sha1').update('blob '+Buffer.byteLength(original)+'\0').update(original).digest('hex'),'943e10729f348628a1882c2335c0b0fb27b94e0f');
+let s=original;
+const once=(x,y)=>{a.equal(s.split(x).length,2,'Unique overlay anchor');s=s.replace(x,()=>y)};
+once("  async function scenario(label,options,exercise){","  async function scenario(label,options,exercise){\n   if(!label.startsWith('Pilot: '))return;");
+const cases=String.raw`
+  const phase=process.env.PILOT_PHASE,evidence=process.env.PILOT_EVIDENCE;
+  assert.ok(['baseline','pilot'].includes(phase)&&evidence);
+  fs.mkdirSync(evidence,{recursive:true});
+  async function seedPilot(page,quality='balanced',motion='off'){
+   await page.evaluate(({key,quality,motion})=>{
+    const core=window.CQ,save=core.fresh(42);
+    save.settings.music=false;save.settings.effects=false;save.settings.quality=quality;save.settings.reducedMotion=motion;
+    save.visitedIntro=true;save.currentCountry='IS';
+    if(!core.save(localStorage,save,key))throw Error('Pilot save rejected');
+   },{key:progress,quality,motion});
+   await page.reload();await page.locator('#intro #resume').click();
+   await page.locator('#scene').waitFor();
+   await page.waitForFunction(()=>document.getElementById('village')?.naturalWidth>0);
+  }
+  for(const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844],['min320',320,640],['tablet-landscape',1024,768]]){
+   await scenario('Pilot: '+phase+' '+label,{viewport:{width,height},hasTouch:label!=='desktop',reducedMotion:'no-preference'},async({page,requests,unlock})=>{
+    const t0=Date.now();await unlock();const gateToButtonMs=Date.now()-t0;
+    const nav=await page.evaluate(()=>{const e=performance.getEntriesByType('navigation')[0];return {encoded:e.encodedBodySize,transfer:e.transferSize,decoded:e.decodedBodySize}});
+    await seedPilot(page);
+    const geometry=await page.evaluate(()=>{
+     const scene=document.querySelector('#scene'),f=document.querySelector('#sceneFrame').getBoundingClientRect(),h=document.querySelector('.h-window').getBoundingClientRect();
+     return {overflow:document.documentElement.scrollWidth>innerWidth,frameWidth:Math.round(f.width),frameHeight:Math.round(f.height),windowX:+((h.left+h.width/2-f.left)/f.width).toFixed(3),windowY:+((h.top+h.height/2-f.top)/f.height).toFixed(3),windowWidth:Math.round(h.width),windowHeight:Math.round(h.height),mode:scene.dataset.auroraMotion||'legacy',snowCount:scene.querySelectorAll('.flake').length};
+    });
+    assert.equal(geometry.overflow,false,label+' no document horizontal overflow');
+    assert.ok(geometry.frameWidth>0&&geometry.frameHeight>0&&geometry.windowWidth>=40&&geometry.windowHeight>=40,'scene and target usable');
+    if(phase==='pilot'){assert.equal(geometry.mode,'full');assert.equal(geometry.snowCount,18)}
+    if(['desktop','tablet','mobile'].includes(label))await page.screenshot({path:path.join(evidence,phase+'-'+label+'.png'),fullPage:true,animations:'disabled'});
+    // Sample active visual scene in the same unthrottled runner. No claims about
+    // real school Wi-Fi or the approved throttled mobile/cold-warm budget.
+    const metrics=await page.evaluate(()=>new Promise(resolve=>{
+     let start=null,last=null,frames=[];function sample(t){if(start===null)start=t;if(last!==null)frames.push(t-last);last=t;
+      if(t-start<1800){requestAnimationFrame(sample);return}frames.sort((a,b)=>a-b);resolve({count:frames.length,p95:+frames[Math.min(frames.length-1,Math.ceil(frames.length*.95)-1)].toFixed(2),median:+frames[Math.floor(frames.length/2)].toFixed(2)})}requestAnimationFrame(sample);
+    }));
+    // Real interaction, do not change game selectors, rules, coordinates or save.
+    await page.locator('.h-window').click();await page.locator('#frostGrid').waitFor();
+    if(label==='desktop'){for(let i=0;i<12;i++)await page.locator('#frostGrid [data-cell="'+i+'"]').press('Enter');await page.locator('#detailContinue').click();assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.IS.payload.window,progress),true)}
+    else {await page.keyboard.press('Escape');if(await page.locator('#detailDialog').isVisible())await page.locator('#detailClose').click();}
+    // The test checks the actual app pause button, not an artificial state flag.
+    if(label==='desktop'){
+     await page.locator('#pause').click();await page.locator('#resumePlay').waitFor();
+     if(phase==='pilot'){assert.equal(await page.locator('#scene').getAttribute('data-aurora-motion'),'paused');assert.equal(await page.locator('.cq-motion:not([hidden])').count(),0)}
+     await page.locator('#resumePlay').click();
+     if(phase==='pilot')assert.equal(await page.locator('#scene').getAttribute('data-aurora-motion'),'full');
+     await page.locator('nav [data-go="atlas"]').click();await page.locator('#atlas').waitFor();
+     if(phase==='pilot')assert.equal(await page.locator('#scene').getAttribute('data-aurora-motion'),'idle');
+    }
+    const result={phase,label,width,height,gateToButtonMs,nav,geometry,frameSampleMs:metrics,externalRequests:requests.filter(url=>!url.startsWith(origin+'/')&&!url.startsWith('blob:'+origin+'/')&&!/^(about|data):/.test(url)).length};
+    fs.writeFileSync(path.join(evidence,phase+'-'+label+'.json'),JSON.stringify(result,null,2));console.log('PILOT_METRIC '+JSON.stringify(result));
+   });
+  }
+  for(const [label,quality,motion] of [['reduced','balanced','on'],['performance','performance','off']]){
+   await scenario('Pilot: '+phase+' '+label,{viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
+    await unlock();await seedPilot(page,quality,motion);
+    if(phase==='pilot'){
+     assert.equal(await page.locator('#scene').getAttribute('data-aurora-motion'),'static');
+     assert.equal(await page.locator('.cq-motion:not([hidden])').count(),0);
+     assert.equal(await page.locator('#snow').evaluate(x=>getComputedStyle(x).display),'none');
+    }
+    await page.locator('.h-window').click();await page.locator('#frostGrid').waitFor();
+    console.log('PILOT_PASS '+phase+' '+label+' gameplay remains reachable');
+   });
+  }
+`;
+const anchor="  await scenario('guest, direct player URL, no video requests'";
+once(anchor,cases+'\n'+anchor);
+fs.writeFileSync(path.join(path.dirname(file),'christmas-quest-pilot-evidence.browser.test.cjs'),s);
+console.log('PILOT fixture generated from pinned gated browser harness.');
