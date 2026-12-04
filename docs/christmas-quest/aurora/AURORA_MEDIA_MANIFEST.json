@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "8927fd99d662e32124d2daef5652aaac17ff14a6",
+  "generatedFrom": "tools/cq-intro-release.cjs",
+  "provenanceAuthority": "ASSET_REGISTRY.md",
+  "hashStatus": "declared from pinned release; byte verification requires checkout",
+  "media": [
+    {
+      "id": "mp4",
+      "path": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.mp4",
+      "format": "mp4",
+      "sha256": "3c31e3b8bb7b6691ed39da9bd03f9d818731c8c3b28cba92f1e192a6413479e6",
+      "bytes": 5072022,
+      "status": "frozen reference"
+    },
+    {
+      "id": "webm",
+      "path": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.webm",
+      "format": "webm",
+      "sha256": "feaa566c729f6d950f218b46b021238ac85a8300abc37c35dbeec335f98d56be",
+      "bytes": 4030153,
+      "status": "frozen reference"
+    },
+    {
+      "id": "finaleMp4",
+      "path": "language-skills-hub/konverzace/christmas-quest/finale-v1.mp4",
+      "format": "mp4",
+      "sha256": "2473fe0b0b62323f02896947056db0edcc7e8a6a6568853b14b67eaf4e07e0ba",
+      "bytes": 4965842,
+      "status": "frozen reference"
+    },
+    {
+      "id": "finaleWebm",
+      "path": "language-skills-hub/konverzace/christmas-quest/finale-v1.webm",
+      "format": "webm",
+      "sha256": "60b729b880c95c3cc13dc224c44a2709e4c26332ca4c678b8a0048de58f3439d",
+      "bytes": 1041431,
+      "status": "frozen reference"
+    },
+    {
+      "id": "parolAtlasMp4",
+      "path": "language-skills-hub/konverzace/christmas-quest/parol-atlas-v1.mp4",
+      "format": "mp4",
+      "sha256": "bad0897811cd4f621819d94e0955bac1fe06ae8eea4a50f68d1c5905ffc11fce",
+      "bytes": 3028858,
+      "status": "frozen reference"
+    },
+    {
+      "id": "parolAtlasWebm",
+      "path": "language-skills-hub/konverzace/christmas-quest/parol-atlas-v1.webm",
+      "format": "webm",
+      "sha256": "07015b97e42aacb6813450ac10b1df65913e97a4938fedffca2c7c4b81f933cb",
+      "bytes": 673866,
+      "status": "frozen reference"
+    },
+    {
+      "id": "introAudioPrime",
+      "path": "language-skills-hub/konverzace/christmas-quest/intro-audio-prime.mp3",
+      "format": "mp3",
+      "sha256": "7a1677bbe28e45e514f41fb8bb558461bcebee2d9b4adaaf4caced5bf886750f",
+      "bytes": 566,
+      "status": "frozen reference"
+    },
+    {
+      "id": "atlasJingle",
+      "path": "language-skills-hub/konverzace/christmas-quest/atlas-jingle-v1.mp3",
+      "format": "mp3",
+      "sha256": "c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b",
+      "bytes": 154687,
+      "status": "frozen reference"
+    },
+    {
+      "id": "auroraS01",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S01_nalez.mp3",
+      "format": "mp3",
+      "sha256": "3e71d9217fa2822fb78853dad486b8d5a4a5c05a501dbbc6fbde60c1bbf1345c",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraS03",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S03_chyba.mp3",
+      "format": "mp3",
+      "sha256": "c1daf58eb52af75c739e64a2b5d9caac0753688b8ed69e045f6ee7ec6447d895",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraS04",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S04_artefakt.mp3",
+      "format": "mp3",
+      "sha256": "3c03557098e93e667f67af07efab257e18251f1b1641e920eb3ab637925d778c",
+      "bytes": 29510,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraA1",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/A1_zimni_prostredi.mp3",
+      "format": "mp3",
+      "sha256": "a37e49d4bb8d83fede0000c084ae38c9da390ee204c0a66f7897fa5fe95a2e89",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraI02",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/I02_kroky_snih.mp3",
+      "format": "mp3",
+      "sha256": "7338fe22a45b0c141c3a38320c9b481cadcae269f9d8a22323246a6e0e4da5cb",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    }
+  ]
+}
