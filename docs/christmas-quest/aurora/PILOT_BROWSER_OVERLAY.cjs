@@ -75,5 +75,11 @@ const cases=String.raw`
 `;
 const anchor="  await scenario('guest, direct player URL, no video requests'";
 once(anchor,cases+'\n'+anchor);
+// Diagnostic wrapper only: all seven real scenarios execute and failures stay fatal.
+once("  async function scenario(label,options,exercise){\n   if(!label.startsWith('Pilot: '))return;","  const pilotFailures=[];\n  async function scenario(label,options,exercise){\n   if(!label.startsWith('Pilot: '))return;");
+once('   }finally{await context.close()}','   }catch(error){const msg=String(error?.message||error).replace(/[A-Za-z0-9+/=]{160,}/g,"[long payload omitted]").split("\\n").slice(0,7).join(" | ").slice(0,600);console.log("PILOT_FAIL "+label+": "+msg);pilotFailures.push(label+": "+msg);}finally{await context.close()}');
+const end='  });\n });\n}';
+a.ok(s.trimEnd().endsWith(end));
+s=s.trimEnd().slice(0,-end.length)+end.replace(' });\n}',"  assert.equal(pilotFailures.length,0,'Pilot scenario failures: '+pilotFailures.join('; ').slice(0,600));\n });\n}")+'\n';
 fs.writeFileSync(path.join(path.dirname(file),'christmas-quest-pilot-evidence.browser.test.cjs'),s);
 console.log('PILOT fixture generated from pinned gated browser harness.');
