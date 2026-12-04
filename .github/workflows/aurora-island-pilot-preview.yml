@@ -119,7 +119,7 @@ jobs:
               $p.Refresh()
               if($p.HasExited){throw "Launcher exited: $(Get-Content $stderr -Raw)"}
               if(Test-Path $stdout){
-                $m=[regex]::Match((Get-Content $stdout -Raw),'http://127\.0\.0\.1:[0-9]+/language-skills-hub/konverzace/christmas-quest/index\.html')
+                $m=[regex]::Match([string](Get-Content $stdout -Raw),'http://127\.0\.0\.1:[0-9]+/language-skills-hub/konverzace/christmas-quest/index\.html')
                 if($m.Success){$url=$m.Value;break}
               }
               Start-Sleep -Milliseconds 250
