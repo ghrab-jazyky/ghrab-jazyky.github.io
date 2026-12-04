@@ -10,3 +10,6 @@
 | CQ-A06 | Potvrzeno. Samostatný přehrávač má anglické popisky a stavové texty bez vlastní jazykové varianty, kampaň má čtyři jazyky. | Lokalizovat rozhraní a ověřit delší popisky. |
 | CQ-A07 | Potvrzeno. Produkční CQ HTML hlásí 0.11.0, dokumentace kampaně 0.12.0, film má vlastní verzi v1.2. | Popsat rozdíl mezi verzí kampaně, save schématem a verzí média. Verzi kampaně sjednotit až ve schválené etapě. |
 | CQ-A08 | Otevřené rozhodnutí. `hub.js` deaktivuje sdílení pro Christmas Quest a dokumentace výslovně uvádí zákaz sdílení/QR i ve vývojářském režimu. | Plán školní výuky má závislost na samostatně autorizovaném režimu přístupu. Zachovat blokaci do rozhodnutí vlastníka. |
+
+## CQ-A03 – retest D07
+Odlehčení HTML potvrzeno: 14 098 383 -> 2 286 884 B, intro 513 746 -> 27 663 B. Autoritativní editovatelné zdroje bez velkých opaque Base64, generované srcdoc záměrně zachovány. Cíl 2 MB přenosu, cache, cold/warm, 30 klientů, CSP a fallback ověřit v MOD-05; nelze odvodit z velikosti HTML.

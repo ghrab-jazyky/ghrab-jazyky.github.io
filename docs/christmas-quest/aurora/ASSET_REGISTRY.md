@@ -42,3 +42,6 @@ Před integrací získat autorizované originály nebo veřejné CC0 předposlec
 
 ## D05 – aktualizace akvizice 4. 12. 2026
 Vlastník dodal AURORA_DAVKA_02_INPUT.zip. CG0: 6/6 velikostí a SHA-256 dle acquisition.json souhlasí; S06 zdroj má hash schváleného S04. Cena 0 Kč. Zdroje nejsou finální audio, dekódování a zpracování NOT RUN. Surový archiv ponechat mimo veřejný GitHub. Odvozený AURORA_MEDIA_MANIFEST.json eviduje zmrazená média z připnutého release manifestu; nejedná se o novou binární verifikaci. Původ, licence a stav schválení nadále zde.
+
+## MOD – obrazová evidence
+107 unikátních původních obrázků (105 hra, 2 intro) bezeztrátově vyčleněno ze 109 výskytů. SHA-256 názvy a explicitní release pins v tools/cq-intro-release.cjs. MOD01_MEDIA_EVIDENCE.json a MOD_SOURCE_EVIDENCE.json dokládají identitu a rekonstrukci. JP WebP 396 856 B ve zdrojové složce jen pro build sandboxovaného dokumentu, není v publikačním allowlistu. Původ/licenční stav zděděn z původního balíku. 13/13 audio/video blobů nezměněno.

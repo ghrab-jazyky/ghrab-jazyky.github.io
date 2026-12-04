@@ -1,0 +1,30 @@
+AURORA – KOMPAKTNÍ CHECKPOINT 4. 12. 2026
+Repo https://github.com/ghrab-jazyky/ghrab-jazyky.github.io
+Větev cq/aurora-media-modularization, ověř skutečný HEAD.
+Base CG1 e7232d854f8063f5968a524dc4d19c62c9192182
+Main cd6f34c6289bd816902d7606d265ab8ee3d6e74b – neměnit.
+D07: modularizace před D05. Žádný merge/deploy.
+AUTORITATIVNÍ ZDROJ language-skills-hub/authoring/christmas-quest/
+Nejprve README.md, build-spec.json, cílové fragmenty. Generované HTML a média
+rutinně nenačítat; nevypisovat Base64. Audio: runtime/30-audio.js (~6 kB),
+relevantní runtime adaptéry a content.
+MOD-01/02: 107 externích obrázků, původní bajty, 13/13 audio/video blobů
+nezměněno. Index 14.10 -> 2.29 MB, intro 514 -> 27.7 kB.
+MOD-03/04: 71 textových zdrojů, 4 child docs, JP WebP jen pro build.
+Výstupy přesně shodné s f22d263. Build:
+node tools/build-cq-modular.cjs --check
+Autorizovaná změna zdroje: --write jen ve vývojové cq/ větvi.
+node --test tools/build-cq-modular.test.cjs
+node tools/cq-context-guard.cjs
+node --test language-skills-hub/tests/christmas-quest-modular.test.cjs
+MOD-05: builder fixture 6/6 PASS; CG1 fixture 11/11 PASS; statický Git audit PASS.
+Plný checkout lokálně BLOCKED DNS. Ověřit CI, browser, Pages preflight.
+Fyzický iPad a Gate A/B stále otevřené. Žádné deklarování PASS bez důkazu.
+Po přejímce: CQ-CINE-01/D05, rozpočet 0 Kč.
+D04 S01 A, S03 B, S04 A, A1 A, I02 B – zachovat.
+D05 S02 A, S05 B, S06 A, S07 B, A2 A, A3 A – výběr schválen.
+AURORA_DAVKA_02_INPUT.zip dodán, 6/6 hash/velikost PASS, S06 shodný S04.
+Dekódování, střih, smyčky, integrace a poslech čekají. ZIP mimo GitHub.
+Dokumenty PROJECT_STATE, DECISION_LOG, ACCEPTANCE_MATRIX, ASSET_REGISTRY.
+MOD01_MEDIA_EVIDENCE.json, MOD_SOURCE_EVIDENCE.json.
+Zachovat save v3, developer lock, CSP, obsah, 8 destinací, bez externích API.

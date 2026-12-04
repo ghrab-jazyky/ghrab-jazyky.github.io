@@ -32,3 +32,14 @@ Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test lan
 | CG-T01 | node --test tools/cq-context-guard.test.cjs; Node 22.16.0, izolované fixture repozitáře; shodné Git blob SHA s nahranými soubory | PASS 11/11 |
 | CG-T02 | node tools/cq-context-guard.cjs na plném checkoutu přesného kandidátního SHA | BLOCKED DNS; spustit před přejímkou |
 | CG-T03 | Povinné herní/prohlížečové regrese Gate A/B | NOT RUN v CG1; požadavky zůstávají |
+
+## MOD-05
+| ID | Ověření | Stav |
+|---|---|---|
+| MOD-T01 | Zpětná rekonstrukce původního HTML | PASS programově |
+| MOD-T02 | Git tree, 107 obrázků, 13/13 audio/video blobů, explicitní allowlist | PASS |
+| MOD-T03 | Sestavení obou HTML ze zdrojů | PASS programově před commitem; shodná výstupní SHA |
+| MOD-T04 | Builder fixture Node 22.16.0 | PASS 6/6; přesné blob SHA |
+| MOD-T05 | Plný checkout, builder --check, Context Guard, statické regrese, Pages preflight | BLOCKED lokálně DNS; CI čeká |
+| MOD-T06 | Chromium/WebKit, zámek, dekódování, save, intro, atlas a finále | NOT RUN lokálně |
+| MOD-T07 | Firefox, fyzický iPad, školní Wi-Fi, nezávislá revize | NOT RUN |
