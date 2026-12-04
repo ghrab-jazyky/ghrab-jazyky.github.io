@@ -1,0 +1,72 @@
+name: Aurora D11 laboratory performance evidence (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-island-pilot-performance.yml'
+      - 'docs/christmas-quest/aurora/PILOT_PERFORMANCE_EVIDENCE.cjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurora-island-pilot-performance
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d80863ba65fc2a63d3348908bdc9a6a83ae3673
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/PILOT_PERFORMANCE_EVIDENCE.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_ISLAND_P3_STATIC
+          run-id: 47317368117
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-pilot-p3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Recover the statically verified exact candidate
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-pilot-p3"
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$E/PILOT_PATCH.sha256")" "$E/PILOT_P3.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/PILOT_P3.patch"
+          test "$(git write-tree)" = 23d75aac866bae2d538f40d08ca60323e6a58890
+          echo '3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+      - name: Install Chromium in runner only
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Measure mobile cold/warm, explicit intro and 30 cold contexts with shared 100 Mbit/s cap
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-pilot-perf"
+          mkdir -p "$E"
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/PILOT_PERFORMANCE_EVIDENCE.cjs" "$PWD" "$E"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_ISLAND_PERFORMANCE_LAB
+          path: ${{ runner.temp }}/aurora-pilot-perf/
+          if-no-files-found: warn
+          retention-days: 14
