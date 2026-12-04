@@ -71,16 +71,16 @@ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aurora-perf-'));
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const origin='https://127.0.0.1:'+server.address().port,url=origin+'/'+game+'?lang=en&level=B1&zamek=1&practice=1';
   browser=await chromium.launch();
-  const report={gameSha256:expected,method:'local HTTPS, gzip level 6, 1h cache, response body bytes (not HTTP/TLS overhead); Chromium CDP 10/2 Mb/s, 80ms, CPU 4x; shared cap via runner response token bucket, single runner CPU, not actual school network',cold:[],warm:[],shared:null,limits:{beforeChoiceBodyBytes:2000000,medianFirstControlMs:3500,withIntroBodyBytes:8000000,shared30P95Ms:10000}};
+  const report={gameSha256:expected,method:'local HTTPS, gzip level 6, 1h cache, response body bytes (not HTTP/TLS overhead); Chromium CDP 10/2 Mb/s, 80ms, CPU 4x; shared cap via runner response token bucket, single runner CPU, not actual school network; film budget conservatively sums cold prechoice and repeat warm path through explicit intro (no deletion of protected saves)',cold:[],warm:[],shared:null,limits:{beforeChoiceBodyBytes:2000000,medianFirstControlMs:3500,withIntroBodyBytes:8000000,shared30P95Ms:10000}};
   async function reset(page){
    await page.goto(origin+'/control');
-   await page.evaluate(({gate,progress})=>{localStorage.setItem(gate,'enabled');localStorage.removeItem(progress)},{gate,progress});
+   await page.evaluate(gate=>localStorage.setItem(gate,'enabled'),gate);
   }
   async function run(page,includeFilm){
    await reset(page);records=[];
    const start=performance.now();
    await page.goto(url,{waitUntil:'domcontentloaded'});
-   await page.locator('#intro #begin').waitFor();
+   try{await page.locator('#intro #begin').waitFor()}catch(e){const state=await page.evaluate(()=>({gate:document.documentElement.dataset.cqAccess,notice:document.getElementById('cqDeveloperNotice')?.innerText.slice(0,140),introHidden:document.getElementById('intro')?.hidden}));console.log('PERF_PHASE gate diagnostic '+JSON.stringify(state));throw e}
    const firstControlMs=Math.round(performance.now()-start),firstControlBytes=bytes();
    await page.locator('#intro #begin').click();
    const frame=page.frameLocator('#cqVideoIntro iframe');
@@ -105,7 +105,9 @@ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aurora-perf-'));
    await cdp.send('Network.setCacheDisabled',{cacheDisabled:false});
    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:1250000,uploadThroughput:250000,connectionType:'cellular4g'});
    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
-   report.cold.push(await run(page,true));report.warm.push(await run(page,false));
+   const cold=await run(page,false);console.log('PERF_PHASE cold prechoice '+(i+1)+' '+JSON.stringify(cold));
+   const warm=await run(page,true);console.log('PERF_PHASE warm plus explicit film '+(i+1)+' '+JSON.stringify(warm));
+   cold.withIntroBytes=cold.beforeChoiceBytes+warm.withIntroBytes;report.cold.push(cold);report.warm.push(warm);
    a.deepEqual(external,[],'no external requests');await context.close();
    console.log('PERF_MOBILE '+JSON.stringify({sample:i+1,cold:report.cold.at(-1),warm:report.warm.at(-1)}));
   }
