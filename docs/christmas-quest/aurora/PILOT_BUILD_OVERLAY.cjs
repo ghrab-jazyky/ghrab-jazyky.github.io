@@ -5,7 +5,7 @@ const root=fs.realpathSync(process.argv[2]),src='language-skills-hub/authoring/c
 const base='5d80863ba65fc2a63d3348908bdc9a6a83ae3673';
 const git=(...args)=>cp.execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:24*1024*1024}).trim();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,s)=>fs.writeFileSync(path.join(root,p),s,'utf8');
-a.equal(git('rev-parse','HEAD'),base);a.equal(git('branch','--show-current'),'cq/aurora-island-pilot');a.equal(git('status','--porcelain'),'');
+a.equal(git('rev-parse','HEAD'),base);a.equal(git('branch','--show-current'),'cq/aurora-island-pilot');a.ok(['','?? node_modules/'].includes(git('status','--porcelain')),'Checkout clean except runner-only Playwright dependency directory');
 const pins={'runtime/16-island-ui.js':'27b985a234730a209cf0a82d0552cf44718dce61','styles/cq-mission-css-is.css':'2a04d769a70c3a2e7563cf9e6ebb9604c1b1dd9a','build-spec.json':'c9648de984bea313fad25ac325f053a3a1b6b9a2','runtime/14-motion.js':'0233b20adc18f5d7e7e3726c3b2dd09c345192a2','runtime/15-island-motion.js':'ddef35ebab6288f8dc42adcfce300aa251a151c4'};
 for(const [p,sha] of Object.entries(pins))a.equal(git('hash-object',src+p),sha,p);
 const engine=String.raw`
