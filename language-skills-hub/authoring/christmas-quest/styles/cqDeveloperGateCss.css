@@ -1,0 +1,29 @@
+html[data-cq-access="locked"] body > :not(#cqDeveloperNotice){display:none!important}
+#cqDeveloperNotice{width:min(520px,calc(100% - 32px));margin:clamp(24px,10vh,96px) auto;padding:clamp(20px,4vw,32px);border:1px solid #947a4a;background:#102d31;border-radius:12px;box-shadow:0 12px 40px #0005}
+#cqDeveloperNotice p{color:#f7efdf;margin:12px 0}
+#cqDeveloperNotice .button{display:inline-flex;align-items:center;margin-top:8px;color:#ffe7af}
+html[data-cq-access="developer"] #cqDeveloperNotice{display:none!important}
+#cqVideoIntro{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;background:#070b12;color:#f1eee8}
+#cqParolAtlas{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;background:transparent;outline:none}
+#cqParolAtlas::backdrop{background:transparent}
+#cqParolAtlas::before,#cqParolAtlas::after{content:"";position:absolute;inset:0;pointer-events:none}
+#cqParolAtlas::before{background:radial-gradient(ellipse at 50% 32%,#edcb89,#b38851);animation:cqParolGlow .28s ease-out .65s both}
+#cqParolAtlas::after{background:#c9a574;opacity:0;transition:opacity .12s ease;z-index:1}
+#cqParolAtlas video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#151713;opacity:0;transition:opacity .16s ease}
+#cqParolAtlas[data-stage="playing"] video,#cqParolAtlas[data-stage="ending"] video{opacity:1}
+#cqParolAtlas[data-stage="ending"]::after{opacity:1}
+#cqParolAtlas[data-stage="atlas"]{opacity:0;transition:opacity .26s ease}
+@keyframes cqParolGlow{from{opacity:0}to{opacity:1}}
+#cqVideoIntro,#cqVideoIntro::backdrop{transition:opacity .42s ease-in-out}
+#cqVideoIntro::backdrop{background:#070b12}
+#cqVideoIntro[data-stage="atlas"],#cqVideoIntro[data-stage="atlas"]::backdrop{opacity:0}
+#cqVideoIntro iframe{display:block;width:100%;height:100%;border:0}
+#cqFinaleFilm{width:min(58rem,calc(100% - 1.5rem));max-height:calc(100% - 1.5rem);margin:auto;padding:clamp(1rem,3vw,2rem);overflow:auto;border:1px solid #806c4b;border-radius:1.25rem;background:#111c23;color:#f6ead4;text-align:center;box-shadow:0 1.5rem 5rem #0009}
+#cqFinaleFilm::backdrop{background:#050a10e8}
+#cqFinaleFilm h2{margin:0;color:#fae3b2;font:clamp(1.65rem,5vw,2.7rem)/1.15 Georgia,serif}
+#cqFinaleFilm p{margin:.65rem auto 1rem;max-width:38ch;color:#dbd5c9}
+#cqFinaleFilm .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem}
+#cqFinaleFilm button{min-height:44px}
+#cqFinaleFilm video{display:block;width:100%;max-height:min(65vh,65dvh);aspect-ratio:16/9;object-fit:contain;margin:.85rem 0;background:#03070b;border-radius:.65rem}
+#cqFinaleFilm [hidden]{display:none}
+

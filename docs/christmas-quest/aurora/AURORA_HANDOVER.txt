@@ -1,0 +1,40 @@
+AURORA – AKTUÁLNÍ KOMPAKTNÍ CHECKPOINT 4. 12. 2026
+Repo https://github.com/ghrab-jazyky/ghrab-jazyky.github.io
+PR #215 draft, cq/aurora-media-modularization; ověř aktuální HEAD.
+Herní kandidát D05.1 c73d2835a1965c92ca8a6b9466c14ebd3afe1be2
+Tree ea90d40c457ced140ba2d62a3596bb527ad8039d; další docs commity jen evidence.
+Main cd6f34c6289bd816902d7606d265ab8ee3d6e74b – neměnit.
+D07/CG1 technicky převzato (179bdf423, komentář 7404747916).
+AUTORITATIVNÍ ZDROJ language-skills-hub/authoring/christmas-quest/
+Nejprve README, build-spec, cílové fragmenty; generované HTML rutinně nenačítat.
+Nevypisovat Base64, media ani obrovské diffy; max 80 řádků / 8 KiB na výstup.
+D07: 107 externích obrázků, 71 textových autorských zdrojů, 4 child docs.
+D05.1 index 2 294 625 B; intro beze změny 27 663 B; 13/13 frozen A/V.
+SHA256 index 77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f
+CI 47308929735: 31/31 izol., 17/17 builder/CG, 550/550 statické, preflight PASS.
+CI 47309150022: Chromium + WebKit PASS, původní cílená browser sada.
+CI 47310196570: přenos identického tree a lokální preview PASS.
+D04 S01 A, S03 B, S04 A, A1 A, I02 B zachovat.
+D05.1 S02 A, S05 B, S06 A, S07 B, A2 A: OWNER PASS 5/5.
+D08: PR komentáře 7408157552, 7408171451. Bez připomínek.
+D09: A3 A DEFERRED, vlastník 4.12. schválil variantu B.
+A3 je připnuto (35 s), nepřehrávat bez schválené vhodné scény.
+H01 neschváleno; výchozí zvukové preference neměnit. Náklady 0 Kč.
+D05.2 CI 47313886368: Chromium 6/6 PASS; WebKit PASS.
+7 celkových manuálních kontrol NEPOTVRZENO; fyzický iPad/iPhone NOT RUN.
+CQ-CINE-02: ART_BIBLE_DRAFT.md, reference v0.1 schválena; D11 autorizace pilotu.
+Schválený rozsah a postup viz PILOT_ISLAND_IMPLEMENTATION_PLAN.md.
+Mockup CI 47313960234, artifact 15830720775 (14 dnů), 5 viewportů PASS.
+Zdroj návrhu na validační větvi, commit cab950c02a9f36e3fa6e457a467e9bb0d26a5490.
+D10: vlastník schválil náhradní výtvarnou referenci v0.1 místo nedostupného Frozen Workshop.
+Přesný schválený HTML zdroj uchován jako ART_BIBLE_REFERENCE_v0.1.html, bez binárních duplikátů.
+D11: S1/S2 podmíněné GO pro CQ-CINE-03/04 pouze Island; samostatná větev cq/aurora-island-pilot.
+Termíny a cílové limity schváleny dle PILOT_ISLAND_IMPLEMENTATION_PLAN.md.
+GATE A povinný STOP; 7 ručních kontrol a fyzické zařízení povinné před GATE A.
+Gate B, S3/S4, přístup a release otevřené.
+Firefox, kompletní kampaň, výkon cold/warm, školní síť a nezávislá revize čekají.
+Před další změnou zkontroluj PROJECT_STATE, DECISION_LOG, ACCEPTANCE_MATRIX.
+Build --check; node --test tools/build-cq-modular.test.cjs;
+node tools/cq-context-guard.cjs; --write jen autorizovaný CQ source commit.
+Zachovat save v3, developer lock, CSP, GARP, obsah, 8 zemí, EN/ES/DE/FR, A1–C2, SOLO/PAIR.
+Žádný merge/deploy/odemčení ani nová placená generace bez výslovného GO.

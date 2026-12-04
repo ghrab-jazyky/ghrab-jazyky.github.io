@@ -25,7 +25,7 @@ Identita publikovaných souborů a jejich alternativy jsou v `tools/cq-intro-rel
 
 Vše MP3, 44,1 kHz, ze schválených MP3 předposlechů. Efekty jsou mono, A1 má uvnitř souboru 2s prolínání. Původní WAV vyžadují přihlášení ke stažení. Kontrolní součty a přesné cesty jsou v `tools/cq-intro-release.cjs`. Při selhání média hra zachovává textovou a vizuální odezvu a pokračuje. Náklady 0 Kč. Test plynulosti fyzického iPadu a poslech v kandidátovi vlastníkem čekají na přejímku.
 
-## Druhá dávka – D05, schválený výběr, zatím nezapojeno
+## Historický návrh druhé dávky D05 před integrací
 
 Zdrojové stránky všech pěti externích nahrávek byly ověřeny 3. 12. 2026: licence Creative Commons 0 (CC0), náklady 0 Kč. Přímý binární přístup z aktuálního prostředí selhal (DNS); žádné nové MP3 zatím nejsou přidané, zpracování a poslech nejsou doloženy. Následující délky a názvy výstupu jsou návrh realizátora v mezích inventáře, nikoliv naměřené parametry.
 
@@ -42,3 +42,32 @@ Před integrací získat autorizované originály nebo veřejné CC0 předposlec
 
 ## D05 – aktualizace akvizice 4. 12. 2026
 Vlastník dodal AURORA_DAVKA_02_INPUT.zip. CG0: 6/6 velikostí a SHA-256 dle acquisition.json souhlasí; S06 zdroj má hash schváleného S04. Cena 0 Kč. Zdroje nejsou finální audio, dekódování a zpracování NOT RUN. Surový archiv ponechat mimo veřejný GitHub. Odvozený AURORA_MEDIA_MANIFEST.json eviduje zmrazená média z připnutého release manifestu; nejedná se o novou binární verifikaci. Původ, licence a stav schválení nadále zde.
+
+## MOD – obrazová evidence
+107 unikátních původních obrázků (105 hra, 2 intro) bezeztrátově vyčleněno ze 109 výskytů. SHA-256 názvy a explicitní release pins v tools/cq-intro-release.cjs. MOD01_MEDIA_EVIDENCE.json a MOD_SOURCE_EVIDENCE.json dokládají identitu a rekonstrukci. JP WebP 396 856 B ve zdrojové složce jen pro build sandboxovaného dokumentu, není v publikačním allowlistu. Původ/licenční stav zděděn z původního balíku. 13/13 audio/video blobů nezměněno.
+
+
+## D05 – zpracované soubory a přesné parametry před poslechovou přejímkou
+
+| ID | Source | MP3 | Seconds | Bytes | SHA-256 |
+|---|---|---|---:|---:|---|
+| S02 A | schreibsel, CC0-1.0 (https://freesound.org/people/schreibsel/sounds/539915/) | S02_splneno.mp3 | 1.316 | 16657 | aa74e2c20595a5f5ab717eb6403d6e1ee6885db4166286f89b1b8655bda0a6df |
+| S05 B | Cerise_Virtuelle, CC0-1.0 (https://freesound.org/people/Cerise_Virtuelle/sounds/759526/) | S05_razitko.mp3 | 0.750 | 9761 | cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a |
+| S06 A | johnnyguitar01, CC0-1.0 (https://raw.githubusercontent.com/ghrab-jazyky/ghrab-jazyky.github.io/ee8af1517aeab85f3ce093a578e0138208a7f909/language-skills-hub/konverzace/christmas-quest/audio/S04_artefakt.mp3) | S06_tajemstvi.mp3 | 1.350 | 16971 | d087b23489905ad4ab9aebbe480b98d2fad58b0158e46008f76a61d668e7572e |
+| S07 B | Aurelon, CC0-1.0 (https://freesound.org/people/Aurelon/sounds/698199/) | S07_dopis.mp3 | 1.300 | 16344 | feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b |
+| A2 A | Speziax, CC0-1.0 (https://freesound.org/people/Speziax/sounds/645329/) | A2_teple_prostredi.mp3 | 40.000 | 641192 | 49aeeee10acbff0b746725518f31039b9ba8a9d06be0b87ed7e3823b293e363a |
+| A3 A | RyanKingArt, CC0-1.0 (https://freesound.org/people/RyanKingArt/sounds/717579/) | A3_ohen.mp3 | 35.000 | 560944 | 012d8ab75d77176a1346fd27f20ff0486f46611968f731c4763faba0ab583184 |
+
+D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A3 asset pins added; A3 intentionally not activated (no verified fireplace scene). S07 first cut tentative; alternative remains offline. All six from approved variants, 0 CZK. Isolated audio and Chromium fixture validation completed; child audio pause/resume is synchronized by session-checked messages in CO/JP/AU/ET; actual checkout, full browser regression, physical iPad, listening and Gate A/B remain unverified until separately recorded. No merge/deploy/access change.
+
+## D05.1 – aktuální stav po rozhodnutí vlastníka
+| Zvuk | Stav | Skutečná vazba / podmínka |
+|---|---|---|
+| S02 | SCHVÁLENO | Úspěšné mezikroky podle d05MissionCues; IS má vlastní D04 efekty. |
+| S05 | SCHVÁLENO | Pouze nová odměna; po S04, ne při pouhém otevření pasu. |
+| S06 | SCHVÁLENO | První skutečný nový egg, nikoli opakované kliknutí. |
+| S07 | SCHVÁLENO | Přesný první střih kandidáta; první otevření dopisu ES. Alternativa mimo runtime. |
+| A2 | SCHVÁLENO | MX nádvoří, PH po zavěšení parolu, CO noční město, AU pláž; jedna ambience. |
+| A3 | DEFERRED | D09; přesná 35s smyčka registrována a připnuta, bez aktivního přiřazení. Budoucí vhodná scéna a poslech vyžadují další GO. |
+
+D04 neměnit. Vlastníkovy poslechové souhlasy neznamenají PASS pro všechny manuální kontroly. Bez placené generace, externích runtime požadavků nebo nové hudby H01. Při chybě média zachovat hru; priority a lifecycle v runtime/30-audio.js a runtime/30-audio-events.js. PR #215: #issuecomment-7407911509, #issuecomment-7408157552, #issuecomment-7408171451; následný výslovný souhlas vlastníka 4. 12. 2026 s variantou B pro A3.

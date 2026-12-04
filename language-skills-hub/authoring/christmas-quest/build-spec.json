@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "outputs": [
+    {
+      "target": "language-skills-hub/konverzace/christmas-quest/index.html",
+      "template": "index.template.html"
+    },
+    {
+      "target": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.html",
+      "template": "intro.template.html"
+    }
+  ],
+  "slots": {
+    "game_style_0": {
+      "kind": "text",
+      "path": "styles/main.css"
+    },
+    "game_style_1": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-is.css"
+    },
+    "game_style_2": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-mx.css"
+    },
+    "game_style_3": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-es.css"
+    },
+    "game_style_4": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-ph.css"
+    },
+    "game_style_5": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-co.css"
+    },
+    "game_style_6": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-jp.css"
+    },
+    "game_style_7": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-au.css"
+    },
+    "game_style_8": {
+      "kind": "text",
+      "path": "styles/cq-mission-css-et.css"
+    },
+    "game_style_9": {
+      "kind": "text",
+      "path": "styles/cqDeveloperGateCss.css"
+    },
+    "co_style": {
+      "kind": "text",
+      "path": "missions/co/mission.css"
+    },
+    "co_script": {
+      "kind": "text",
+      "path": "missions/co/mission.js"
+    },
+    "co_document": {
+      "kind": "base64",
+      "path": "missions/co/document.template.html"
+    },
+    "jp_style": {
+      "kind": "text",
+      "path": "missions/jp/mission.css"
+    },
+    "jp_festival_image": {
+      "kind": "data-uri",
+      "path": "media/jp-festival-0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0.webp",
+      "mime": "image/webp",
+      "sha256": "0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0"
+    },
+    "jp_script": {
+      "kind": "text",
+      "path": "missions/jp/mission.js"
+    },
+    "jp_document": {
+      "kind": "base64",
+      "path": "missions/jp/document.template.html"
+    },
+    "au_style": {
+      "kind": "text",
+      "path": "missions/au/mission.css"
+    },
+    "au_script": {
+      "kind": "text",
+      "path": "missions/au/mission.js"
+    },
+    "au_document": {
+      "kind": "base64",
+      "path": "missions/au/document.template.html"
+    },
+    "et_style": {
+      "kind": "text",
+      "path": "missions/et/mission.css"
+    },
+    "et_script": {
+      "kind": "text",
+      "path": "missions/et/mission.js"
+    },
+    "et_document": {
+      "kind": "base64",
+      "path": "missions/et/document.template.html"
+    },
+    "game_runtime": {
+      "kind": "concat",
+      "paths": [
+        "assets/asset-map.js",
+        "runtime/01-registry.js",
+        "runtime/02-core-state.js",
+        "runtime/03-island-rules.js",
+        "runtime/04-mexico-rules.js",
+        "runtime/05-spain-rules.js",
+        "runtime/06-ph-commissions.js",
+        "runtime/07-ph-rules.js",
+        "runtime/08-colombia-checkpoint.js",
+        "runtime/09-japan-checkpoint.js",
+        "runtime/10-australia-checkpoint.js",
+        "runtime/11-ethiopia-checkpoint.js",
+        "runtime/12-composition.js",
+        "content/common.js",
+        "runtime/13-content-registry.js",
+        "runtime/14-motion.js",
+        "content/island.js",
+        "runtime/15-island-motion.js",
+        "runtime/16-island-ui.js",
+        "content/mexico.js",
+        "runtime/17-mexico-ui.js",
+        "content/spain.js",
+        "runtime/18-spain-ui.js",
+        "content/philippines.js",
+        "runtime/19-philippines-ui.js",
+        "runtime/20-legacy-facade.js",
+        "content/colombia.js",
+        "runtime/21-colombia-document.js",
+        "runtime/22-colombia-bridge.js",
+        "content/japan.js",
+        "runtime/23-japan-document.js",
+        "runtime/24-japan-bridge.js",
+        "content/australia.js",
+        "runtime/25-australia-document.js",
+        "runtime/26-australia-bridge.js",
+        "content/ethiopia.js",
+        "runtime/27-ethiopia-document.js",
+        "runtime/28-ethiopia-bridge.js",
+        "runtime/29-campaign-shell.js",
+        "runtime/30-audio-events.js",
+        "runtime/30-audio.js",
+        "runtime/31-cinematics-and-events.js"
+      ]
+    },
+    "game_gate": {
+      "kind": "text",
+      "path": "runtime/developer-gate.js"
+    },
+    "intro_style": {
+      "kind": "text",
+      "path": "intro/player.css"
+    },
+    "intro_script": {
+      "kind": "text",
+      "path": "intro/player.js"
+    }
+  }
+}

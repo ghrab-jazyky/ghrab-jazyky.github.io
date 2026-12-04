@@ -26,9 +26,12 @@ const routes={
  ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
  ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
  ...Object.fromEntries(
-  [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02]
+  [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3]
    .map(file=>['/'+file,['audio/mpeg',fs.readFileSync(path.join(repo,file))]])
  ),
+ ...Object.fromEntries(Object.entries(files).filter(([id])=>id.startsWith('modImage_')).map(([,file])=>[
+  '/'+file,[{'.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'}[path.extname(file)],fs.readFileSync(path.join(repo,file))]
+ ])),
  '/control':['text/html','<!doctype html><title>Control tab</title>']
 };
 
@@ -75,6 +78,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     page.setDefaultTimeout(15000);
     page.setDefaultNavigationTimeout(30000);
     page.on('request',req=>requests.push(req.url()));
+    page.on('response',response=>{
+     if(response.url().includes('/christmas-quest/media/images/')&&response.status()>=400)errors.push('Missing modular image: '+new URL(response.url()).pathname);
+    });
     page.on('pageerror',error=>errors.push(error.message));
     page.on('console',message=>{
      if(/content security policy|violates the following/i.test(message.text()))errors.push(message.text());
@@ -107,6 +113,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await page.evaluate(()=>typeof window.CQ),'undefined');
    assert.equal(await page.locator(frameSelector).count(),0);
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')&&!url.includes('/christmas-quest/audio/')));
+   assert.ok(requests.every(url=>!url.includes('/christmas-quest/media/images/')),'Locked game must not fetch modular images');
    await page.goto(origin+'/'+files.player);
    assert.equal(await page.locator('#cq-intro').isVisible(),false);
    assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
@@ -157,6 +164,19 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.reload();
   }
 
+  await scenario('modular images decode in the unlocked game and cinematic player',{},async({page,requests,unlock,open})=>{
+   await unlock();
+   await page.waitForFunction(()=>Array.from(document.querySelectorAll('img')).some(img=>img.currentSrc.includes('/media/images/')&&img.complete&&img.naturalWidth>0));
+   const frame=await open();
+   for(const selector of ['.preflight-art img','#first','#final']){
+    const img=frame.locator(selector);
+    await img.evaluate(async el=>{await el.decode();if(!el.naturalWidth)throw Error('Still did not decode');});
+   }
+   const first=await frame.locator('#first').getAttribute('src'),preflight=await frame.locator('.preflight-art img').getAttribute('src');
+   assert.equal(first,preflight,'Shared original still must have one file identity');
+   assert.equal(new Set(requests.filter(url=>url.includes('/media/images/')&&url.endsWith('.jpg'))).size,2,'Two distinct original JPEGs');
+   assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)),'Preflight must not fetch video');
+  });
   await scenario('1280×500 audible, keyboard, atlas and replay without changing progress',{viewport:{width:1280,height:500}},async({page,requests,unlock,open,pass})=>{
    await unlock();
    const frame=await open();

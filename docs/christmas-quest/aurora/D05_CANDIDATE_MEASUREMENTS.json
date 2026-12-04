@@ -1,0 +1,190 @@
+{
+  "project": "Aurora CQ-CINE-01 D05",
+  "checkpoint": "179bdf42321ac4a79f405990508a25f3d0356c96",
+  "budgetCZK": 0,
+  "status": "CANDIDATE_LISTENING_AND_FULL_VALIDATION_PENDING",
+  "results": [
+    {
+      "id": "S02",
+      "variant": "A",
+      "source": "S02_source.mp3",
+      "source_sha256": "7b26ed17fb3011780ca7effb4fe81c32cff92ea5bb74a1d9346408ae89a0969b",
+      "source_bytes": 34335,
+      "source_decoded": {
+        "seconds": 1.416417,
+        "peak_dbfs": -21.08,
+        "rms_dbfs": -36.92
+      },
+      "processing": "0.10-1.416 s; fade 18/120 ms",
+      "gain_db": 8.68,
+      "output": "S02_splneno.mp3",
+      "output_bytes": 16657,
+      "output_sha256": "aa74e2c20595a5f5ab717eb6403d6e1ee6885db4166286f89b1b8655bda0a6df",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "decoded": {
+        "seconds": 1.316009,
+        "peak_dbfs": -12.89,
+        "rms_dbfs": -28.44
+      },
+      "seam": null,
+      "license": "CC0-1.0",
+      "author": "schreibsel",
+      "source_url": "https://freesound.org/people/schreibsel/sounds/539915/",
+      "status": "TECHNICAL_CANDIDATE_LISTEN_PENDING"
+    },
+    {
+      "id": "S05",
+      "variant": "B",
+      "source": "S05_source.mp3",
+      "source_sha256": "14430f5a6c31df7576f84d1117bab57bd4b047cf164601c94770949f81e3c3b3",
+      "source_bytes": 32640,
+      "source_decoded": {
+        "seconds": 1.311701,
+        "peak_dbfs": -10.02,
+        "rms_dbfs": -34.13
+      },
+      "processing": "0.20-0.95 s; first transient, excludes second at ~1.0 s",
+      "gain_db": 1.02,
+      "output": "S05_razitko.mp3",
+      "output_bytes": 9761,
+      "output_sha256": "cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "decoded": {
+        "seconds": 0.75,
+        "peak_dbfs": -9.37,
+        "rms_dbfs": -31.78
+      },
+      "seam": null,
+      "license": "CC0-1.0",
+      "author": "Cerise_Virtuelle",
+      "source_url": "https://freesound.org/people/Cerise_Virtuelle/sounds/759526/",
+      "status": "TECHNICAL_CANDIDATE_LISTEN_PENDING"
+    },
+    {
+      "id": "S06",
+      "variant": "A",
+      "source": "S06_source_S04.mp3",
+      "source_sha256": "3c03557098e93e667f67af07efab257e18251f1b1641e920eb3ab637925d778c",
+      "source_bytes": 29510,
+      "source_decoded": {
+        "seconds": 2.4,
+        "peak_dbfs": -6.94,
+        "rms_dbfs": -24.46
+      },
+      "processing": "speed/pitch x1.26 (~+4 semitones), 1.35s, 220ms decay; original preserved",
+      "gain_db": -6.12,
+      "output": "S06_tajemstvi.mp3",
+      "output_bytes": 16971,
+      "output_sha256": "d087b23489905ad4ab9aebbe480b98d2fad58b0158e46008f76a61d668e7572e",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "decoded": {
+        "seconds": 1.35,
+        "peak_dbfs": -13.43,
+        "rms_dbfs": -30.45
+      },
+      "seam": null,
+      "license": "CC0-1.0",
+      "author": "johnnyguitar01",
+      "source_url": "https://raw.githubusercontent.com/ghrab-jazyky/ghrab-jazyky.github.io/ee8af1517aeab85f3ce093a578e0138208a7f909/language-skills-hub/konverzace/christmas-quest/audio/S04_artefakt.mp3",
+      "status": "TECHNICAL_CANDIDATE_LISTEN_PENDING"
+    },
+    {
+      "id": "S07",
+      "variant": "B",
+      "source": "S07_source.mp3",
+      "source_sha256": "fa9ccaee04a08543c268a6c7d801c4949ad6dfab94838012652b5ceee2308fb8",
+      "source_bytes": 879936,
+      "source_decoded": {
+        "seconds": 36.965692,
+        "peak_dbfs": -12.51,
+        "rms_dbfs": -48.22
+      },
+      "processing": "1.85-3.15 s; early rustle by waveform, opening vs closing NOT verified by listening",
+      "gain_db": 8.45,
+      "output": "S07_dopis.mp3",
+      "output_bytes": 16344,
+      "output_sha256": "feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "decoded": {
+        "seconds": 1.3,
+        "peak_dbfs": -9.83,
+        "rms_dbfs": -36.37
+      },
+      "seam": null,
+      "license": "CC0-1.0",
+      "author": "Aurelon",
+      "source_url": "https://freesound.org/people/Aurelon/sounds/698199/",
+      "status": "TECHNICAL_CANDIDATE_LISTEN_PENDING"
+    },
+    {
+      "id": "A2",
+      "variant": "A",
+      "source": "A2_source.mp3",
+      "source_sha256": "f8aaa5fa4adc611ad654c2d2405fbcf13409937e96671c9726062ed950402397",
+      "source_bytes": 2778644,
+      "source_decoded": {
+        "seconds": 115.884807,
+        "peak_dbfs": -24.45,
+        "rms_dbfs": -40.52
+      },
+      "processing": "4-46 s, 40 s circular equal-power overlap 2 s",
+      "gain_db": 1.35,
+      "output": "A2_teple_prostredi.mp3",
+      "output_bytes": 641192,
+      "output_sha256": "49aeeee10acbff0b746725518f31039b9ba8a9d06be0b87ed7e3823b293e363a",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "decoded": {
+        "seconds": 40,
+        "peak_dbfs": -23.49,
+        "rms_dbfs": -39.73
+      },
+      "seam": {
+        "boundary_delta_dbfs": -42.39,
+        "neighbor_delta_p99_dbfs": -32.88,
+        "head_tail_100ms_rms_delta_db": 1.94
+      },
+      "license": "CC0-1.0",
+      "author": "Speziax",
+      "source_url": "https://freesound.org/people/Speziax/sounds/645329/",
+      "status": "TECHNICAL_CANDIDATE_LISTEN_PENDING"
+    },
+    {
+      "id": "A3",
+      "variant": "A",
+      "source": "A3_source.mp3",
+      "source_sha256": "1b865f4c06b59a6db2d8168dd0033fefaeb5310b84a085e08f71771dde12023b",
+      "source_bytes": 1126813,
+      "source_decoded": {
+        "seconds": 60.836281,
+        "peak_dbfs": -12.01,
+        "rms_dbfs": -35.98
+      },
+      "processing": "5-42 s, 35 s circular equal-power overlap 2 s",
+      "gain_db": -3.13,
+      "output": "A3_ohen.mp3",
+      "output_bytes": 560944,
+      "output_sha256": "012d8ab75d77176a1346fd27f20ff0486f46611968f731c4763faba0ab583184",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "decoded": {
+        "seconds": 35,
+        "peak_dbfs": -19.4,
+        "rms_dbfs": -39.45
+      },
+      "seam": {
+        "boundary_delta_dbfs": -48.74,
+        "neighbor_delta_p99_dbfs": -45.16,
+        "head_tail_100ms_rms_delta_db": 0.48
+      },
+      "license": "CC0-1.0",
+      "author": "RyanKingArt",
+      "source_url": "https://freesound.org/people/RyanKingArt/sounds/717579/",
+      "status": "TECHNICAL_CANDIDATE_LISTEN_PENDING"
+    }
+  ]
+}

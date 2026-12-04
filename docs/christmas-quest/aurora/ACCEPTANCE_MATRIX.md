@@ -30,5 +30,51 @@ Reprodukce cílené sady na checkoutu: `CQ_INTRO_ENGINE=chromium node --test lan
 | ID | Ověření | Stav |
 |---|---|---|
 | CG-T01 | node --test tools/cq-context-guard.test.cjs; Node 22.16.0, izolované fixture repozitáře; shodné Git blob SHA s nahranými soubory | PASS 11/11 |
-| CG-T02 | node tools/cq-context-guard.cjs na plném checkoutu přesného kandidátního SHA | BLOCKED DNS; spustit před přejímkou |
+| CG-T02 | Context Guard na plném checkoutu (audit(root)) | PASS v CI 47288545872 na `2dd9c89`; samostatný CLI krok doplněn, retest nového HEAD čeká |
 | CG-T03 | Povinné herní/prohlížečové regrese Gate A/B | NOT RUN v CG1; požadavky zůstávají |
+
+## MOD-05
+| ID | Ověření | Stav |
+|---|---|---|
+| MOD-T01 | Zpětná rekonstrukce původního HTML | PASS programově |
+| MOD-T02 | Git tree, 107 obrázků, 13/13 audio/video blobů, explicitní allowlist | PASS |
+| MOD-T03 | Sestavení obou HTML ze zdrojů | PASS programově před commitem; shodná výstupní SHA |
+| MOD-T04 | Builder fixture Node 22.16.0 | PASS 6/6; přesné blob SHA |
+| MOD-T05 | Plný checkout, sestavení obou HTML, Context Guard, statické regrese, Pages preflight | PASS na `2dd9c89`: CI 47288545872 + 47288545786; retest nového HEAD čeká |
+| MOD-T06 | Cílené Chromium/WebKit intro, zámek, storage, media fallback | PASS na `2dd9c89`: CI 47288545872, oba browser joby; není celokampaňový E2E; retest nového HEAD čeká |
+| MOD-T07 | Firefox, fyzický iPad, školní Wi-Fi, nezávislá revize | NOT RUN |
+| MOD-T08 | CI path filtry pokrývají authoring, builder, guard a modular test; samostatný --check a guard CLI | Změněno v D07; retest nového HEAD čeká |
+
+Důkazy MOD-05: CI na přesném SHA `2dd9c89d1598ec2bfe8914bde7357e951b55e43c`: [preflight 47288545786](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545786) a [CQ intro 47288545872](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47288545872), oba SUCCESS. Statická sada zahrnuje `christmas-quest-modular.test.cjs`: 3 integrační kontroly a import 6+11 fixture testů; `assertGenerated(root)` i `audit(root)` ověřeny na checkoutu. Chromium/WebKit cílené intro/lock/storage/media fallback SUCCESS. Preflight včetně allowlistu a negativních kontrol SUCCESS. Nejde o celokampaňovou certifikaci.
+
+
+## Historický checkpoint – D07 / příprava D05 (překonáno níže)
+
+D07/CG1 technical acceptance on 179bdf42321ac4a79f405990508a25f3d0356c96: PR #215 comment 7404747916; preflight 47289364566 and integration 47289364811 PASS; no release approval.
+D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A3 asset pins added; A3 intentionally not activated (no verified fireplace scene). S07 first cut tentative; alternative remains offline. All six from approved variants, 0 CZK. Isolated audio and Chromium fixture validation completed; child audio pause/resume is synchronized by session-checked messages in CO/JP/AU/ET; actual checkout, full browser regression, physical iPad, listening and Gate A/B remain unverified until separately recorded. No merge/deploy/access change.
+
+## D05.1 / D05.2 – aktuální přejímka (nadřazeno historickým stavům)
+| ID | Ověření | Stav a důkaz |
+|---|---|---|
+| D05-T01 | Přesné vstupy, zpracování, šest připnutých MP3 | PASS; D05_CANDIDATE_MEASUREMENTS.json, ASSET_REGISTRY |
+| D05-T02 | Builder, Context Guard, frozen A/V, statická sada, preflight | PASS 31/31 + 17/17 + 550/550, CI 47308929735; 13/13 frozen A/V |
+| D05-T03 | Stávající cílená Chromium/WebKit sada | PASS oba, CI 47309150022; ne celý herní průchod |
+| D05-T04 | Pět aktivních nových vzorků v kontextu | OWNER PASS 5/5, komentáře 7408157552 a 7408171451 |
+| D05-T05 | A3 vhodný interiér | DEFERRED rozhodnutím vlastníka; soubor zachovat, neaktivovat |
+| D05-T06 | Cílené nové události S02/S05/S06/S07, A2, mute, pause, A3 | Chromium 6/6 PASS; WebKit PASS; CI 47313886368 |
+| D05-T07 | Celkové ruční posouzení kvality, hlasitosti, nerušivosti, přechodů, pauzy, mute, původních médií | 7/7 položek dosud NEPOTVRZENO; není FAIL; automatické důkazy evidovat odděleně |
+| D05-T08 | Fyzické iOS/iPadOS, opakované přerušení a poslech švu | NOT RUN |
+| D05-T09 | H01 a výchozí režim zvuku | Beze změny; H01 neschváleno, rozhodnutí před S2 |
+
+PR #215: #issuecomment-7407911509, #issuecomment-7408157552, #issuecomment-7408171451; následný výslovný souhlas vlastníka 4. 12. 2026 s variantou B pro A3.
+
+D05.2: přesně šest nových cílených scénářů v oddělené QA kopii stávající browser sady, původní regresní sada doložena CI 47309150022. S06 nový egg jednou, MX S02/A2/pauza/návrat, ES S07 bez duplikace, ES mute bez audio požadavků a se save, CO skutečný sandbox pause/resume, IS S04 → S05. D05.2 QA 47313886368: Chromium PASS 6/6 cílených scénářů; WebKit PASS. Předchozí pokusy 47312839379 a 47313486832 odhalily neplatné testovací fixtures MX (chybějící checkpoint), CO (chybějící validní data artefaktu PH); oprava pouze QA přípravy. Runtime a schválené MP3 nezměněny.
+
+## CQ-CINE-02 / D10
+| ID | Ověření | Stav |
+|---|---|---|
+| ART-01 | Náhradní výtvarná reference | OWNER PASS D10; přesný schválený HTML blob e7f47a16aa909ad847f37466d48d4e760966787b |
+| ART-02 | Responzivní mockup, 5 viewportů, reduced motion | PASS automatická QA 47313960234; nejde o herní scénu |
+| ART-03 | Přenos vizuálního směru do skutečné scény, přístupnost, kontrast, interakce, výkon | NOT RUN; CQ-CINE-03/04 a GATE A |
+
+S1/S2 zůstávají otevřené; viz návrh další autorizace. D10 – 4. 12. 2026 vlastník výslovně schválil výtvarný směr předložený v referenčním návrhu Aurora v0.1 (schvaluji). Náhradní reference za nedostupný The Frozen Workshop, Art Bible v0.1 a její kompozice, paleta, responzivní rozvržení; přesný HTML blob e7f47a16aa909ad847f37466d48d4e760966787b z cab950c02a9f36e3fa6e457a467e9bb0d26a5490. Automatická layout QA 5/5, CI 47313960234. Nejde o schválení hotové scény, S1/S2, implementace ani produkčního vydání.

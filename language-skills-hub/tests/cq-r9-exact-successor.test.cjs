@@ -15,3 +15,15 @@ test('CQ R9: fail closed on historical, altered, coordinated repin and stale or 
  a.throws(()=>C.assertPair(h,C.historicalVersion()),/exact single CQ manifest change/);
  a.throws(()=>C.assertPair(h,v.replace('a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1','0'.repeat(64))),/exact single CQ manifest change/);
 });
+
+test('D05 exact successor keeps all historical proofs and rejects coordinated runtime repin',()=>{
+ const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=read(game);
+ a.equal(C.assertD05Children(html,previous),true);
+ a.throws(()=>C.assertD05Children(html+'\n<!-- unapproved -->',previous),/exact independent D05 runtime SHA/);
+ a.throws(()=>C.assertD05Children(previous,previous),/exact independent D05 runtime SHA/);
+ // Independent hash must also reject the restoration of a single old child.
+ const p=C.runtime(previous).match(/window\.CQ_AU_DOCUMENT="([^"]+)";/)[1];
+ const drift=html.replace(/window\.CQ_AU_DOCUMENT="[^"]+";/,()=> 'window.CQ_AU_DOCUMENT="'+p+'";');
+ a.throws(()=>C.assertD05Children(drift,previous),/exact independent D05 runtime SHA/);
+});
