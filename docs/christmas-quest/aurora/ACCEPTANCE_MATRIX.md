@@ -69,3 +69,12 @@ D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A
 PR #215: #issuecomment-7407911509, #issuecomment-7408157552, #issuecomment-7408171451; následný výslovný souhlas vlastníka 4. 12. 2026 s variantou B pro A3.
 
 D05.2: přesně šest nových cílených scénářů v oddělené QA kopii stávající browser sady, původní regresní sada doložena CI 47309150022. S06 nový egg jednou, MX S02/A2/pauza/návrat, ES S07 bez duplikace, ES mute bez audio požadavků a se save, CO skutečný sandbox pause/resume, IS S04 → S05. D05.2 QA 47313886368: Chromium PASS 6/6 cílených scénářů; WebKit PASS. Předchozí pokusy 47312839379 a 47313486832 odhalily neplatné testovací fixtures MX (chybějící checkpoint), CO (chybějící validní data artefaktu PH); oprava pouze QA přípravy. Runtime a schválené MP3 nezměněny.
+
+## CQ-CINE-02 / D10
+| ID | Ověření | Stav |
+|---|---|---|
+| ART-01 | Náhradní výtvarná reference | OWNER PASS D10; přesný schválený HTML blob e7f47a16aa909ad847f37466d48d4e760966787b |
+| ART-02 | Responzivní mockup, 5 viewportů, reduced motion | PASS automatická QA 47313960234; nejde o herní scénu |
+| ART-03 | Přenos vizuálního směru do skutečné scény, přístupnost, kontrast, interakce, výkon | NOT RUN; CQ-CINE-03/04 a GATE A |
+
+S1/S2 zůstávají otevřené; viz návrh další autorizace. D10 – 4. 12. 2026 vlastník výslovně schválil výtvarný směr předložený v referenčním návrhu Aurora v0.1 (schvaluji). Náhradní reference za nedostupný The Frozen Workshop, Art Bible v0.1 a její kompozice, paleta, responzivní rozvržení; přesný HTML blob e7f47a16aa909ad847f37466d48d4e760966787b z cab950c02a9f36e3fa6e457a467e9bb0d26a5490. Automatická layout QA 5/5, CI 47313960234. Nejde o schválení hotové scény, S1/S2, implementace ani produkčního vydání.

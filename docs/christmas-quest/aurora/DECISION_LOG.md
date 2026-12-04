@@ -3,7 +3,7 @@
 |---|---|---|
 | D00 | Vlastník 3. 12. 2026 schválil zahájení výchozího auditu CQ-CINE-00, izolovanou větev a report S1. | Schváleno |
 | AUR-DEC-01 | Termín výuky 14.–18. 12., termíny Gate B a vydání, zmrazení. | K rozhodnutí na S1 |
-| AUR-DEC-02 | Dodat prototyp The Frozen Workshop nebo výslovně schválit náhradní referenci. | Otevřeno před výtvarnou částí Gate A |
+| AUR-DEC-02 | Dodat prototyp The Frozen Workshop nebo výslovně schválit náhradní referenci. | VYŘEŠENO D10: schválena náhradní reference v0.1. |
 | AUR-DEC-03 | Zdroj/licence/náklady, poslechová dávka S01, S03, S04, A1 a I02 po dvou, hudba H01 a výchozí stav zvuku. | Částečně: D02–D05, H01 a výchozí stav otevřeny |
 | AUR-DEC-04 | Zámek pro vlastníka, pilot pro vybraný okruh nebo přístup žákům. Sdílení žákům a QR jsou dnes vypnuté. | Samostatná autorizace před změnou přístupu |
 | AUR-DEC-05 | Výkonnostní rozpočet, výsledky měření, rozsah a pořadí destinací. | K rozhodnutí na S1 |
@@ -31,3 +31,5 @@ D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A
 | D07-R | Technická přejímka D07/CG1 na 179bdf423, PR #215 komentář 7404747916. | PASS, historické čekání ukončeno; ne release. |
 
 D05.1 důkazy a otevřená rozhodnutí viz PROJECT_STATE a ACCEPTANCE_MATRIX. S1, S2, přístup, termíny, rozpočet výkonu, výtvarná reference a nezávislý oponent nezískávají implicitní GO.
+
+D10 – 4. 12. 2026 vlastník výslovně schválil výtvarný směr předložený v referenčním návrhu Aurora v0.1 (schvaluji). Náhradní reference za nedostupný The Frozen Workshop, Art Bible v0.1 a její kompozice, paleta, responzivní rozvržení; přesný HTML blob e7f47a16aa909ad847f37466d48d4e760966787b z cab950c02a9f36e3fa6e457a467e9bb0d26a5490. Automatická layout QA 5/5, CI 47313960234. Nejde o schválení hotové scény, S1/S2, implementace ani produkčního vydání.

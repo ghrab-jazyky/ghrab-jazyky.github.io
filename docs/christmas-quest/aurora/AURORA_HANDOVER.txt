@@ -22,10 +22,12 @@ A3 je připnuto (35 s), nepřehrávat bez schválené vhodné scény.
 H01 neschváleno; výchozí zvukové preference neměnit. Náklady 0 Kč.
 D05.2 CI 47313886368: Chromium 6/6 PASS; WebKit PASS.
 7 celkových manuálních kontrol NEPOTVRZENO; fyzický iPad/iPhone NOT RUN.
-CQ-CINE-02: ART_BIBLE_DRAFT.md, návrh reference v0.1; STOP S2.
+CQ-CINE-02: ART_BIBLE_DRAFT.md, reference v0.1 schválena; STOP S1/S2.
+Návrh dalšího kroku a společné autorizace viz PILOT_ISLAND_IMPLEMENTATION_PLAN.md.
 Mockup CI 47313960234, artifact 15830720775 (14 dnů), 5 viewportů PASS.
 Zdroj návrhu na validační větvi, commit cab950c02a9f36e3fa6e457a467e9bb0d26a5490.
-The Frozen Workshop původní soubor nedohledán, náhradu musí schválit vlastník.
+D10: vlastník schválil náhradní výtvarnou referenci v0.1 místo nedostupného Frozen Workshop.
+Přesný schválený HTML zdroj uchován jako ART_BIBLE_REFERENCE_v0.1.html, bez binárních duplikátů.
 S1 termín/limity/pořadí, S2, Gate A/B, S3/S4 a release stále otevřené.
 Firefox, kompletní kampaň, výkon cold/warm, školní síť a nezávislá revize čekají.
 Před další změnou zkontroluj PROJECT_STATE, DECISION_LOG, ACCEPTANCE_MATRIX.
