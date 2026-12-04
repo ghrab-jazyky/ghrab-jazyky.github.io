@@ -51,34 +51,7 @@ jobs:
             | grep -Fx $'12facdc35f5699a1d5c1e87cb931e5725020cfc0\tcompleted\tsuccess'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/47412884289" \
             --jq '[.head_sha,.status,.conclusion]|@tsv' \
-            | grep -Fx  \
-            --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' \
-            | grep -Fx $'15880514991\tsha256:46202c30f0cefd52846389e428ae8407a20d79f16f808f47a0239f918de472cc\tfalse\t47412181987'
-
-          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$evidence/D17_PATCH.sha256")" \
-            "$evidence/D17_CANDIDATE.patch" | sha256sum --check
-          git apply --index --binary --whitespace=nowarn "$evidence/D17_CANDIDATE.patch"
-          test "$(git write-tree)" = "$tree"
-          echo '657e4a6266a2f8c5078e70378017a5d9800d1965024241d4eb8917b9fa2cb9c1  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
-          echo 'a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd  language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3' | sha256sum --check
-          git diff --cached --check
-          node tools/build-cq-modular.cjs --check
-          node tools/cq-context-guard.cjs
-          node --test language-skills-hub/tests/cq-r9-exact-successor.test.cjs
-          git diff --quiet
-
-          # Publish only the exact, tested tree and use a fast-forward push.
-          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$base"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'CQ Aurora D17: reveal campaign routes and resume without replaying travel'
-          commit="$(git rev-parse HEAD)"
-          test "$(git rev-parse HEAD^)" = "$base"
-          test "$(git rev-parse 'HEAD^{tree}')" = "$tree"
-          git push origin "$commit:refs/heads/$branch"
-          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$commit"
-          echo "D17_STAGE PASS $commit $tree"
-45535ccfbff247917cbaa1832f3beab823f39866\tcompleted\tsuccess'
+            | grep -Fx $'45535ccfbff247917cbaa1832f3beab823f39866\tcompleted\tsuccess'
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15880514991" \
             --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' \
             | grep -Fx $'15880514991\tsha256:46202c30f0cefd52846389e428ae8407a20d79f16f808f47a0239f918de472cc\tfalse\t47412181987'
