@@ -1,0 +1,67 @@
+name: Aurora D05 isolated candidate validation (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - 'docs/christmas-quest/aurora/D05_CI_INPUT.zip'
+permissions:
+  contents: read
+concurrency:
+  group: aurora-d05-isolated-validation
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout the uploaded candidate package only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: docs/christmas-quest/aurora/D05_CI_INPUT.zip
+          sparse-checkout-cone-mode: false
+      - name: Verify the exact v1.8 package before extracting
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aurora-d05-input" "$RUNNER_TEMP/aurora-d05-evidence"
+          cd transport/docs/christmas-quest/aurora
+          echo '72f4352ad5e8407d51b17e3747b2a4991b7da467dc92f0c6b1f1e96b1a215ee6  D05_CI_INPUT.zip' | sha256sum --check
+          unzip -q D05_CI_INPUT.zip -d "$RUNNER_TEMP/aurora-d05-input"
+      - name: Checkout original development branch and full history
+        uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-media-modularization
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build candidate and run static tests, Context Guard and publication preflight
+        shell: bash
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$RUNNER_TEMP/aurora-d05-evidence"
+          export INPUT="$RUNNER_TEMP/aurora-d05-input"
+          test "$(git branch --show-current)" = cq/aurora-media-modularization
+          test "$(git rev-parse HEAD)" = 179bdf42321ac4a79f405990508a25f3d0356c96
+          node "$INPUT/SELFTEST_D05.cjs" 2>&1 | tee "$EVIDENCE/SELFTEST_D05.txt"
+          node "$INPUT/APPLY_D05.cjs" "$PWD" --apply 2>&1 | tee "$EVIDENCE/D05_LOCAL_RESULT.txt"
+          git diff --cached --stat > "$EVIDENCE/D05_CHANGED_FILES.txt"
+          git diff --cached --binary --full-index > "$EVIDENCE/D05_CANDIDATE.patch"
+          git write-tree > "$EVIDENCE/D05_CANDIDATE_TREE.txt"
+          sha256sum "$EVIDENCE/D05_CANDIDATE.patch" > "$EVIDENCE/D05_CANDIDATE.sha256"
+      - name: Retain validation evidence only (no push, merge, or deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aurora-d05-validation
+          path: ${{ runner.temp }}/aurora-d05-evidence/
+          if-no-files-found: warn
+          retention-days: 7
