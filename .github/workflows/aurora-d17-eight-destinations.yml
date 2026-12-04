@@ -1,0 +1,107 @@
+name: Aurora D17 eight destination entry smoke (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d17-eight-destinations.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  atlas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: eb88d6daf90e3e0c320d950fa98fd89b4e52e513
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D17_CANDIDATE
+          run-id: 47412181987
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d17
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Reach every atlas destination using valid saved prerequisites
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-d17"
+          git apply --index --binary --whitespace=nowarn "$E/D17_CANDIDATE.patch"
+          test "$(git write-tree)" = 833304a49708e6ea95485bc1298763246579c31f
+          node <<'NODE'
+          'use strict';
+          
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs/promises');
+          const http=require('node:http');
+          const path=require('node:path');
+          const {chromium}=require('playwright');
+          const root=process.cwd();
+          const route='/language-skills-hub/konverzace/christmas-quest/index.html';
+          const game=path.resolve(root,'.'+route);
+          const types={'.html':'text/html; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg'};
+          
+          (async()=>{
+           const server=http.createServer(async(req,res)=>{
+            const pathname=new URL(req.url,'http://127.0.0.1').pathname;
+            const file=pathname===route?game:path.resolve(root,'.'+pathname);
+            if(file!==game&&!file.startsWith(root+path.sep)){res.writeHead(404).end();return}
+            try{
+             res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'}).end(await fs.readFile(file));
+            }catch{res.end()}
+           });
+           await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+           const origin='http://127.0.0.1:'+server.address().port;
+           const browser=await chromium.launch({headless:true});
+           try{
+            const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+            const page=await context.newPage();
+            const errors=[];
+            page.on('pageerror',e=>errors.push(String(e.message)));
+            const key='lsh.cq.progress.v3';
+            await page.goto(origin+route);
+            await page.waitForFunction(()=>window.CQ);
+            for(const [index,country] of ['IS','MX','ES','PH','CO','JP','AU','ET'].entries()){
+             const actual=await page.evaluate(({key,country})=>{
+              const core=window.CQ,save=core.fresh(42);
+              save.settings.music=false;save.settings.effects=false;
+              save.visitedIntro=true;save.currentCountry=country;
+              save.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf(country));
+              save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));
+              if(save.completed.includes('PH')){
+               const ph=core.rules('PH');
+               let c=ph.reduce(ph.initial(777),{type:'begin',band:'mid',level:'B1'}).checkpoint;
+               for(let slot=0;slot<5;slot++)c=ph.reduce(c,{type:'frame',slot}).checkpoint;
+               for(let combo=0;combo<243;combo++){
+                c.payload.design=Array.from({length:5},(_,i)=>ph.patterns[Math.floor(combo/3**i)%3]);
+                if(ph.orderCheck(c))break;
+               }
+               if(!ph.orderCheck(c))throw Error('Invalid PH fixture pattern');
+               save.artifacts.find(x=>x.countryId==='PH').data=ph.sanitizeArtifact(c.payload);
+              }
+              if(!core.save(localStorage,save,key))throw Error('Save fixture rejected');
+              return JSON.parse(localStorage.getItem(key)).currentCountry;
+             },{key,country});
+             assert.equal(actual,country);
+             await page.reload();
+             await page.locator('nav [data-go="atlas"]').click();
+             await page.locator('#atlas').waitFor();
+             assert.equal(await page.locator('#atlasMeter').evaluate(m=>m.value),index);
+             assert.equal(await page.locator('#chapterList [aria-pressed=true]').getAttribute('data-country'),country);
+             assert.equal(await page.locator('#chapterList .locked').count(),7-index);
+             assert.equal(await page.locator('#atlasNextPath').evaluate(p=>p.getAttribute('d').includes('Q')),index>0);
+             await page.locator('#travel').click();
+             await page.locator('#scene').waitFor({timeout:8000});
+             assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).artifacts.length,key),index);
+             assert.equal(await page.locator('#cinema').isVisible(),false);
+             console.log('PASS',country,'atlas selection; scene mounted; artifact count',index);
+            }
+            assert.deepEqual(errors,[]);
+            await context.close();
+           }finally{await browser.close();server.closeAllConnections();server.close()}
+          })().catch(err=>{console.error(err.message);process.exit(1)});
+          NODE
