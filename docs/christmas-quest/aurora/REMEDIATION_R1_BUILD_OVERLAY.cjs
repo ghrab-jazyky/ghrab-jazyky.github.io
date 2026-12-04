@@ -94,6 +94,7 @@ h+=String.raw`
   for(const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844],['min320',320,640],['tablet-landscape',1024,768],['phone-landscape',844,390]]){
    await scenario('R1 geometry '+label,{viewport:{width,height},hasTouch:label!=='desktop',reducedMotion:'no-preference'},async({page,unlock})=>{
     await unlock();await seed(page);
+    await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
     const before=await geometry(page);
     assert.equal(before.overflow,false);assert.equal(before.targets.length,5);
     assert.ok(before.targets.every(x=>x.w>=44&&x.h>=44&&x.x>=0&&x.x<=1&&x.y>=0&&x.y<=1),'targets remain accessible at 100%');
@@ -106,7 +107,12 @@ h+=String.raw`
     assert.notEqual(first[1].opacity,second[1].opacity,'lantern light visibly varies');
     assert.notEqual(first[2].transform,second[2].transform,'far mist drifts independently at 100%');
     assert.notEqual(first[3].transform,second[3].transform,'near mist drifts independently at 100%');
-    assert.deepEqual(await geometry(page),before,'visual motion never shifts game targets');
+    const after=await geometry(page);
+    const delta=before.targets.map((a,i)=>{const b=after.targets[i];return {id:a.id,x:Math.abs(a.x-b.x)*before.frame.w,y:Math.abs(a.y-b.y)*before.frame.h,w:Math.abs(a.w-b.w),h:Math.abs(a.h-b.h),sameId:a.id===b.id}});
+    console.log('R1_GEOMETRY_DELTA '+label+' '+JSON.stringify({frameBefore:before.frame,frameAfter:after.frame,delta}));
+    assert.equal(after.overflow,false);assert.equal(after.targets.length,before.targets.length);
+    assert.ok(Math.abs(before.frame.w-after.frame.w)<=1&&Math.abs(before.frame.h-after.frame.h)<=1,'frame stable within one CSS pixel after font readiness');
+    assert.ok(delta.every(x=>x.sameId&&x.x<=.75&&x.y<=.75&&x.w<=1&&x.h<=1),'no game target displacement beyond subpixel quantization: '+JSON.stringify(delta));
     assert.equal(await page.locator('.flake-near').count(),6);
     assert.equal(await page.locator('.flake-far').count(),12);
     const contrast=await page.locator('#accessAreas').evaluate(e=>{
