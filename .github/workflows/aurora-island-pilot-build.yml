@@ -1,0 +1,149 @@
+name: Aurora D11 Island pilot P0-P2 (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-island-pilot-build.yml'
+      - 'docs/christmas-quest/aurora/PILOT_BUILD_OVERLAY.cjs'
+      - 'docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: aurora-island-pilot-build
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-pilot
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: |
+            docs/christmas-quest/aurora/PILOT_BUILD_OVERLAY.cjs
+            docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: P0 verify baseline and immutable source
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 5d80863ba65fc2a63d3348908bdc9a6a83ae3673
+          test "$(git branch --show-current)" = cq/aurora-island-pilot
+          test -z "$(git status --porcelain)"
+          echo '77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          mkdir -p "$RUNNER_TEMP/aurora-island-pilot"
+      - name: Install Chromium in isolated runner only
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: P0 capture real baseline screenshots and matched lab evidence
+        working-directory: candidate
+        shell: bash
+        env:
+          CQ_INTRO_ENGINE: chromium
+          PILOT_PHASE: baseline
+          PILOT_EVIDENCE: ${{ runner.temp }}/aurora-island-pilot
+        run: |
+          set -euo pipefail
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs" "$PWD"
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-pilot-evidence.browser.test.cjs > "$RUNNER_TEMP/pilot-baseline.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/pilot-baseline.log" <<'PY'
+          import sys,re
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          keep=[x for x in lines if re.search(r'PILOT_|PASS chromium Pilot|^\s*(?:[✔✖ℹ]|AssertionError|Error:|test at)|Timeout|locator\.|Call log|\s+waiting for',x)]
+          print(('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',x)[:500] for x in keep[-60:]))[:7500])
+          PY
+          rm -f language-skills-hub/tests/christmas-quest-pilot-evidence.browser.test.cjs "$RUNNER_TEMP/pilot-baseline.log"
+          test "$status" -eq 0
+      - name: P1-P2 implement presentation-only overlay and regenerate
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/PILOT_BUILD_OVERLAY.cjs" "$PWD"
+          git add language-skills-hub/authoring/christmas-quest/build-spec.json language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js language-skills-hub/authoring/christmas-quest/runtime/16-island-ui.js language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-is.css language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          node --test language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          node tools/build-cq-modular.cjs --write
+          node tools/build-cq-modular.cjs --check
+          git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json tools/cq-intro-release.cjs
+          node tools/cq-context-guard.cjs
+          node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs
+          git diff --exit-code
+          python3 - <<'PY'
+          import subprocess
+          expected=set('''language-skills-hub/authoring/christmas-quest/build-spec.json
+          language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          language-skills-hub/authoring/christmas-quest/runtime/16-island-ui.js
+          language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-is.css
+          language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          language-skills-hub/konverzace/christmas-quest/index.html
+          language-skills-hub/version.json
+          tools/cq-intro-release.cjs'''.split())
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only']).decode().splitlines())
+          assert actual==expected, sorted(actual^expected)
+          print('PILOT_SCOPE PASS exactly eight authorized source/generated/test paths; no rules, content, media, gate or other country files.')
+          PY
+          E="$RUNNER_TEMP/aurora-island-pilot"
+          git diff --cached --stat
+          git diff --cached --binary --full-index > "$E/PILOT_P0_P2.patch"
+          git write-tree > "$E/PILOT_TREE.txt"
+          sha256sum "$E/PILOT_P0_P2.patch" > "$E/PILOT_PATCH.sha256"
+          sha256sum language-skills-hub/konverzace/christmas-quest/index.html > "$E/PILOT_GAME.sha256"
+          cat "$E/PILOT_TREE.txt" "$E/PILOT_GAME.sha256"
+      - name: P2 matched playable candidate screenshots and lifecycle smoke
+        working-directory: candidate
+        shell: bash
+        env:
+          CQ_INTRO_ENGINE: chromium
+          PILOT_PHASE: pilot
+          PILOT_EVIDENCE: ${{ runner.temp }}/aurora-island-pilot
+        run: |
+          set -euo pipefail
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs" "$PWD"
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-pilot-evidence.browser.test.cjs > "$RUNNER_TEMP/pilot-candidate.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/pilot-candidate.log" <<'PY'
+          import sys,re
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          keep=[x for x in lines if re.search(r'PILOT_|PASS chromium Pilot|^\s*(?:[✔✖ℹ]|AssertionError|Error:|test at)|Timeout|locator\.|Call log|\s+waiting for',x)]
+          print(('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',x)[:500] for x in keep[-60:]))[:7500])
+          PY
+          rm -f language-skills-hub/tests/christmas-quest-pilot-evidence.browser.test.cjs "$RUNNER_TEMP/pilot-candidate.log"
+          test "$status" -eq 0
+          python3 - "$RUNNER_TEMP/aurora-island-pilot" <<'PY'
+          from pathlib import Path
+          import json,sys
+          p=Path(sys.argv[1])
+          for label in ('desktop','tablet','mobile','min320','tablet-landscape'):
+            a=json.loads((p/f'baseline-{label}.json').read_text())
+            b=json.loads((p/f'pilot-{label}.json').read_text())
+            for key in ('windowX','windowY'):
+              assert abs(a['geometry'][key]-b['geometry'][key])<=.004,(label,key)
+            print('PILOT_COMPARE',label,'p95',a['frameSampleMs']['p95'],'->',b['frameSampleMs']['p95'],'ms; hotspot normalized coordinates stable')
+          PY
+          git diff --exit-code
+          echo 'P0/P2 matched lab smoke PASS; P3 independent exact successor pins and full regression still required.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_ISLAND_P0_P2_EVIDENCE
+          path: ${{ runner.temp }}/aurora-island-pilot/
+          if-no-files-found: warn
+          retention-days: 14
