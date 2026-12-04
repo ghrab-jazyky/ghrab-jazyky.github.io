@@ -29,7 +29,7 @@ index 9b3be948906a2b005d4607a425150eb47c93d1aa..73509f71e309d18757ffa5743a38dd36
 -<dialog id="confirmDialog"><p id="confirmText"></p><div class="actions"><button id="confirmNo" data-t="cancel"></button><button id="confirmYes" class="primary" data-t="confirm"></button></div></dialog><div id="cinema" hidden role="dialog" aria-modal="true"><img data-cq-src="assets/atlas.svg" alt=""><img class="cinema-compass" data-cq-src="assets/compass.svg" alt=""><div class="cinema-copy"><h1 id="cinemaText"></h1><button id="skipCinema" data-t="skip"></button></div></div><div id="toast" hidden role="status"></div><script type="application/x-cq-gated" id="cqGatedRuntime">@@CQ_SLOT:game_runtime@@</script><script id="cqDeveloperGate">@@CQ_SLOT:game_gate@@</script></body></html>
 +<dialog id="confirmDialog"><p id="confirmText"></p><div class="actions"><button id="confirmNo" data-t="cancel"></button><button id="confirmYes" class="primary" data-t="confirm"></button></div></dialog><div id="cinema" hidden role="dialog" aria-modal="true"><img data-cq-src="assets/atlas.svg" alt=""><img class="cinema-compass" data-cq-src="assets/compass.svg" alt=""><div class="cinema-copy"><h1 id="cinemaText"></h1><button id="skipCinema" data-t="skip"></button></div></div><div id="toast" hidden role="status"></div><script id="cqSharedVocabulary">@@CQ_SLOT:shared_vocabulary@@</script><script type="application/x-cq-gated" id="cqGatedRuntime">@@CQ_SLOT:game_runtime@@</script><script id="cqDeveloperGate">@@CQ_SLOT:game_gate@@</script></body></html>
 diff --git a/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs b/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
-index 593ab0f1b7064b20d9bc1ee8fdcdc79038552512..7008e1307aac75a4e23c5d5e256598d2cdfc2ea7 100644
+index 593ab0f1b7064b20d9bc1ee8fdcdc79038552512..1bf9108c228c9da3d53b4ff6056922e5043141f1 100644
 --- a/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
 +++ b/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
 @@ -557,3 +557,52 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
@@ -77,7 +77,7 @@ index 593ab0f1b7064b20d9bc1ee8fdcdc79038552512..7008e1307aac75a4e23c5d5e256598d2
 +  await game.getByText('Saved in this browser.',{exact:true}).waitFor();
 +  await game.locator('#vocabLink').click();
 +  await game.waitForURL(/\/slovnicek\/index\.html/);
-+  const saved=game.locator('.word-row .word').getByText(word,{exact:true});
++  const saved=game.locator('.word-row').filter({has:game.getByText(word,{exact:true})});
 +  await saved.waitFor();
 +  await game.reload();
 +  await saved.waitFor();
@@ -157,6 +157,36 @@ index 29bc850f8b0d3fbb93381a5945b2a05d65ff0fd9..f30aaf705f099aa9c23d969210542adc
 + a.throws(()=>C.assertD16Vocabulary(C.d15Game(),previous),/exact independent D16/);
 + a.throws(()=>C.assertD16Vocabulary(html.replace('cqSharedVocabulary','cqUnverifiedVocabulary'),previous),/exact independent D16/);
 +});
+diff --git a/language-skills-hub/tests/r40-vocabulary-integration.test.cjs b/language-skills-hub/tests/r40-vocabulary-integration.test.cjs
+index d77ebb35ad70579169290175e3707204a5e19778..e250575b12232c8b3b4fbcb0265a754d70371ae2 100644
+--- a/language-skills-hub/tests/r40-vocabulary-integration.test.cjs
++++ b/language-skills-hub/tests/r40-vocabulary-integration.test.cjs
+@@ -26,7 +26,9 @@ test('R40: original 34 cards retain their shared vocabulary; City Quest stays st
+    if(e.id==='cl-christmas-quest'){
+     assert.match(source,/connect-src 'none'/);
+     assert.match(source,/lsh\.cq\.progress\.v2/);
+-    assert.doesNotMatch(source,/card-bridge\.js|card-vocabulary\.js|indexedDB/);
++    const vocabularyScript=/<script id="cqSharedVocabulary">[\s\S]*?<\/script>/g;
++    assert.equal([...source.matchAll(vocabularyScript)].length,1);
++    assert.doesNotMatch(source.replace(vocabularyScript,''),/card-bridge\.js|card-vocabulary\.js|indexedDB/);
+     continue;
+    }
+    assert.equal(e.id,'cl-city-quest-f2');
+diff --git a/language-skills-hub/tests/r49-unified-vocabulary.test.cjs b/language-skills-hub/tests/r49-unified-vocabulary.test.cjs
+index 5bf595996f51927d057afbb2e568cf9e0931825c..ac44991084bb182d6225d60f126173565079ef94 100644
+--- a/language-skills-hub/tests/r49-unified-vocabulary.test.cjs
++++ b/language-skills-hub/tests/r49-unified-vocabulary.test.cjs
+@@ -20,7 +20,9 @@ test('R49: 34 original cards retain exactly one vocabulary bridge; City Quest is
+    if(e.id==='cl-christmas-quest'){
+     assert.match(html,/connect-src 'none'/);
+     assert.match(html,/lsh\.cq\.progress\.v2/);
+-    assert.doesNotMatch(html,/card-bridge\.js|card-vocabulary\.js|indexedDB/);
++    const vocabularyScript=/<script id="cqSharedVocabulary">[\s\S]*?<\/script>/g;
++    assert.equal([...html.matchAll(vocabularyScript)].length,1);
++    assert.doesNotMatch(html.replace(vocabularyScript,''),/card-bridge\.js|card-vocabulary\.js|indexedDB/);
+     continue;
+    }
+    assert.equal(e.id,'cl-city-quest-f2');
 diff --git a/tools/build-cq-modular.cjs b/tools/build-cq-modular.cjs
 index 6fca746dc40d0f38b7e3dc7592f2a70684125f11..30431de45a5b3bcd1f5c1c6ace2662d4bab7e08c 100644
 --- a/tools/build-cq-modular.cjs
