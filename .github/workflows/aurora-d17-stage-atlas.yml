@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           branch='cq/aurora-island-remediation'
           base='eb88d6daf90e3e0c320d950fa98fd89b4e52e513'
-          tree='7a17cd8727d7e2663b97d5f97d7f87f052021cd4'
+          tree='833304a49708e6ea95485bc1298763246579c31f'
           evidence="$RUNNER_TEMP/aurora-d17"
 
           test "$(git branch --show-current)" = "$branch"
