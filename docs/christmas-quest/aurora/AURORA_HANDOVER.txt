@@ -27,8 +27,8 @@ D12: vlastník celkově schválil pilot („za mě dobré“), bez připomínek.
 STOP PRE-GATE A. 7 jednotlivých ručních audio položek a fyzické iOS/iPadOS nepotvrzeny.
 Claude audit D11 dodán: technicky CONDITIONAL GO, 557/557 statické vlastní běhy.
 0 Critical / 1 High H1 / 2 Medium / 7 Low; A1–A8: 3 PASS, 5 CONDITIONAL.
-H1: doporučena B (výraznější filmové prvky), autorizace čeká.
-PILOT_GATE_A_REMEDIATION_PLAN.md – návrh opravných etap. STOP před implementací H1.
+D13: vlastník schválil H1 variantu B, CQ-CINE-04R na cq/aurora-island-remediation.
+PILOT_GATE_A_REMEDIATION_PLAN.md – schválený rozsah; R1 implementace, R2 poslech, R3 QA, R4 retest.
 Celý audit je v konverzaci; v repo pouze stručná evidence. GATE A neudělena.
 Firefox, úplná kampaň, reálná síť a cache a Gate B/S3/S4/release otevřené.
 AUTORITATIVNÍ ZDROJ language-skills-hub/authoring/christmas-quest/

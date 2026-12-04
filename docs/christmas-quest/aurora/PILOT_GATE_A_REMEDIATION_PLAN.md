@@ -1,5 +1,5 @@
 # Aurora / CQ-CINE-04R — návrh náprav po nezávislém auditu
-Stav: NÁVRH K AUTORIZACI, nikoli nová implementace ani GATE A PASS.
+Stav: D13 SCHVÁLENO k izolované implementaci, nikoli GATE A PASS. Historický návrh níže aktualizován rozhodnutím D13.
 Nezávislý oponent Claude předložil 4.12.2026 audit D11 (kandidát bb7d3bd6aa9de1506bde766ca94897316db5f705). CONDITIONAL GO technicky; úplné GATE A neuděleno. 0 Critical, 1 High (H1 vizuální rozsah), 2 Medium, 7 Low; A1–A8: 3 PASS, 5 CONDITIONAL, 0 FAIL. Vlastní reprodukce 557/557 statické, preflight, 23/23 Chromium scénářů, identita, 13/13 frozen A/V, CSP, vlastní lifecycle a kompletní SOLO ve 4 viewports PASS dle reportu. Auditor neměl přístup k CI logům a nemohl samostatně spustit WebKit/Firefox. Fyzické iOS a 7 ručních audio kontrol nepotvrzeny. D12 schvaluje současný pilot, ne jeho použití jako definitivní šablony pro ostatní destinace. Doporučená H1 varianta B: doplnění filmových prvků před rolloutem; vlastník ji zatím neschválil. Podrobný návrh nápravy PILOT_GATE_A_REMEDIATION_PLAN.md. Celý dodaný externí report ponechán v konverzaci, nezveřejňován v repozitáři.
 
 ## R0 – rozhodnutí H1
@@ -16,3 +16,6 @@ M2: dosavadní skutečný full-motion CI existuje v oddělené validační větv
 
 ## R4 – retest a GATE A
 Po schválení R0 vyvíjet nový izolovaný přesný kandidát, zachovat historické SHA důkazy, builder --check, Context Guard, plnou statickou regresi, Chromium/WebKit a relevantní Firefox, D04/D05 audio, performance/UX srovnání v cílových profilech. Doložit skutečný visual before/after a reálný hardware. Pro iPad/iPhone navrhnout dočasný neveřejný autorizovaný HTTPS náhled mimo produkci; zřízení přístupu vyžaduje samostatný souhlas a konfiguraci. Loopback ZIP nelze používat z jiných zařízení. Sedm jednotlivých ručních audio kontrol a fyzické testy zůstávají povinné. Předložit nový kandidát a retest nálezů Claudeovi; nový souhlas vlastníka pro GATE A. Žádné automatické GO, merge/deploy, rollout dalších destinací nebo změna přístupu. 0 Kč za nové materiály.
+
+## Autorizace D13
+D13 – 4.12.2026: vlastník výslovně schválil variantu B a CQ-CINE-04R podle navrženého plánu: výraznější filmová modernizace Islandu, odstranění relevantních nálezů auditu, následná recertifikace, 0 Kč, izolovaná větev, zákaz produkčního nasazení. D11/D12 ponechat jako stabilní rollback. Nová větev cq/aurora-island-remediation. H1 autorizován; R1 vizuální vrstvy, L4/L5, M2 trvalé QA, L7 registry; R2 I01 a případné gain změny vyžadují zvláštní poslechovou přejímku dle plánu. L3 fyzický Safari, L6 samostatné měření. L1 zachovat okamžité ticho při pause/mute/hidden/leave. Neuděluje GATE A ani rozšíření na jiné destinace.
