@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@CQ_HASH:intro_script@@; style-src @@CQ_HASH:intro_style@@; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<title>Christmas Quest | Language Skills Hub</title>
+<style>@@CQ_SLOT:intro_style@@</style>
+</head>
+<body>
+<main class="cq" id="cq-intro" hidden data-state="preflight" data-reveal="false" data-tagline="false" aria-label="Christmas Quest cinematic introduction">
+<header class="mast"><div class="identity"><svg class="sigil" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity=".55"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-opacity=".22"/><path d="M24 3V11M24 37V45M3 24H11M37 24H45" stroke="currentColor" stroke-width="1"/><path d="M29 12L27 27L19 36L21 21Z" fill="#d4b375" stroke="#e9d29d" stroke-width=".7"/><path d="M29 12L24 24L21 21Z" fill="#f5e4bd"/><circle cx="24" cy="24" r="1.7" fill="#171c24"/></svg><div><div class="eyebrow">Language Skills Hub</div><div class="brand">Conversation Lab</div></div></div><div class="edition">A festive world adventure</div></header>
+<section class="scene" aria-label="Cinematic sequence"><section class="preflight" id="preflight" aria-labelledby="gate-title" aria-describedby="gate-copy">
+<div class="preflight-art" aria-hidden="true"><img src="media/images/ba00e5ade1f03f20cea5043a9b471f221f03b6c9bb7c55dcdec41d6489e8952c.jpg" alt="" decoding="async"></div>
+<div class="preflight-copy">
+<div class="sound-medallion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a1 1 0 0 1-1-1v-6ZM21 13h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1v-6Z"/></svg></div>
+<div class="eyebrow">Christmas Quest &middot; Cinematic prologue</div>
+<h2 id="gate-title">Before the journey begins</h2>
+<p id="gate-copy">Choose whether to hear <strong>the intro and the game</strong>. You can change music and sound effects in Settings.</p>
+<div class="gate-actions">
+<button class="begin" type="button" id="start-sound"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5L6 9H3V15H6L11 19Z M15 8Q20 12 15 16M18 5Q25 12 18 19"/></svg>Continue with sound</button>
+<button class="control" type="button" id="start-muted"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5L6 9H3V15H6L11 19Z M16 9L22 15M22 9L16 15"/></svg>Continue without sound</button>
+</div>
+<div class="gate-meta"><span>10-second intro &middot; Starts when you're ready</span><button class="control" type="button" id="gate-skip">Skip intro</button></div>
+</div></section><div class="screen" id="cinematic-screen" hidden>
+<div class="picture">
+<video id="film" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture disableremoteplayback data-src-webm="intro-v1.2.webm" data-src-mp4="intro-v1.2.mp4"></video>
+<img class="still" id="first" src="media/images/ba00e5ade1f03f20cea5043a9b471f221f03b6c9bb7c55dcdec41d6489e8952c.jpg" alt="" decoding="async">
+<img class="still final" id="final" src="media/images/a08a4a34914b02a361daa28933e7bb460874b887b507f88d355c5ca05aebe325.jpg" alt="" decoding="async">
+<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+</div>
+<div class="title-panel" id="title-panel" aria-hidden="true"><div class="title-kicker">The journey begins</div><h1>Christmas <span class="quest-word">Quest</span></h1><div class="ornament"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0L12.2 7.8L20 10L12.2 12.2L10 20L7.8 12.2L0 10L7.8 7.8Z" fill="currentColor"/></svg></div><p class="tagline">One world. Many traditions. Your adventure begins.</p></div>
+</div></section>
+<footer class="bottom" id="cinematic-controls" hidden>
+<div class="progress-track" role="progressbar" aria-label="Intro progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-fill" id="fill"></div></div>
+<div class="controls"><div class="control-group">
+<button class="control" id="sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24"><path d="M11 5L6 9H3V15H6L11 19Z M16 9L22 15M22 9L16 15"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M11 5L6 9H3V15H6L11 19Z M15 8Q20 12 15 16M18 5Q25 12 18 19"/></svg><span id="sound-label">Sound off</span></button>
+<button class="control" id="play" type="button" aria-label="Pause intro"><svg id="play-icon" viewBox="0 0 24 24"><path d="M9 5V19M15 5V19"/></svg><span id="play-label">Pause</span></button>
+</div><div class="center-actions"><div class="status" id="status">A cinematic prologue</div></div><div class="control-group right"><button class="control" id="skip" type="button">Skip intro <svg viewBox="0 0 24 24"><path d="M5 5L15 12L5 19Z M19 5V19"/></svg></button></div></div>
+<p class="notice" id="notice" role="status" aria-live="polite"></p>
+</footer>
+</main>
+<script>@@CQ_SLOT:intro_script@@</script>
+</body>
+</html>

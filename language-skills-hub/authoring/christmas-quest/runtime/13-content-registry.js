@@ -1,0 +1,15 @@
+/* Only same-origin static scripts/styles; no requests through fetch or remote services.
+   Standalone build pre-registers the same files and embeds images. */
+window.CQ_CONTENT=(()=>{'use strict';const journals=new Map(),factories=new Map(),loaded=new Map(),styleOwners=new Map();
+const shared=new Set(['atlas.svg','compass.svg','lumi-elf.webp']);
+function asset(id,name){if(!/^[a-z0-9-]+\.(webp|svg)$/.test(name))throw Error('Invalid asset');const d=window.CQ_REGISTRY.get(id);const key=shared.has(name)?'assets/'+name:d?.content?'missions/'+d.content.folder+'/assets/'+name:null;if(!key)throw Error('Unregistered asset');return window.CQ_EMBED_ASSETS?.[key]||key}
+function setAsset(el,id,name){const url=asset(id,name);if(el.getAttribute('src')!==url)el.src=url;}
+function hydrate(root,id){for(const el of root.querySelectorAll('[data-cq-src]')){setAsset(el,id,el.dataset.cqSrc);el.removeAttribute('data-cq-src')}for(const el of root.querySelectorAll('[data-cq-srcset]')){el.srcset=asset(id,el.dataset.cqSrcset);el.removeAttribute('data-cq-srcset')}}
+function load(url,kind='script'){if(loaded.has(url))return loaded.get(url);const p=new Promise((resolve,reject)=>{const e=document.createElement(kind==='style'?'link':'script');if(kind==='style'){e.rel='stylesheet';e.href=url}else{e.src=url;e.async=false}e.onload=()=>resolve(e);e.onerror=()=>{e.remove();reject(Error('Cannot load '+url))};document.head.append(e)});loaded.set(url,p);p.catch(()=>loaded.delete(url));return p}
+function directory(id){const d=window.CQ_REGISTRY.get(id);if(!d?.content||!window.CQ.rules(id))throw Error('Chapter unavailable');return 'missions/'+d.content.folder+'/'}
+async function journal(id){if(!journals.has(id))await load(directory(id)+window.CQ_REGISTRY.get(id).content.journal);if(!journals.has(id))throw Error('Missing journal');return journals.get(id)}
+async function mission(id){if(!factories.has(id)){const dir=directory(id);const descriptor=window.CQ_REGISTRY.get(id).content;for(const script of descriptor.sharedScripts||[])await load(script);for(const script of descriptor.scripts)await load(dir+script)}if(!factories.has(id))throw Error('Missing chapter factory');return factories.get(id)}
+async function style(id){if(window.CQ_STANDALONE){const el=document.getElementById('cq-mission-css-'+id.toLowerCase());if(!el)throw Error('Missing embedded mission CSS');const owner=Symbol();styleOwners.set(id,owner);el.media='all';return ()=>{if(styleOwners.get(id)===owner){el.media='not all';styleOwners.delete(id)}}}const url=directory(id)+window.CQ_REGISTRY.get(id).content.stylesheet;const el=await new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href=url;link.onload=()=>resolve(link);link.onerror=()=>{link.remove();reject(Error('Cannot load '+url))};document.head.append(link)});return ()=>el.remove()}
+
+return Object.freeze({asset,setAsset,hydrate,journal,mission,style,registerJournal:(id,data)=>{if(journals.has(id))throw Error('Duplicate journal');journals.set(id,data)},registerMission:(id,factory)=>{if(factories.has(id))throw Error('Duplicate mission');factories.set(id,factory)}})})();
+

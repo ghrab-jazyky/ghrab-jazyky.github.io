@@ -6,6 +6,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const {execFileSync}=require('node:child_process');
 const cqIntro=require('./cq-intro-release.cjs');
 const root=path.resolve(__dirname,'..');
+require('./build-cq-modular.cjs').assertGenerated(root); // CQ source/generated consistency; authoring stays excluded
 const output=path.join(root,'release-preview','site'),evidence=path.join(root,'release-preview','evidence');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=p=>fs.readFileSync(path.join(root,p));
