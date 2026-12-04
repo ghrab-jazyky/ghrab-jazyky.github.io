@@ -57,16 +57,16 @@ const tests=String.raw`
   });
   await scenario('D05 QA: actual Mexico task S02, A2 ambience, pause/resume, leave',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
    await observeD05(page);await unlock();
-   const last=await seedCountry(page,'MX');
-   await page.locator('#mxAccess summary').click();
-   await page.locator('#mxInventory [data-object="'+last+'"]').click();
-   await heard(page,files.auroraS02);
-   await waitForSound(page,files.auroraA2);
+   const last=await seedCountry(page,'MX');console.log('D05 QA MX seeded last='+last);
+   await page.locator('#mxAccess summary').click();console.log('D05 QA MX opened access list');
+   await page.locator('#mxInventory [data-object="'+last+'"]').click();console.log('D05 QA MX clicked target');
+   await heard(page,files.auroraS02);console.log('D05 QA MX S02 heard');
+   await waitForSound(page,files.auroraA2);console.log('D05 QA MX A2 heard');
    assert.equal(await page.locator('audio[loop]').count(),1);
    await page.locator('#mxPause').click();
    await page.locator('audio').first().waitFor({state:'detached'});
    await page.waitForTimeout(500);assert.equal(await page.locator('audio').count(),0);
-   await page.locator('#mxPause').click();await waitForSound(page,files.auroraA2);
+   await page.locator('#mxPause').click();console.log('D05 QA MX resume clicked');await waitForSound(page,files.auroraA2);console.log('D05 QA MX A2 resumed');
    assert.equal(await page.locator('audio[loop]').count(),1);
    await page.locator('nav [data-go="atlas"]').click();await waitForSound(page,files.auroraA1);
    assert.equal(await page.locator('audio[src$="A2_teple_prostredi.mp3"]').count(),0);
@@ -113,5 +113,13 @@ const tests=String.raw`
 const anchor="  await scenario('Aurora Iceland cues, ambience, pause and atlas'";
 once(anchor,tests+'\n'+anchor);
 once("   await waitForCue(page,files.auroraS04);\n   assert.equal", "   await waitForCue(page,files.auroraS04);\n   await waitForCue(page,files.auroraS05);\n   console.log('D05 PASS S04 followed by S05 in actual Island reward');\n   assert.equal");
+// Diagnostic retest: run only added D05 scenarios and the original Island reward
+// scenario with S05 assertion. Other original regressions already passed on this SHA.
+// Continue after a failed scenario to collect independent evidence, then fail suite.
+once('  async function scenario(label,options,exercise){','  const d05Failures=[];\n  async function scenario(label,options,exercise){\n   if(!label.startsWith("D05 QA:")&&!label.startsWith("Aurora Iceland cues"))return;');
+once('   }finally{await context.close()}','   }catch(error){const msg=String(error?.message||error).replace(/[A-Za-z0-9+/=]{160,}/g,"[long payload omitted]").split("\\n").slice(0,5).join(" | ").slice(0,390);console.log("D05 QA FAIL "+label+": "+msg);d05Failures.push(label+": "+msg);}finally{await context.close()}');
+const end='  });\n });\n}';
+a.ok(s.trimEnd().endsWith(end));
+s=s.trimEnd().slice(0,-end.length)+end.replace(' });\n}',"  assert.equal(d05Failures.length,0,'D05 targeted scenario failures: '+d05Failures.join('; ').slice(0,400));\n });\n}")+'\n';
 const out=path.join(path.dirname(file),'christmas-quest-d05-evidence.browser.test.cjs');
 fs.writeFileSync(out,s);console.log('D05 QA overlay: exact original fixture, six targeted checks, separate test only.');
