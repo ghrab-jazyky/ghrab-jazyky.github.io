@@ -1,0 +1,85 @@
+name: Aurora D11 WebKit targeted Island retest (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-island-pilot-webkit-retest.yml'
+      - 'docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  webkit:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d80863ba65fc2a63d3348908bdc9a6a83ae3673
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_ISLAND_P3_STATIC
+          run-id: 47317368117
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-pilot-p3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Recover exact tested tree
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-pilot-p3"
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$E/PILOT_PATCH.sha256")" "$E/PILOT_P3.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/PILOT_P3.patch"
+          test "$(git write-tree)" = 23d75aac866bae2d538f40d08ca60323e6a58890
+          echo '3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/PILOT_BROWSER_OVERLAY.cjs" "$PWD"
+      - name: Install WebKit in runner only
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps webkit
+      - name: Seven actual Island scenarios, complete bounded diagnostics
+        working-directory: candidate
+        shell: bash
+        env:
+          CQ_INTRO_ENGINE: webkit
+          PILOT_PHASE: pilot
+          PILOT_EVIDENCE: ${{ runner.temp }}/aurora-pilot-webkit
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          mkdir -p "$PILOT_EVIDENCE"
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-pilot-evidence.browser.test.cjs > "$RUNNER_TEMP/webkit.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/webkit.log" "$PILOT_EVIDENCE/REPORT.txt" <<'PY'
+          import sys,re
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          keep=[x for x in lines if re.search(r'PILOT_|PASS webkit|^\s*(?:[✔✖ℹ]|AssertionError|Error:|test at)|Timeout|locator\.|Call log',x)]
+          out=('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',x)[:650] for x in keep[-60:]))[:7500]
+          Path(sys.argv[2]).write_text(out);print(out)
+          PY
+          rm -f "$RUNNER_TEMP/webkit.log"
+          git diff --exit-code
+          test "$status" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_ISLAND_WEBKIT_RETEST
+          path: ${{ runner.temp }}/aurora-pilot-webkit/
+          if-no-files-found: warn
+          retention-days: 14
