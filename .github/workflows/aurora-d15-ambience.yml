@@ -1,0 +1,176 @@
+name: Aurora D15 ambience envelope build and targeted browsers (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d15-ambience.yml'
+      - 'docs/christmas-quest/aurora/D15_AMBIENCE_OVERLAY.cjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/D15_AMBIENCE_OVERLAY.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D14_BUILD
+          run-id: 47368552632
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d14-build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Recover pinned D14 candidate, apply ambience-only change and canonical build
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 1b4d1ee88dac207e213e4e31f7562525e0326f58
+          test "$(git status --porcelain)" = ''
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47368552632" --jq '.conclusion' | grep -Fx success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15858028740" --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' | grep -Fx $'15858028740\tsha256:5dac6d0835c7c5c7b23bd4f53b05a58eb42180e70ad55710d0bc3a8b230ee368\tfalse\t47368552632'
+          E="$RUNNER_TEMP/aurora-d14-build"
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$E/D14_PATCH.sha256")" "$E/D14_CANDIDATE.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/D14_CANDIDATE.patch"
+          test "$(git write-tree)" = 35823dcbe32f2556ccc5e575aa7d170e0984c283
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/D15_AMBIENCE_OVERLAY.cjs" "$PWD"
+          python3 - <<'PY'
+          import subprocess
+          expected={'language-skills-hub/authoring/christmas-quest/runtime/30-audio.js','language-skills-hub/tests/christmas-quest-d05-audio.test.cjs'}
+          actual=set(subprocess.check_output(['git','diff','--name-only']).decode().splitlines())
+          assert expected==actual, sorted(expected^actual)
+          PY
+          node --check language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
+          node --check language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
+          node tools/build-cq-modular.cjs --write
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs language-skills-hub/tests/christmas-quest-d05-audio.test.cjs
+          git add .github/workflows/cq-intro-v12.yml docs/christmas-quest/aurora/ASSET_REGISTRY.md docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json docs/christmas-quest/aurora/DECISION_LOG.md language-skills-hub/authoring/christmas-quest/runtime/16-island-ui.js language-skills-hub/authoring/christmas-quest/runtime/30-audio-events.js language-skills-hub/authoring/christmas-quest/runtime/30-audio.js language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-is.css language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs language-skills-hub/tests/christmas-quest-d05-audio.test.cjs language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3 language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json tools/cq-intro-release.cjs
+          python3 - <<'PY'
+          import subprocess
+          expected=set('''.github/workflows/cq-intro-v12.yml
+          docs/christmas-quest/aurora/ASSET_REGISTRY.md
+          docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json
+          docs/christmas-quest/aurora/DECISION_LOG.md
+          language-skills-hub/authoring/christmas-quest/runtime/16-island-ui.js
+          language-skills-hub/authoring/christmas-quest/runtime/30-audio-events.js
+          language-skills-hub/authoring/christmas-quest/runtime/30-audio.js
+          language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-is.css
+          language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
+          language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
+          language-skills-hub/tests/christmas-quest-d05-audio.test.cjs
+          language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3
+          language-skills-hub/konverzace/christmas-quest/index.html
+          language-skills-hub/version.json
+          tools/cq-intro-release.cjs'''.split())
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only']).decode().splitlines())
+          assert expected==actual,sorted(expected^actual)
+          print('D15_SCOPE PASS same 15 authorized paths; only D14 approved new bell; ambience envelope changes')
+          PY
+          git diff --exit-code
+          E="$RUNNER_TEMP/aurora-d15-build"
+          mkdir -p "$E"
+          git diff --cached --binary --full-index > "$E/D15_CANDIDATE.patch"
+          git write-tree > "$E/D15_TREE.txt"
+          sha256sum "$E/D15_CANDIDATE.patch" > "$E/D15_PATCH.sha256"
+          sha256sum language-skills-hub/konverzace/christmas-quest/index.html > "$E/D15_GAME.sha256"
+          cat "$E/D15_TREE.txt" "$E/D15_GAME.sha256"
+          wc -c language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3
+          echo 'D15_BUILD PASS; full independent successor proof and static suite still required'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_D15_BUILD
+          path: ${{ runner.temp }}/aurora-d15-build/
+          if-no-files-found: error
+          retention-days: 14
+  browser:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1b4d1ee88dac207e213e4e31f7562525e0326f58
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D15_BUILD
+          path: ${{ runner.temp }}/aurora-d15-build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Recover exact D15 build
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-d15-build"
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$E/D15_PATCH.sha256")" "$E/D15_CANDIDATE.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/D15_CANDIDATE.patch"
+          test "$(git write-tree)" = "$(cat "$E/D15_TREE.txt")"
+          sha256sum --check "$E/D15_GAME.sha256"
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+      - name: Install browser in isolated runner
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual R1B visual lifecycle and D15 approved bell
+        working-directory: candidate
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          CQ_R1_EVIDENCE: ${{ runner.temp }}/aurora-d15-browser
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          mkdir -p "$CQ_R1_EVIDENCE"
+          tests=(christmas-quest-island-r1.browser.test.cjs)
+          if [[ "$CQ_INTRO_ENGINE" != firefox ]]; then tests+=(christmas-quest-island-r2.browser.test.cjs); fi
+          for test in "${tests[@]}"; do
+            status=0
+            node --test "language-skills-hub/tests/$test" > "$RUNNER_TEMP/d14-browser.log" 2>&1 || status=$?
+            python3 - "$RUNNER_TEMP/d14-browser.log" "$CQ_R1_EVIDENCE/$test.txt" <<'PY'
+          import sys,re
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          keep=[x for x in lines if re.search(r'R1_PASS|R1B_PHASES|R1B_FREEZE|R1_GEOMETRY_DELTA|D14_PASS|PASS (?:chromium|webkit|firefox)|^\s*(?:[✔✖ℹ]|AssertionError|Error:|test at)|Timeout|locator\.|Call log',x)]
+          out=('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',x)[:700] for x in keep[-65:]))[:10000]
+          Path(sys.argv[2]).write_text(out);print(out)
+          PY
+            rm -f "$RUNNER_TEMP/d14-browser.log"
+            test "$status" -eq 0
+          done
+          git diff --exit-code
+          echo 'D15_TARGETED_BROWSER PASS'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_D15_BROWSER_${{ matrix.engine }}
+          path: ${{ runner.temp }}/aurora-d15-browser/
+          if-no-files-found: warn
+          retention-days: 14
