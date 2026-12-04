@@ -61,9 +61,11 @@ D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A
 | D05-T03 | Stávající cílená Chromium/WebKit sada | PASS oba, CI 47309150022; ne celý herní průchod |
 | D05-T04 | Pět aktivních nových vzorků v kontextu | OWNER PASS 5/5, komentáře 7408157552 a 7408171451 |
 | D05-T05 | A3 vhodný interiér | DEFERRED rozhodnutím vlastníka; soubor zachovat, neaktivovat |
-| D05-T06 | Cílené nové události S02/S05/S06/S07, A2, mute, pause, A3 | IN PROGRESS; CI 47312839379, výsledek nepředjímat |
+| D05-T06 | Cílené nové události S02/S05/S06/S07, A2, mute, pause, A3 | Chromium 6/6 PASS; WebKit PASS; CI 47313886368 |
 | D05-T07 | Celkové ruční posouzení kvality, hlasitosti, nerušivosti, přechodů, pauzy, mute, původních médií | 7/7 položek dosud NEPOTVRZENO; není FAIL; automatické důkazy evidovat odděleně |
 | D05-T08 | Fyzické iOS/iPadOS, opakované přerušení a poslech švu | NOT RUN |
 | D05-T09 | H01 a výchozí režim zvuku | Beze změny; H01 neschváleno, rozhodnutí před S2 |
 
 PR #215: #issuecomment-7407911509, #issuecomment-7408157552, #issuecomment-7408171451; následný výslovný souhlas vlastníka 4. 12. 2026 s variantou B pro A3.
+
+D05.2: přesně šest nových cílených scénářů v oddělené QA kopii stávající browser sady, původní regresní sada doložena CI 47309150022. S06 nový egg jednou, MX S02/A2/pauza/návrat, ES S07 bez duplikace, ES mute bez audio požadavků a se save, CO skutečný sandbox pause/resume, IS S04 → S05. D05.2 QA 47313886368: Chromium PASS 6/6 cílených scénářů; WebKit PASS. Předchozí pokusy 47312839379 a 47313486832 odhalily neplatné testovací fixtures MX (chybějící checkpoint), CO (chybějící validní data artefaktu PH); oprava pouze QA přípravy. Runtime a schválené MP3 nezměněny.
