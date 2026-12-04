@@ -1,0 +1,75 @@
+name: Aurora D05.2 targeted real-game audio QA (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d05-targeted-audio.yml'
+      - 'docs/christmas-quest/aurora/D05_TARGETED_BROWSER_OVERLAY.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: aurora-d05-targeted-audio
+  cancel-in-progress: false
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c73d2835a1965c92ca8a6b9466c14ebd3afe1be2
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/D05_TARGETED_BROWSER_OVERLAY.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify unchanged candidate and prepare separate QA test
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = c73d2835a1965c92ca8a6b9466c14ebd3afe1be2
+          echo '77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/D05_TARGETED_BROWSER_OVERLAY.cjs" "$PWD"
+          node --check language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+          git diff --exit-code HEAD
+      - name: Install test dependencies in runner only
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Run actual D05 events plus existing browser suite
+        working-directory: candidate
+        shell: bash
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs > "$RUNNER_TEMP/d05-qa.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/d05-qa.log" <<'PY'
+          import sys, re
+          from pathlib import Path
+          lines = Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          relevant = [x for x in lines if re.search(r'D05 PASS|D05 QA|^\s*(?:[✔✖ℹ]|ok |not ok|# (?:tests|pass|fail)|AssertionError|Error:|test at)|(?:timeout|TimeoutError)', x)]
+          print(('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}', '[long payload omitted]', x)[:450] for x in relevant[-60:]))[:7500])
+          PY
+          rm -f "$RUNNER_TEMP/d05-qa.log"
+          git diff --exit-code HEAD
+          test "$status" -eq 0
