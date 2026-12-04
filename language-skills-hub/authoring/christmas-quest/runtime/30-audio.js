@@ -6,12 +6,14 @@ const cueFiles=Object.freeze({
  S07:'audio/S07_dopis.mp3',
  S03:'audio/S03_chyba.mp3',
  S04:'audio/S04_artefakt.mp3',
+ I01:'audio/I01_zvonek.mp3',
  I02:'audio/I02_kroky_snih.mp3'
 });
 const ambientFiles=Object.freeze({A1:'audio/A1_zimni_prostredi.mp3',A2:'audio/A2_teple_prostredi.mp3',A3:'audio/A3_ohen.mp3'});
 const lastCueAt=new Map(),legacyEffects=new Set();
 let ctx=null,musicTimer=null,musicIndex=0,legacyNote=null,atlasJingle=null;
 let ambience=null,activeCue=null,ambienceKey=null,pendingD05Award=null,childAudioPaused=false;
+let ambienceFade=null,ambienceTarget=undefined;
 const ambienceUnavailable=new Set();
 function gameAudioBlocked(){
  return document.hidden||document.documentElement.dataset.cqAccess!=='developer'||isPaused()||(view==='scene'&&childAudioPaused)||
@@ -26,10 +28,10 @@ function releaseSample(sample){
  audio.load();
  audio.remove();
 }
-function startSample(src,loop,onStop){
+function startSample(src,loop,onStop,initialVolume=1){
  const audio=document.createElement('audio'),events=new AbortController();
  const sample={audio,events};
- audio.hidden=true;audio.preload='none';audio.loop=loop;
+ audio.hidden=true;audio.preload='none';audio.loop=loop;audio.volume=initialVolume;
  audio.addEventListener('ended',()=>onStop(sample),{signal:events.signal,once:true});
  audio.addEventListener('error',()=>onStop(sample,'mediaError'),{signal:events.signal,once:true});
  document.body.append(audio);audio.src=src;
@@ -94,7 +96,9 @@ function tone(freq,volume,duration,music=false){
  }catch(_){}
 }
 function chime(f=523){if(state.settings.effects&&!gameAudioBlocked()&&!['S04','S05'].includes(activeCue?.key))tone(f,.055,.45)}
+function clearAmbienceFade(){clearInterval(ambienceFade);ambienceFade=null;ambienceTarget=undefined;}
 function stopMusic(){
+ clearAmbienceFade();
  clearInterval(musicTimer);musicTimer=null;
  legacyNote?.stop();legacyNote=null;
  const previous=ambience;
@@ -106,20 +110,56 @@ function stopLegacyEffects(){
 }
 function stopEffects(){stopCue();stopLegacyEffects()}
 function stopGameAudio(){stopMusic();stopEffects()}
+
+// Ordinary ambience changes use a sequential envelope, never overlapping
+// samples. All pre-existing hard-stop boundaries continue to use stopMusic.
+function fadeAmbience(sample,to,done,target=undefined){
+ clearAmbienceFade();
+ ambienceTarget=target;
+ const from=sample.audio.volume,started=performance.now();
+ if(from===to){clearAmbienceFade();done?.();return}
+ const step=()=>{
+  if(ambience!==sample){clearAmbienceFade();return}
+  if(gameAudioBlocked()||!state.settings.music){stopMusic();return}
+  const t=Math.min(1,Math.max(0,(performance.now()-started)/240));
+  sample.audio.volume=from+(to-from)*t;
+  if(t===1){clearAmbienceFade();done?.()}
+ };
+ ambienceFade=setInterval(step,25);
+}
 function startMusic(){
- if(gameAudioBlocked()||atlasJingle||!state.settings.music)return;
+ if(gameAudioBlocked()||!state.settings.music){stopMusic();return}
+ if(atlasJingle)return;
  const key=d05AmbientKey(view,activeId,state.checkpoints?.[activeId]);
- if(ambienceKey===key&&(ambience||musicTimer))return;
- if(ambience||musicTimer)stopMusic();
- if(key===null)return;
+ if(key===null){stopMusic();return}
+ if(ambienceFade!==null&&ambienceTarget===key)return;
+ if(ambienceKey===key&&(ambience||musicTimer)){
+  if(ambience&&ambienceTarget!==undefined)fadeAmbience(ambience,1);
+  return;
+ }
+ if(ambience){
+  const previous=ambience;
+  fadeAmbience(previous,0,()=>{
+   if(ambience!==previous)return;
+   stopMusic();startMusic();
+  },key);
+  return;
+ }
+ if(musicTimer)stopMusic();
  if(Object.hasOwn(ambientFiles,key)){
   if(ambienceUnavailable.has(key))return;
   ambienceKey=key;
-  ambience=startSample(ambientFiles[key],true,(failed,reason)=>{
+  const sample=startSample(ambientFiles[key],true,(failed,reason)=>{
    if(ambience!==failed)return;
-   ambience=null;ambienceKey=null;releaseSample(failed);
+   clearAmbienceFade();ambience=null;ambienceKey=null;releaseSample(failed);
    if(reason==='mediaError'||reason==='NotSupportedError')ambienceUnavailable.add(key);
-  });
+  },0);
+  ambience=sample;
+  // Do not spend the fade-in while buffering. WebKit/iOS may ignore
+  // element volume; preserve normal playback without promising an iOS fade.
+  sample.audio.addEventListener('playing',()=>{
+   if(ambience===sample&&ambienceTarget===undefined&&!gameAudioBlocked()&&state.settings.music)fadeAmbience(sample,1);
+  },{signal:sample.events.signal,once:true});
   return;
  }
  if(key!=='legacy')return;
@@ -135,7 +175,7 @@ function retryAmbience(event){
 document.addEventListener('click',retryAmbience);
 document.addEventListener('keydown',retryAmbience);
 window.addEventListener('pagehide',()=>{cancelD05Award();stopGameAudio()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelD05Award()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelD05Award();stopGameAudio()}});
 new MutationObserver(()=>{
  if(document.documentElement.dataset.cqAccess!=='developer'){cancelD05Award();stopGameAudio()}
 }).observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});

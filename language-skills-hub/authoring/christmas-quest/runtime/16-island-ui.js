@@ -9,9 +9,42 @@ const motion=window.CQ_IS_MOTION_FACTORY(),rawPack=()=>M[lang][C.band(level)],pu
 const sync=()=>{state=host.state();lang=host.lang();level=host.level();view=host.view()};
 let presentationEntered=false;
 const pilotScene=$('scene');
-pilotScene.classList.add('aurora-island-pilot');
+pilotScene.classList.add('aurora-island-pilot','aurora-island-r1');
+// Pure decorative layers share the existing world coordinate system and never
+// intercept input or move the artwork, clues, objects or interactive hitboxes.
+const cinematicDepth=document.createElement('div');
+cinematicDepth.className='aurora-depth';
+cinematicDepth.setAttribute('aria-hidden','true');
+for(const kind of ['window','lantern','far-mist','near-mist']){
+ const layer=document.createElement('span');
+ layer.className='aurora-depth-'+kind;
+ cinematicDepth.append(layer);
+}
+$('snow').before(cinematicDepth);
+// All decorative phases are driven by the existing presentation controller's
+// single RAF. Advance only during active full-motion frames. Pause preserves
+// the last painted phase; resume begins from it, with no background catch-up.
+const depthLayers=[...cinematicDepth.children];
+let depthTime=0,depthLast=null;
+function paintDepth(){
+ const t=depthTime/1000,w=(period,offset=0)=>(1+Math.sin(t*2*Math.PI/period+offset))/2;
+ const values=[.42+.44*w(4.7),.46+.49*w(3.2,.7),.28+.20*w(18,.4),.36+.26*w(11,1.3)];
+ depthLayers.forEach((layer,i)=>layer.style.setProperty('--aurora-depth-opacity',values[i].toFixed(4)));
+ depthLayers[2].style.setProperty('--aurora-depth-shift',(-7+14*w(18,.4)).toFixed(3)+'%');
+ depthLayers[3].style.setProperty('--aurora-depth-shift',(7-14*w(11,1.3)).toFixed(3)+'%');
+}
+const presentationMotion={
+ init(){motion.init();paintDepth()},
+ set(active){depthLast=null;motion.set(active)},
+ tick(ts,mood,quality){
+  motion.tick(ts,mood,quality);
+  if(depthLast===null){depthLast=ts;return}
+  const elapsed=ts-depthLast;if(elapsed<32)return;
+  depthLast=ts;depthTime+=Math.min(elapsed,100);paintDepth();
+ }
+};
 const presentation=window.CQ_CINEMATIC_PRESENTATION({
- motion,read:()=>({entered:presentationEntered&&view==='scene'&&!disposed,paused,hidden:document.hidden,reduced:reduced(),quality:state.settings.quality,autoLow,mood:root.querySelector('.north').dataset.mood}),
+ motion:presentationMotion,read:()=>({entered:presentationEntered&&view==='scene'&&!disposed,paused,hidden:document.hidden,reduced:reduced(),quality:state.settings.quality,autoLow,mood:root.querySelector('.north').dataset.mood}),
  onMode:mode=>{pilotScene.dataset.auroraMotion=mode},
  onAutoLow:()=>{autoLow=true;applyQuality()},
  requestFrame:fn=>requestAnimationFrame(fn),cancelFrame:id=>cancelAnimationFrame(id)
@@ -59,7 +92,7 @@ function renderScene(){placeHint();let x=p(),pair=roleNeeded(),blocked=pair&&rol
  let title=t(phaseKeys[idx]),description='',image=null,symbol='';if(x.claim){title=t('revealTitle');description=pack().reveal+' '+t('fiction');image='shoe.webp'}else if(x.selection){title=t('phaseReveal');description=t('found');image='shoe.webp'}else if(chapter()==='tracks'){title=t('phaseTracks')+' · '+t('trackRound')+' '+(x.trail+1)+'/3'}else if(area==='bell'){title=t('bell');description=t(state.eggs.includes('IS_BELL')?'egg':'bellMsg');image='bell.svg'}else if(area==='fence'){title=t('fence');description=t('fenceMsg')}
  setText('inspectTitle',title);setText('inspectText',description);$('inspection').hidden=!image&&!description;show('inspectArt',!!image);$('inspectArt').classList.toggle('artifact-reveal',!!x.selection&&!x.claim);if(image){setImage($('inspectImage'),image);$('inspectImage').alt=title}$('inspectSymbol').textContent=symbol;applyQuality();if(sceneFocus&&['tracks','reveal','complete'].includes(chapter()))pictureOnly=false;renderSceneFocus();if(detailKind)renderDetail()}
 function setImage(el,name){host.setAsset(el,name)}
-function inspect(a){if(!interactionAllowed())return;area=a;if(a==='window'){if(p().window&&state.mode==='pair'){feedback='pairNote';renderScene();return}openDetail('window');return}if(a==='sled'){if(p().trail<3){feedback='earlySled';renderScene();return}if(p().sled&&state.mode==='pair'){feedback='pairNote';renderScene();return}openDetail('sled');return}if(a==='bell'){let result=dispatch('bell');feedback=result==='egg'?'egg':'bellMsg';if(state.settings.effects&&result!=='egg')chime(659);let bell=root.querySelector('.obj-bell');bell.classList.remove('bell-ring');requestAnimationFrame(()=>bell.classList.add('bell-ring'))}else if(a==='mailbox')feedback=p().sled?'boxTask':'earlyBox';else if(a==='fence')feedback='fenceMsg';renderScene()}
+function inspect(a){if(!interactionAllowed())return;area=a;if(a==='window'){if(p().window&&state.mode==='pair'){feedback='pairNote';renderScene();return}openDetail('window');return}if(a==='sled'){if(p().trail<3){feedback='earlySled';renderScene();return}if(p().sled&&state.mode==='pair'){feedback='pairNote';renderScene();return}openDetail('sled');return}if(a==='bell'){let result=dispatch('bell');feedback=result==='egg'?'egg':'bellMsg';let bell=root.querySelector('.obj-bell');bell.classList.remove('bell-ring');requestAnimationFrame(()=>bell.classList.add('bell-ring'))}else if(a==='mailbox')feedback=p().sled?'boxTask':'earlyBox';else if(a==='fence')feedback='fenceMsg';renderScene()}
 const sampleDialog=$('sampleDialog');let sampleChoice=null,sampleOrigin=null;
 function openSample(o,round,i,origin){if(!interactionAllowed()||chapter()!=='tracks'||round!==p().trail||sampleDialog.open)return;sampleChoice={id:o.id,round};sampleOrigin=origin;dragStop();setText('sampleHeading',t('sampleTitle')+' '+(i+1));setImage($('sampleImage'),trackImage(o));$('sampleImage').alt=trackLabel(o);sampleDialog.showModal();$('sampleBack').focus({preventScroll:true})}
 function closeSample(confirm=false){let chosen=sampleChoice,origin=sampleOrigin;sampleChoice=null;sampleOrigin=null;if(sampleDialog.open)sampleDialog.close();if(confirm&&chosen){followTrack(chosen.id,chosen.round);if(chosen.round===p().trail&&origin?.isConnected)origin.focus({preventScroll:true})}else if(origin?.isConnected)origin.focus({preventScroll:true})}
@@ -105,7 +138,7 @@ frameEl.addEventListener('focusin',e=>{if(e.target.matches('.hotspot,.trail-mark
 function giveHint(){if(!interactionAllowed()||p().claim||p().selection)return;hintCount=Math.min(3,hintCount+1);let k=({frost:'F',tracks:'T',sled:'S',hideout:'B'})[chapter()];if(!k)return;feedback='hint'+k+hintCount;renderScene();if(hintCount===3)focusNext()}
 function focusNext(){let a=nextArea();if(chapter()==='tracks'||chapter()==='hideout'){resetCamera();let b=root.querySelector(chapter()==='tracks'?'.trail-marker[data-track="match"]':'.mailbox-marker[data-shape="'+puzzle().target+'"]');b?.focus({preventScroll:false})}else if(a)focusArea(a)}
 function applyQuality(){document.documentElement.classList.toggle('reduced',reduced());document.documentElement.classList.toggle('motion-off',state.settings.reducedMotion==='off');document.documentElement.classList.toggle('lowfx',state.settings.quality==='performance'||state.settings.quality==='auto'&&autoLow);document.documentElement.classList.toggle('paused',paused||document.hidden);presentation.sync();decorativeCamera()}
-function makeSnow(){let f=document.createDocumentFragment();for(let i=0;i<18;i++){let n=document.createElement('i');n.className='flake';n.style.left=((i*73+13)%100)+'%';n.style.width=n.style.height=(i%3+1)+'px';n.style.animationDuration=(6+i%7)+'s';n.style.animationDelay=-(i%12)+'s';f.append(n)}$('snow').append(f)}
+function makeSnow(){let f=document.createDocumentFragment();for(let i=0;i<18;i++){let n=document.createElement('i');n.className='flake '+(i%3===0?'flake-near':'flake-far');n.style.left=((i*73+13)%100)+'%';n.style.width=n.style.height=(i%3+1)+'px';n.style.animationDuration=(6+i%7)+'s';n.style.animationDelay=-(i%12)+'s';f.append(n)}$('snow').append(f)}
 function scheduleFrame(){presentation.sync();decorativeCamera()}
 all('[data-area]').forEach(b=>b.addEventListener('click',()=>inspect(b.dataset.area)));all('[data-shape]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.shape)));$('claim').addEventListener('click',claim);$('revealNext').addEventListener('click',()=>nav('passport'));
 $('sceneExpand').addEventListener('click',()=>sceneFocus?exitSceneFocus():enterSceneFocus());$('sceneToolsToggle').addEventListener('click',()=>{pictureOnly=!pictureOnly;renderSceneFocus();camera()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sceneFocus&&!root.querySelector('dialog[open]')&&!host.cinemaActive()){e.preventDefault();exitSceneFocus()}},{signal});

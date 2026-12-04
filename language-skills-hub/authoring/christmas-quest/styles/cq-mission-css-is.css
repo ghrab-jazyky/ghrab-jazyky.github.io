@@ -234,8 +234,39 @@ html #scene.scene-focus .investigation .stack > button {
 @keyframes aurora-pilot-sky{from{opacity:.42}to{opacity:.78}}
 .aurora-island-pilot .window-glow.lit{background:radial-gradient(ellipse,#f7ca7252,transparent 70%)}
 .aurora-island-pilot .flake{opacity:.40}
-.aurora-island-pilot[data-aurora-motion="static"] .aurora,.aurora-island-pilot[data-aurora-motion="idle"] .aurora,.aurora-island-pilot[data-aurora-motion="paused"] .aurora{animation:none!important;opacity:.46}
+.aurora-island-pilot[data-aurora-motion="static"] .aurora,.aurora-island-pilot[data-aurora-motion="idle"] .aurora,.aurora-island-pilot[data-aurora-motion="disposed"] .aurora{animation:none!important;opacity:.46}
 .aurora-island-pilot:not([data-aurora-motion="full"]) .aurora::after{transform:none;transition:none}
-.aurora-island-pilot:not([data-aurora-motion="full"]) .snow{display:none!important}
+.aurora-island-pilot:not([data-aurora-motion="full"]):not([data-aurora-motion="paused"]) .snow{display:none!important}
 .aurora-island-pilot :is(.camera-controls button,.access-areas summary,.investigation button,.hotspot,.trail-marker,.mailbox-marker):focus-visible{outline:3px solid #f3d58e;outline-offset:3px}
 @media(max-width:600px){.aurora-island-pilot .scene-frame{border-radius:12px}.aurora-island-pilot .investigation{border-radius:14px}}
+
+/* D13 / CQ-CINE-04R: localized light and independent depth, Island only.
+   Existing illustration, objects and camera geometry stay byte-for-byte unchanged.
+   Layers composite opacity/transform, no new renderer, RAF, media or requests. */
+.aurora-island-r1{--aurora-line:#7891a5}
+.aurora-island-r1 .field-task,.aurora-island-r1 .page-head .tag,.aurora-island-r1 .case-progress .chapter,.aurora-island-r1 .camera-controls button,.aurora-island-r1 .access-areas,.aurora-island-r1 .investigation .stack button:not(.primary){border-color:var(--aurora-line)}
+.aurora-island-r1 .case-progress .chapter.current{border-color:var(--aurora-gold)}
+.aurora-island-r1 .aurora-depth{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.aurora-island-r1 .aurora-depth>span{position:absolute;display:block;pointer-events:none;animation:none}
+.aurora-island-r1 .aurora-depth-window{inset:0;mix-blend-mode:screen;opacity:.58;background:radial-gradient(ellipse 20% 39% at 8% 36%,#ffb34e65 0%,#ffca6c30 42%,transparent 100%),radial-gradient(ellipse 15% 23% at 38% 44%,#ffcf7630,transparent 95%),radial-gradient(ellipse 27% 12% at 16% 73%,#fdb96638,transparent 100%)}
+.aurora-island-r1 .aurora-depth-lantern{inset:0;mix-blend-mode:screen;opacity:.65;background:radial-gradient(ellipse 8% 16% at 92% 23%,#ffd58d8a 0%,#ffaf3a40 35%,transparent 100%),radial-gradient(ellipse 24% 15% at 83% 65%,#ffc47342,transparent 100%)}
+.aurora-island-r1 .aurora-depth-far-mist{left:-15%;width:130%;top:53%;height:28%;opacity:.34;background:radial-gradient(ellipse 29% 42% at 24% 52%,#accde54d,transparent 100%),radial-gradient(ellipse 34% 39% at 75% 40%,#c9dded50,transparent 100%);transform:translateX(-4%)}
+.aurora-island-r1 .aurora-depth-near-mist{left:-20%;width:140%;top:73%;height:34%;opacity:.42;background:radial-gradient(ellipse 25% 35% at 13% 65%,#d1e4f471,transparent 100%),radial-gradient(ellipse 25% 32% at 88% 55%,#c0d8ed66,transparent 100%);transform:translateX(5%)}
+.aurora-island-r1 .flake-far{opacity:.33}
+.aurora-island-r1 .flake-near{opacity:.67;box-shadow:0 0 3px #fff8}
+.aurora-island-r1[data-aurora-motion="paused"] :is(.aurora,.aurora-depth>span,.flake){animation-play-state:paused!important}
+.aurora-island-r1:is([data-aurora-motion="idle"],[data-aurora-motion="disposed"]) .aurora-depth{display:none}
+.aurora-island-r1[data-aurora-motion="static"] :is(.aurora-depth-far-mist,.aurora-depth-near-mist){opacity:.22;transform:none}
+.reduced .aurora-island-r1 .aurora-depth>span,.lowfx .aurora-island-r1 .aurora-depth>span{animation:none!important;transform:none}
+.reduced .aurora-island-r1 :is(.aurora-depth-far-mist,.aurora-depth-near-mist),.lowfx .aurora-island-r1 :is(.aurora-depth-far-mist,.aurora-depth-near-mist){opacity:.22}
+
+/* D14: render phase is owned by the existing JS presentation clock, not a
+   second RAF or browser-specific pending CSS animation tasks. */
+.aurora-island-r1 .aurora-depth>span{animation:none!important;transition:none!important}
+.aurora-island-r1 .aurora-depth-window{opacity:var(--aurora-depth-opacity,.58)}
+.aurora-island-r1 .aurora-depth-lantern{opacity:var(--aurora-depth-opacity,.65)}
+.aurora-island-r1 .aurora-depth-far-mist{opacity:var(--aurora-depth-opacity,.34);transform:translateX(var(--aurora-depth-shift,-4%))}
+.aurora-island-r1 .aurora-depth-near-mist{opacity:var(--aurora-depth-opacity,.42);transform:translateX(var(--aurora-depth-shift,5%))}
+.aurora-island-r1[data-aurora-motion="static"] .aurora-depth-window,.reduced .aurora-island-r1 .aurora-depth-window,.lowfx .aurora-island-r1 .aurora-depth-window{opacity:.58}
+.aurora-island-r1[data-aurora-motion="static"] .aurora-depth-lantern,.reduced .aurora-island-r1 .aurora-depth-lantern,.lowfx .aurora-island-r1 .aurora-depth-lantern{opacity:.65}
+.aurora-island-r1[data-aurora-motion="static"] :is(.aurora-depth-far-mist,.aurora-depth-near-mist),.reduced .aurora-island-r1 :is(.aurora-depth-far-mist,.aurora-depth-near-mist),.lowfx .aurora-island-r1 :is(.aurora-depth-far-mist,.aurora-depth-near-mist){opacity:.22;transform:none}

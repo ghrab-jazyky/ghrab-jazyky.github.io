@@ -30,11 +30,22 @@ test('D05 exact successor keeps all historical proofs and rejects coordinated ru
 
 test('D11 pilot exact successor keeps all D05 children and rejects repin or downgrade',()=>{
  const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
- const html=read(game);
+ const html=C.d11Game();
  a.equal(C.assertPilot(html,previous),true);
  a.throws(()=>C.assertPilot(html+'\n<!-- unapproved -->',previous),/exact independent D11 Island pilot SHA/);
  a.throws(()=>C.assertPilot(C.d05Game(),previous),/exact independent D11 Island pilot SHA/);
  const p=C.runtime(previous).match(/window\.CQ_AU_DOCUMENT="([^"]+)";/)[1];
  const drift=html.replace(/window\.CQ_AU_DOCUMENT="[^"]+";/,()=> 'window.CQ_AU_DOCUMENT="'+p+'";');
  a.throws(()=>C.assertPilot(drift,previous),/exact independent D11 Island pilot SHA/);
+});
+
+test('D15 exact remediation preserves D11 proof and rejects altered or downgraded runtime',()=>{
+ const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=read(game);
+ a.equal(C.assertD15(html,previous),true);
+ a.throws(()=>C.assertD15(html+'\n<!-- unapproved -->',previous),/exact independent D15 remediation runtime SHA/);
+ a.throws(()=>C.assertD15(C.d11Game(),previous),/exact independent D15 remediation runtime SHA/);
+ const p=C.runtime(previous).match(/window\.CQ_AU_DOCUMENT="([^"]+)";/)[1];
+ const drift=html.replace(/window\.CQ_AU_DOCUMENT="[^"]+";/,()=> 'window.CQ_AU_DOCUMENT="'+p+'";');
+ a.throws(()=>C.assertD15(drift,previous),/exact independent D15 remediation runtime SHA/);
 });

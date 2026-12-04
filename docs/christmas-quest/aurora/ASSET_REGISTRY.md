@@ -10,8 +10,8 @@ Identita publikovaných souborů a jejich alternativy jsou v `tools/cq-intro-rel
 | atlas-jingle-v1 | Znělka atlasu, MP3 154 687 B, cca 9,64 s. | Ztlumený atlas, jedna znělka při prvním zvukovém přechodu. Původ a licence k doložení. |
 | intro-audio-prime | Technická audio inicializace, MP3 566 B. | Přehrávač má vlastní fallback, přenos zvuku kryje stávající sada testů. |
 | Vložená grafika | Neprázdné obrázkové datové URI v herním balíku. | Inventarizovat jednotlivé prostředky při vyčleňování nebo novém návrhu, doložit původ a licence. |
-| Aurora S01–S07 a A1–A3 | Společné efekty a ambience, deset povinných zvuků z inventáře v1. | Zatím plán. Nejdřív poslechová dávka S01, S03, S04, A1 a I02. |
-| Aurora I01–I04, M01–M02, D01, P01–P02; H01 | devět doporučených vzhledem k dokončitelnosti scény, H01 je samostatně volitelná hudba. | Zatím plán. Před generováním či nahráváním potvrdit zdroj, použití, náklady a evidovat formáty, hlasitost, spouštění, fallback a licenci. |
+| Aurora S01–S07 a A1–A3 | Společné efekty a ambience, deset povinných zvuků z inventáře v1. | Historický plán, již nahrazen D04/D05. Aktuální stav: D04 zapojena; D05.1 pět aktivních vzorků OWNER PASS, A3 DEFERRED. |
+| Aurora I01–I04, M01–M02, D01, P01–P02; H01 | devět doporučených vzhledem k dokončitelnosti scény, H01 je samostatně volitelná hudba. | Částečně realizováno: I02 zapojeno v D04. I01 čeká na výběr/poslech v D13-R2; H01 odloženo. Ostatní zdroje, použití a licence potvrdit před integrací. |
 
 ## První poslechová dávka zapojená do vývojového kandidáta
 
@@ -27,7 +27,7 @@ Vše MP3, 44,1 kHz, ze schválených MP3 předposlechů. Efekty jsou mono, A1 m�
 
 ## Historický návrh druhé dávky D05 před integrací
 
-Zdrojové stránky všech pěti externích nahrávek byly ověřeny 3. 12. 2026: licence Creative Commons 0 (CC0), náklady 0 Kč. Přímý binární přístup z aktuálního prostředí selhal (DNS); žádné nové MP3 zatím nejsou přidané, zpracování a poslech nejsou doloženy. Následující délky a názvy výstupu jsou návrh realizátora v mezích inventáře, nikoliv naměřené parametry.
+HISTORICKÝ ZÁZNAM PŘED D05.1: Zdrojové stránky pěti externích nahrávek byly ověřeny 3. 12. 2026 (CC0, 0 Kč). Tehdy nebyly soubory přidané; tento stav překonán realizací a přejímkou D05.1 níže. Následující tabulka je původní plán, nikoli aktuální naměřené parametry.
 
 | ID | Schválený zdroj a původní délka | Plánovaný výstup a použití |
 |---|---|---|
@@ -71,3 +71,9 @@ D05 local integration candidate prepared on exact D07 base. S02/S05/S06/S07/A2/A
 | A3 | DEFERRED | D09; přesná 35s smyčka registrována a připnuta, bez aktivního přiřazení. Budoucí vhodná scéna a poslech vyžadují další GO. |
 
 D04 neměnit. Vlastníkovy poslechové souhlasy neznamenají PASS pro všechny manuální kontroly. Bez placené generace, externích runtime požadavků nebo nové hudby H01. Při chybě média zachovat hru; priority a lifecycle v runtime/30-audio.js a runtime/30-audio-events.js. PR #215: #issuecomment-7407911509, #issuecomment-7408157552, #issuecomment-7408171451; následný výslovný souhlas vlastníka 4. 12. 2026 s variantou B pro A3.
+
+## D13-R3 – upřesnění aktuálního registru
+D04/D05.1 zůstávají byte-identické; A3 DEFERRED, H01 odloženo. R1 používá jen dekorativní CSS vrstvy a stávající obrázky, nevznikají nové binární prostředky. I01 před integrací musí mít konkrétní schválenou nahrávku, doložený původ, licenci a hash. Původní licence filmů, znělky a grafiky zůstávají k doložení; technická kontrola ani přejímka je nenahrazuje. Fyzický Safari a jednotlivé ruční zvukové kontroly zatím otevřeny.
+
+## D14 – owner-approved I01 B
+Freesound creeeeak, bell15.wav, CC0-1.0, 0 Kč. https://freesound.org/people/creeeeak/sounds/531022/ . Exact approved HQ preview a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd, 48528 B, 1.985306 s. No transcoding or gain adjustment. D14 approved S05 A / S07 A; original MP3 and playback gain retained. In-game acceptance remains pending. I01 normal IS bell; first new secret uses S06 once. A3/H01 deferred. L1 ordinary ambience fades remain separate pending remediation.

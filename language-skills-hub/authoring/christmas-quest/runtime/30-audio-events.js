@@ -6,6 +6,7 @@ function d05MissionCues(previous,next,country,action,result){
  if(!before||!after)return [];
  if(!previous.completed.includes(country)&&next.completed.includes(country))return ['S04','S05'];
  if(next.eggs.some(id=>!previous.eggs.includes(id)))return ['S06'];
+ if(country==='IS'&&action.type==='bell'&&result==='bell')return ['I01'];
  // D04 played S04 once per Island playthrough, including a deliberate replay.
  if(country==='IS'&&action.type==='claim'&&result==='claimed'&&!before.payload?.claim&&after.payload?.claim)return ['S04'];
  if(country==='ES'&&action.type==='openLetter'&&result==='opened'&&!before.payload?.letterOpen&&after.payload?.letterOpen)return ['S07'];
