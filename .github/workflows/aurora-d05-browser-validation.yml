@@ -1,0 +1,79 @@
+name: Aurora D05 candidate browser regressions (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d05-browser-validation.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurora-d05-browser-validation
+  cancel-in-progress: false
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Checkout unchanged Aurora D07 development branch
+        uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-media-modularization
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate
+      - name: Retrieve exact successful D05.1 candidate artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: aurora-d05-validation
+          run-id: 47308929735
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d05-validated
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reproduce validated candidate tree, without modifying GitHub
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 179bdf42321ac4a79f405990508a25f3d0356c96
+          test -z "$(git status --porcelain)"
+          E="$RUNNER_TEMP/aurora-d05-validated"
+          EXPECTED="$(cut -d ' ' -f 1 "$E/D05_CANDIDATE.sha256")"
+          printf '%s  %s\n' "$EXPECTED" "$E/D05_CANDIDATE.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/D05_CANDIDATE.patch"
+          test "$(git write-tree)" = "$(cat "$E/D05_CANDIDATE_TREE.txt")"
+          echo '77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+      - name: Install browser test dependencies in runner only
+        working-directory: candidate
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exercise actual CQ intro, lock, storage and media fallback
+        working-directory: candidate
+        shell: bash
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs > "$RUNNER_TEMP/d05-browser.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/d05-browser.log" <<'PY'
+          import sys, re
+          from pathlib import Path
+          lines = Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          relevant = [x for x in lines if re.search(r'^\s*(?:[✔✖ℹ]|ok |not ok|# (?:tests|pass|fail)|AssertionError|Error:|test at)|(?:timeout|TimeoutError)', x)]
+          print(('\n'.join(re.sub(r'[A-Za-z0-9+/=]{160,}', '[long payload omitted]', x)[:450] for x in relevant[-60:]))[:7500])
+          PY
+          rm -f "$RUNNER_TEMP/d05-browser.log"
+          test "$status" -eq 0
