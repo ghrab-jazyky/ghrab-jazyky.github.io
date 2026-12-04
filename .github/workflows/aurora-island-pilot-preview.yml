@@ -1,0 +1,153 @@
+name: Aurora D11 exact pilot Windows preview (NO DEPLOY)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-island-pilot-preview.yml'
+      - 'docs/christmas-quest/aurora/pilot-launcher/**'
+      - 'docs/christmas-quest/aurora/PILOT_ACCEPTANCE.txt'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d80863ba65fc2a63d3348908bdc9a6a83ae3673
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: transport
+          sparse-checkout: |
+            docs/christmas-quest/aurora/pilot-launcher
+            docs/christmas-quest/aurora/PILOT_ACCEPTANCE.txt
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_ISLAND_P3_STATIC
+          run-id: 47317368117
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-pilot-p3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - name: Recover exact candidate
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-pilot-p3"
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$E/PILOT_PATCH.sha256")" "$E/PILOT_P3.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$E/PILOT_P3.patch"
+          test "$(git write-tree)" = 23d75aac866bae2d538f40d08ca60323e6a58890
+          echo '3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+      - name: Verify and package 128 allowlisted game files only
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/aurora-pilot-preview"
+          mkdir -p "$P/site"
+          export PREVIEW="$P"
+          node - <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),a=require('node:assert/strict');
+          const r=require('./tools/cq-intro-release.cjs'),prefix='language-skills-hub/konverzace/christmas-quest/';
+          const seen=new Set(),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+          const hashes=[];
+          for(const [key,file] of Object.entries(r.files)){
+            if(!r.publicPaths.includes(file))continue;
+            a.ok(file.startsWith(prefix)&&!file.includes('..')&&!seen.has(file));seen.add(file);
+            const bytes=fs.readFileSync(file);a.equal(sha(bytes),r.sha256[key]);
+            const dest=path.join(process.env.PREVIEW,'site',file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,bytes);
+            hashes.push(sha(bytes)+'  site/'+file);
+          }
+          a.equal(seen.size,r.publicPaths.length);a.equal(seen.size,128);
+          fs.writeFileSync(path.join(process.env.PREVIEW,'SHA256SUMS.txt'),hashes.sort().join('\n')+'\n');
+          console.log('PREVIEW_ASSETS PASS '+seen.size+' exact allowlisted files; no authoring or credentials.');
+          NODE
+          cp "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/PILOT_ACCEPTANCE.txt" "$P/README_PREJIMKA.txt"
+      - name: Test loopback launcher and cross-compile Windows amd64
+        working-directory: transport/docs/christmas-quest/aurora/pilot-launcher
+        env:
+          GO111MODULE: "off"
+          CGO_ENABLED: "0"
+          GOPROXY: "off"
+        run: |
+          set -euo pipefail
+          go test -v .
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w -buildid=" -o "$RUNNER_TEMP/aurora-pilot-preview/START_AURORA.exe" .
+          file "$RUNNER_TEMP/aurora-pilot-preview/START_AURORA.exe"
+          sha256sum "$RUNNER_TEMP/aurora-pilot-preview/START_AURORA.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_ISLAND_D11_PREVIEW_INPUT
+          path: ${{ runner.temp }}/aurora-pilot-preview/
+          if-no-files-found: error
+          retention-days: 7
+  windows-smoke:
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_ISLAND_D11_PREVIEW_INPUT
+          path: preview
+      - name: Execute actual Windows EXE; verify game, range and host boundary
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:GITHUB_WORKSPACE 'preview'
+          $stdout = Join-Path $env:RUNNER_TEMP 'aurora-stdout.txt'
+          $stderr = Join-Path $env:RUNNER_TEMP 'aurora-stderr.txt'
+          $p = Start-Process -FilePath (Join-Path $root 'START_AURORA.exe') -ArgumentList '--no-browser' -WorkingDirectory $root -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+          try {
+            $url = $null
+            for($i=0; $i -lt 40; $i++){
+              $p.Refresh()
+              if($p.HasExited){throw "Launcher exited: $(Get-Content $stderr -Raw)"}
+              if(Test-Path $stdout){
+                $m=[regex]::Match((Get-Content $stdout -Raw),'http://127\.0\.0\.1:[0-9]+/language-skills-hub/konverzace/christmas-quest/index\.html')
+                if($m.Success){$url=$m.Value;break}
+              }
+              Start-Sleep -Milliseconds 250
+            }
+            if(!$url){throw 'No loopback URL from actual Windows EXE'}
+            $game = Join-Path $env:RUNNER_TEMP 'pilot-game.html'
+            curl.exe -fsS $url -o $game
+            if($LASTEXITCODE -ne 0){throw 'HTTP game load failed'}
+            if((Get-FileHash $game -Algorithm SHA256).Hash.ToLowerInvariant() -ne '3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d'){throw 'Exact game hash mismatch'}
+            $base=$url.Substring(0,$url.LastIndexOf('/')+1)
+            $range=Join-Path $env:RUNNER_TEMP 'aurora-range.bin'
+            $code=curl.exe -fsS -H 'Range: bytes=0-63' -o $range -w '%{http_code}' ($base+'audio/S02_splneno.mp3')
+            if($LASTEXITCODE -ne 0 -or $code -ne '206' -or (Get-Item $range).Length -ne 64){throw 'Audio range failed'}
+            $code=curl.exe -sS -H 'Host: evil.example' -o NUL -w '%{http_code}' $url
+            if($code -ne '403'){throw 'Host boundary failed'}
+            $code=curl.exe -sS --path-as-is -o NUL -w '%{http_code}' ($base+'%2e%2e/README_PREJIMKA.txt')
+            if($code -ne '404'){throw 'Path boundary failed'}
+            $listeners=Get-NetTCPConnection -OwningProcess $p.Id -State Listen
+            if(@($listeners).Count -ne 1 -or $listeners.LocalAddress -ne '127.0.0.1'){throw 'Not loopback-only'}
+            "WINDOWS_EXE PASS actual amd64 process, exact game hash, MP3 range, host/path boundary and loopback-only listener."
+            "SHA256 EXE: $((Get-FileHash (Join-Path $root 'START_AURORA.exe') -Algorithm SHA256).Hash)" | Set-Content (Join-Path $root 'WINDOWS_QA.txt')
+            'Actual Windows 2025 runner: HTTP game hash, range 206, invalid host 403, traversal 404, loopback PASS. Browser auto-open not tested; unsigned EXE may be blocked by local policy.' | Add-Content (Join-Path $root 'WINDOWS_QA.txt')
+          } finally {
+            if(!$p.HasExited){Stop-Process -Id $p.Id -Force}
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_ISLAND_D11_LOCAL_PREVIEW
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14
