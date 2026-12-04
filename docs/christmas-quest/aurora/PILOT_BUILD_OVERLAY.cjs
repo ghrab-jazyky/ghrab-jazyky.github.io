@@ -46,7 +46,7 @@ const enginePath=src+'runtime/14a-cinematic-presentation.js';
 a.equal(fs.existsSync(path.join(root,enginePath)),false);write(enginePath,engine.trimStart()+'\n');
 let spec=JSON.parse(read(src+'build-spec.json'));
 const paths=spec.slots.game_runtime.paths,idx=paths.indexOf('runtime/14-motion.js');
-a.ok(idx>=0&&paths[idx+1]==='runtime/15-island-motion.js');
+a.ok(idx>=0&&paths[idx+1]==='content/island.js'&&paths[idx+2]==='runtime/15-island-motion.js'&&paths[idx+3]==='runtime/16-island-ui.js');
 paths.splice(idx+1,0,'runtime/14a-cinematic-presentation.js');
 write(src+'build-spec.json',JSON.stringify(spec,null,2)+'\n');
 const ui=src+'runtime/16-island-ui.js';let s=read(ui);
