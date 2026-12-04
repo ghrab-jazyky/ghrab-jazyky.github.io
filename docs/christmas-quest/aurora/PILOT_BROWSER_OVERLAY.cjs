@@ -24,6 +24,34 @@ const cases=String.raw`
    await page.locator('#scene').waitFor();
    await page.waitForFunction(()=>document.getElementById('village')?.naturalWidth>0);
   }
+  // A/B diagnostic on the actual locked-policy game, same viewport and state.
+  // Read securitypolicyviolation events directly. No console filtering in the seven certification scenarios.
+  if(process.env.PILOT_CSP_DIAGNOSTIC==='1'){
+   const context=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,height:900}});
+   try{
+    await context.addInitScript(()=>{window.pilotCSP=[];document.addEventListener('securitypolicyviolation',e=>window.pilotCSP.push({directive:e.violatedDirective,effective:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile?.slice(0,160),line:e.lineNumber}));});
+    const page=await context.newPage(),messages=[];
+    page.on('console',m=>{if(/content security policy|violates the following|Refused to apply a stylesheet/i.test(m.text()))messages.push(m.text().slice(0,280))});
+    await page.goto(origin+'/control');await page.evaluate(key=>localStorage.setItem(key,'enabled'),gate);
+    await page.goto(gameUrl,{waitUntil:'domcontentloaded'});await page.locator('#intro #begin').waitFor();
+    await seedPilot(page);
+    const drain=async()=>{await page.waitForTimeout(300);const events=await page.evaluate(()=>window.pilotCSP.splice(0));return {events,messages:messages.splice(0)}};
+    const before=await drain();
+    await page.screenshot({path:path.join(evidence,'csp-animations-allow.png'),fullPage:true,animations:'allow'});
+    const allowed=await drain();
+    await page.screenshot({path:path.join(evidence,'csp-animations-disabled.png'),fullPage:true,animations:'disabled'});
+    const disabled=await drain();
+    const evidenceRow={before,allowed,disabled};
+    fs.writeFileSync(path.join(evidence,'CSP_AB_DIAGNOSTIC.json'),JSON.stringify(evidenceRow,null,2));
+    console.log('PILOT_CSP_AB '+JSON.stringify(evidenceRow).slice(0,2000));
+    assert.deepEqual(before.events,[],'no CSP event before screenshot');
+    assert.deepEqual(before.messages,[],'no CSP console error before screenshot');
+    assert.deepEqual(allowed.events,[],'no CSP violation with regular screenshot');
+    assert.deepEqual(allowed.messages,[],'no CSP console error with regular screenshot');
+    // A diagnostic may reproduce the tooling violation; never accept violations in gameplay.
+    for(const ev of disabled.events)assert.match(ev.effective,/^style-src/,'screenshot-only stylesheet event');
+   }finally{await context.close()}
+  }
   for(const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844],['min320',320,640],['tablet-landscape',1024,768]]){
    await scenario('Pilot: '+phase+' '+label,{viewport:{width,height},hasTouch:label!=='desktop',reducedMotion:'no-preference'},async({page,requests,unlock})=>{
     const t0=Date.now();await unlock();const gateToButtonMs=Date.now()-t0;
@@ -36,7 +64,8 @@ const cases=String.raw`
     assert.equal(geometry.overflow,false,label+' no document horizontal overflow');
     assert.ok(geometry.frameWidth>0&&geometry.frameHeight>0&&geometry.windowWidth>=40&&geometry.windowHeight>=40,'scene and target usable');
     if(phase==='pilot'){assert.equal(geometry.mode,'full');assert.equal(geometry.snowCount,18)}
-    if(['desktop','tablet','mobile'].includes(label))await page.screenshot({path:path.join(evidence,phase+'-'+label+'.png'),fullPage:true,animations:'disabled'});
+    // Screenshot capture is a separate instrumented diagnostic, never part of game certification.
+    if(process.env.PILOT_CAPTURE==='1'&&['desktop','tablet','mobile'].includes(label))await page.screenshot({path:path.join(evidence,phase+'-'+label+'.png'),fullPage:true,animations:'allow'});
     // Sample active visual scene in the same unthrottled runner. No claims about
     // real school Wi-Fi or the approved throttled mobile/cold-warm budget.
     const metrics=await page.evaluate(()=>new Promise(resolve=>{
