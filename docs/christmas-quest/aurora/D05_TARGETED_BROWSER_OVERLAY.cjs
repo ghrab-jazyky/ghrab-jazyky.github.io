@@ -26,15 +26,30 @@ const tests=String.raw`
     save.visitedIntro=true;save.currentCountry=country;
     save.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf(country));
     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));
+    // A valid historical PH artifact is required for the CO fixture to survive save sanitization.
+    if(save.completed.includes('PH')){
+     const ph=core.rules('PH');
+     let c=ph.reduce(ph.initial(777),{type:'begin',band:'mid',level:'B1'}).checkpoint;
+     for(let slot=0;slot<5;slot++)c=ph.reduce(c,{type:'frame',slot}).checkpoint;
+     for(let combo=0;combo<243;combo++){
+      c.payload.design=Array.from({length:5},(_,i)=>ph.patterns[Math.floor(combo/3**i)%3]);
+      if(ph.orderCheck(c))break;
+     }
+     if(!ph.orderCheck(c))throw Error('Invalid PH fixture pattern');
+     const data=ph.sanitizeArtifact(c.payload);
+     if(!data)throw Error('Invalid PH fixture artifact');
+     save.artifacts.find(x=>x.countryId==='PH').data=data;
+    }
     let last=null;
     if(country==='MX'){
      const rules=core.rules(country);
-     let c=rules.reduce(save.checkpoints.MX,{type:'begin',band:'mid'}).checkpoint;
+     let c=rules.reduce(rules.initial(777),{type:'begin',band:'mid'}).checkpoint;
      const targets=rules.puzzle(c.seed,'mid').targets;
      for(const object of targets.slice(0,-1))c=rules.reduce(c,{type:'find',object}).checkpoint;
      save.checkpoints.MX=c;last=targets.at(-1);
     }
     if(!core.save(localStorage,save,key))throw Error('D05 seed save rejected');
+    const stored=JSON.parse(localStorage.getItem(key));if(stored.currentCountry!==country)throw Error('D05 fixture current country rejected: '+country);
     return last;
    },{key:progress,country,music,effects});
    await page.reload();
