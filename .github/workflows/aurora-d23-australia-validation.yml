@@ -1,0 +1,152 @@
+name: Aurora D23 Australia validation (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d23-australia-validation.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: be810a7e86e6723c74de534b705b3690545541e7
+          fetch-depth: 0
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 711956695d6ba07d5c378c216e05e43fb878fd9b
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/D23_AUSTRALIA.patch
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build exact Australia successor and run static regressions
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          git switch -c cq/d23-verification
+          git apply --index --whitespace=nowarn "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/D23_AUSTRALIA.patch"
+          node tools/build-cq-modular.cjs --write
+          echo 'e2f88dba42d8944f07b72174d461a7b1f201fbf0f10fa923bf0c8b3a59bf6ca9  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          git add language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json tools/cq-intro-release.cjs
+          test "$(git diff --cached --name-only | wc -l)" = 8
+          git diff --cached --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          E="$RUNNER_TEMP/aurora-d23"
+          mkdir -p "$E"
+          node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs
+          status=0
+          node --test $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/d23-static.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/d23-static.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          for line in [line for line in lines if re.search(r'✖|ℹ |AssertionError|Error:',line)][-40:]:
+              print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:400])
+          PY
+          test "$status" -eq 0
+          status=0
+          node tools/build-lsh-pages-preview.cjs > "$RUNNER_TEMP/d23-preflight.log" 2>&1 || status=$?
+          tail -10 "$RUNNER_TEMP/d23-preflight.log" | cut -c1-400
+          test "$status" -eq 0
+          git diff --quiet
+          git diff --cached --binary --full-index > "$E/D23_CANDIDATE.patch"
+          git write-tree | tee "$E/D23_TREE.txt"
+          sha256sum "$E/D23_CANDIDATE.patch" > "$E/D23_PATCH.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_D23_CANDIDATE
+          path: ${{ runner.temp }}/aurora-d23
+          if-no-files-found: error
+          retention-days: 14
+  browser:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: be810a7e86e6723c74de534b705b3690545541e7
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D23_CANDIDATE
+          path: ${{ runner.temp }}/aurora-d23
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore exact verified D23
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-d23"
+          sha256sum --check "$E/D23_PATCH.sha256"
+          git apply --index --binary --whitespace=nowarn "$E/D23_CANDIDATE.patch"
+          test "$(git write-tree)" = "$(cat "$E/D23_TREE.txt")"
+          echo 'e2f88dba42d8944f07b72174d461a7b1f201fbf0f10fa923bf0c8b3a59bf6ca9  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Capture verified Australia controls
+        if: matrix.engine == 'chromium'
+        env:
+          CQ_INTRO_ENGINE: chromium
+          EVIDENCE_DIR: ${{ runner.temp }}/aurora-d23-screens
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          python3 - <<'PY'
+          from pathlib import Path
+          folder=Path("language-skills-hub/tests")
+          test=(folder/"christmas-quest-d05-evidence.browser.test.cjs").read_text()
+          test=test.replace('if(!label.startsWith("D05 QA:")&&!label.startsWith("Aurora Iceland cues"))return;', 'if(!label.includes("actual Australia launcher"))return;')
+          marker="   const pause=frame.locator('.ammo #pause'),swap=frame.locator('.ammo #swap');"
+          assert test.count(marker)==1
+          test=test.replace(marker, """   await page.screenshot({path:path.join(process.env.EVIDENCE_DIR,'AU-launcher-mobile.png'),animations:'disabled'});
+          """+marker)
+          marker="   console.log('CQ_D23_PASS Australia"
+          assert test.count(marker)==1
+          test=test.replace(marker, """   await frame.locator('#challengeCard').screenshot({path:path.join(process.env.EVIDENCE_DIR,'AU-bonus-mobile.png'),animations:'disabled'});
+             await page.setViewportSize({width:1440,height:1000});
+             await frame.locator('html').evaluate(()=>window.scrollTo(0,0));
+             await page.screenshot({path:path.join(process.env.EVIDENCE_DIR,'AU-board-desktop.png'),animations:'disabled'});
+          """+marker)
+          (folder/"aurora-d23-evidence.browser.test.cjs").write_text(test)
+          PY
+          node --test language-skills-hub/tests/aurora-d23-evidence.browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.engine == 'chromium'
+        with:
+          name: AURORA_D23_AUSTRALIA_SCREENSHOTS
+          path: ${{ runner.temp }}/aurora-d23-screens
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Run Australia and previous CQ browser regressions
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          tests=(christmas-quest-intro.browser.test.cjs christmas-quest-island-r1.browser.test.cjs christmas-quest-island-r2.browser.test.cjs christmas-quest-d05-evidence.browser.test.cjs)
+          for test in "${tests[@]}"; do
+            status=0
+            node --test "language-skills-hub/tests/$test" > "$RUNNER_TEMP/d23-browser.log" 2>&1 || status=$?
+            python3 - "$RUNNER_TEMP/d23-browser.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          for line in [line for line in lines if re.search(r'CQ_D20_PASS|CQ_D21_PASS|CQ_D22_PASS|CQ_D23_PASS|CQ_D19_PASS|CQ_D18_PASS|CQ_VOCAB_PASS|✖|ℹ |AssertionError|Error:|Timeout|D05 PASS|D14_PASS|D15_PASS',line)][-45:]:
+              print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:500])
+          PY
+            test "$status" -eq 0
+          done
