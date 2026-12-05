@@ -57,7 +57,7 @@ jobs:
             "$evidence/D21_CANDIDATE.patch" | sha256sum --check
           git apply --index --binary --whitespace=nowarn "$evidence/D21_CANDIDATE.patch"
           test "$(git write-tree)" = "$tree"
-          echo '917ac8932e4ca79295c173c381a138e0d219ae4764195f4c36af88f79773c249  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo '917ac8932e4ca79295c173c381a138e0d209ae4764195f4c36af88f79773c249  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
           echo 'a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd  language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3' | sha256sum --check
           git diff --cached --check
           node tools/build-cq-modular.cjs --check
