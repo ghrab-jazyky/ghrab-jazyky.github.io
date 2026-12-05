@@ -1,0 +1,181 @@
+diff --git a/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-es.css b/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-es.css
+index 39c70f3763b1bd6d9ee8553b9794fb78f0190a61..ad3e9fa318ebc4e48261e890e92a5892a3f7c83c 100644
+--- a/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-es.css
++++ b/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-es.css
+@@ -146,3 +146,74 @@
+ 
+ /* Active assignment only: no competing clue rows during delivery. */
+ .es-letter.is-current-delivery:not(.is-delivered){border-color:#e7c98b;box-shadow:inset 3px 0 #e7c98b}.es-dispatch .is-current-delivery{margin-top:6px}.es-dispatch-dialog .is-current-delivery{border-left:3px solid #9c752f}
++
++/* Aurora: carry the royal seal and parchment through the dispatch. */
++.es-view {
++  --es-wax: #934638;
++  --es-paper: #fff0cf;
++  --es-paper-border: #b3834d;
++}
++.es-view .es-head .eyebrow {
++  color: #f0ad97;
++}
++.es-view .es-task {
++  border-inline-start: 3px solid #d88a73;
++}
++.es-view .es-lumi {
++  background: linear-gradient(130deg, #442e31, #20353c 82%);
++}
++.es-view .es-opened-letter,
++.es-view .es-dispatch-dialog {
++  background: linear-gradient(145deg, var(--es-paper), #e3c18b);
++  border: 1px solid var(--es-paper-border);
++  border-block-start: 4px solid var(--es-wax);
++}
++.es-view .es-opened-letter {
++  overscroll-behavior: contain;
++  box-shadow: 0 8px 26px #24150c99;
++}
++.es-view .es-dispatch-dialog {
++  color: #402f21;
++}
++.es-view .es-dispatch-dialog :is(button, summary):focus-visible {
++  outline: 3px solid #783522;
++  outline-offset: -3px;
++}
++.es-view :is(#esBegin, #esPlanDispatch, #esTravelDispatch, #esConfirm, .es-read-dispatch) {
++  min-height: 44px;
++}
++.es-view :is(#esSeal, #esBegin, .es-read-dispatch, .es-node):focus-visible {
++  outline: 3px solid #fff3cd;
++  outline-offset: -3px;
++}
++@media (max-width: 480px) and (orientation: portrait) {
++  /* Let the letter and manifest use the page scroll on narrow touchscreens. */
++  .es-view .es-map[data-visual=arrival]:has(#esOpenedLetter:not([hidden])) {
++    aspect-ratio: auto;
++    min-height: 0;
++  }
++  .es-view .es-map[data-visual=arrival]:has(#esOpenedLetter:not([hidden])) #esArrivalArt {
++    position: relative;
++    inset: auto;
++    display: block;
++    height: auto;
++    aspect-ratio: 16 / 9;
++    object-fit: contain;
++  }
++  .es-view #esOpenedLetter:not([hidden]) {
++    position: relative;
++    inset: auto;
++    margin: 0 6px 6px;
++    padding: 12px;
++    overflow: visible;
++  }
++  .es-view #esOpenedLetter p {
++    font-size: .9rem;
++    line-height: 1.45;
++  }
++}
++@media (prefers-reduced-motion: reduce) {
++  .es-view .es-opened-letter {
++    animation: none;
++  }
++}
+diff --git a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+index f8b1629f716f828e8c094f60741f62b382cc143a..c372330672f07750e09cb0cc2d1c7d3971d16fda 100644
+--- a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
++++ b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+@@ -419,11 +419,26 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);
+    console.log('D05 PASS S02 / A2 / single loop / real pause-resume / leave / no A3');
+   });
+-  await scenario('D05 QA: actual Spain letter, one S07 only',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
++  await scenario('D05 QA: actual Spain letter, one S07 only',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,requests,unlock})=>{
+    await observeD05(page);await unlock();await seedCountry(page,'ES');
+-   await page.locator('#esSeal').click();await heard(page,files.auroraS07);
++   const seal=page.locator('#esSeal');
++   assert.ok((await seal.boundingBox()).height>=44);
++   await seal.focus();
++   await seal.press('Enter');
++   await heard(page,files.auroraS07);
++   const letter=page.locator('#esOpenedLetter');
++   await letter.waitFor();
++   assert.deepEqual(await letter.evaluate(el=>{
++    const css=getComputedStyle(el), art=document.getElementById('esArrivalArt');
++    return [css.position,css.overflowY,css.animationName,el.getBoundingClientRect().top>=art.getBoundingClientRect().bottom];
++   }),['relative','visible','none',true]);
++   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
++   assert.ok((await page.locator('#esBegin').boundingBox()).height>=44);
+    await page.locator('audio[src$="S07_dopis.mp3"]').waitFor({state:'detached'});
+-   await page.locator('#esBegin').click();await page.waitForTimeout(500);
++   await page.locator('#esBegin').click();
++   await page.locator('.es-view[data-stage="plan"] #esConfirm').waitFor();
++   await page.waitForTimeout(500);
++   console.log('CQ_D19_PASS Spain 390px letter in page flow, keyboard, reduced motion and route planning');
+    assert.equal(await cueCount(page,files.auroraS07),1);
+    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.ES.payload.letterOpen,progress),true);
+    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+index d52313e2afa90e44a544a48852a4566527a60c18..bebcc8aebaca8c37d87f85dda7f6bb38e95450c4 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+@@ -162,21 +162,38 @@ function assertD18Mexico(html,previous){
+  return assertD17Atlas(restored,previous);
+ }
+ 
++const D19_GAME='61d97d02ef18dcb3a3151f351dca8d8ea7cf4aa05474b201221ad121264b2de8';
++const D18_COMMIT='e156619020218c87c77d883bd1b97ef5a11d8f45';
++function d18Game(){
++ return cp.execFileSync('git',['show',D18_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++}
++function assertD19Spain(html,previous){
++ a.equal(sha(html),D19_GAME,'exact independent D19 Spain runtime SHA');
++ const baseline=d18Game();
++ const style=/<style id="cq-mission-css-es" media="not all">([\s\S]*?)<\/style>/;
++ const newer=html.match(style), older=baseline.match(style);
++ a.notEqual(newer[1],older[1],'Spain stylesheet was updated');
++ a.equal(policy(html).split(token(newer[1])).length,2,'Spain CSP digest occurs once');
++ const restored=html.replace(style,()=>older[0]).replace(token(newer[1]),()=>token(older[1]));
++ a.equal(restored,baseline,'only Spain stylesheet and its CSP digest differ');
++ return assertD18Mexico(restored,previous);
++}
++
+ function assertLive(){
+  const html=read(game),v=read(version);
+  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
+- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D18_GAME,'D18 cannot downgrade or repin runtime');}
+- else a.notEqual(sha(html),D18_GAME,'D18 requires exact I01 media pins');
++ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D19_GAME,'D19 cannot downgrade or repin runtime');}
++ else a.notEqual(sha(html),D19_GAME,'D19 requires exact I01 media pins');
+  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  const previous=pinned(game),previousVersion=pinned(version);
+  assertPair(previous,previousVersion);
+  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD18Mexico(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
++ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD19Spain(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+  return true;
+ }
+-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico};
++module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain};
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+index e7441b576518dca675e13d97c0f98a43f2351c1a..d789528254091c88651f527fee97682d95cc596a 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+@@ -67,8 +67,15 @@ test('D17 atlas has an exact pin and preserves the D16 game proof',()=>{
+ });
+ 
+ test('D18 Mexico changes only scoped styling and carries forward exact D17',()=>{
+- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ const html=C.d18Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  a.equal(C.assertD18Mexico(html,previous),true);
+  a.throws(()=>C.assertD18Mexico(C.d17Game(),previous),/exact independent D18/);
+  a.throws(()=>C.assertD18Mexico(html.replace('#ffd388','#ffffff'),previous),/exact independent D18/);
+ });
++
++test('D19 Spain changes only scoped styling and carries forward exact D18',()=>{
++ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ a.equal(C.assertD19Spain(html,previous),true);
++ a.throws(()=>C.assertD19Spain(C.d18Game(),previous),/exact independent D19/);
++ a.throws(()=>C.assertD19Spain(html.replace('#934638','#ffffff'),previous),/exact independent D19/);
++});
