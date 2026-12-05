@@ -1,0 +1,161 @@
+diff --git a/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-mx.css b/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-mx.css
+index d5ff1fa0e9bde47bcf1317e699990a560b41cdd4..b5a2ebff8e82500b932d6c1b1e606a0c70443f1f 100644
+--- a/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-mx.css
++++ b/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-mx.css
+@@ -28,3 +28,58 @@
+ 
+ /* Direct taps and optional drags work on a touch display, mouse or stylus. */
+ .mx-view[data-stage="swing"] .mx-scene canvas{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
++
++/* Aurora: candlelight in the courtyard, clear edges in the supply search. */
++.mx-view {
++  --mx-border: #b89a6266;
++  --mx-accent: #ffd388;
++  --mx-light: #ffba521c;
++  --mx-edge: #28120d42;
++}
++.mx-view[data-stage="search"] {
++  --mx-accent: #a5ded0;
++  --mx-light: #ffdf9a0d;
++  --mx-edge: #201c201e;
++}
++.mx-view[data-stage="swing"] {
++  --mx-accent: #f1b1af;
++}
++.mx-view[data-stage="reveal"], .mx-view[data-stage="complete"] {
++  --mx-accent: #d3e2a1;
++  --mx-light: #ffe19323;
++}
++.mx-view .mx-head .eyebrow {
++  color: var(--mx-accent);
++}
++.mx-view .mx-scene {
++  border-color: var(--mx-accent);
++}
++.mx-view:not([data-stage="swing"]) .mx-scene::after {
++  content: "";
++  position: absolute;
++  inset: 0;
++  pointer-events: none;
++  border-radius: inherit;
++  background: radial-gradient(ellipse at 50% 0%, var(--mx-light), transparent 62%);
++  box-shadow: inset 0 0 24px var(--mx-edge);
++}
++.mx-view .mx-badge {
++  z-index: 1;
++}
++.mx-view .mx-scene:focus-within::after {
++  content: none;
++}
++.mx-view .mx-lumi {
++  background: linear-gradient(130deg, #423127, #232c37 74%);
++}
++.mx-view .mx-progress .current b {
++  background: var(--mx-accent);
++  color: #172928;
++}
++.mx-view :is(.mx-actions, .mx-tools, .mx-side-buttons, #mxInventory) button {
++  min-height: 44px;
++}
++.mx-view :is(button, summary):focus-visible {
++  outline: 2px solid #ffe4a5;
++  outline-offset: -3px;
++}
+diff --git a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+index 7aa4aab0c1935dabdb912c203217ab6ac3e796eb..f8b1629f716f828e8c094f60741f62b382cc143a 100644
+--- a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
++++ b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+@@ -385,12 +385,24 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);
+    console.log('D05 PASS S06 first discovery exactly once / no A3');
+   });
+-  await scenario('D05 QA: actual Mexico task S02, A2 ambience, pause/resume, leave',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
++  await scenario('D05 QA: actual Mexico task S02, A2 ambience, pause/resume, leave',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,requests,unlock})=>{
+    await observeD05(page);await unlock();
+    const last=await seedCountry(page,'MX');console.log('D05 QA MX seeded last='+last);
++   const mission=page.locator('.mx-view[data-stage="search"]');
++   await mission.waitFor();
++   assert.equal(await mission.evaluate(el=>getComputedStyle(el).getPropertyValue('--mx-accent').trim()),'#a5ded0');
++   const scene=mission.locator('.mx-scene');
++   assert.deepEqual(await scene.evaluate(el=>{
++    const overlay=getComputedStyle(el,'::after');
++    return [overlay.content!=='none',overlay.pointerEvents,overlay.animationName];
++   }),[true,'none','none']);
++   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await page.locator('#mxAccess summary').click();console.log('D05 QA MX opened access list');
++   assert.ok((await page.locator('#mxInventory [data-object="'+last+'"]').boundingBox()).height>=44);
+    await page.locator('#mxInventory [data-object="'+last+'"]').click();console.log('D05 QA MX clicked target');
+    await heard(page,files.auroraS02);console.log('D05 QA MX S02 heard');
++   await page.locator('.mx-view[data-stage="prepare"]').waitFor();
++   console.log('CQ_D18_PASS Mexico 390px reduced motion, decorative layer, target size and search-to-prepare');
+    await waitForSound(page,files.auroraA2);console.log('D05 QA MX A2 heard');
+    await page.waitForFunction(()=>window.d15Volumes.some(v=>v>0&&v<1)&&window.d15Volumes.includes(1));
+    assert.equal(await page.locator('audio[src$="A2_teple_prostredi.mp3"]').evaluate(e=>e.volume),1);
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+index 5f515680acf80ed98315f0e1db85e7ecd63e4c31..d52313e2afa90e44a544a48852a4566527a60c18 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+@@ -145,21 +145,38 @@ function assertD17Atlas(html,previous){
+  return true;
+ }
+ 
++const D18_GAME='a6177ee9c28310c148f73bd2b9a0fd6ce28f7675497d133635df795ceef2fa2e';
++const D17_COMMIT='b2ea24fd7c7dc33a4c577eead75e1904f07521c0';
++function d17Game(){
++ return cp.execFileSync('git',['show',D17_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++}
++function assertD18Mexico(html,previous){
++ a.equal(sha(html),D18_GAME,'exact independent D18 Mexico runtime SHA');
++ const baseline=d17Game();
++ const style=/<style id="cq-mission-css-mx" media="not all">([\s\S]*?)<\/style>/;
++ const newer=html.match(style), older=baseline.match(style);
++ a.notEqual(newer[1],older[1],'Mexico stylesheet was updated');
++ a.equal(policy(html).split(token(newer[1])).length,2,'Mexico CSP digest occurs once');
++ const restored=html.replace(style,()=>older[0]).replace(token(newer[1]),()=>token(older[1]));
++ a.equal(restored,baseline,'only Mexico stylesheet and its CSP digest differ');
++ return assertD17Atlas(restored,previous);
++}
++
+ function assertLive(){
+  const html=read(game),v=read(version);
+  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
+- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D17_GAME,'D17 cannot downgrade or repin runtime');}
+- else a.notEqual(sha(html),D17_GAME,'D17 requires exact I01 media pins');
++ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D18_GAME,'D18 cannot downgrade or repin runtime');}
++ else a.notEqual(sha(html),D18_GAME,'D18 requires exact I01 media pins');
+  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  const previous=pinned(game),previousVersion=pinned(version);
+  assertPair(previous,previousVersion);
+  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD17Atlas(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
++ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD18Mexico(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+  return true;
+ }
+-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas};
++module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico};
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+index c850c2112043dc290115c8b5206a2e09633d373a..e7441b576518dca675e13d97c0f98a43f2351c1a 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+@@ -60,8 +60,15 @@ test('D16 shared vocabulary adds only the canonical scripts and preserves exact
+ 
+ test('D17 atlas has an exact pin and preserves the D16 game proof',()=>{
+  const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+- const html=read(game);
++ const html=C.d17Game();
+  a.equal(C.assertD17Atlas(html,previous),true);
+  a.throws(()=>C.assertD17Atlas(C.d16Game(),previous),/exact independent D17/);
+  a.throws(()=>C.assertD17Atlas(html.replace('atlasNextPath','unverifiedPath'),previous),/exact independent D17/);
+ });
++
++test('D18 Mexico changes only scoped styling and carries forward exact D17',()=>{
++ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ a.equal(C.assertD18Mexico(html,previous),true);
++ a.throws(()=>C.assertD18Mexico(C.d17Game(),previous),/exact independent D18/);
++ a.throws(()=>C.assertD18Mexico(html.replace('#ffd388','#ffffff'),previous),/exact independent D18/);
++});
