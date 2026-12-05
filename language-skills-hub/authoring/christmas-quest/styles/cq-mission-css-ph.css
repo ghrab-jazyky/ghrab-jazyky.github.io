@@ -26,3 +26,62 @@ html.ph-focus-active #scene{position:fixed;inset:0;z-index:80;overflow:auto;back
 .ph-view .ph-condition{display:block;font-size:.79rem;font-weight:600}.ph-view .ph-met{color:#a9e3c3}.ph-view .ph-unmet{color:#ffb9aa}.ph-view .ph-pending{color:#f3d8a3}.ph-view .ph-hint-point{outline:3px solid #ffdb82;outline-offset:2px}.ph-view .ph-hint-ray{stroke:#ffedab!important;stroke-width:9!important}.ph-view .ph-star-art polygon.ph-new-piece{animation:none}.ph-view[data-phase=reveal] .ph-street-lights{z-index:9;pointer-events:none}.ph-view[data-phase=reveal] .ph-street-lights .ph-lamp{opacity:1}.ph-view[data-phase=reveal] .ph-reward{pointer-events:none}.ph-view[data-phase=decorate] #phCompactStar:not([hidden]){display:block;width:min(100%,180px);max-height:155px;object-fit:contain;margin:6px auto}.ph-view .ph-pattern,.ph-view .ph-bamboo-piece{touch-action:manipulation}
 @media(min-width:900px) and (max-height:800px){.ph-view[data-phase=decorate]:not([hidden]) .ph-main{position:sticky;top:76px;align-self:start}.ph-view[data-phase=decorate] .ph-scene{width:min(100%,calc((100dvh - 210px)*16/9));margin-inline:auto}.ph-view[data-phase=decorate] .ph-aside{min-width:0}.ph-view[data-phase=decorate] #phCompactStar:not([hidden]){display:none}}
 @media(max-width:899px){.ph-view .ph-pattern,.ph-view .ph-bamboo-piece{touch-action:pan-y}}
+
+/* Aurora: a warm workshop and clear controls for each ray of the parol. */
+.ph-view {
+  --ph-work-highlight: #ffd289;
+  --ph-work-border: #b9894d;
+}
+.ph-view .ph-heading .eyebrow {
+  color: var(--ph-work-highlight);
+}
+.ph-view:is([data-phase=frame], [data-phase=decorate]):not(.ph-private-active) .ph-workbench {
+  background: radial-gradient(ellipse at 50% 46%, #423c2edb 0%, #14282ac9 46%, #10212722 85%);
+}
+.ph-view:is([data-phase=frame], [data-phase=decorate]) .ph-task {
+  border-inline-start: 3px solid var(--ph-work-border);
+}
+.ph-view :is(#phBegin, #phBamboo, #phPreview, #phLight, #phFramePoints button, #phPoints button) {
+  min-height: 44px;
+}
+.ph-view :is(button, summary):focus-visible {
+  outline: 3px solid #fff0bf;
+  outline-offset: -3px;
+}
+.ph-view #phCompactStar {
+  border: 1px solid var(--ph-work-border);
+  background: radial-gradient(ellipse at 50% 45%, #554235, #172c32 75%);
+}
+.ph-view #phCompactStar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ph-view.ph-previewing #phCompactStar {
+  border-color: var(--ph-work-highlight);
+  background: radial-gradient(ellipse at 50% 45%, #77542f, #172c32 75%);
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .ph-view :is(#phFramePoints, #phPoints) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+    gap: 4px;
+  }
+  .ph-view :is(#phFramePoints, #phPoints) button {
+    min-width: 44px;
+    padding-inline: 3px;
+    white-space: nowrap;
+  }
+  .ph-view #phBamboo {
+    margin-block-end: 6px;
+  }
+  .ph-view[data-phase=decorate] #phCompactStar:not([hidden]) {
+    width: min(100%, 220px);
+    height: 150px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-view .ph-new-piece {
+    animation: none;
+  }
+}

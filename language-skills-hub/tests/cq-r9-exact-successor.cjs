@@ -179,21 +179,48 @@ function assertD19Spain(html,previous){
  return assertD18Mexico(restored,previous);
 }
 
+const D20_GAME='5ed8f294ea28fc444e57a2e79708a8c9b659973e4432e2a34c206e30dfe3c1f2';
+const D19_COMMIT='ef7980d18999cde788264a07c3faddeadfd40156';
+function d19Game(){
+ return cp.execFileSync('git',['show',D19_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+}
+function assertD20Philippines(html,previous){
+ a.equal(sha(html),D20_GAME,'exact independent D20 Philippines runtime SHA');
+ const baseline=d19Game();
+ const style=/<style id="cq-mission-css-ph" media="not all">([\s\S]*?)<\/style>/;
+ const newer=html.match(style), older=baseline.match(style);
+ a.notEqual(newer[1],older[1],'Philippines stylesheet was updated');
+ a.equal(policy(html).split(token(newer[1])).length,2,'Philippines CSP digest occurs once');
+ const runtimePath='language-skills-hub/authoring/christmas-quest/runtime/19-philippines-ui.js';
+ const runtimeBefore=cp.execFileSync('git',['show',D19_COMMIT+':'+runtimePath],{cwd:root,encoding:'utf8'}).trim();
+ const runtimeAfter=read(runtimePath).trim();
+ const script=/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g;
+ const scriptBefore=[...baseline.matchAll(script)].find(match=>match[1].includes(runtimeBefore));
+ const scriptAfter=[...html.matchAll(script)].find(match=>match[1].includes(runtimeAfter));
+ a.ok(scriptBefore&&scriptAfter,'both exact workshop scripts are embedded');
+ a.equal(scriptAfter[1].replace(runtimeAfter,()=>runtimeBefore),scriptBefore[1],'the rest of the runtime is byte-identical');
+ a.equal(policy(html).split(token(scriptAfter[1])).length,2,'workshop runtime CSP digest occurs once');
+ const restored=html.replace(style,()=>older[0]).replace(token(newer[1]),()=>token(older[1]))
+  .replace(scriptAfter[0],()=>scriptBefore[0]).replace(token(scriptAfter[1]),()=>token(scriptBefore[1]));
+ a.equal(restored,baseline,'only Philippines assets and their CSP digests differ');
+ return assertD19Spain(restored,previous);
+}
+
 function assertLive(){
  const html=read(game),v=read(version);
  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D19_GAME,'D19 cannot downgrade or repin runtime');}
- else a.notEqual(sha(html),D19_GAME,'D19 requires exact I01 media pins');
+ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D20_GAME,'D20 cannot downgrade or repin runtime');}
+ else a.notEqual(sha(html),D20_GAME,'D20 requires exact I01 media pins');
  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD19Spain(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD20Philippines(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;
 }
-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain};
+module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines};

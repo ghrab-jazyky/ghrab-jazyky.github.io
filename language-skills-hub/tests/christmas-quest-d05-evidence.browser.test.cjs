@@ -452,6 +452,39 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.ES.payload.letterOpen,progress),true);
    console.log('D05 PASS mute prevents audio requests without losing progress');
   });
+  await scenario('D05 QA: actual Philippines workshop frame and pattern save',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
+   await unlock();await seedCountry(page,'PH');
+   await page.locator('#phBegin').click();
+   await page.locator('.ph-view[data-phase="frame"]').waitFor();
+   const rays=page.locator('#phFramePoints button');
+   assert.equal(await rays.count(),5);
+   const targetSizes=await rays.evaluateAll(buttons=>buttons.map(button=>{
+    const box=button.getBoundingClientRect();return [box.width,box.height,box.top];
+   }));
+   assert.ok(targetSizes.every(([width,height,top])=>width>=44&&height>=44&&top===targetSizes[0][2]));
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   await page.locator('#phBamboo').press('Enter');
+   assert.equal(await page.locator('#phFrameCount').textContent(),'1 / 5','keyboard fitted first ray');
+   // The workshop suppresses pointer events for 550 ms after a stage change.
+   await page.waitForTimeout(600);
+   for(let slot=1;slot<5;slot++)await rays.nth(slot).tap();
+   await page.locator('.ph-view[data-phase="decorate"]').waitFor();
+   const preview=page.locator('#phCompactStar');
+   await preview.waitFor();
+   assert.ok((await preview.boundingBox()).width>=200);
+   await preview.locator('svg [id="phCompactAura"]').waitFor({state:'attached'});
+   await page.waitForTimeout(600);
+   await page.locator('#phPoints [data-ph-slot="0"]').tap();
+   assert.equal(await page.locator('#phCovered').textContent(),'1 / 5');
+   assert.equal(await preview.locator('[fill="url(#phCompact-dots)"]').count(),1);
+   await page.locator('#phPreview').tap();
+   assert.equal(await page.locator('#phPreview').getAttribute('aria-pressed'),'true');
+   await page.reload();
+   await page.locator('#intro #resume').click();
+   await page.locator('.ph-view[data-phase="decorate"]').waitFor();
+   assert.equal(await page.locator('#phCovered').textContent(),'1 / 5');
+   console.log('CQ_D20_PASS Philippines 390px frame, pattern preview, keyboard and resumed decoration');
+  });
   await scenario('D05 QA: real sandbox CO pause/resume controls parent A2',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
    await unlock();await seedCountry(page,'CO');
    const frame=page.frameLocator('#coArcade');

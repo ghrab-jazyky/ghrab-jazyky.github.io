@@ -74,8 +74,15 @@ test('D18 Mexico changes only scoped styling and carries forward exact D17',()=>
 });
 
 test('D19 Spain changes only scoped styling and carries forward exact D18',()=>{
- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=C.d19Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  a.equal(C.assertD19Spain(html,previous),true);
  a.throws(()=>C.assertD19Spain(C.d18Game(),previous),/exact independent D19/);
  a.throws(()=>C.assertD19Spain(html.replace('#934638','#ffffff'),previous),/exact independent D19/);
+});
+
+test('D20 Philippines changes only its stylesheet and workshop script and carries forward exact D19',()=>{
+ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ a.equal(C.assertD20Philippines(html,previous),true);
+ a.throws(()=>C.assertD20Philippines(C.d19Game(),previous),/exact independent D20/);
+ a.throws(()=>C.assertD20Philippines(html.replace('#ffd289','#ffffff'),previous),/exact independent D20/);
 });
