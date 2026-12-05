@@ -1,0 +1,168 @@
+diff --git a/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-ph.css b/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-ph.css
+index de754f94030a9bbeace3e86bded9d29539f52150..71f2b8f12cd234a419a19818279ee0c2e4ef9553 100644
+--- a/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-ph.css
++++ b/language-skills-hub/authoring/christmas-quest/styles/cq-mission-css-ph.css
+@@ -26,3 +26,57 @@ html.ph-focus-active #scene{position:fixed;inset:0;z-index:80;overflow:auto;back
+ .ph-view .ph-condition{display:block;font-size:.79rem;font-weight:600}.ph-view .ph-met{color:#a9e3c3}.ph-view .ph-unmet{color:#ffb9aa}.ph-view .ph-pending{color:#f3d8a3}.ph-view .ph-hint-point{outline:3px solid #ffdb82;outline-offset:2px}.ph-view .ph-hint-ray{stroke:#ffedab!important;stroke-width:9!important}.ph-view .ph-star-art polygon.ph-new-piece{animation:none}.ph-view[data-phase=reveal] .ph-street-lights{z-index:9;pointer-events:none}.ph-view[data-phase=reveal] .ph-street-lights .ph-lamp{opacity:1}.ph-view[data-phase=reveal] .ph-reward{pointer-events:none}.ph-view[data-phase=decorate] #phCompactStar:not([hidden]){display:block;width:min(100%,180px);max-height:155px;object-fit:contain;margin:6px auto}.ph-view .ph-pattern,.ph-view .ph-bamboo-piece{touch-action:manipulation}
+ @media(min-width:900px) and (max-height:800px){.ph-view[data-phase=decorate]:not([hidden]) .ph-main{position:sticky;top:76px;align-self:start}.ph-view[data-phase=decorate] .ph-scene{width:min(100%,calc((100dvh - 210px)*16/9));margin-inline:auto}.ph-view[data-phase=decorate] .ph-aside{min-width:0}.ph-view[data-phase=decorate] #phCompactStar:not([hidden]){display:none}}
+ @media(max-width:899px){.ph-view .ph-pattern,.ph-view .ph-bamboo-piece{touch-action:pan-y}}
++
++/* Aurora: a warm workshop and clear controls for each ray of the parol. */
++.ph-view {
++  --ph-work-highlight: #ffd289;
++  --ph-work-border: #b9894d;
++}
++.ph-view .ph-heading .eyebrow {
++  color: var(--ph-work-highlight);
++}
++.ph-view:is([data-phase=frame], [data-phase=decorate]):not(.ph-private-active) .ph-workbench {
++  background: radial-gradient(ellipse at 50% 46%, #423c2edb 0%, #14282ac9 46%, #10212722 85%);
++}
++.ph-view:is([data-phase=frame], [data-phase=decorate]) .ph-task {
++  border-inline-start: 3px solid var(--ph-work-border);
++}
++.ph-view :is(#phBegin, #phBamboo, #phPreview, #phLight, #phFramePoints button, #phPoints button) {
++  min-height: 44px;
++}
++.ph-view :is(button, summary):focus-visible {
++  outline: 3px solid #fff0bf;
++  outline-offset: -3px;
++}
++.ph-view #phCompactStar {
++  border: 1px solid var(--ph-work-border);
++  background: radial-gradient(ellipse at 50% 45%, #554235, #172c32 75%);
++}
++.ph-view.ph-previewing #phCompactStar {
++  border-color: var(--ph-work-highlight);
++  background: radial-gradient(ellipse at 50% 45%, #77542f, #172c32 75%);
++}
++@media (max-width: 480px) and (orientation: portrait) {
++  .ph-view :is(#phFramePoints, #phPoints) {
++    display: grid;
++    grid-template-columns: repeat(5, minmax(44px, 1fr));
++    gap: 4px;
++  }
++  .ph-view :is(#phFramePoints, #phPoints) button {
++    min-width: 44px;
++    padding-inline: 3px;
++    white-space: nowrap;
++  }
++  .ph-view #phBamboo {
++    margin-block-end: 6px;
++  }
++  .ph-view[data-phase=decorate] #phCompactStar:not([hidden]) {
++    width: min(100%, 220px);
++    height: 150px;
++  }
++}
++@media (prefers-reduced-motion: reduce) {
++  .ph-view .ph-new-piece {
++    animation: none;
++  }
++}
+diff --git a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+index c372330672f07750e09cb0cc2d1c7d3971d16fda..91584370bbc68117e557b296c9bf295409aefae5 100644
+--- a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
++++ b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+@@ -452,6 +452,33 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.ES.payload.letterOpen,progress),true);
+    console.log('D05 PASS mute prevents audio requests without losing progress');
+   });
++  await scenario('D05 QA: actual Philippines workshop frame and pattern save',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
++   await unlock();await seedCountry(page,'PH');
++   await page.locator('#phBegin').click();
++   await page.locator('.ph-view[data-phase="frame"]').waitFor();
++   const rays=page.locator('#phFramePoints button');
++   assert.equal(await rays.count(),5);
++   const targetSizes=await rays.evaluateAll(buttons=>buttons.map(button=>{
++    const box=button.getBoundingClientRect();return [box.width,box.height,box.top];
++   }));
++   assert.ok(targetSizes.every(([width,height,top])=>width>=44&&height>=44&&top===targetSizes[0][2]));
++   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
++   await page.locator('#phBamboo').press('Enter');
++   for(let slot=1;slot<5;slot++)await rays.nth(slot).click();
++   await page.locator('.ph-view[data-phase="decorate"]').waitFor();
++   const preview=page.locator('#phCompactStar');
++   await preview.waitFor();
++   assert.ok((await preview.boundingBox()).width>=200);
++   await page.locator('#phPoints [data-ph-slot="0"]').click();
++   assert.equal(await page.locator('#phCovered').textContent(),'1 / 5');
++   await page.locator('#phPreview').click();
++   assert.equal(await page.locator('#phPreview').getAttribute('aria-pressed'),'true');
++   await page.reload();
++   await page.locator('#intro #resume').click();
++   await page.locator('.ph-view[data-phase="decorate"]').waitFor();
++   assert.equal(await page.locator('#phCovered').textContent(),'1 / 5');
++   console.log('CQ_D20_PASS Philippines 390px frame, pattern preview, keyboard and resumed decoration');
++  });
+   await scenario('D05 QA: real sandbox CO pause/resume controls parent A2',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+    await unlock();await seedCountry(page,'CO');
+    const frame=page.frameLocator('#coArcade');
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+index bebcc8aebaca8c37d87f85dda7f6bb38e95450c4..ab2b2d6ac66c5f106791e910f01fae3959299bcf 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+@@ -179,21 +179,38 @@ function assertD19Spain(html,previous){
+  return assertD18Mexico(restored,previous);
+ }
+ 
++const D20_GAME='0c2e729f2a0c09f791dc00c2a0641ec18713f3e059fd0c785f5affd87143d34b';
++const D19_COMMIT='ef7980d18999cde788264a07c3faddeadfd40156';
++function d19Game(){
++ return cp.execFileSync('git',['show',D19_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++}
++function assertD20Philippines(html,previous){
++ a.equal(sha(html),D20_GAME,'exact independent D20 Philippines runtime SHA');
++ const baseline=d19Game();
++ const style=/<style id="cq-mission-css-ph" media="not all">([\s\S]*?)<\/style>/;
++ const newer=html.match(style), older=baseline.match(style);
++ a.notEqual(newer[1],older[1],'Philippines stylesheet was updated');
++ a.equal(policy(html).split(token(newer[1])).length,2,'Philippines CSP digest occurs once');
++ const restored=html.replace(style,()=>older[0]).replace(token(newer[1]),()=>token(older[1]));
++ a.equal(restored,baseline,'only Philippines stylesheet and its CSP digest differ');
++ return assertD19Spain(restored,previous);
++}
++
+ function assertLive(){
+  const html=read(game),v=read(version);
+  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
+- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D19_GAME,'D19 cannot downgrade or repin runtime');}
+- else a.notEqual(sha(html),D19_GAME,'D19 requires exact I01 media pins');
++ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D20_GAME,'D20 cannot downgrade or repin runtime');}
++ else a.notEqual(sha(html),D20_GAME,'D20 requires exact I01 media pins');
+  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  const previous=pinned(game),previousVersion=pinned(version);
+  assertPair(previous,previousVersion);
+  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD19Spain(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
++ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD20Philippines(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+  return true;
+ }
+-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain};
++module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines};
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+index d789528254091c88651f527fee97682d95cc596a..7a15659a615aa831e8cb0fd94047bd808b5530f5 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+@@ -74,8 +74,15 @@ test('D18 Mexico changes only scoped styling and carries forward exact D17',()=>
+ });
+ 
+ test('D19 Spain changes only scoped styling and carries forward exact D18',()=>{
+- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ const html=C.d19Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  a.equal(C.assertD19Spain(html,previous),true);
+  a.throws(()=>C.assertD19Spain(C.d18Game(),previous),/exact independent D19/);
+  a.throws(()=>C.assertD19Spain(html.replace('#934638','#ffffff'),previous),/exact independent D19/);
+ });
++
++test('D20 Philippines changes only scoped styling and carries forward exact D19',()=>{
++ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ a.equal(C.assertD20Philippines(html,previous),true);
++ a.throws(()=>C.assertD20Philippines(C.d19Game(),previous),/exact independent D20/);
++ a.throws(()=>C.assertD20Philippines(html.replace('#ffd289','#ffffff'),previous),/exact independent D20/);
++});
