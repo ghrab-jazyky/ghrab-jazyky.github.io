@@ -1,0 +1,69 @@
+name: Aurora D18 Mexico visual evidence
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d18-mexico-evidence.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurora-d18-mexico-evidence
+  cancel-in-progress: false
+jobs:
+  evidence:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b2ea24fd7c7dc33a4c577eead75e1904f07521c0
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D18_CANDIDATE
+          run-id: 47549877834
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d18
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply exact candidate and capture Mexico
+        env:
+          CQ_INTRO_ENGINE: chromium
+          EVIDENCE_DIR: ${{ runner.temp }}/aurora-d18-visual
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          git apply --index --binary --whitespace=nowarn "$RUNNER_TEMP/aurora-d18/D18_CANDIDATE.patch"
+          test "$(git write-tree)" = "a2c59dee5ecb76723b445c1f7b9b7cbe1e9bcaea"
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 - <<'PY'
+          from pathlib import Path
+          folder=Path("language-skills-hub/tests")
+          test=(folder/"christmas-quest-d05-evidence.browser.test.cjs").read_text()
+          test=test.replace('if(!label.startsWith("D05 QA:")&&!label.startsWith("Aurora Iceland cues"))return;', 'if(!label.includes("actual Mexico task"))return;')
+          marker="   const scene=mission.locator('.mx-scene');"
+          assert test.count(marker)==1
+          test=test.replace(marker, marker+"""
+             const evidence=process.env.EVIDENCE_DIR;
+             await page.screenshot({path:path.join(evidence,'MX-search-mobile.png'),fullPage:true,animations:'disabled'});
+             await page.setViewportSize({width:1440,height:1000});
+             await page.screenshot({path:path.join(evidence,'MX-search-desktop.png'),fullPage:true,animations:'disabled'});
+             await page.setViewportSize({width:390,height:844});""")
+          (folder/"aurora-d18-evidence.browser.test.cjs").write_text(test)
+          PY
+          node --test language-skills-hub/tests/aurora-d18-evidence.browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_D18_MEXICO_SCREENSHOTS
+          path: ${{ runner.temp }}/aurora-d18-visual
+          if-no-files-found: error
+          retention-days: 14
