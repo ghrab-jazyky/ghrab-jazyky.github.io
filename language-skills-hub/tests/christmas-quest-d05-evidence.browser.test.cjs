@@ -419,11 +419,26 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);
    console.log('D05 PASS S02 / A2 / single loop / real pause-resume / leave / no A3');
   });
-  await scenario('D05 QA: actual Spain letter, one S07 only',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+  await scenario('D05 QA: actual Spain letter, one S07 only',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,requests,unlock})=>{
    await observeD05(page);await unlock();await seedCountry(page,'ES');
-   await page.locator('#esSeal').click();await heard(page,files.auroraS07);
+   const seal=page.locator('#esSeal');
+   assert.ok((await seal.boundingBox()).height>=44);
+   await seal.focus();
+   await seal.press('Enter');
+   await heard(page,files.auroraS07);
+   const letter=page.locator('#esOpenedLetter');
+   await letter.waitFor();
+   assert.deepEqual(await letter.evaluate(el=>{
+    const css=getComputedStyle(el), art=document.getElementById('esArrivalArt');
+    return [css.position,css.overflowY,css.animationName,el.getBoundingClientRect().top>=art.getBoundingClientRect().bottom];
+   }),['relative','visible','none',true]);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   assert.ok((await page.locator('#esBegin').boundingBox()).height>=44);
    await page.locator('audio[src$="S07_dopis.mp3"]').waitFor({state:'detached'});
-   await page.locator('#esBegin').click();await page.waitForTimeout(500);
+   await page.locator('#esBegin').click();
+   await page.locator('.es-view[data-stage="plan"] #esConfirm').waitFor();
+   await page.waitForTimeout(500);
+   console.log('CQ_D19_PASS Spain 390px letter in page flow, keyboard, reduced motion and route planning');
    assert.equal(await cueCount(page,files.auroraS07),1);
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.ES.payload.letterOpen,progress),true);
    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);

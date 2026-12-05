@@ -146,3 +146,74 @@
 
 /* Active assignment only: no competing clue rows during delivery. */
 .es-letter.is-current-delivery:not(.is-delivered){border-color:#e7c98b;box-shadow:inset 3px 0 #e7c98b}.es-dispatch .is-current-delivery{margin-top:6px}.es-dispatch-dialog .is-current-delivery{border-left:3px solid #9c752f}
+
+/* Aurora: carry the royal seal and parchment through the dispatch. */
+.es-view {
+  --es-wax: #934638;
+  --es-paper: #fff0cf;
+  --es-paper-border: #b3834d;
+}
+.es-view .es-head .eyebrow {
+  color: #f0ad97;
+}
+.es-view .es-task {
+  border-inline-start: 3px solid #d88a73;
+}
+.es-view .es-lumi {
+  background: linear-gradient(130deg, #442e31, #20353c 82%);
+}
+.es-view .es-opened-letter,
+.es-view .es-dispatch-dialog {
+  background: linear-gradient(145deg, var(--es-paper), #e3c18b);
+  border: 1px solid var(--es-paper-border);
+  border-block-start: 4px solid var(--es-wax);
+}
+.es-view .es-opened-letter {
+  overscroll-behavior: contain;
+  box-shadow: 0 8px 26px #24150c99;
+}
+.es-view .es-dispatch-dialog {
+  color: #402f21;
+}
+.es-view .es-dispatch-dialog :is(button, summary):focus-visible {
+  outline: 3px solid #783522;
+  outline-offset: -3px;
+}
+.es-view :is(#esBegin, #esPlanDispatch, #esTravelDispatch, #esConfirm, .es-read-dispatch) {
+  min-height: 44px;
+}
+.es-view :is(#esSeal, #esBegin, .es-read-dispatch, .es-node):focus-visible {
+  outline: 3px solid #fff3cd;
+  outline-offset: -3px;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  /* Let the letter and manifest use the page scroll on narrow touchscreens. */
+  .es-view .es-map[data-visual=arrival]:has(#esOpenedLetter:not([hidden])) {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  .es-view .es-map[data-visual=arrival]:has(#esOpenedLetter:not([hidden])) #esArrivalArt {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+  }
+  .es-view #esOpenedLetter:not([hidden]) {
+    position: relative;
+    inset: auto;
+    margin: 0 6px 6px;
+    padding: 12px;
+    overflow: visible;
+  }
+  .es-view #esOpenedLetter p {
+    font-size: .9rem;
+    line-height: 1.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-view .es-opened-letter {
+    animation: none;
+  }
+}

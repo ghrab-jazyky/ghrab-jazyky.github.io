@@ -67,8 +67,15 @@ test('D17 atlas has an exact pin and preserves the D16 game proof',()=>{
 });
 
 test('D18 Mexico changes only scoped styling and carries forward exact D17',()=>{
- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=C.d18Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  a.equal(C.assertD18Mexico(html,previous),true);
  a.throws(()=>C.assertD18Mexico(C.d17Game(),previous),/exact independent D18/);
  a.throws(()=>C.assertD18Mexico(html.replace('#ffd388','#ffffff'),previous),/exact independent D18/);
+});
+
+test('D19 Spain changes only scoped styling and carries forward exact D18',()=>{
+ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ a.equal(C.assertD19Spain(html,previous),true);
+ a.throws(()=>C.assertD19Spain(C.d18Game(),previous),/exact independent D19/);
+ a.throws(()=>C.assertD19Spain(html.replace('#934638','#ffffff'),previous),/exact independent D19/);
 });
