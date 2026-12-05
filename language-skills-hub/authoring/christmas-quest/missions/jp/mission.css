@@ -15,3 +15,60 @@
 @media(max-width:360px) and (max-height:650px){.in-play.pair-mode .order{max-height:162px}.cover-panel:has(.pair-prep){padding:10px}.cover-panel:has(.pair-prep) h2{font-size:21px}.cover .pair-card p{line-height:1.25}.pair-prep{grid-template-columns:1fr}.pair-card strong{font-size:11px}}
 
 #energyBar{width:0%}.jp-original-tools{margin-top:9px}.jp-campaign-nav{display:flex;justify-content:flex-end;gap:6px;margin:-8px 0 8px}.jp-campaign-nav[hidden],.jp-campaign-nav button[hidden]{display:none}.jp-campaign-nav button{font-size:12px;padding:4px 10px;min-height:44px}.jp-awaiting .shell{visibility:hidden}@media(max-width:640px){.jp-campaign-nav{margin:0 0 5px}.jp-campaign-nav button{font-size:11px;min-height:44px}.immersive.in-play .arena{height:clamp(240px,calc(100dvh - 399px),500px)}}
+
+/* Aurora: keep the festival order and alternate targets distinct from the arena. */
+.order {
+  background: linear-gradient(145deg, #303346, #162435 76%);
+  border-inline-start: 3px solid #e8b675;
+}
+.order .clue-head strong {
+  color: #ffe2ab;
+}
+.cover-panel {
+  border-block-start: 3px solid #d6a86f;
+}
+.keybar {
+  border-color: #b4e5d045;
+  background: #102b34;
+}
+.target-slot {
+  border-color: #92d3c767;
+  background: #1a3b46;
+}
+.target-slot kbd {
+  color: #ffe2ab;
+}
+:is(.mobile-tools button, .target-slot, .cover-panel button):focus-visible {
+  outline: 3px solid #ffe2ab;
+  outline-offset: -3px;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .mobile-tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(44px, 1fr));
+  }
+  .mobile-tools button {
+    min-height: 44px;
+    min-width: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .in-play .left:has(#keybar:not([hidden])) .arena {
+    height: clamp(240px, calc(100dvh - 550px), 350px);
+  }
+  #keytargets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 5px;
+  }
+  #keytargets .target-slot {
+    min-width: 44px;
+    min-height: 44px;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  #keytargets .notice {
+    grid-column: 1 / -1;
+  }
+}

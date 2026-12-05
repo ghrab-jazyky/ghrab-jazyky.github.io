@@ -519,6 +519,35 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    console.log('D05 PASS sandbox CO real pause/resume / one A2 / no A3');
   });
 
+  await scenario('D05 QA: actual Japan keyboard targets and mobile pause',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
+   await unlock();await seedCountry(page,'JP');
+   const frame=page.frameLocator('#jpArcade');
+   await frame.locator('#keyStart').tap();
+   await frame.locator('body.in-play').waitFor();
+   const tools=frame.locator('.mobile-tools button');
+   const boxes=await tools.evaluateAll(buttons=>buttons.map(button=>{
+    const rect=button.getBoundingClientRect();return [rect.width,rect.height,rect.top,rect.right];
+   }));
+   assert.equal(boxes.length,3);
+   assert.ok(boxes.every(([width,height,top,right])=>width>=44&&height>=44&&top===boxes[0][2]&&right<=390));
+   assert.equal(await frame.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   const target=frame.locator('#keytargets [data-slot="1"]');
+   await target.waitFor();
+   const targetBox=await target.boundingBox();
+   assert.ok(targetBox.height>=44&&targetBox.y>=0&&targetBox.y+targetBox.height<=844);
+   await frame.locator('#game').press('1');
+   await frame.locator('#score').filter({hasText:/[1-9]/}).waitFor();
+   await frame.locator('#mobilePause').tap();
+   await frame.locator('#resume').waitFor();
+   const pausedTime=await frame.locator('#timer').textContent();
+   await page.waitForTimeout(500);
+   assert.equal(await frame.locator('#timer').textContent(),pausedTime);
+   await frame.locator('#resume').tap();
+   await frame.locator('#cover').waitFor({state:'hidden'});
+   await frame.locator('#mobileKeys').tap();
+   await frame.locator('#keybar').waitFor({state:'hidden'});
+   console.log('CQ_D22_PASS Japan 390px mobile controls, keyboard scoring and pause/resume');
+  });
   await scenario('Aurora Iceland cues, ambience, pause and atlas',{reducedMotion:'reduce'},async({page,unlock})=>{
    await page.addInitScript(()=>{
     window.cqTestPlayedCues=new Set();
