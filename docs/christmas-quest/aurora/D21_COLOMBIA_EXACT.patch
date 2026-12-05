@@ -1,0 +1,174 @@
+diff --git a/language-skills-hub/authoring/christmas-quest/missions/co/mission.css b/language-skills-hub/authoring/christmas-quest/missions/co/mission.css
+index e0ebc3b9e6290339c267935c41d3859deb3d3259..1fccf2f5cbd046927df1589806b23aa8916dab55 100644
+--- a/language-skills-hub/authoring/christmas-quest/missions/co/mission.css
++++ b/language-skills-hub/authoring/christmas-quest/missions/co/mission.css
+@@ -47,3 +47,52 @@ body.co-loading{visibility:hidden}#languageSetup{display:none!important}#coAtlas
+ @media(max-width:420px),(max-height:500px){body.immersive .modal{max-height:100%;padding:10px}body.immersive .modalUtilities{gap:3px}body.immersive .modalUtilities button{font-size:10px;padding:3px 5px}body.immersive .modalPace{margin-top:5px}}
+ @media(max-width:600px),(max-height:500px){body.immersive .modalUtilities button,body.immersive .modalUtilities #coAtlas,body.immersive .modalUtilities #coVocab,body.immersive .modalUtilities #fullscreen,body.immersive .modalUtilities #sound,body.immersive .modalUtilities #restart{flex:1 1 43%;width:auto;min-width:44px;max-width:none;white-space:normal;overflow-wrap:anywhere;padding:4px 7px;font-size:11px!important}body.immersive .modalUtilities button::after{content:none!important}.modalUtilities button{line-height:1.2}}
+ 
++
++/* Aurora: candlelit route panel and room for the four directions on phones. */
++.objective {
++  background: linear-gradient(120deg, #253b3d, #142932 75%);
++  border-inline-start: 3px solid #dfa85c;
++}
++.objective #goalCount {
++  color: #fff0c7;
++}
++.objective #liveGoal {
++  line-height: 1.4;
++}
++.objectiveActions button:focus-visible,
++.mapFoot button:focus-visible {
++  outline: 3px solid #ffe6ac;
++  outline-offset: -3px;
++}
++.veil:not([hidden]) .modal {
++  border-block-start: 3px solid #d5a35b;
++}
++@media (max-width: 480px) and (orientation: portrait) {
++  :is(body, body.immersive) .mapFoot {
++    display: grid;
++    grid-template-columns: minmax(0, 1fr);
++    gap: 5px;
++  }
++  :is(body, body.immersive) .mapFoot #burst {
++    width: 100%;
++    max-width: none;
++  }
++  :is(body, body.immersive) .mapFoot .directions {
++    display: grid;
++    grid-template-columns: repeat(4, minmax(44px, 1fr));
++    gap: 5px;
++    width: 100%;
++  }
++  :is(body, body.immersive) .mapFoot .directions button {
++    width: 100%;
++    min-height: 44px;
++  }
++  :is(body, body.immersive) .objectiveActions {
++    width: 100%;
++  }
++  :is(body, body.immersive) .objectiveActions button {
++    flex: 1 1 0;
++    min-width: 44px;
++    min-height: 44px;
++  }
++}
+diff --git a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+index 6931014c1bf21555c0c5bd900f37ef58d39f16c8..ed24bc3ba3550eb04e434e4ce50ab35a462f1492 100644
+--- a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
++++ b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+@@ -485,7 +485,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    assert.equal(await page.locator('#phCovered').textContent(),'1 / 5');
+    console.log('CQ_D20_PASS Philippines 390px frame, pattern preview, keyboard and resumed decoration');
+   });
+-  await scenario('D05 QA: real sandbox CO pause/resume controls parent A2',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
++  await scenario('D05 QA: real sandbox CO pause/resume controls parent A2',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,requests,unlock})=>{
+    await unlock();await seedCountry(page,'CO');
+    const frame=page.frameLocator('#coArcade');
+    await frame.locator('#solo').click();
+@@ -501,6 +501,21 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    await frame.locator('#advance').click();await waitForSound(page,files.auroraA2);
+    assert.equal(await page.locator('audio[loop]').count(),1);
+    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);
++   const directions=frame.locator('.directions button');
++   assert.equal(await directions.count(),4);
++   const boxes=await directions.evaluateAll(buttons=>buttons.map(button=>{
++    const rect=button.getBoundingClientRect();
++    return [rect.width,rect.height,rect.top,rect.right];
++   }));
++   assert.ok(boxes.every(([width,height,top,right])=>width>=44&&height>=44&&top===boxes[0][2]&&right<=390));
++   assert.equal(await frame.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
++   await frame.locator('#zoom').tap();
++   assert.equal(await frame.locator('#zoom').getAttribute('aria-pressed'),'true');
++   await frame.locator('#goalRead').tap();
++   await frame.locator('#veil').waitFor();
++   assert.match(await frame.locator('#modalTitle').textContent(),/festival route/i);
++   assert.ok((await frame.locator('#advance').boundingBox()).height>=44);
++   console.log('CQ_D21_PASS Colombia 390px direction targets, focus map and route dialog');
+    console.log('D05 PASS sandbox CO real pause/resume / one A2 / no A3');
+   });
+ 
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+index 9e592e054bab9a098dc8964f7ec2ab87c3227cfe..90d9c053f10aa65ba87107f780ba607addc9e1aa 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+@@ -206,21 +206,51 @@ function assertD20Philippines(html,previous){
+  return assertD19Spain(restored,previous);
+ }
+ 
++const D21_GAME='917ac8932e4ca79295c173c381a138e0d209ae4764195f4c36af88f79773c249';
++const D20_COMMIT='ec85eed73867351267ea4b4dfbd94fa0da7eed89';
++function d20Game(){
++ return cp.execFileSync('git',['show',D20_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++}
++function assertD21Colombia(html,previous){
++ a.equal(sha(html),D21_GAME,'exact independent D21 Colombia runtime SHA');
++ const baseline=d20Game();
++ const script=/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g;
++ const childPattern=/window\.CQ_CO_DOCUMENT="([A-Za-z0-9+/=]+)"/;
++ const style=/<style>([\s\S]*?)<\/style>/;
++ const findChildRuntime=gameHtml=>[...gameHtml.matchAll(script)].find(match=>childPattern.test(match[1]));
++ const priorRuntime=findChildRuntime(baseline), nextRuntime=findChildRuntime(html);
++ const priorPacket=priorRuntime[1].match(childPattern)[1], nextPacket=nextRuntime[1].match(childPattern)[1];
++ const decode=value=>Buffer.from(value,'base64').toString('utf8');
++ const priorChild=decode(priorPacket), nextChild=decode(nextPacket);
++ const priorStyle=priorChild.match(style), nextStyle=nextChild.match(style);
++ a.notEqual(nextStyle[1],priorStyle[1],'Colombia child stylesheet was updated');
++ a.equal(policy(nextChild).split(token(nextStyle[1])).length,2,'Colombia child CSP digest occurs once');
++ const restoredChild=nextChild.replace(style,()=>priorStyle[0]).replace(token(nextStyle[1]),()=>token(priorStyle[1]));
++ a.equal(restoredChild,priorChild,'only the Colombia child stylesheet and its CSP digest differ');
++ a.equal(nextRuntime[1].replace(nextPacket,()=>priorPacket),priorRuntime[1],'rest of the runtime is byte-identical');
++ a.equal(policy(html).split(token(nextRuntime[1])).length,2,'outer CSP digest occurs once');
++ a.equal(policy(html).split(token(nextStyle[1])).length,2,'outer Colombia style digest occurs once');
++ const restored=html.replace(nextRuntime[0],()=>priorRuntime[0]).replace(token(nextRuntime[1]),()=>token(priorRuntime[1]))
++  .replace(token(nextStyle[1]),()=>token(priorStyle[1]));
++ a.equal(restored,baseline,'only the Colombia packet and its outer CSP digest differ');
++ return assertD20Philippines(restored,previous);
++}
++
+ function assertLive(){
+  const html=read(game),v=read(version);
+  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
+- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D20_GAME,'D20 cannot downgrade or repin runtime');}
+- else a.notEqual(sha(html),D20_GAME,'D20 requires exact I01 media pins');
++ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D21_GAME,'D21 cannot downgrade or repin runtime');}
++ else a.notEqual(sha(html),D21_GAME,'D21 requires exact I01 media pins');
+  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  const previous=pinned(game),previousVersion=pinned(version);
+  assertPair(previous,previousVersion);
+  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD20Philippines(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
++ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD21Colombia(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+  return true;
+ }
+-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines};
++module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia};
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+index 86834e6f01587fcd7f2c56cf178c20a7d8f43fae..6f3ac513cdcf2f6f21d22cc8e4c13177be4a41c8 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+@@ -81,8 +81,16 @@ test('D19 Spain changes only scoped styling and carries forward exact D18',()=>{
+ });
+ 
+ test('D20 Philippines changes only its stylesheet and workshop script and carries forward exact D19',()=>{
+- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ const html=C.d20Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  a.equal(C.assertD20Philippines(html,previous),true);
+  a.throws(()=>C.assertD20Philippines(C.d19Game(),previous),/exact independent D20/);
+  a.throws(()=>C.assertD20Philippines(html.replace('#ffd289','#ffffff'),previous),/exact independent D20/);
+ });
++
++test('D21 Colombia changes only the child stylesheet and carries forward exact D20',()=>{
++ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ a.equal(C.assertD21Colombia(html,previous),true);
++ a.throws(()=>C.assertD21Colombia(C.d20Game(),previous),/exact independent D21/);
++ const repinned=html.replace(/CQ_CO_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_CO_DOCUMENT="'+(first==='A'?'B':'A'));
++ a.throws(()=>C.assertD21Colombia(repinned,previous),/exact independent D21/);
++});
