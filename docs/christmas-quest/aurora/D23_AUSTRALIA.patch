@@ -1,0 +1,197 @@
+diff --git a/language-skills-hub/authoring/christmas-quest/missions/au/document.template.html b/language-skills-hub/authoring/christmas-quest/missions/au/document.template.html
+index 7be0ba5ae76dd084a9535d81457f9c8fd8b70b29..62fa2e5709417d74347881610d35db5def015d72 100644
+--- a/language-skills-hub/authoring/christmas-quest/missions/au/document.template.html
++++ b/language-skills-hub/authoring/christmas-quest/missions/au/document.template.html
+@@ -3,5 +3,5 @@
+ <style>@@CQ_SLOT:au_style@@</style></head>
+ <body><main class="wrap" id="app"><header class="top"><div><div class="eyebrow">Christmas Quest &nbsp; / &nbsp; Australia &nbsp; / &nbsp; 07</div><h1>Beach Lights Pop</h1></div><div class="topright"><span class="tag" id="variantTag">EN / B1</span><button id="auAtlas" disabled>Atlas</button><button id="auPassport" hidden disabled>Passport</button><button id="full">&#x26F6; Fullscreen</button></div></header>
+ <div class="layout"><section class="stage" aria-label="Bubble shooter game"><div class="stagehead"><span>AUSTRALIAN SUMMER</span><span id="stageRound">ROUND 01 / 03</span></div><canvas id="game" width="720" height="680" tabindex="0" aria-label="Aim with arrow keys and shoot with space. Connect three or more lights of the same colour."></canvas><div class="overlay" id="overlay"><div class="dialog"><div class="eyebrow" id="kicker">DESTINATION 07 &middot; AUSTRALIA</div><h2 id="modalTitle">Light up the beach</h2><p id="modalText">Match three or more lights of the same colour. Answer optional challenges in your chosen language to earn a Sunburst. Clear groups to light up the beach.</p><div class="variant" id="variant"><label for="langSelect">Language<select id="langSelect"><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label><label for="levelSelect">Level<select id="levelSelect"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label></div><div class="mode" id="modes"><button id="solo" aria-pressed="true">SOLO</button><button id="pair" aria-pressed="false">PAIR</button></div><button class="primary" id="action">Start playing</button></div></div></section>
+-<aside class="side" aria-label="Game information"><section class="card clue"><div class="eyebrow">Your launcher</div><div class="ammo"><div><span class="small">NOW</span><strong id="currentName">—</strong><i id="currentSwatch"></i></div><div><span class="small">NEXT</span><strong id="nextName">—</strong><i id="nextSwatch"></i></div><button id="swap" aria-label="Swap current and next colours">⇄ Swap</button></div><div class="role" id="role">SOLO &middot; Aim, match, shoot</div><div class="feedback" id="feedback" role="status" aria-live="polite">Choose a game mode to begin.</div></section><section class="card challenge" id="challengeCard" lang="en"><div class="challengehead"><div class="eyebrow" id="quizLabel">Language bonus</div><span class="reward">+50 · ☀ Sunburst</span></div><h2 id="question">Answer to charge a Sunburst.</h2><div id="answers" class="answers" role="group" aria-label="Language answer choices"></div><p id="quizFeedback" class="quizfeedback" role="status" aria-live="polite">One correct answer earns a special shot.</p><button id="power" class="power" disabled>☀ Sunburst · Not charged</button><div class="hint" id="quizHint">Sunburst clears the connected colour it hits. Wrong answer: +1 tide pressure. Optional challenge; ordinary shots always work.</div></section><section class="card"><div class="stats"><div class="stat"><div class="small">Score</div><strong id="score">0</strong></div><div class="stat"><div class="small">Combo</div><strong id="combo">0</strong></div></div><div class="meter"><i id="meter"></i></div><div class="small" id="goal">0 / 6 groups cleared</div><div class="small" id="pressure">Tide pressure: 0 / 4</div></section><section class="card"><div class="eyebrow">Festival route</div><ol class="steps" id="rounds"><li class="active"><b>1</b> Summer Christmas</li><li><b>2</b> Beach Party</li><li><b>3</b> Sunset Celebration</li></ol></section><section class="card"><h2>Controls</h2><div class="controls"><button id="pause" disabled>Pause</button><button id="reset">New game</button></div><div class="hint">Mouse / touch: aim and release. Keyboard: left/right, Space. X swaps, P pauses. Match 3+ of the same colour. Non-clearing shots increase tide pressure.</div></section></aside></div><footer class="foot"><span>Christmas Quest &middot; <span id="footerVariant">EN/B1</span> &middot; local round checkpoints</span><span>Original procedural artwork &middot; reduced-motion support</span></footer></main>
++<aside class="side" aria-label="Game information"><section class="card clue"><div class="eyebrow">Your launcher</div><div class="ammo"><div><span class="small">NOW</span><strong id="currentName">—</strong><i id="currentSwatch"></i></div><div><span class="small">NEXT</span><strong id="nextName">—</strong><i id="nextSwatch"></i></div><button id="swap" aria-label="Swap current and next colours">⇄ Swap</button><button id="pause" disabled>Pause</button></div><div class="role" id="role">SOLO &middot; Aim, match, shoot</div><div class="feedback" id="feedback" role="status" aria-live="polite">Choose a game mode to begin.</div></section><section class="card challenge" id="challengeCard" lang="en"><div class="challengehead"><div class="eyebrow" id="quizLabel">Language bonus</div><span class="reward">+50 · ☀ Sunburst</span></div><h2 id="question">Answer to charge a Sunburst.</h2><div id="answers" class="answers" role="group" aria-label="Language answer choices"></div><p id="quizFeedback" class="quizfeedback" role="status" aria-live="polite">One correct answer earns a special shot.</p><button id="power" class="power" disabled>☀ Sunburst · Not charged</button><div class="hint" id="quizHint">Sunburst clears the connected colour it hits. Wrong answer: +1 tide pressure. Optional challenge; ordinary shots always work.</div></section><section class="card"><div class="stats"><div class="stat"><div class="small">Score</div><strong id="score">0</strong></div><div class="stat"><div class="small">Combo</div><strong id="combo">0</strong></div></div><div class="meter"><i id="meter"></i></div><div class="small" id="goal">0 / 6 groups cleared</div><div class="small" id="pressure">Tide pressure: 0 / 4</div></section><section class="card"><div class="eyebrow">Festival route</div><ol class="steps" id="rounds"><li class="active"><b>1</b> Summer Christmas</li><li><b>2</b> Beach Party</li><li><b>3</b> Sunset Celebration</li></ol></section><section class="card"><h2>Controls</h2><div class="controls"><button id="reset">New game</button></div><div class="hint">Mouse / touch: aim and release. Keyboard: left/right, Space. X swaps, P pauses. Match 3+ of the same colour. Non-clearing shots increase tide pressure.</div></section></aside></div><footer class="foot"><span>Christmas Quest &middot; <span id="footerVariant">EN/B1</span> &middot; local round checkpoints</span><span>Original procedural artwork &middot; reduced-motion support</span></footer></main>
+ <script>@@CQ_SLOT:au_script@@</script></body></html>
+diff --git a/language-skills-hub/authoring/christmas-quest/missions/au/mission.css b/language-skills-hub/authoring/christmas-quest/missions/au/mission.css
+index 96b487896ec3d26dc5b4a58330d1cb3a6f4dd1aa..7a6aece5794eb363f28f5982c4d2de67dd780a20 100644
+--- a/language-skills-hub/authoring/christmas-quest/missions/au/mission.css
++++ b/language-skills-hub/authoring/christmas-quest/missions/au/mission.css
+@@ -6,3 +6,54 @@
+ .variant{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;text-align:left}.variant[hidden]{display:none}.variant label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}.variant select{display:block;width:100%;margin-top:4px;padding:9px 10px;background:#102e3d;color:var(--ink);border:1px solid #ffffff38;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}.variant select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.answers button{overflow-wrap:anywhere;min-height:44px}.challenge h2{overflow-wrap:anywhere}.dialog{max-width:100%}.reward{white-space:normal;text-align:right}.variant select:disabled{opacity:.6}
+ 
+ [hidden]{display:none!important}.au-awaiting #app{visibility:hidden}.au-awaiting:after{content:"Christmas Quest · Loading";display:grid;place-items:center;min-height:100dvh;color:#ffdf91}.topright{flex-wrap:wrap}.topright button{min-height:44px}.au-embedded #variant,.au-embedded #modes{display:none!important}
++
++/* Aurora: launch controls together, with the optional language task below. */
++.clue {
++  background: linear-gradient(135deg, #193e43, #102630 75%);
++  border-inline-start: 3px solid #78cfba;
++}
++.clue .ammo {
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  align-items: start;
++}
++.ammo > div {
++  min-width: 0;
++}
++.ammo strong {
++  overflow-wrap: anywhere;
++}
++.ammo button {
++  min-height: 44px;
++  min-width: 44px;
++  overflow-wrap: anywhere;
++}
++.reward {
++  border-radius: 6px;
++  padding: 3px 6px;
++  background: #faad4d24;
++}
++:is(.ammo, .answers) button:focus-visible {
++  outline: 3px solid #ffe3ac;
++  outline-offset: -3px;
++}
++@media (max-width: 500px) and (orientation: portrait) {
++  .clue .ammo {
++    grid-template-columns: repeat(4, minmax(0, 1fr));
++    align-items: center;
++    gap: 5px;
++  }
++  .clue .ammo > div {
++    grid-template-columns: 19px minmax(0, 1fr);
++    gap: 3px;
++  }
++  .clue .ammo i {
++    width: 18px;
++    height: 18px;
++  }
++  .ammo strong {
++    font-size: .72rem;
++  }
++  .ammo button {
++    padding-inline: 3px;
++  }
++}
+diff --git a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+index a351c585aa9de2637b8170d54c92c755733319ea..d327dcfb397b78bec499df262efd0548ba2bc6cc 100644
+--- a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
++++ b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+@@ -548,6 +548,35 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    await frame.locator('#keybar').waitFor({state:'hidden'});
+    console.log('CQ_D22_PASS Japan 390px mobile controls, keyboard scoring and pause/resume');
+   });
++  await scenario('D05 QA: actual Australia launcher and optional language bonus',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
++   await unlock();await seedCountry(page,'AU');
++   const frame=page.frameLocator('#auArcade');
++   await frame.locator('#action').tap();
++   await frame.locator('#overlay').waitFor({state:'hidden'});
++   const pause=frame.locator('.ammo #pause'),swap=frame.locator('.ammo #swap');
++   assert.equal(await frame.locator('#pause').count(),1);
++   const pauseBox=await pause.boundingBox(),swapBox=await swap.boundingBox();
++   assert.ok(pauseBox.width>=44&&pauseBox.height>=44&&pauseBox.y>=0&&pauseBox.y+pauseBox.height<844);
++   assert.equal(pauseBox.y,swapBox.y);
++   assert.equal(await frame.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
++   const current=await frame.locator('#currentName').textContent(),next=await frame.locator('#nextName').textContent();
++   assert.notEqual(current,next);
++   await swap.tap();
++   assert.equal(await frame.locator('#currentName').textContent(),next);
++   assert.equal(await frame.locator('#nextName').textContent(),current);
++   await pause.tap();
++   await frame.locator('#overlay').waitFor();
++   assert.match(await frame.locator('#action').textContent(),/resume/i);
++   await frame.locator('#action').tap();
++   await frame.locator('#overlay').waitFor({state:'hidden'});
++   const answer=frame.getByRole('button',{name:'Summer',exact:true});
++   const answerBox=await answer.boundingBox();
++   assert.ok(answerBox.height>=44);
++   await answer.tap();
++   assert.equal(await frame.locator('#score').textContent(),'50');
++   assert.equal(await frame.locator('#power').isEnabled(),true);
++   console.log('CQ_D23_PASS Australia 390px launcher controls, colour swap, pause/resume and language reward');
++  });
+   await scenario('Aurora Iceland cues, ambience, pause and atlas',{reducedMotion:'reduce'},async({page,unlock})=>{
+    await page.addInitScript(()=>{
+     window.cqTestPlayedCues=new Set();
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+index 1ebc91d4a99118bcfe59393f866fc455fc2f3003..84c2b24107baa488a0825b0ecd209afd4ffc5dc3 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+@@ -266,21 +266,55 @@ function assertD22Japan(html,previous){
+  return assertD21Colombia(restored,previous);
+ }
+ 
++const D23_GAME='e2f88dba42d8944f07b72174d461a7b1f201fbf0f10fa923bf0c8b3a59bf6ca9';
++const D22_COMMIT='be810a7e86e6723c74de534b705b3690545541e7';
++function d22Game(){
++ return cp.execFileSync('git',['show',D22_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++}
++function assertD23Australia(html,previous){
++ a.equal(sha(html),D23_GAME,'exact independent D23 Australia runtime SHA');
++ const baseline=d22Game();
++ const script=/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g;
++ const childPattern=/window\.CQ_AU_DOCUMENT="([A-Za-z0-9+/=]+)"/;
++ const style=/<style>([\s\S]*?)<\/style>/;
++ const findChildRuntime=gameHtml=>[...gameHtml.matchAll(script)].find(match=>childPattern.test(match[1]));
++ const priorRuntime=findChildRuntime(baseline), nextRuntime=findChildRuntime(html);
++ const priorPacket=priorRuntime[1].match(childPattern)[1], nextPacket=nextRuntime[1].match(childPattern)[1];
++ const decode=value=>Buffer.from(value,'base64').toString('utf8');
++ const priorChild=decode(priorPacket), nextChild=decode(nextPacket);
++ const priorStyle=priorChild.match(style), nextStyle=nextChild.match(style);
++ a.notEqual(nextStyle[1],priorStyle[1],'Australia child stylesheet was updated');
++ a.equal(policy(nextChild).split(token(nextStyle[1])).length,2,'Australia child CSP digest occurs once');
++ const pause='<button id="pause" disabled>Pause</button>';
++ const controls='<div class="controls">';
++ a.equal(nextChild.split(pause).length,2,'pause control has one instance');
++ const restoredChild=nextChild.replace(style,()=>priorStyle[0]).replace(token(nextStyle[1]),()=>token(priorStyle[1]))
++  .replace(pause,'').replace(controls,()=>controls+pause);
++ a.equal(restoredChild,priorChild,'only the Australia CSS, its CSP digest and placement of pause differ');
++ a.equal(nextRuntime[1].replace(nextPacket,()=>priorPacket),priorRuntime[1],'rest of the runtime is byte-identical');
++ a.equal(policy(html).split(token(nextRuntime[1])).length,2,'outer CSP digest occurs once');
++ a.equal(policy(html).split(token(nextStyle[1])).length,2,'outer Australia style digest occurs once');
++ const restored=html.replace(nextRuntime[0],()=>priorRuntime[0]).replace(token(nextRuntime[1]),()=>token(priorRuntime[1]))
++  .replace(token(nextStyle[1]),()=>token(priorStyle[1]));
++ a.equal(restored,baseline,'only the Australia packet and its outer CSP digest differ');
++ return assertD22Japan(restored,previous);
++}
++
+ function assertLive(){
+  const html=read(game),v=read(version);
+  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
+- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D22_GAME,'D22 cannot downgrade or repin runtime');}
+- else a.notEqual(sha(html),D22_GAME,'D22 requires exact I01 media pins');
++ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D23_GAME,'D23 cannot downgrade or repin runtime');}
++ else a.notEqual(sha(html),D23_GAME,'D23 requires exact I01 media pins');
+  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  const previous=pinned(game),previousVersion=pinned(version);
+  assertPair(previous,previousVersion);
+  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD22Japan(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
++ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD23Australia(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+  return true;
+ }
+-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan};
++module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia};
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+index 576cde9cd65a3499c50c97ae06971f1bc099d472..d6564ab6762aff86bfffd6e39d3c5da4ad4e4601 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+@@ -96,9 +96,17 @@ test('D21 Colombia changes only the child stylesheet and carries forward exact D
+ });
+ 
+ test('D22 Japan changes only the child stylesheet and carries forward exact D21',()=>{
+- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ const html=C.d22Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  a.equal(C.assertD22Japan(html,previous),true);
+  a.throws(()=>C.assertD22Japan(C.d21Game(),previous),/exact independent D22/);
+  const repinned=html.replace(/CQ_JP_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_JP_DOCUMENT="'+(first==='A'?'B':'A'));
+  a.throws(()=>C.assertD22Japan(repinned,previous),/exact independent D22/);
+ });
++
++test('D23 Australia moves pause and updates its child stylesheet, preserving D22',()=>{
++ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ a.equal(C.assertD23Australia(html,previous),true);
++ a.throws(()=>C.assertD23Australia(C.d22Game(),previous),/exact independent D23/);
++ const repinned=html.replace(/CQ_AU_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_AU_DOCUMENT="'+(first==='A'?'B':'A'));
++ a.throws(()=>C.assertD23Australia(repinned,previous),/exact independent D23/);
++});
