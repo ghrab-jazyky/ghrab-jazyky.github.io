@@ -47,3 +47,52 @@ body.co-loading{visibility:hidden}#languageSetup{display:none!important}#coAtlas
 @media(max-width:420px),(max-height:500px){body.immersive .modal{max-height:100%;padding:10px}body.immersive .modalUtilities{gap:3px}body.immersive .modalUtilities button{font-size:10px;padding:3px 5px}body.immersive .modalPace{margin-top:5px}}
 @media(max-width:600px),(max-height:500px){body.immersive .modalUtilities button,body.immersive .modalUtilities #coAtlas,body.immersive .modalUtilities #coVocab,body.immersive .modalUtilities #fullscreen,body.immersive .modalUtilities #sound,body.immersive .modalUtilities #restart{flex:1 1 43%;width:auto;min-width:44px;max-width:none;white-space:normal;overflow-wrap:anywhere;padding:4px 7px;font-size:11px!important}body.immersive .modalUtilities button::after{content:none!important}.modalUtilities button{line-height:1.2}}
 
+
+/* Aurora: candlelit route panel and room for the four directions on phones. */
+.objective {
+  background: linear-gradient(120deg, #253b3d, #142932 75%);
+  border-inline-start: 3px solid #dfa85c;
+}
+.objective #goalCount {
+  color: #fff0c7;
+}
+.objective #liveGoal {
+  line-height: 1.4;
+}
+.objectiveActions button:focus-visible,
+.mapFoot button:focus-visible {
+  outline: 3px solid #ffe6ac;
+  outline-offset: -3px;
+}
+.veil:not([hidden]) .modal {
+  border-block-start: 3px solid #d5a35b;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  :is(body, body.immersive) .mapFoot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  :is(body, body.immersive) .mapFoot #burst {
+    width: 100%;
+    max-width: none;
+  }
+  :is(body, body.immersive) .mapFoot .directions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    gap: 5px;
+    width: 100%;
+  }
+  :is(body, body.immersive) .mapFoot .directions button {
+    width: 100%;
+    min-height: 44px;
+  }
+  :is(body, body.immersive) .objectiveActions {
+    width: 100%;
+  }
+  :is(body, body.immersive) .objectiveActions button {
+    flex: 1 1 0;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

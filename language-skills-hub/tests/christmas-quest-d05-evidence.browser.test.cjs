@@ -485,7 +485,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await page.locator('#phCovered').textContent(),'1 / 5');
    console.log('CQ_D20_PASS Philippines 390px frame, pattern preview, keyboard and resumed decoration');
   });
-  await scenario('D05 QA: real sandbox CO pause/resume controls parent A2',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+  await scenario('D05 QA: real sandbox CO pause/resume controls parent A2',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,requests,unlock})=>{
    await unlock();await seedCountry(page,'CO');
    const frame=page.frameLocator('#coArcade');
    await frame.locator('#solo').click();
@@ -501,6 +501,21 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await frame.locator('#advance').click();await waitForSound(page,files.auroraA2);
    assert.equal(await page.locator('audio[loop]').count(),1);
    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);
+   const directions=frame.locator('.directions button');
+   assert.equal(await directions.count(),4);
+   const boxes=await directions.evaluateAll(buttons=>buttons.map(button=>{
+    const rect=button.getBoundingClientRect();
+    return [rect.width,rect.height,rect.top,rect.right];
+   }));
+   assert.ok(boxes.every(([width,height,top,right])=>width>=44&&height>=44&&top===boxes[0][2]&&right<=390));
+   assert.equal(await frame.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   await frame.locator('#zoom').tap();
+   assert.equal(await frame.locator('#zoom').getAttribute('aria-pressed'),'true');
+   await frame.locator('#goalRead').tap();
+   await frame.locator('#veil').waitFor();
+   assert.match(await frame.locator('#modalTitle').textContent(),/festival route/i);
+   assert.ok((await frame.locator('#advance').boundingBox()).height>=44);
+   console.log('CQ_D21_PASS Colombia 390px direction targets, focus map and route dialog');
    console.log('D05 PASS sandbox CO real pause/resume / one A2 / no A3');
   });
 
