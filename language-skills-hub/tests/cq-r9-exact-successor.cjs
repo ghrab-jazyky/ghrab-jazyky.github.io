@@ -145,21 +145,38 @@ function assertD17Atlas(html,previous){
  return true;
 }
 
+const D18_GAME='a6177ee9c28310c148f73bd2b9a0fd6ce28f7675497d133635df795ceef2fa2e';
+const D17_COMMIT='b2ea24fd7c7dc33a4c577eead75e1904f07521c0';
+function d17Game(){
+ return cp.execFileSync('git',['show',D17_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+}
+function assertD18Mexico(html,previous){
+ a.equal(sha(html),D18_GAME,'exact independent D18 Mexico runtime SHA');
+ const baseline=d17Game();
+ const style=/<style id="cq-mission-css-mx" media="not all">([\s\S]*?)<\/style>/;
+ const newer=html.match(style), older=baseline.match(style);
+ a.notEqual(newer[1],older[1],'Mexico stylesheet was updated');
+ a.equal(policy(html).split(token(newer[1])).length,2,'Mexico CSP digest occurs once');
+ const restored=html.replace(style,()=>older[0]).replace(token(newer[1]),()=>token(older[1]));
+ a.equal(restored,baseline,'only Mexico stylesheet and its CSP digest differ');
+ return assertD17Atlas(restored,previous);
+}
+
 function assertLive(){
  const html=read(game),v=read(version);
  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D17_GAME,'D17 cannot downgrade or repin runtime');}
- else a.notEqual(sha(html),D17_GAME,'D17 requires exact I01 media pins');
+ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D18_GAME,'D18 cannot downgrade or repin runtime');}
+ else a.notEqual(sha(html),D18_GAME,'D18 requires exact I01 media pins');
  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD17Atlas(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD18Mexico(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;
 }
-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas};
+module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico};

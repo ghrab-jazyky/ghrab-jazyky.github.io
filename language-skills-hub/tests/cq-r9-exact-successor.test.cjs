@@ -60,8 +60,15 @@ test('D16 shared vocabulary adds only the canonical scripts and preserves exact 
 
 test('D17 atlas has an exact pin and preserves the D16 game proof',()=>{
  const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
- const html=read(game);
+ const html=C.d17Game();
  a.equal(C.assertD17Atlas(html,previous),true);
  a.throws(()=>C.assertD17Atlas(C.d16Game(),previous),/exact independent D17/);
  a.throws(()=>C.assertD17Atlas(html.replace('atlasNextPath','unverifiedPath'),previous),/exact independent D17/);
+});
+
+test('D18 Mexico changes only scoped styling and carries forward exact D17',()=>{
+ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ a.equal(C.assertD18Mexico(html,previous),true);
+ a.throws(()=>C.assertD18Mexico(C.d17Game(),previous),/exact independent D18/);
+ a.throws(()=>C.assertD18Mexico(html.replace('#ffd388','#ffffff'),previous),/exact independent D18/);
 });

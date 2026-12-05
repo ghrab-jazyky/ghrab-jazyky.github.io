@@ -28,3 +28,58 @@
 
 /* Direct taps and optional drags work on a touch display, mouse or stylus. */
 .mx-view[data-stage="swing"] .mx-scene canvas{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* Aurora: candlelight in the courtyard, clear edges in the supply search. */
+.mx-view {
+  --mx-border: #b89a6266;
+  --mx-accent: #ffd388;
+  --mx-light: #ffba521c;
+  --mx-edge: #28120d42;
+}
+.mx-view[data-stage="search"] {
+  --mx-accent: #a5ded0;
+  --mx-light: #ffdf9a0d;
+  --mx-edge: #201c201e;
+}
+.mx-view[data-stage="swing"] {
+  --mx-accent: #f1b1af;
+}
+.mx-view[data-stage="reveal"], .mx-view[data-stage="complete"] {
+  --mx-accent: #d3e2a1;
+  --mx-light: #ffe19323;
+}
+.mx-view .mx-head .eyebrow {
+  color: var(--mx-accent);
+}
+.mx-view .mx-scene {
+  border-color: var(--mx-accent);
+}
+.mx-view:not([data-stage="swing"]) .mx-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 0%, var(--mx-light), transparent 62%);
+  box-shadow: inset 0 0 24px var(--mx-edge);
+}
+.mx-view .mx-badge {
+  z-index: 1;
+}
+.mx-view .mx-scene:focus-within::after {
+  content: none;
+}
+.mx-view .mx-lumi {
+  background: linear-gradient(130deg, #423127, #232c37 74%);
+}
+.mx-view .mx-progress .current b {
+  background: var(--mx-accent);
+  color: #172928;
+}
+.mx-view :is(.mx-actions, .mx-tools, .mx-side-buttons, #mxInventory) button {
+  min-height: 44px;
+}
+.mx-view :is(button, summary):focus-visible {
+  outline: 2px solid #ffe4a5;
+  outline-offset: -3px;
+}

@@ -385,12 +385,24 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(requests.some(url=>url.endsWith(files.auroraA3)),false);
    console.log('D05 PASS S06 first discovery exactly once / no A3');
   });
-  await scenario('D05 QA: actual Mexico task S02, A2 ambience, pause/resume, leave',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+  await scenario('D05 QA: actual Mexico task S02, A2 ambience, pause/resume, leave',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,requests,unlock})=>{
    await observeD05(page);await unlock();
    const last=await seedCountry(page,'MX');console.log('D05 QA MX seeded last='+last);
+   const mission=page.locator('.mx-view[data-stage="search"]');
+   await mission.waitFor();
+   assert.equal(await mission.evaluate(el=>getComputedStyle(el).getPropertyValue('--mx-accent').trim()),'#a5ded0');
+   const scene=mission.locator('.mx-scene');
+   assert.deepEqual(await scene.evaluate(el=>{
+    const overlay=getComputedStyle(el,'::after');
+    return [overlay.content!=='none',overlay.pointerEvents,overlay.animationName];
+   }),[true,'none','none']);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await page.locator('#mxAccess summary').click();console.log('D05 QA MX opened access list');
+   assert.ok((await page.locator('#mxInventory [data-object="'+last+'"]').boundingBox()).height>=44);
    await page.locator('#mxInventory [data-object="'+last+'"]').click();console.log('D05 QA MX clicked target');
    await heard(page,files.auroraS02);console.log('D05 QA MX S02 heard');
+   await page.locator('.mx-view[data-stage="prepare"]').waitFor();
+   console.log('CQ_D18_PASS Mexico 390px reduced motion, decorative layer, target size and search-to-prepare');
    await waitForSound(page,files.auroraA2);console.log('D05 QA MX A2 heard');
    await page.waitForFunction(()=>window.d15Volumes.some(v=>v>0&&v<1)&&window.d15Volumes.includes(1));
    assert.equal(await page.locator('audio[src$="A2_teple_prostredi.mp3"]').evaluate(e=>e.volume),1);
