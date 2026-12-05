@@ -255,7 +255,7 @@ jobs:
           s = test.read_text()
           anchor = "  await scenario('revocation closes player"
           assert s.count(anchor) == 1
-          test.write_text(s.replace(anchor, Path(sys.argv[1]).read_text() + "\\n" + anchor))
+          test.write_text(s.replace(anchor, Path(sys.argv[1]).read_text() + chr(10) + anchor))
           PY
           status=0
           node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs > "$RUNNER_TEMP/d17-clean.log" 2>&1 || status=$?
