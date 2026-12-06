@@ -41,3 +41,25 @@ D12 – 4. 12. 2026: vlastník po předložení hratelného pilotu D11 (game com
 D13 – 4.12.2026: vlastník výslovně schválil variantu B a CQ-CINE-04R podle navrženého plánu: výraznější filmová modernizace Islandu, odstranění relevantních nálezů auditu, následná recertifikace, 0 Kč, izolovaná větev, zákaz produkčního nasazení. D11/D12 ponechat jako stabilní rollback. Nová větev cq/aurora-island-remediation. H1 autorizován; R1 vizuální vrstvy, L4/L5, M2 trvalé QA, L7 registry; R2 I01 a případné gain změny vyžadují zvláštní poslechovou přejímku dle plánu. L3 fyzický Safari, L6 samostatné měření. L1 zachovat okamžité ticho při pause/mute/hidden/leave. Neuděluje GATE A ani rozšíření na jiné destinace.
 
 D14 – 4. 12. 2026: vlastník schválil D13-R2 I01 B, S05 A, S07 A. Přesný I01 HQ preview SHA256 a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd; S05/S07 původní bajty i gain. Poslechová přejímka není finální herní přejímka. Bez release, merge, access change. R1B opravuje nestabilní CSS motion přes existující RAF, žádný nový renderer.
+
+## 6. 12. 2026 – dodatečný záznam vývojových přejímek D15–D25
+
+Zdrojem je navazující vývojová konverzace a technické důkazy v uvedených commitech. Doložený pokyn pokračovat vykládáme v kontextu právě předložené dílčí etapy. Formální rozhodnutí GATE A, GATE B a přístup ke hře jsou samostatné položky.
+
+| Etapa | Vývojový commit | Doložený podklad |
+|---|---|---|
+| D15 Island | `08bd31f037bac92a7d3d3dfadbde9a9432f3a029` | D13 a D14 autorizují izolovanou opravu a konkrétní zvuky. V navazující konverzaci uživatel přijal zobrazený výsledek a žádal pokračování. |
+| D16 slovníček | `eb88d6daf90e3e0c320d950fa98fd89b4e52e513` | Vývojové obnovení sdíleného slovníčku v rámci navazující práce uživatele. Samostatný výslovný výrok k této verzi nedohledán. |
+| D17 atlas | `b2ea24fd7c7dc33a4c577eead75e1904f07521c0` | Vývojová návaznost atlasu. Po předložení stavu Islandu uživatel potvrdil pokračování k další destinaci. Fyzické měření Islandu zůstalo otevřené. |
+| D18 Mexiko | `e156619020218c87c77d883bd1b97ef5a11d8f45` | Pokyn „pokračuj“ po předložení Mexika, dále Španělsko na vývojové větvi. |
+| D19 Španělsko | `ef7980d18999cde788264a07c3faddeadfd40156` | Pokyn „pokračuj“ po předložení Španělska, dále Filipíny. |
+| D20 Filipíny | `ec85eed73867351267ea4b4dfbd94fa0da7eed89` | Pokyn „pokračuj“ po předložení Filipín, dále Kolumbie. |
+| D21 Kolumbie | `620b88972c20b463915fd05bb4caa1534c5779f2` | Pokyn „pokračuj“ po předložení Kolumbie, dále Japonsko. |
+| D22 Japonsko | `be810a7e86e6723c74de534b705b3690545541e7` | Pokyn „pokračuj“ po předložení Japonska, dále Austrálie. |
+| D23 Austrálie | `b2f7883aa1b4b48dd5edea4666a9dbd6afb20e82` | Pokyn „pokračuj“ po předložení Austrálie, dále Etiopie. |
+| D24 Etiopie | `c5629496b0b62b80445cb901f6e43c3968e46cd7` | Pokyn „pokračuj“ po předložení Etiopie, následuje CQ-CINE-07. |
+| D25 intro a zpevnění | `d1a3c7a07e99b7fb59d1e0a4330da08bc1415354` | Pokyn „pokračuj“ po předložení D25, následuje CQ-CINE-08. Doručen nezávislý TXT s verdiktem NO-GO. |
+
+**GATE A:** samostatné formální schválení a úplné fyzické důkazy nedohledány. Přejímky etap dokládají vývojovou návaznost a ponechávají formální bránu otevřenou.
+**GATE B:** NO-GO. Výslovné schválení konkrétního kandidáta pro release, režimu přístupu ani přijetí důkazů CI vlastníkem nebylo doloženo.
+**Poslech v herním mixu:** NOT RUN na fyzickém iPhonu nebo iPadu. D14 schválil konkrétní zdroj mimo herní mix. Změnu gainu předložit k samostatné zvukové přejímce.

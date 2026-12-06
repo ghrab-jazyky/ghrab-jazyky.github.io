@@ -100,3 +100,15 @@ STOP PRE-GATE A: uživatelská hratelná přejímka Islandu, sedm ručních zvuk
 D12 – 4. 12. 2026: vlastník po předložení hratelného pilotu D11 (game commit bb7d3bd6aa9de1506bde766ca94897316db5f705, Windows ZIP artifact 15837043408) uvedl „za mě dobré“. Zaznamenáno jako celkové uživatelské schválení předloženého pilotu, bez uvedené připomínky. Nejde o potvrzení každé ze sedmi jednotlivých manuálních zvukových položek, fyzických iOS/iPadOS testů, samostatné technické reprodukce ani GATE A. Uživatel žádá podklady pro Claude jako nezávislého oponenta. GATE A STOP; žádná změna runtime, přístupu, dalších destinací, merge či deploy.
 
 Nezávislá matice A1–A8: A1/A2/A5/A7/A8 CONDITIONAL (A5 v emulaci PASS), A3/A4/A6 PASS. Nezaměňovat auditorovy vlastní výsledky a dřívější CI. GATE A stále STOP. Nezávislý oponent Claude předložil 4.12.2026 audit D11 (kandidát bb7d3bd6aa9de1506bde766ca94897316db5f705). CONDITIONAL GO technicky; úplné GATE A neuděleno. 0 Critical, 1 High (H1 vizuální rozsah), 2 Medium, 7 Low; A1–A8: 3 PASS, 5 CONDITIONAL, 0 FAIL. Vlastní reprodukce 557/557 statické, preflight, 23/23 Chromium scénářů, identita, 13/13 frozen A/V, CSP, vlastní lifecycle a kompletní SOLO ve 4 viewports PASS dle reportu. Auditor neměl přístup k CI logům a nemohl samostatně spustit WebKit/Firefox. Fyzické iOS a 7 ručních audio kontrol nepotvrzeny. D12 schvaluje současný pilot, ne jeho použití jako definitivní šablony pro ostatní destinace. Doporučená H1 varianta B: doplnění filmových prvků před rolloutem; vlastník ji zatím neschválil. Podrobný návrh nápravy PILOT_GATE_A_REMEDIATION_PLAN.md. Celý dodaný externí report ponechán v konverzaci, nezveřejňován v repozitáři.
+
+## D25 – doplnění nezávislé revize, 6. 12. 2026
+
+| Oblast | Nezávislý D25 | Samostatná autorská evidence a zbývající podmínka |
+|---|---|---|
+| Identita, modularita, zámek, CSP a preflight | PASS v doloženém rozsahu, zámek v Chromiu. | 592 spuštěných kontrol mimo prohlížeč a CI D25 evidence. |
+| Kampaň, save a finále | PASS 8/8 ve čtyřech kombinacích EN/DE/ES/FR, SOLO i PAIR. Po Islandu kombinace UI, validních engine akcí a mostu. | CI 47617809050 a 47616726037. Žákovský průchod na čas NOT RUN. |
+| Zvuk | T24–T25 PASS v Chromiu. T26 FAIL S1. Ruční poslech NOT RUN. | D25 zvuková sada ve Firefoxu 47617260000. N1 a N2 evidovány. |
+| Prohlížeče | Chromium PASS. WebKit/Firefox BLOCKED u oponenta. | Autorské CI WebKit/Firefox PASS v doloženém rozsahu. Přijetí vlastníkem nebo vlastní reprodukce oponenta zůstává otevřené. |
+| Výkon | Přenos a první ovládání PASS. Aktivní p95 NOT RUN, 30 startů v nezávislém prostředí BLOCKED. | Laboratoř D25 CI 47616726037. Fyzická zařízení, školní síť a cache NOT RUN. |
+| Původ médií | T29 FAIL V1. | Viz ASSET_REGISTRY, položka V1 otevřená. |
+| GATE A a GATE B | Formální GATE A nedoložena. GATE B NO-GO. | Záznam vývojových přejímek viz DECISION_LOG. Vydání vyžaduje výslovné schválení přesného kandidáta a cílového přístupu. |

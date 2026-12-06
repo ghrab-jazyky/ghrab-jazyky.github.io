@@ -11,7 +11,7 @@ Identita publikovaných souborů a jejich alternativy jsou v `tools/cq-intro-rel
 | intro-audio-prime | Technická audio inicializace, MP3 566 B. | Přehrávač má vlastní fallback, přenos zvuku kryje stávající sada testů. |
 | Vložená grafika | Neprázdné obrázkové datové URI v herním balíku. | Inventarizovat jednotlivé prostředky při vyčleňování nebo novém návrhu, doložit původ a licence. |
 | Aurora S01–S07 a A1–A3 | Společné efekty a ambience, deset povinných zvuků z inventáře v1. | Historický plán, již nahrazen D04/D05. Aktuální stav: D04 zapojena; D05.1 pět aktivních vzorků OWNER PASS, A3 DEFERRED. |
-| Aurora I01–I04, M01–M02, D01, P01–P02; H01 | devět doporučených vzhledem k dokončitelnosti scény, H01 je samostatně volitelná hudba. | Částečně realizováno: I02 zapojeno v D04. I01 čeká na výběr/poslech v D13-R2; H01 odloženo. Ostatní zdroje, použití a licence potvrdit před integrací. |
+| Aurora I01–I04, M01–M02, D01, P01–P02; H01 | devět doporučených vzhledem k dokončitelnosti scény, H01 je samostatně volitelná hudba. | Částečně realizováno: I02 zapojeno v D04. I01 B schváleno v D14 a aktivní v D25, poslech v herním mixu na fyzickém zařízení otevřen; H01 odloženo. Ostatní zdroje, použití a licence potvrdit před integrací. |
 
 ## První poslechová dávka zapojená do vývojového kandidáta
 
@@ -77,3 +77,15 @@ D04/D05.1 zůstávají byte-identické; A3 DEFERRED, H01 odloženo. R1 použív�
 
 ## D14 – owner-approved I01 B
 Freesound creeeeak, bell15.wav, CC0-1.0, 0 Kč. https://freesound.org/people/creeeeak/sounds/531022/ . Exact approved HQ preview a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd, 48528 B, 1.985306 s. No transcoding or gain adjustment. D14 approved S05 A / S07 A; original MP3 and playback gain retained. In-game acceptance remains pending. I01 normal IS bell; first new secret uses S06 once. A3/H01 deferred. L1 ordinary ambience fades remain separate pending remediation.
+
+## D25 – otevřené doklady k původu a užití (V1)
+
+| Prostředek | Co je doloženo v projektu | Chybějící doklad |
+|---|---|---|
+| intro-v1.2 | Historický záznam identifikuje Kling klip, formáty a přesné piny. | Autor/účet, datum, tehdejší tarif a doklad k užití konkrétního výstupu, včetně původu vstupů a případné zvukové stopy. |
+| parol-atlas-v1 | Schválený přechod a konkrétní soubory v MP4 a WebM. | Kdo zhotovil obraz a zvuk, identifikace zdrojů a doložené oprávnění k použití. |
+| finale-v1 | Schválené finále a konkrétní soubory v MP4 a WebM. | Kdo zhotovil obraz a zvuk, identifikace zdrojů a doložené oprávnění k použití. |
+| atlas-jingle-v1 | Schválená funkce znělky a identita MP3. | Původ hudby a efektů, autor či zdroj, doklad k užití. |
+| Vložená grafika | Vyčleněné soubory mají technické identity, části grafiky zůstávají uvnitř runtime. | Úplný inventář zdrojů, autorství a doklady o právech pro jednotlivé skupiny prostředků. |
+
+V1 je otevřený. Schválení obsahu, stávající publikace a hash plní jiné evidenční účely.

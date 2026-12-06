@@ -1,39 +1,22 @@
-AURORA D11 – AKTUÁLNÍ CHECKPOINT 4.12.2026
+AURORA D25 – AKTUÁLNÍ CHECKPOINT 6. 12. 2026
 Repo https://github.com/ghrab-jazyky/ghrab-jazyky.github.io
-Pilot cq/aurora-island-pilot: game commit bb7d3bd6aa9de1506bde766ca94897316db5f705
-Exact tree 23d75aac866bae2d538f40d08ca60323e6a58890; docs následně.
-Index SHA256 3aeb84668cb39d51bc45122523d7d93d292bae0ccbb66282e2845f9ce6577a1d
-PR #215 draft rollback cq/aurora-media-modularization 5d80863ba65fc2a63d3348908bdc9a6a83ae3673.
-D05.1 game c73d2835a1965c92ca8a6b9466c14ebd3afe1be2; nezměněný rollback.
-D07/CG1 technicky převzato; 13/13 frozen A/V.
-D04 S01 A, S03 B, S04 A, A1 A, I02 B zachovat.
-D05.1 S02 A, S05 B, S06 A, S07 B, A2 A: OWNER PASS 5/5.
-D09 A3 DEFERRED, H01 odloženo, výchozí zvuk beze změny.
-D10 reference ART_BIBLE_REFERENCE_v0.1.html schválena.
-D11 S1/S2 conditional GO CQ-CINE-03/04 pouze Island; limity a termíny schváleny.
-P0/P2 CI 47316970118 PASS 6/6 unit, 17/17 modular/CG, 7/7 Island, 5 viewportů.
-P3 static/preflight a Chromium PASS CI 47317368117; WebKit původní + 6 D05 PASS.
-WebKit Island CI 47326167694 PASS 7/7. CSP screenshot-only Playwright injection.
-Žádná změna zabezpečení, runtime SHA shodné. Přesná A/B evidence v CI.
-Plynulost krátký unthrottled p95 16.7–16.8 ms; 30 -> 18 částic, 44px hotspot.
-PERF CI 47318148533 LAB 4/4: 1.298 MB, 1.218 s, 6.741 MB konzervativně s filmem,
-30/30 p95 3.615 s; warm cache 0/5, skutečná školní síť NOT RUN.
-Staging CI 47326579162 PASS, přesně 10 autorizovaných paths.
-Windows EXE actual Windows 2025 smoke PASS CI 47326459474.
-ZIP https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47326459474/artifacts/15837043408 (14 dnů)
-33.2 MB, 128 přesných souborů; START_AURORA.exe, README_PREJIMKA.txt.
-Nepodepsaný EXE; nevypínat ochranu. Browser auto-open a uživatelův PC neověřeny.
-D12: vlastník celkově schválil pilot („za mě dobré“), bez připomínek.
-STOP PRE-GATE A. 7 jednotlivých ručních audio položek a fyzické iOS/iPadOS nepotvrzeny.
-Claude audit D11 dodán: technicky CONDITIONAL GO, 557/557 statické vlastní běhy.
-0 Critical / 1 High H1 / 2 Medium / 7 Low; A1–A8: 3 PASS, 5 CONDITIONAL.
-D13: vlastník schválil H1 variantu B, CQ-CINE-04R na cq/aurora-island-remediation.
-PILOT_GATE_A_REMEDIATION_PLAN.md – schválený rozsah; R1 implementace, R2 poslech, R3 QA, R4 retest.
-Celý audit je v konverzaci; v repo pouze stručná evidence. GATE A neudělena.
-Firefox, úplná kampaň, reálná síť a cache a Gate B/S3/S4/release otevřené.
-AUTORITATIVNÍ ZDROJ language-skills-hub/authoring/christmas-quest/
-Nejprve README/build-spec, cílové fragmenty; nevypisovat generované HTML, media, Base64.
-Výstupy max 80 řádků / 8 KiB; checkpoint max 60 řádků / 6 KiB.
+Vývojová větev cq/aurora-island-remediation.
+Posuzovaný kandidát d1a3c7a07e99b7fb59d1e0a4330da08bc1415354.
+Kandidátní tree 1ac1a4df135d9ca9792008443ad5ddd0792abcae.
+Index SHA-256 4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1.
+Intro SHA-256 b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28.
+Main cd6f34c6289bd816902d7606d265ab8ee3d6e74b.
+D05.1 a D11 zachovány jako historické body obnovy.
+D18–D24 dokončily vývojové iterace všech destinací. D25 lokalizuje intro a sjednocuje metadata.
+CQ-CINE-08: Claude, nezávislá revize přesného D25, NO-GO pro vydání.
+Autor: D25 CI 47616726037, 47617809050 a 47617260000. Revizor: vlastní Chromium PASS, Firefox a WebKit BLOCKED.
+V1 vysoká: dokumentace původu a oprávnění k užití čtyř historických médií a inventář vložené grafiky.
+S1 střední: I01 −8,8 LUFS; laboratorní korekce −15 dB → −23,8 LUFS. Zatím stávající schválený zvuk.
+S2: záznam vývojové návaznosti doplněn. Formální GATE A a ruční fyzický poslech nedoloženy.
+GATE B otevřená, vyžaduje uzavření povinných bodů a výslovné schválení konkrétního kandidáta.
+Fyzický iOS/iPadOS, Android a žákovský čas NOT RUN.
+Nejprve DECISION_LOG, PROJECT_STATE, AUDIT_FINDINGS a ASSET_REGISTRY, poté autoritativní fragmenty.
+Autoritativní zdroj language-skills-hub/authoring/christmas-quest/.
 Build --check; node tools/cq-context-guard.cjs; --write jen explicitní cq/ větev.
-Zachovat save v3, developer lock, CSP, GARP, obsah, 8 zemí, EN/ES/DE/FR, A1–C2, SOLO/PAIR.
-Náklady 0 Kč za nové materiály. Bez merge/deploy/odemčení/atlasu/dalších zemí do GATE A.
+Zachovat save v3, vývojářský zámek, CSP, GARP, obsah, 8 zemí, EN/ES/DE/FR, A1–C2, SOLO/PAIR.
+Rozpočet 0 Kč. Bez merge, deploy nebo změn přístupu před příslušnou autorizací.

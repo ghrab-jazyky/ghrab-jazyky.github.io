@@ -73,3 +73,23 @@ Nezávislý oponent Claude předložil 4.12.2026 audit D11 (kandidát bb7d3bd6aa
 
 ## D13 – autorizace CQ-CINE-04R
 D13 – 4.12.2026: vlastník výslovně schválil variantu B a CQ-CINE-04R podle navrženého plánu: výraznější filmová modernizace Islandu, odstranění relevantních nálezů auditu, následná recertifikace, 0 Kč, izolovaná větev, zákaz produkčního nasazení. D11/D12 ponechat jako stabilní rollback. Nová větev cq/aurora-island-remediation. H1 autorizován; R1 vizuální vrstvy, L4/L5, M2 trvalé QA, L7 registry; R2 I01 a případné gain změny vyžadují zvláštní poslechovou přejímku dle plánu. L3 fyzický Safari, L6 samostatné měření. L1 zachovat okamžité ticho při pause/mute/hidden/leave. Neuděluje GATE A ani rozšíření na jiné destinace.
+
+## Aktuální kontrolní bod – D25 / CQ-CINE-08, 6. 12. 2026
+
+- Kandidát D25 `d1a3c7a07e99b7fb59d1e0a4330da08bc1415354`, `cq/aurora-island-remediation`. Herní HTML SHA-256 `4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1`. Intro SHA-256 `b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28`. Main `cd6f34c6289bd816902d7606d265ab8ee3d6e74b`.
+- Claude jako nezávislý oponent ověřil přesný D25. Výrok NO-GO, 33 PASS, 2 FAIL, 4 BLOCKED, 6 NOT RUN, 1 NOT APPLICABLE. Oponent neměl přístup k podkladovému ZIP, WebKitu, Firefoxu ani fyzickému zařízení. Autorský report i CI níže jsou samostatný důkaz.
+- Schválené dílčí vývojové kroky a hranice viz [DECISION_LOG.md](DECISION_LOG.md). Formální GATE A a fyzické kontroly nedoloženy. GATE B blokovaná.
+- Otevřené nálezy a cílené retesty viz [AUDIT_FINDINGS.md](AUDIT_FINDINGS.md). Fyzická přejímka a ruční poslech mají stav NOT RUN.
+
+### Kontrolní seznam před schválením vydání
+
+- [x] Identita D25, modularita, CSP, Context Guard a preflight ověřeny.
+- [x] Nezávislý report pro přesný D25 doručen a vyhodnocen.
+- [x] Autorské CI D25 [Chromium a WebKit](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47617809050), [Firefox se zvukovým výstupem](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47617260000), [statické kontroly a výkon](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47616726037).
+- [ ] V1: dohledat původ a oprávnění k užití čtyř médií a dokončit evidenci grafiky. Historické publikování ani přijetí rizika samo nedokládá práva k užití.
+- [ ] Doložit rozhodnutí GATE A a požadované manuální důkazy. Fyzický iPhone nebo iPad se Safari, hra, save, slovníček, návrat z pozadí a ruční poslech. Podle celkové matice evidovat také fyzický Android a skutečný žákovský čas. Přístup k náhledu musí být v povoleném režimu.
+- [ ] Vlastník potvrdí využití autorského WebKit/Firefox CI nebo si oponent ověří vlastní reprodukci.
+- [ ] S1: rozhodnout o zvukové opravě. Při změně nahrávky jsou nutné nový herní i mediální pin, přejímka v mixu a cílený nezávislý retest nové identity.
+- [ ] Vlastník výslovně schválí přesný výsledný kandidát pro GATE B a rozsah přístupu. Poté standardní autorizovaný release postup.
+
+Tento kontrolní bod je dokumentační a předprodukční. Vývojářský zámek zůstává aktivní.

@@ -16,3 +16,17 @@ Odlehčení HTML potvrzeno: 14 098 383 -> 2 286 884 B, intro 513 746 -> 27 663 B
 
 ## Retest D05.1
 CQ-A03: přesné modulární HTML 2 294 625 B (+7 741 B vůči D07); ne tvrzení o síťovém přenosu. CG PASS 13/13, 0 nových inline payloadů. CQ-A04: pět nových aktivních zvuků schváleno vlastníkem; A3 DEFERRED. Legacy syntetická hudba/chime v nemapovaných situacích zůstávají, jejich případná výměna vyžaduje samostatný návrh a přejímku. Úplná CQ-CINE-01 a fyzické zařízení nejsou certifikovány. CQ-A02, CQ-A05–08 a měření dle S1/Gate A/B zůstávají podle rozsahu otevřené. CI a přesné SHA viz PROJECT_STATE.
+
+## D25 – nezávislá revize CQ-CINE-08, 6. 12. 2026
+
+| Nález | Závažnost a stav | Doklad a další ověření |
+|---|---|---|
+| D25-V1 | Vysoká, otevřený | Chybí doklady ke čtyřem historickým médiím a úplný inventář vložené grafiky. Konkrétní rozsah v ASSET_REGISTRY. |
+| D25-S1 | Střední, potvrzený | Soubor I01 B odpovídá schválenému SHA-256 `a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd`. Autorský retest EBU R128: −8,8 LUFS, −0,2 dBFS true peak. Lokální simulace `volume=-15dB` → −23,8 LUFS, −15,2 dBFS. Vydávaný soubor nezměněn. Výslednou nahrávku zkontrolovat proti S01/S04 a poslechnout v herním mixu na fyzickém zařízení. |
+| D25-S2 | Střední, částečně doložený | Doplněny historie vývojových přejímek, aktuální checkpoint a checklist. Samostatné schválení GATE A a ruční poslech zůstávají nedoložené. |
+| D25-N1 | Nízká, otevřený | Slyšitelnost náběhu, doznění a korekce gainu na iOS/iPadOS ověřit fyzicky. |
+| D25-N2 | Nízká, otevřený | Restart A1 na přechodu scéna–atlas, oponent nepozoroval překryv. |
+| D25-N3 | Nízká, otevřený | Viditelný fokus plátna JP při vstupu klávesnicí, zatím výpočet stylu oponenta. Cílené vizuální ověření a případná oprava v novém kandidátovi. |
+| D25-N4 | Nízká, opravený dokumentací | Historický stav I01 v přehledovém řádku ASSET_REGISTRY aktualizován k D25. Zdroj, nahrávka a přehrávání beze změny. |
+
+Verdikt oponenta zůstává NO-GO pro vydání. Úplný audit je podklad vlastníka.
