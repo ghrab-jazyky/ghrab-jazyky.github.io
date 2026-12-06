@@ -98,3 +98,11 @@ V1 je otevřený. Schválení obsahu, stávající publikace a hash plní jiné 
 - Dodaný MP3 podklad pro znělku SHA-256 `4ddcacc12a529df9902f5acb75fc470228e3a9e4dd73b7f5b764bca7aa58f776`. D25 znělka SHA-256 `c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b`.
 - Finále, přechod Filipíny–Kolumbie a znělka byly porovnány s přesnými MP4/MP3 piny D25. Stav doložení práv jednotlivých aktiv je uveden výše.
 - Zdroj intra, export Kling s datem 1. 12. 2026 v názvu souboru, SHA-256 `2532387134ea55a91b1b6c930cee35825dacd02f7362ae933549fd256dd700ec`. D25 MP4 intra SHA-256 `3c31e3b8bb7b6691ed39da9bd03f9d818731c8c3b28cba92f1e192a6413479e6`. Metadata dodaného souboru uvádějí Kling jako producenta. Zvuková korelace v prvních devíti sekundách dosahuje po sekundách nejméně 0,998 při zaokrouhlení na tři desetinná místa.
+
+
+### D26 – evidence grafiky a znělky
+
+- Porovnáno s přesným D25 `d1a3c7a07e99b7fb59d1e0a4330da08bc1415354`. Obě HTML byla z autorských zdrojů znovu sestavena se shodnými SHA-256. Kontrola zahrnula hlavní hru, přehrávač i rozbalené dokumenty CO, JP, AU a ET.
+- Publikační seznam obsahuje 107 samostatných obrazových souborů typu JPEG, WebP a SVG s piny v `tools/cq-intro-release.cjs`. Jediný pevný rastrový obraz zakódovaný v HTML je WebP japonské scény, SHA-256 `0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0`. Jeho zdroj je v autorském adresáři `media` a mapuje ho položka `jp_festival_image` v `build-spec.json`.
+- Ve zdrojích výstupu je 19 výskytů značky SVG. Hra 6, intro 9, CO 2, JP 2. Jde o značky včetně těch, které se vykreslují z šablon při hře. Mimo ně je jeden procentně kódovaný SVG vzor v CSS a SVG artefakt Filipín generovaný z postupu v `runtime/07-ph-rules.js`. Technický soupis eviduje umístění a způsob začlenění. Autorství a doklady o oprávnění k použití zůstávají k ověření.
+- `atlas-jingle-v1.mp3` je v `publicPaths` samostatnou položkou a do stránek se kopíruje jako samostatný soubor. Při hře se přehrává v návaznosti na intro a atlas. [Podmínky Pixabay, část 5](https://pixabay.com/service/terms/) omezují samostatnou distribuci nahrávky a pouhý ořez. Začlenění do hry a distribuci samostatného souboru je potřeba posoudit odděleně. Aktuální způsob distribuce zůstává otevřený v D25-V1.
