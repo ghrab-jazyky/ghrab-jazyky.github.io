@@ -112,9 +112,17 @@ test('D23 Australia moves pause and updates its child stylesheet, preserving D22
 });
 
 test('D24 Ethiopia changes only the child stylesheet and carries forward exact D23',()=>{
- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=C.atD24(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  a.equal(C.assertD24Ethiopia(html,previous),true);
  a.throws(()=>C.assertD24Ethiopia(C.d23Game(),previous),/exact independent D24/);
  const repinned=html.replace(/CQ_ET_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_ET_DOCUMENT="'+(first==='A'?'B':'A'));
  a.throws(()=>C.assertD24Ethiopia(repinned,previous),/exact independent D24/);
+});
+
+test('D25 localizes the player and preserves the exact D24 campaign',()=>{
+ const html=read(game),release=require('../../tools/cq-intro-release.cjs');
+ const player=read(release.files.player),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ a.equal(C.assertD25Intro(html,player,previous),true);
+ a.throws(()=>C.assertD25Intro(html,C.atD24(release.files.player),previous),/exact independent D25 player/);
+ a.throws(()=>C.assertD25Intro(C.atD24(game),player,previous),/exact independent D25 game/);
 });

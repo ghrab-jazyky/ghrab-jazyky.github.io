@@ -275,6 +275,26 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await checkGameSound(page,true,true);
    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
   });
+  for(const [locale,heading,soundLabel,skipLabel] of [
+   ['es','Antes de empezar el viaje','Continuar con sonido','Saltar introducción'],
+   ['de','Bevor die Reise beginnt','Mit Ton weiter','Intro überspringen'],
+   ['fr','Avant le départ','Continuer avec le son','Passer l’introduction']
+  ])await scenario('D25 localized intro '+locale,{viewport:{width:320,height:740}},async({page,requests,unlock,open,pass})=>{
+   await unlock();
+   const url=new URL(gameUrl);url.searchParams.set('lang',locale);
+   await page.goto(url.href);
+   const intro=await open();
+   assert.equal(await intro.locator('html').getAttribute('lang'),locale);
+   assert.equal(await intro.locator('#gate-title').textContent(),heading);
+   assert.equal((await intro.locator('#start-sound').textContent()).trim(),soundLabel);
+   const skip=intro.getByRole('button',{name:skipLabel,exact:true});
+   const box=await skip.boundingBox();
+   assert.ok(box.width>=44&&box.height>=44&&box.x>=0&&box.x+box.width<=320);
+   await skip.press('Enter');
+   await pass();
+   assert.ok(requests.every(url=>!/\.(mp4|webm)(?:\?|$)/.test(url)));
+   console.log('CQ_D25_LOCALE_PASS '+locale+' 320px keyboard skip');
+  });
   await scenario('missing player fallback',{},async({context,page,unlock,pass})=>{
    await context.route(/intro-v1\.2\.html(\?|$)/,route=>route.fulfill({status:404}));
    await unlock();

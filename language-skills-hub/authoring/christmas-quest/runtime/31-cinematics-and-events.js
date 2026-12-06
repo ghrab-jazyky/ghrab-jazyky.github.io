@@ -123,7 +123,7 @@ function showVideoIntro(complete,replay=false){
  const modal=document.createElement('dialog');
  modal.id='cqVideoIntro';modal.setAttribute('aria-label','Christmas Quest');
  const frame=document.createElement('iframe');
- frame.title='Christmas Quest cinematic introduction';
+ frame.title=({en:'Christmas Quest cinematic introduction',es:'Introducción cinematográfica de Christmas Quest',de:'Filmisches Intro zu Christmas Quest',fr:'Introduction cinématographique de Christmas Quest'})[lang];
  frame.setAttribute('sandbox','allow-scripts');frame.allow='autoplay';
  const events=new AbortController(),signal=events.signal;
  let timer,advancing=false;
@@ -156,7 +156,7 @@ function showVideoIntro(complete,replay=false){
  window.addEventListener('pagehide',close,{signal});
  modal.addEventListener('cancel',event=>{event.preventDefault();advance()},{signal});
  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
- frame.src='intro-v1.2.html?handoff=2'+(replay?'&replay=1':'');
+ frame.src='intro-v1.2.html?handoff=2&lang='+encodeURIComponent(lang)+(replay?'&replay=1':'');
  modal.append(frame);document.body.append(modal);
  try{modal.showModal()}catch(_){advance();return}
  stopGameAudio();timer=setTimeout(advance,6000);
