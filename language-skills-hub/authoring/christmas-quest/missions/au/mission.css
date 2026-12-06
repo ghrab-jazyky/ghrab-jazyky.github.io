@@ -6,3 +6,54 @@
 .variant{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;text-align:left}.variant[hidden]{display:none}.variant label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}.variant select{display:block;width:100%;margin-top:4px;padding:9px 10px;background:#102e3d;color:var(--ink);border:1px solid #ffffff38;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}.variant select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.answers button{overflow-wrap:anywhere;min-height:44px}.challenge h2{overflow-wrap:anywhere}.dialog{max-width:100%}.reward{white-space:normal;text-align:right}.variant select:disabled{opacity:.6}
 
 [hidden]{display:none!important}.au-awaiting #app{visibility:hidden}.au-awaiting:after{content:"Christmas Quest · Loading";display:grid;place-items:center;min-height:100dvh;color:#ffdf91}.topright{flex-wrap:wrap}.topright button{min-height:44px}.au-embedded #variant,.au-embedded #modes{display:none!important}
+
+/* Aurora: launch controls together, with the optional language task below. */
+.clue {
+  background: linear-gradient(135deg, #193e43, #102630 75%);
+  border-inline-start: 3px solid #78cfba;
+}
+.clue .ammo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.ammo > div {
+  min-width: 0;
+}
+.ammo strong {
+  overflow-wrap: anywhere;
+}
+.ammo button {
+  min-height: 44px;
+  min-width: 44px;
+  overflow-wrap: anywhere;
+}
+.reward {
+  border-radius: 6px;
+  padding: 3px 6px;
+  background: #faad4d24;
+}
+:is(.ammo, .answers) button:focus-visible {
+  outline: 3px solid #ffe3ac;
+  outline-offset: -3px;
+}
+@media (max-width: 500px) and (orientation: portrait) {
+  .clue .ammo {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 5px;
+  }
+  .clue .ammo > div {
+    grid-template-columns: 19px minmax(0, 1fr);
+    gap: 3px;
+  }
+  .clue .ammo i {
+    width: 18px;
+    height: 18px;
+  }
+  .ammo strong {
+    font-size: .72rem;
+  }
+  .ammo button {
+    padding-inline: 3px;
+  }
+}

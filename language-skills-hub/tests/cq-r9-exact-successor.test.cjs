@@ -96,9 +96,17 @@ test('D21 Colombia changes only the child stylesheet and carries forward exact D
 });
 
 test('D22 Japan changes only the child stylesheet and carries forward exact D21',()=>{
- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const html=C.d22Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  a.equal(C.assertD22Japan(html,previous),true);
  a.throws(()=>C.assertD22Japan(C.d21Game(),previous),/exact independent D22/);
  const repinned=html.replace(/CQ_JP_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_JP_DOCUMENT="'+(first==='A'?'B':'A'));
  a.throws(()=>C.assertD22Japan(repinned,previous),/exact independent D22/);
+});
+
+test('D23 Australia moves pause and updates its child stylesheet, preserving D22',()=>{
+ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ a.equal(C.assertD23Australia(html,previous),true);
+ a.throws(()=>C.assertD23Australia(C.d22Game(),previous),/exact independent D23/);
+ const repinned=html.replace(/CQ_AU_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_AU_DOCUMENT="'+(first==='A'?'B':'A'));
+ a.throws(()=>C.assertD23Australia(repinned,previous),/exact independent D23/);
 });

@@ -548,6 +548,35 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await frame.locator('#keybar').waitFor({state:'hidden'});
    console.log('CQ_D22_PASS Japan 390px mobile controls, keyboard scoring and pause/resume');
   });
+  await scenario('D05 QA: actual Australia launcher and optional language bonus',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
+   await unlock();await seedCountry(page,'AU');
+   const frame=page.frameLocator('#auArcade');
+   await frame.locator('#action').tap();
+   await frame.locator('#overlay').waitFor({state:'hidden'});
+   const pause=frame.locator('.ammo #pause'),swap=frame.locator('.ammo #swap');
+   assert.equal(await frame.locator('#pause').count(),1);
+   const pauseBox=await pause.boundingBox(),swapBox=await swap.boundingBox();
+   assert.ok(pauseBox.width>=44&&pauseBox.height>=44&&pauseBox.y>=0&&pauseBox.y+pauseBox.height<844);
+   assert.equal(pauseBox.y,swapBox.y);
+   assert.equal(await frame.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   const current=await frame.locator('#currentName').textContent(),next=await frame.locator('#nextName').textContent();
+   assert.notEqual(current,next);
+   await swap.tap();
+   assert.equal(await frame.locator('#currentName').textContent(),next);
+   assert.equal(await frame.locator('#nextName').textContent(),current);
+   await pause.tap();
+   await frame.locator('#overlay').waitFor();
+   assert.match(await frame.locator('#action').textContent(),/resume/i);
+   await frame.locator('#action').tap();
+   await frame.locator('#overlay').waitFor({state:'hidden'});
+   const answer=frame.getByRole('button',{name:'Summer',exact:true});
+   const answerBox=await answer.boundingBox();
+   assert.ok(answerBox.height>=44);
+   await answer.tap();
+   assert.equal(await frame.locator('#score').textContent(),'50');
+   assert.equal(await frame.locator('#power').isEnabled(),true);
+   console.log('CQ_D23_PASS Australia 390px launcher controls, colour swap, pause/resume and language reward');
+  });
   await scenario('Aurora Iceland cues, ambience, pause and atlas',{reducedMotion:'reduce'},async({page,unlock})=>{
    await page.addInitScript(()=>{
     window.cqTestPlayedCues=new Set();
