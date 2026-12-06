@@ -30,3 +30,11 @@ CQ-A03: přesné modulární HTML 2 294 625 B (+7 741 B vůči D07); ne tvrzení
 | D25-N4 | Nízká, opravený dokumentací | Historický stav I01 v přehledovém řádku ASSET_REGISTRY aktualizován k D25. Zdroj, nahrávka a přehrávání beze změny. |
 
 Verdikt oponenta zůstává NO-GO pro vydání. Úplný audit je podklad vlastníka.
+
+
+## D26 – evidence před přejímkou
+
+- D25-V1: technický soupis obrazových prostředků a cesta distribuce znělky jsou doložené v [ASSET_REGISTRY.md](ASSET_REGISTRY.md). Doklady k užití filmů a grafiky a stav distribuce znělky zůstávají otevřené.
+- D25-S1: opakované měření na připnutých souborech dává S01 −22,9 LUFS a S04 −21,2 LUFS. Zvonek I01 B je o 14,1 a 12,4 dB hlasitější podle integrovaného R128. Korekce −15 dB by dala −23,8 LUFS a špičku −15,2 dBTP. Jde o výpočet nad schválenou nahrávkou. Před změnou zvuku platí přejímka vlastníkem podle D13, poté poslech nové verze v herním mixu.
+- D25-N1 a fyzické kontroly: na iPhonu nebo iPadu v Safari a na Androidu v Chromu ověřit spuštění a přeskočení intra, dotykový zoom a posun na Islandu, pauzu, otočení a návrat z pozadí. Při poslechu zkontrolovat běžný zvonek, první tajemství, návrat do atlasu a ztlumení. Po opětovném otevření ověřit stejný postup a uložené slovo ve slovníčku. Zapsat sestavení, model, verzi OS a výsledek jednotlivých kroků. Výsledek stále NOT RUN.
+- Skutečný průchod do 45 minut má vlastní položku. Do autorizace výukového ověření lze evidovat čas vlastníka nebo kolegy jako zkoušku nanečisto.
