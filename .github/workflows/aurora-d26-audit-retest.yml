@@ -95,7 +95,7 @@ jobs:
            const origin='http://127.0.0.1:'+server.address().port;
            let browser;
            try {
-           browser=await ({chromium, firefox, webkit})[engine].launch();
+           browser=await ({chromium, firefox, webkit})[engine].launch(engine==='firefox'?{firefoxUserPrefs:{'accessibility.tabfocus':7}}:{});
             for(const name of ['before','after']){
              const page = await browser.newPage({viewport:{width:1280,height:850}});
              const errors=[];
@@ -109,7 +109,12 @@ jobs:
              if(await go.isVisible())await go.press('Enter');
              const canvas=page.locator('#game');
              await page.keyboard.press('Tab');
-             for(let i=0;i<35 && !(await canvas.evaluate(e=>document.activeElement===e));i++) await page.keyboard.press('Tab');
+             const sequence=[];
+             for(let i=0;i<35 && !(await canvas.evaluate(e=>document.activeElement===e));i++){
+              sequence.push(await page.evaluate(()=>document.activeElement?.id||document.activeElement?.tagName));
+              await page.keyboard.press('Tab');
+             }
+             console.log('TAB',engine,name,JSON.stringify(sequence));
              const focus=await canvas.evaluate(e=>{const s=getComputedStyle(e);return {active:document.activeElement===e,focusVisible:e.matches(':focus-visible'),outline:s.outlineStyle,width:s.outlineWidth,offset:s.outlineOffset,color:s.outlineColor}});
              console.log('N3',name,JSON.stringify(focus));
              assert(focus.active && focus.focusVisible);
