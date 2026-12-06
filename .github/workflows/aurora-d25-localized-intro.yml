@@ -1,0 +1,656 @@
+name: Aurora D25 localized introduction and campaign hardening (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d25-localized-intro.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c5629496b0b62b80445cb901f6e43c3968e46cd7
+          fetch-depth: 0
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 01d0b57ca569ce8895c8f259410b56d34a2ade34
+          path: transport
+          sparse-checkout: docs/christmas-quest/aurora/D25_LOCALIZED_INTRO.patch
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build exact localized intro successor and run static regressions
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          git switch -c cq/d25-verification
+          git apply --index --whitespace=nowarn "$GITHUB_WORKSPACE/transport/docs/christmas-quest/aurora/D25_LOCALIZED_INTRO.patch"
+          node tools/build-cq-modular.cjs --write
+          echo '4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo 'b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28  language-skills-hub/konverzace/christmas-quest/intro-v1.2.html' | sha256sum --check
+          git add language-skills-hub/konverzace/christmas-quest/intro-v1.2.html language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/version.json tools/cq-intro-release.cjs
+          test "$(git diff --cached --name-only | wc -l)" = 10
+          git diff --cached --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          E="$RUNNER_TEMP/aurora-d25"
+          mkdir -p "$E"
+          node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs
+          status=0
+          node --test $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/d25-static.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/d25-static.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          for line in [line for line in lines if re.search(r'✖|ℹ |AssertionError|Error:',line)][-40:]:
+              print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:400])
+          PY
+          test "$status" -eq 0
+          status=0
+          node tools/build-lsh-pages-preview.cjs > "$RUNNER_TEMP/d25-preflight.log" 2>&1 || status=$?
+          tail -10 "$RUNNER_TEMP/d25-preflight.log" | cut -c1-400
+          test "$status" -eq 0
+          git diff --quiet
+          git diff --cached --binary --full-index > "$E/D25_CANDIDATE.patch"
+          git write-tree | tee "$E/D25_TREE.txt"
+          sha256sum "$E/D25_CANDIDATE.patch" > "$E/D25_PATCH.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_D25_CANDIDATE
+          path: ${{ runner.temp }}/aurora-d25
+          if-no-files-found: error
+          retention-days: 14
+  browser:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c5629496b0b62b80445cb901f6e43c3968e46cd7
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D25_CANDIDATE
+          path: ${{ runner.temp }}/aurora-d25
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore exact verified D25
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-d25"
+          sha256sum --check "$E/D25_PATCH.sha256"
+          git apply --index --binary --whitespace=nowarn "$E/D25_CANDIDATE.patch"
+          test "$(git write-tree)" = "$(cat "$E/D25_TREE.txt")"
+          echo '4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo 'b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28  language-skills-hub/konverzace/christmas-quest/intro-v1.2.html' | sha256sum --check
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Run localized intro and previous CQ browser regressions
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          tests=(christmas-quest-intro.browser.test.cjs christmas-quest-island-r1.browser.test.cjs christmas-quest-island-r2.browser.test.cjs christmas-quest-d05-evidence.browser.test.cjs)
+          for test in "${tests[@]}"; do
+            status=0
+            node --test "language-skills-hub/tests/$test" > "$RUNNER_TEMP/d25-browser.log" 2>&1 || status=$?
+            python3 - "$RUNNER_TEMP/d25-browser.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(errors='replace').splitlines()
+          for line in [line for line in lines if re.search(r'CQ_D25_LOCALE_PASS|CQ_D24_PASS|CQ_D20_PASS|CQ_D21_PASS|CQ_D22_PASS|CQ_D23_PASS|CQ_D25_PASS|CQ_D19_PASS|CQ_D18_PASS|CQ_VOCAB_PASS|✖|ℹ |AssertionError|Error:|Timeout|D05 PASS|D14_PASS|D15_PASS',line)][-45:]:
+              print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:500])
+          PY
+            test "$status" -eq 0
+          done
+  firefox-campaign:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c5629496b0b62b80445cb901f6e43c3968e46cd7
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D25_CANDIDATE
+          path: ${{ runner.temp }}/aurora-d25
+      - run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-d25"
+          sha256sum --check "$E/D25_PATCH.sha256"
+          git apply --index --binary --whitespace=nowarn "$E/D25_CANDIDATE.patch"
+          test "$(git write-tree)" = "$(cat "$E/D25_TREE.txt")"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps firefox
+      - name: Run existing regressions plus one clean campaign trace
+        env:
+          CQ_INTRO_ENGINE: firefox
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          echo '4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          cat > language-skills-hub/tests/d17-campaign-actions.cjs <<'ACTION_JS'
+          'use strict';
+          
+          function completeChapter(input) {
+           const {country,hold=false}=typeof input==='string'?{country:input}:input;
+           const engine=window.CQ, storage=window.localStorage;
+           const initial=engine.load(storage);
+           if(initial.blocked||initial.state.currentCountry!==country)throw Error('Missing active chapter '+country);
+           let state=initial.state, last, steps=0;
+           const chapter=engine.rules(country);
+           const checkpoint=()=>state.checkpoints[country];
+           const requireValue=(condition,label)=>{if(!condition)throw Error(country+' '+label)};
+           const act=(type,props={})=>{
+            const action={type:'mission',country,action:{type,...props}};
+            const result=engine.reduce(state,action);
+            requireValue(!['stale','chapterUnavailable','wrong','wrongDial','orderMismatch','missingPanels'].includes(result.result),type+' → '+result.result);
+            state=result.state;
+            requireValue(engine.save(storage,state),'save '+type);
+            const loaded=engine.load(storage);
+            requireValue(!loaded.blocked,'reload '+type);
+            state=loaded.state;
+            last=action; steps++;
+           };
+          
+           const defer=(type,props={})=>({country,steps,total:state.artifacts.length,action:{type,...props}});
+           if(country==='IS'){
+            const puzzle=chapter.puzzle(checkpoint().seed);
+            for(let cell=0;cell<12;cell++)act('wipe',{cell});
+            for(let round=0;round<3;round++)act('track',{round,mark:'match'});
+            for(let i=0;i<3;i++)act('ribbon');
+            for(let i=0;i<(puzzle.dial-puzzle.startDial+4)%4;i++)act('turn');
+            act('align');act('box',{shape:puzzle.target});act('claim');
+           }else if(country==='MX'){
+            act('begin',{band:'mid'});
+            const puzzle=chapter.puzzle(checkpoint().seed,'mid');
+            for(const object of puzzle.targets)act('find',{object});
+            for(const [index,object] of puzzle.answers.entries())act('prepare',{index,object});
+            const centre={x:300,y:300};
+            let point;
+            for(let y=150;y<470&&!point;y+=10)for(let x=150;x<470&&!point;x+=10){
+             if(chapter.pinataContains({x,y},centre,0))point={x,y};
+            }
+            requireValue(point,'pinata clickable area');
+            for(let index=0;index<5;index++)act('tapStrike',{index,point,centre,angle:0});
+            if(hold)return defer('claim');
+            act('claim');
+           }else if(country==='ES'){
+            act('openLetter');act('begin',{band:'mid'});
+            const puzzle=chapter.puzzleFor(checkpoint());
+            let order;
+            for(const a of puzzle.destinations)for(const b of puzzle.destinations)for(const c of puzzle.destinations){
+             const candidate=[a,b,c];
+             if(new Set(candidate).size===3&&chapter.eventFor(puzzle,candidate))order??=candidate;
+            }
+            requireValue(order,'route to three addresses');
+            for(const node of order)act('planNode',{node});
+            act('confirmPlan');act('chooseDetour',{choice:0});
+            for(let i=0;i<80&&['deliver','return'].includes(checkpoint().stage);i++){
+             const current=checkpoint(),p=current.payload,node=p.route[p.index];
+             if(chapter.needsDelivery(current))act('deliver',{node,gift:puzzle.answers[node],door:puzzle.doorAnswers[node]});
+             else if(p.index<p.route.length-1)act('move',{index:p.index,node:p.route[p.index+1]});
+             else act('celebrate');
+            }
+            if(hold)return defer('claim');
+            act('claim');
+           }else if(country==='PH'){
+            act('begin',{band:'mid',level:'B1'});
+            for(let slot=0;slot<5;slot++)act('frame',{slot});
+            let design;
+            for(let n=0;n<243&&!design;n++){
+             const candidate=JSON.parse(JSON.stringify(checkpoint()));
+             candidate.payload.design=Array.from({length:5},(_,i)=>chapter.patterns[Math.floor(n/3**i)%3]);
+             if(chapter.orderCheck(candidate))design=candidate.payload.design;
+            }
+            requireValue(design,'lantern pattern solution');
+            for(const [slot,pattern] of design.entries())act('pattern',{slot,pattern});
+            act('light');act('hang');
+            for(let index=0;index<3;index++){
+             if(hold&&index===2)return defer('festivalLight',{index});
+             act('festivalLight',{index});
+            }
+            act('claim');
+           }else if(country==='CO'){
+            act('start',{round:0,pace:'step'});
+            for(let round=0;round<3;round++){
+             for(const [index,id] of chapter.order(checkpoint().seed,round).entries()){
+              if(hold&&round===2&&index===2)return defer('light',{round,id});
+              act('light',{round,id});
+             }
+             if(round<2)act('next',{round});
+            }
+           }else{
+            const locale={lang:state.language,level:state.level,mode:state.mode};
+            for(let round=0;round<3;round++){
+             act('start',{round});
+             if(country==='JP'){
+              const counts=[round+5,round+5];
+              const stats={score:[900,1900,3000][round],correct:[10,22,36][round],wrong:0,bombHits:0,best:5,slowUses:0,energy:0};
+              if(hold&&round===2)return defer('finishRound',{round,counts,stats,...locale});
+              act('finishRound',{round,counts,stats,...locale});
+             }else if(country==='AU'){
+              const hits=[6,8,10][round],stats={score:(round+1)*200,hits,shots:hits,quizCorrect:1,powerUsed:0,emptyBoard:false};
+              if(hold&&round===2)return defer('finishRound',{round,stats,...locale});
+              act('finishRound',{round,stats,...locale});
+             }else if(country==='ET'){
+              const stats={score:[700,1500,2300][round],hearts:3,fragments:window.CQ_ET_R2.orderFor(checkpoint().seed,round),mistakes:0};
+              if(hold&&round===2)return defer('finishRound',{round,stats,...locale});
+              act('finishRound',{round,stats,...locale});
+             }else throw Error('Unknown chapter '+country);
+            }
+           }
+           requireValue(chapter.isComplete(checkpoint()),'completed checkpoint');
+           requireValue(state.artifacts.length===initial.state.artifacts.length+1,'exactly one new artifact');
+           requireValue(state.artifacts.at(-1).countryId===country,'artifact country');
+           const repeated=engine.reduce(state,last).state;
+           requireValue(repeated.artifacts.length===state.artifacts.length,'repeat award is idempotent');
+           return {country,steps,total:state.artifacts.length,next:engine.campaign(state).next};
+          }
+          
+          module.exports={completeChapter};
+          ACTION_JS
+          cat > "$RUNNER_TEMP/clean-scenario.js" <<'SCENARIO_JS'
+            await scenario('D25 clean campaign through all eight destinations and automatic finale',
+             {viewport:{width:1280,height:850}},async({page,requests,unlock,open,pass})=>{
+             const {completeChapter}=require('./d17-campaign-actions.cjs');
+             const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+             const sequence=['IS','MX','ES','PH','CO','JP','AU','ET'];
+             await unlock();
+             assert.deepEqual((await saved()).artifacts,[]);
+             assert.equal((await saved()).visitedIntro,false);
+             const intro=await open();
+             await intro.locator('#start-muted').click();
+             await pass();
+             assert.equal((await saved()).visitedIntro,true);
+             const gotoChapter=async(index)=>{
+              await page.locator('#atlas').waitFor();
+              assert.equal(await page.locator('#atlasMeter').evaluate(m=>m.value),index);
+              assert.equal(await page.locator('#chapterList [aria-pressed=true]').getAttribute('data-country'),sequence[index]);
+              await page.locator('#travel').click();
+              await page.locator('#scene').waitFor();
+              assert.equal((await saved()).currentCountry,sequence[index]);
+             };
+             const assertAward=async(index)=>{
+              await page.waitForFunction(({key,count})=>JSON.parse(localStorage.getItem(key))?.artifacts.length===count,
+               {key:progress,count:index+1});
+              const state=await saved();
+              assert.deepEqual(state.completed,sequence.slice(0,index+1));
+              assert.deepEqual(state.artifacts.map(a=>a.countryId),state.completed);
+              assert.equal(new Set(state.artifacts.map(a=>a.artifactId)).size,index+1);
+              console.log('CQ_CLEAN_PASS '+sequence[index]+' artifacts='+state.artifacts.length);
+             };
+          
+             await gotoChapter(0);
+             const puzzle=await page.evaluate(key=>window.CQ.rules('IS').puzzle(JSON.parse(localStorage.getItem(key)).checkpoints.IS.seed),progress);
+             await openFrost(page);
+             await page.locator('#detailContinue').click();
+             for(let i=0;i<3;i++){
+              await page.locator('#trailLayer [data-track="match"]').click();
+              await page.locator('#sampleConfirm').click();
+             }
+             await page.locator('.h-sled').click();
+             for(let i=0;i<3;i++)await page.locator('#ribbonAction').press('Enter');
+             for(let i=0;i<(puzzle.dial-puzzle.startDial+4)%4;i++)await page.locator('#turnAction').click();
+             await page.locator('#alignAction').click();
+             await page.locator('#detailContinue').click();
+             await page.locator('.mailbox-marker[data-shape="'+puzzle.target+'"]').click();
+             await page.locator('#rewardCollect').click();
+             await assertAward(0);
+             const controls={MX:'#mxClaim',ES:'#esClaim',PH:'[data-ph-lamp-button="2"]'};
+             for(let i=1;i<sequence.length;i++){
+              const country=sequence[i];
+              await page.reload();
+              await page.locator('nav [data-go="atlas"]').click();
+              await gotoChapter(i);
+              const prepared=await page.evaluate(completeChapter,{country,hold:true});
+              assert.equal(prepared.total,i);
+              await page.reload();
+              if(!controls[country]){
+               await page.evaluate(id=>window.addEventListener('message',event=>{
+                const frame=document.getElementById(id.toLowerCase()+'Arcade');
+                if(frame&&event.source===frame.contentWindow&&event.data?.['cq'+id]===true&&event.data.type==='ready')
+                 window.cqCleanFrameReady=id;
+               }),country);
+              }
+              await page.locator('#intro #resume').click();
+              if(controls[country])await page.locator(controls[country]).click();
+              else{
+               await page.waitForFunction(id=>window.cqCleanFrameReady===id,country);
+               const handle=await page.locator('#'+country.toLowerCase()+'Arcade').elementHandle();
+               const child=await handle.contentFrame();
+               await child.evaluate(({country,action})=>parent.postMessage({['cq'+country]:true,session:1,type:'action',requestId:1,action},'*'),
+                {country,action:prepared.action}).catch(e=>{if(!/detached|destroyed/i.test(e.message))throw e;});
+              }
+              await assertAward(i);
+              if(country==='PH'){
+               await page.locator('#cqParolAtlas[data-stage="playing"]').waitFor();
+               await page.locator('#atlas').waitFor();
+               await page.locator('#cqParolAtlas').waitFor({state:'hidden'});
+               assert.equal(await page.locator('#chapterList [aria-pressed=true]').getAttribute('data-country'),'CO');
+               assert.ok(requests.some(url=>/parol-atlas-v1\.(mp4|webm)$/.test(url)));
+              }
+             }
+             await page.locator('#cqFinaleFilm').waitFor();
+             await page.waitForFunction(()=>document.querySelector('#cqFinaleVideo').currentTime>0.15);
+             await page.locator('#cqFinaleContinue').click();
+             assert.equal(await page.locator('#grandArtifacts li').count(),8);
+             assert.deepEqual((await saved()).finalesSeen,['grand']);
+             await page.reload();
+             await page.locator('nav [data-go="atlas"]').click();
+             await page.locator('#atlasFinale').click();
+             await page.locator('#grandArtifacts li').first().waitFor();
+             assert.equal(await page.locator('#grandArtifacts li').count(),8);
+             assert.equal(await page.locator('#cqFinaleFilm').isVisible(),false);
+             assert.deepEqual((await saved()).finalesSeen,['grand']);
+             console.log('CQ_CLEAN_FINALE_PASS automatic film once and eight keepsakes after reload');
+            });
+            await scenario('D25 recovery and accessible atlas across five widths',
+             {viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true},async({page,requests,unlock,pass})=>{
+             const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+             await unlock();
+             await page.locator('#intro #begin').press('Enter');
+             await pass();
+             assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
+             for(const [width,height] of [[320,740],[390,844],[768,1024],[1024,768],[1440,900]]){
+              await page.setViewportSize({width,height});
+              await page.waitForFunction(()=>document.querySelector('#travel:not([hidden])')?.getBoundingClientRect().right<=innerWidth);
+              const layout=await page.evaluate(()=>{
+               const rect=document.querySelector('#travel').getBoundingClientRect();
+               return {left:rect.left,over:document.documentElement.scrollWidth>innerWidth};
+              });
+              console.log('CQ_D25_LAYOUT '+JSON.stringify({width,height,...layout}));
+              assert.ok(layout.left>=0&&!layout.over,'atlas overflow at '+width);
+              assert.equal((await saved()).artifacts.length,0);
+             }
+             await page.setViewportSize({width:390,height:844});
+             await page.locator('#travel').press('Enter');
+             await page.locator('#scene').waitFor();
+             await openFrost(page);
+             assert.equal((await saved()).checkpoints.IS.payload.frost,4095);
+             await page.setViewportSize({width:844,height:390});
+             await page.reload();
+             await page.locator('#intro #resume').press('Enter');
+             await page.locator('#scene').waitFor();
+             assert.equal((await saved()).checkpoints.IS.payload.frost,4095);
+             assert.equal((await saved()).artifacts.length,0);
+             console.log('CQ_D25_RECOVERY_PASS keyboard start, five widths, orientation and persisted partial state');
+            });
+          SCENARIO_JS
+          python3 - "$RUNNER_TEMP/clean-scenario.js" <<'PY'
+          import sys
+          from pathlib import Path
+          test = Path('language-skills-hub/tests/christmas-quest-intro.browser.test.cjs')
+          s = test.read_text().replace('{chromium,webkit}', '{chromium,webkit,firefox}')
+          setup = '  async function scenario(label,options,exercise){'
+          assert s.count(setup)==1
+          s=s.replace(setup,setup+chr(10)+"   if(!/^(D25 localized intro|D25 clean campaign|D25 recovery|missing player fallback|reduced motion goes directly|guest, direct player)/.test(label))return;")
+          anchor = "  await scenario('revocation closes player"
+          assert s.count(anchor) == 1
+          test.write_text(s.replace(anchor, Path(sys.argv[1]).read_text() + chr(10) + anchor))
+          PY
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs > "$RUNNER_TEMP/d25-clean.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/d25-clean.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          for line in Path(sys.argv[1]).read_text(errors='replace').splitlines():
+              if re.search(r'CQ_D25|CQ_CLEAN|✖|ℹ |AssertionError|Error:|Timeout|waiting|locator',line):
+                  print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:480])
+          PY
+          cp "$RUNNER_TEMP/d25-clean.log" "$RUNNER_TEMP/AURORA_D25_CAMPAIGN.log"
+          test "$status" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_D25_CAMPAIGN_firefox
+          path: ${{ runner.temp }}/AURORA_D25_CAMPAIGN.log
+          if-no-files-found: warn
+          retention-days: 14
+  benchmark:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c5629496b0b62b80445cb901f6e43c3968e46cd7
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D25_CANDIDATE
+          path: ${{ runner.temp }}/aurora-d25
+      - run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/aurora-d25"
+          sha256sum --check "$E/D25_PATCH.sha256"
+          git apply --index --binary --whitespace=nowarn "$E/D25_CANDIDATE.patch"
+          test "$(git write-tree)" = "$(cat "$E/D25_TREE.txt")"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Measure exact D25 loading and active Island scene
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aurora-d25-perf"
+          cat > "$RUNNER_TEMP/d25-island-perf.cjs" <<'BENCHMARK'
+          'use strict';
+          // D25 laboratory benchmark only. No product modifications, external URLs or production access.
+          const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),https=require('node:https'),zlib=require('node:zlib'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process'),a=require('node:assert/strict');
+          const root=fs.realpathSync(process.argv[2]),out=fs.realpathSync(process.argv[3]),{chromium}=require(path.join(root,'node_modules/playwright'));
+          const r=require(path.join(root,'tools/cq-intro-release.cjs'));
+          const game='language-skills-hub/konverzace/christmas-quest/index.html',gate='lsh:temporary-test-lock:developer:v1',progress='lsh.cq.progress.v3';
+          const expected='4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1';
+          const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+          a.equal(hash(fs.readFileSync(path.join(root,game))),expected);
+          const types={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.mp3':'audio/mpeg','.mp4':'video/mp4','.webm':'video/webm'};
+          const routes=new Map();
+          for(const [id,p] of Object.entries(r.files)){
+           if(!r.publicPaths.includes(p)||!p.startsWith('language-skills-hub/konverzace/christmas-quest/'))continue;
+           const b=fs.readFileSync(path.join(root,p)),type=types[path.extname(p)];
+           a.ok(type,p);a.equal(hash(b),r.sha256[id],p);
+           routes.set('/'+p,{b,type,compressed:/\.(?:html|svg)$/.test(p)?zlib.gzipSync(b,{level:6}):null});
+          }
+          let records=[],share=false,queue=[],tokens=0,last=performance.now();
+          const RATE=12_500_000,CHUNK=16384;
+          const pump=setInterval(()=>{
+           const now=performance.now();tokens=Math.min(RATE*.025,tokens+(now-last)*RATE/1000);last=now;
+           if(!share)return;
+           let attempts=queue.length;
+           while(tokens>=1&&queue.length&&attempts>0){
+            const job=queue.shift();
+            if(job.res.destroyed){attempts--;continue}
+            const n=Math.min(CHUNK,job.body.length-job.at,Math.floor(tokens));
+            if(n<=0){queue.push(job);attempts--;continue}
+            const b=job.body.subarray(job.at,job.at+n);job.at+=n;tokens-=n;
+            job.record.bodyBytes+=n;
+            const ok=job.res.write(b);
+            if(job.at===job.body.length){job.res.end();attempts=Math.min(attempts-1,queue.length)}
+            else if(ok){queue.push(job);attempts=queue.length}
+            else {job.res.once('drain',()=>{if(!job.res.destroyed)queue.push(job)});attempts--}
+           }
+          },5);
+          function serve(req,res){
+           const pathname=new URL(req.url,'https://127.0.0.1').pathname;
+           if(pathname==='/control'){res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'});res.end('<!doctype html><title>Lab control</title>');return}
+           const f=routes.get(pathname);
+           if(!f){res.writeHead(404);res.end();return}
+           const isMedia=/^(audio|video)\//.test(f.type),gz=!!f.compressed&&/\bgzip\b/.test(req.headers['accept-encoding']||'');
+           let body=gz?f.compressed:f.b;
+           const etag='"'+hash(body)+'"',headers={'Content-Type':f.type,'Cache-Control':'public, max-age=3600','ETag':etag,'Vary':'Accept-Encoding'};
+           if(gz)headers['Content-Encoding']='gzip';
+           let status=200;
+           if(req.headers['if-none-match']===etag&&!req.headers.range){status=304;body=Buffer.alloc(0)}
+           if(isMedia){
+            headers['Accept-Ranges']='bytes';
+            if(req.headers.range){const m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);if(!m||Number(m[1])>=body.length){res.writeHead(416,{'Content-Range':'bytes */'+body.length});res.end();return}
+             const total=body.length,start=Number(m[1]),end=Math.min(Number(m[2]||total-1),total-1);if(end<start){res.writeHead(416);res.end();return}
+             body=body.subarray(start,end+1);status=206;headers['Content-Range']='bytes '+start+'-'+end+'/'+total;
+            }
+           }
+           headers['Content-Length']=body.length;
+           const record={path:pathname,status,encoding:gz?'gzip':'identity',bodyBytes:0};records.push(record);
+           res.writeHead(status,headers);
+           if(req.method==='HEAD'||body.length===0){res.end();return}
+           if(!share){record.bodyBytes=body.length;res.end(body);return}
+           queue.push({res,body,at:0,record});
+          }
+          const bytes=()=>records.reduce((n,x)=>n+x.bodyBytes,0);
+          const filmRequests=()=>records.filter(x=>/\.mp4$|\.webm$/.test(x.path)).length;
+          const pctl=(arr,p)=>arr.slice().sort((x,y)=>x-y)[Math.max(0,Math.ceil(arr.length*p)-1)];
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aurora-perf-'));
+          (async()=>{
+           let browser,server;
+           try{
+            execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=localhost','-keyout',path.join(dir,'key.pem'),'-out',path.join(dir,'cert.pem')],{stdio:'ignore'});
+            server=https.createServer({key:fs.readFileSync(path.join(dir,'key.pem')),cert:fs.readFileSync(path.join(dir,'cert.pem'))},serve);
+            await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+            const origin='https://127.0.0.1:'+server.address().port,url=origin+'/'+game+'?lang=en&level=B1&zamek=1&practice=1';
+            browser=await chromium.launch();
+            const report={gameSha256:expected,method:'local HTTPS, gzip level 6, 1h cache, response body bytes (not HTTP/TLS overhead); Chromium CDP 10/2 Mb/s, 80ms, CPU 4x; shared cap via runner response token bucket, single runner CPU, not actual school network; film budget conservatively sums cold prechoice and repeat warm path through explicit intro (no deletion of protected saves)',cold:[],warm:[],shared:null,limits:{beforeChoiceBodyBytes:2000000,medianFirstControlMs:3500,withIntroBodyBytes:8000000,shared30P95Ms:10000}};
+            async function reset(page){
+             await page.goto(origin+'/control');
+             await page.evaluate(gate=>localStorage.setItem(gate,'enabled'),gate);
+            }
+            async function run(page,includeFilm){
+             await reset(page);records=[];
+             const start=performance.now();
+             await page.goto(url,{waitUntil:'domcontentloaded'});
+             try{await page.locator('#intro #begin').waitFor()}catch(e){const state=await page.evaluate(()=>({gate:document.documentElement.dataset.cqAccess,notice:document.getElementById('cqDeveloperNotice')?.innerText.slice(0,140),introHidden:document.getElementById('intro')?.hidden}));console.log('PERF_PHASE gate diagnostic '+JSON.stringify(state));throw e}
+             const firstControlMs=Math.round(performance.now()-start),firstControlBytes=bytes();
+             await page.locator('#intro #begin').click();
+             const frame=page.frameLocator('#cqVideoIntro iframe');
+             await frame.locator('#start-sound').waitFor();
+             const choiceMs=Math.round(performance.now()-start),beforeChoiceBytes=bytes(),beforeChoiceFilms=filmRequests();
+             const nav=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {transfer:n.transferSize,encoded:n.encodedBodySize,decoded:n.decodedBodySize}});
+             const row={firstControlMs,firstControlBytes,choiceMs,beforeChoiceBytes,beforeChoiceFilms,nav,withIntroBytes:null,filmRequests:null};
+             a.equal(beforeChoiceFilms,0,'no automatic film before choice');
+             if(includeFilm){
+              await frame.locator('#start-muted').click();
+              await page.locator('#atlas').waitFor({timeout:60000});
+              row.withIntroBytes=bytes();row.filmRequests=filmRequests();a.ok(row.filmRequests>0,'explicit film selection retrieves media');
+             }
+             return row;
+            }
+            for(let i=0;i<5;i++){
+             const context=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},hasTouch:true,reducedMotion:'no-preference'});
+             const page=await context.newPage();page.setDefaultTimeout(45000);
+             const external=[];page.on('request',req=>{if(!req.url().startsWith(origin+'/')&&!req.url().startsWith('blob:'+origin+'/')&&!/^(about|data):/.test(req.url()))external.push(req.url().slice(0,150))});
+             const cdp=await context.newCDPSession(page);
+             await cdp.send('Network.enable');
+             await cdp.send('Network.setCacheDisabled',{cacheDisabled:false});
+             await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:1250000,uploadThroughput:250000,connectionType:'cellular4g'});
+             await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+             const cold=await run(page,false);console.log('PERF_PHASE cold prechoice '+(i+1)+' '+JSON.stringify(cold));
+             const warm=await run(page,true);console.log('PERF_PHASE warm plus explicit film '+(i+1)+' '+JSON.stringify(warm));
+             cold.withIntroBytes=cold.beforeChoiceBytes+warm.withIntroBytes;report.cold.push(cold);report.warm.push(warm);
+             a.deepEqual(external,[],'no external requests');await context.close();
+             console.log('PERF_MOBILE '+JSON.stringify({sample:i+1,cold:report.cold.at(-1),warm:report.warm.at(-1)}));
+            }
+            report.mobileSummary={coldMedianFirstControlMs:pctl(report.cold.map(x=>x.firstControlMs),.5),coldMedianChoiceMs:pctl(report.cold.map(x=>x.choiceMs),.5),coldMaxBeforeChoiceBytes:Math.max(...report.cold.map(x=>x.beforeChoiceBytes)),coldMaxWithIntroBytes:Math.max(...report.cold.map(x=>x.withIntroBytes)),warmMedianFirstControlMs:pctl(report.warm.map(x=>x.firstControlMs),.5),warmGameCacheHits:report.warm.filter(x=>x.nav.transfer===0).length};
+            console.log('PERF_SUMMARY '+JSON.stringify(report.mobileSummary));
+            fs.writeFileSync(path.join(out,'PERFORMANCE_REPORT.json'),JSON.stringify(report,null,2));
+          
+            report.activeIsland=[];
+            for(const [label,width,height,rate] of [['desktop',1280,850,1],['mobile',390,844,4]]){
+             const context=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width,height},hasTouch:label==='mobile',reducedMotion:'no-preference'});
+             const page=await context.newPage();
+             await reset(page);
+             await page.goto(url);
+             await page.locator('#intro #begin').click();
+             await page.frameLocator('#cqVideoIntro iframe').locator('#gate-skip').click();
+             await page.locator('#travel').click();
+             await page.locator('#skipCinema').click();
+             await page.locator('#scene:not([hidden]) .obj-bell').waitFor();
+             await page.evaluate(async()=>document.fonts.ready);
+             const cdp=await context.newCDPSession(page);
+             await cdp.send('Emulation.setCPUThrottlingRate',{rate});
+             const sample=page.evaluate(()=>new Promise(resolve=>{
+              let first=null,last=null;
+              const intervals=[],modes=new Set();
+              function frame(time){
+               if(first===null)first=time;
+               if(last!==null)intervals.push(time-last);
+               last=time;
+               modes.add(document.querySelector('[data-aurora-motion]')?.dataset.auroraMotion||'unknown');
+               if(time-first>=15000)resolve({intervals,modes:[...modes]});
+               else requestAnimationFrame(frame);
+              }
+              requestAnimationFrame(frame);
+             }));
+             let interactions=0;
+             for(let cycle=0;cycle<6;cycle++){
+              for(const id of ['zoomIn','panRight','panLeft','resetCamera']){
+               await page.locator('#'+id).click({timeout:8000});
+               interactions++;
+               if(interactions===1)await page.waitForFunction(()=>document.querySelector('#panRight:not([disabled])'));
+              }
+              if(cycle<5)await new Promise(resolve=>setTimeout(resolve,2000));
+             }
+             const frames=await sample;
+             a.ok(frames.intervals.length>30,'usable frame sample');
+             const p95=pctl(frames.intervals,.95);
+             const row={label,width,height,cpuThrottle:rate,durationSeconds:15,interactions,frames:frames.intervals.length,modes:frames.modes,p95Ms:p95,overLimit:p95>33.3};
+             report.activeIsland.push(row);
+             console.log('PERF_ISLAND '+JSON.stringify(row));
+             await context.close();
+            }
+            // 30 cold contexts, all start together after control page setup. Share
+            // 100 Mbit/s response-body cap, no per-client CPU throttle; runner contention
+            // is part of this benchmark, not representative of independent student CPUs.
+            const contexts=[],pages=[];
+            for(let i=0;i<30;i++){
+             const context=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:390,height:844},hasTouch:true});
+             const page=await context.newPage();page.setDefaultTimeout(60000);await reset(page);
+             contexts.push(context);pages.push(page);
+            }
+            records=[];tokens=0;last=performance.now();share=true;
+            const t=performance.now();
+            const starts=await Promise.all(pages.map(async(page,i)=>{
+             try{await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#intro #begin').waitFor({timeout:60000});return {client:i+1,ms:Math.round(performance.now()-t),status:'PASS'}}
+             catch(e){return {client:i+1,ms:Math.round(performance.now()-t),status:'FAIL',error:String(e.message).split('\n')[0].slice(0,160)}}
+            }));
+            share=false;
+            const success=starts.filter(x=>x.status==='PASS'),p95=success.length===30?pctl(success.map(x=>x.ms),.95):null;
+            report.shared={clients:30,bodyCapMbps:100,success:success.length,p95Ms:p95,bodyBytes:bytes(),automaticFilmRequests:filmRequests(),samples:starts};
+            a.equal(report.shared.automaticFilmRequests,0,'no automatic film at class start');
+            console.log('PERF_SHARED '+JSON.stringify({clients:30,success:success.length,p95Ms:p95,bodyBytes:bytes(),automaticFilmRequests:filmRequests()}));
+            for(const c of contexts)await c.close();
+            report.targets={beforeChoice:report.mobileSummary.coldMaxBeforeChoiceBytes<=report.limits.beforeChoiceBodyBytes,firstControl:report.mobileSummary.coldMedianFirstControlMs<=report.limits.medianFirstControlMs,withIntro:report.mobileSummary.coldMaxWithIntroBytes<=report.limits.withIntroBodyBytes,shared:p95!==null&&p95<=report.limits.shared30P95Ms};
+            fs.writeFileSync(path.join(out,'PERFORMANCE_REPORT.json'),JSON.stringify(report,null,2));
+            console.log('PERF_TARGETS '+JSON.stringify(report.targets)+' (targets are measured, not enforced as CI exit; failed target remains open)');
+           }finally{clearInterval(pump);if(browser)await browser.close();if(server){server.closeAllConnections();server.close()}fs.rmSync(dir,{recursive:true,force:true})}
+          })().catch(e=>{console.error('PERF_ERROR '+String(e.message).split('\n').slice(0,4).join(' | ').slice(0,400));process.exitCode=1});
+          BENCHMARK
+          node "$RUNNER_TEMP/d25-island-perf.cjs" "$PWD" "$RUNNER_TEMP/aurora-d25-perf"
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_D25_ISLAND_PERF
+          path: ${{ runner.temp }}/aurora-d25-perf/
+          if-no-files-found: warn
+          retention-days: 14
