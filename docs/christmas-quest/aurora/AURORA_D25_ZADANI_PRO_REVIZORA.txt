@@ -1,0 +1,71 @@
+CHRISTMAS QUEST / AURORA — NEZÁVISLÁ REVIZE CQ-CINE-08
+Datum předání 6. 12. 2026 · kandidát D25
+
+Jsi nezávislý oponent. Tvým úkolem je ověřit, zda přesný kandidát
+D25 splňuje podmínky před schválením vydání (GATE B). Předchozí
+autorské výsledky jsou vodítko k reprodukci. Závěry postav na vlastních
+ověřených pozorováních. Uveď, kdo provádí revizi, míru nezávislosti,
+skutečný přístup k nástrojům a skutečně pokrytý rozsah.
+
+PŘESNÁ IDENTITA
+Repozitář https://github.com/ghrab-jazyky/ghrab-jazyky.github.io
+Kandidát  d1a3c7a07e99b7fb59d1e0a4330da08bc1415354
+Git tree  1ac1a4df135d9ca9792008443ad5ddd0792abcae
+Main      cd6f34c6289bd816902d7606d265ab8ee3d6e74b
+D17       b2ea24fd7c7dc33a4c577eead75e1904f07521c0
+D24       c5629496b0b62b80445cb901f6e43c3968e46cd7
+
+Před závěry zkontroluj Git tree a SHA-256 obou HTML podle souboru
+BUILD_SHA256.txt. Architekturu a rozsah změn popisuje 01_ORIENTACE.txt.
+Složka SOURCE obsahuje auditní kopii zdrojů a dokumentace, složka BUILD
+obě přesná HTML a složky DIFF a EVIDENCE archiv ověřitelných podkladů.
+Pokud můžeš stáhnout úplný repozitář, použij izolovaný lokální checkout
+přesného commitu. Autorizace pokrývá čtení a lokální testy. Revize
+nezahrnuje změny souborů kandidáta, zveřejnění, nasazení ani změnu
+přístupových pravidel. Případná oprava patří do samostatného zadání.
+
+PRIORITY REVIZE
+1. Ověř celý průchod od čistého stavu až po finále a dále obnovení
+   stránky po finále. Zaznamenej, které kroky byly UI a které validními
+   akcemi engine. Ověř uloženou misi, pořadí odemykání, přesně osm
+   jedinečných odměn a jediné automatické finále.
+2. Ověř vstup z katalogu LSH, parametry učitelského sdílení a jejich
+   zachování při hraní, vývojářský zámek a zachování slovníčku po
+   obnovení. Zkontroluj CSP a lokální zdroje, bez přenosu výsledků žáků.
+3. Prověř intro a přechody, volbu zvuku, pauzu, přerušení, přeskočení,
+   selhání médií, návrat, opakování, reduced motion a čtyři jazykové
+   verze EN, ES, DE, FR. U zvonku Islandu odliš opakovanou událost
+   přehrávání od opakovaného spuštění samostatného zvuku.
+4. Prověř klávesnici, dotyk, fokus, dialogy, čitelnost, dostupnost
+   textových alternativ a přetečení na šířkách 320, 390, 768, 1024
+   a 1440 px, případně v orientaci na šířku. Zaznamenej skutečně
+   otestované režimy SOLO a PAIR a jazyková pásma A1–A2, B1–B2, C1–C2.
+5. Ověř původ a licence aktiv, integritu zmrazených médií, povolené
+   publikační cesty a výkonnostní rozpočty. Fyzický telefon, tablet,
+   školní síť a měřený žákovský průchod eviduj podle skutečných důkazů.
+   Reporty ze simulace použij jako důkazy pouze pro odpovídající simulaci.
+6. Zhodnoť případné změny didaktického obsahu a role kulturních textů.
+   Posuzuj funkčnost jazykových úloh ve hře a zachování schválených
+   funkcí. Úpravy obsahu neimplementuj.
+
+REPRODUKCE
+Příkazy a vstupní testy jsou v 01_ORIENTACE.txt. Proveď vlastní běh
+Chromium, Firefox a WebKit v dostupném prostředí. Výsledky CI autora
+jsou výchozí podklad pro reprodukci. Dolož verzi prohlížeče, OS, šířku
+a orientaci, jazyk, úroveň, režim a odkaz na log či snímek. Pokud
+příslušné prostředí nebo úplný checkout nemáš, označ konkrétní test
+BLOCKED nebo NOT RUN a uveď chybějící předpoklad.
+
+VÝSTUP REVIZE
+Vrať jeden český TXT s názvem AURORA_D25_NEZAVISLA_REVIZE.txt.
+Uveď posuzovaný commit a SHA-256, roli a omezení, souhrn PASS / FAIL /
+BLOCKED / NOT RUN / NOT APPLICABLE (poslední se zdůvodněním),
+samostatné nálezy a verdikt pro GATE B. Ke každému nálezu uveď ID,
+prioritu kritická / vysoká / střední / nízká, stav potvrzený /
+vyvrácený / opravený a retestovaný / otevřený, prostředí, reprodukci,
+očekávaný a skutečný výsledek, dopad a doporučení s podmínkou retestu.
+
+GO je auditní doporučení, které vyžaduje doložení povinných kritérií
+a uzavření kritických a vysokých nálezů. Chybějící nezávislá revize
+nebo povinný důkaz znamená NO-GO pro vydání. Verdikt oponenta nenahrazuje
+výslovné schválení kandidáta a režimu přístupu vlastníkem.
