@@ -143,7 +143,7 @@ index bb344a594c80202d5d9445034f4a69eeb1e0dbe1..30a14aee4ee2af94d01ba95987274958
   try{modal.showModal()}catch(_){advance();return}
   stopGameAudio();timer=setTimeout(advance,6000);
 diff --git a/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs b/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
-index 58765cf118702fc7a38c7c186b50de96dde942dd..a43c7d1cbf23b0b4e77a9075e0acfd8b53e6cb7b 100644
+index 58765cf118702fc7a38c7c186b50de96dde942dd..02742212a578ab176fdafc138dedccbce57ae6ba 100644
 --- a/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
 +++ b/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
 @@ -275,6 +275,26 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
@@ -157,7 +157,7 @@ index 58765cf118702fc7a38c7c186b50de96dde942dd..a43c7d1cbf23b0b4e77a9075e0acfd8b
 +  ])await scenario('D25 localized intro '+locale,{viewport:{width:320,height:740}},async({page,requests,unlock,open,pass})=>{
 +   await unlock();
 +   const url=new URL(gameUrl);url.searchParams.set('lang',locale);
-+   await page.goto(url);
++   await page.goto(url.href);
 +   const intro=await open();
 +   assert.equal(await intro.locator('html').getAttribute('lang'),locale);
 +   assert.equal(await intro.locator('#gate-title').textContent(),heading);
