@@ -42,6 +42,10 @@
   outline: 3px solid #ffe2ab;
   outline-offset: -3px;
 }
+#game:focus-visible {
+  outline: 3px solid #ffe2ab;
+  outline-offset: -3px;
+}
 @media (max-width: 480px) and (orientation: portrait) {
   .mobile-tools {
     display: grid;
