@@ -1,0 +1,58 @@
+name: Aurora D24 Firefox audio diagnosis (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d24-firefox-audio.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [default, allow]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c5629496b0b62b80445cb901f6e43c3968e46cd7
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps firefox
+      - name: Observe actual prime, jingle and browser policy
+        env:
+          CQ_INTRO_ENGINE: firefox
+          CQ_FX_POLICY: ${{ matrix.policy }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('language-skills-hub/tests/christmas-quest-intro.browser.test.cjs')
+          s=p.read_text()
+          s=s.replace('{chromium,webkit}', '{chromium,webkit,firefox}')
+          setup="  async function scenario(label,options,exercise){"
+          s=s.replace(setup,setup+chr(10)+"   if(!label.startsWith('1280×500 audible'))return;")
+          s=s.replace("const launch={headless:true};","const launch={headless:true};if(process.env.CQ_FX_POLICY==='allow')launch.firefoxUserPrefs={'media.autoplay.default':0};")
+          ptn="   const page=await context.newPage(),requests=[],errors=[];"
+          s=s.replace(ptn,ptn+"""
+             page.on('console',message=>{if(message.text().startsWith('CQ_FX_AUDIO '))console.log(message.text());});
+             await page.addInitScript(()=>{
+              const original=HTMLMediaElement.prototype.play;
+              HTMLMediaElement.prototype.play=function(...args){
+               const file=(this.getAttribute('src')||'').split('?')[0].split('/').at(-1);
+               const track=['intro-audio-prime.mp3','atlas-jingle-v1.mp3','intro-v1.2.webm','intro-v1.2.mp4'].includes(file);
+               const report=detail=>console.log('CQ_FX_AUDIO '+JSON.stringify({file,detail,visible:!document.hidden,active:navigator.userActivation?.isActive,sticky:navigator.userActivation?.hasBeenActive}));
+               if(track)report('play requested');
+               const pending=original.apply(this,args);
+               if(track)pending.then(()=>report('playing'),error=>report(error.name+': '+error.message));
+               return pending;
+              };
+             });
+          """)
+          p.write_text(s)
+          PY
+          node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
