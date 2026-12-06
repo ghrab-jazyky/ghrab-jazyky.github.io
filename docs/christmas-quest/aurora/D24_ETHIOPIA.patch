@@ -1,0 +1,165 @@
+diff --git a/language-skills-hub/authoring/christmas-quest/missions/et/mission.css b/language-skills-hub/authoring/christmas-quest/missions/et/mission.css
+index c25ba20de211a4f138c78462d9ba528a747f47bb..7cc34e32a73ab273543a42701c25bb4d343c79ee 100644
+--- a/language-skills-hub/authoring/christmas-quest/missions/et/mission.css
++++ b/language-skills-hub/authoring/christmas-quest/missions/et/mission.css
+@@ -298,3 +298,40 @@ canvas{aspect-ratio:auto;max-height:calc(100dvh - 180px)}.fragment{min-width:37p
+  .hero .route,.hero .sub,.hero .chapter{display:none}
+ }
+ #r9Dossier:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
++
++/* Aurora: visually connect the archive briefing with its route plan. */
++.r9-note {
++  border-inline-start: 3px solid #d5ab62;
++  background: linear-gradient(140deg, #34453f, #152e35 80%);
++}
++.r9-note-index {
++  color: #ffe2aa;
++}
++.r9-plan fieldset {
++  background: linear-gradient(145deg, #243e3f, #132c34 78%);
++}
++.r9-plan :is(select, .r9-option):focus-within,
++.r9-reference summary:focus-visible,
++#dlgActions button:focus-visible {
++  outline: 3px solid #ffe2aa;
++  outline-offset: -3px;
++}
++#r9PlanStatus:not(:empty) {
++  padding: 6px 9px;
++  border-inline-start: 3px solid var(--danger);
++  background: #482e2d;
++}
++@media (max-width: 480px) and (orientation: portrait) {
++  .dialog:has(.r9-plan) #dlgActions {
++    display: grid;
++    grid-template-columns: minmax(0, 1fr);
++    gap: 6px;
++  }
++  .dialog:has(.r9-plan) #dlgActions button {
++    min-height: 44px;
++    min-width: 0;
++    width: 100%;
++    white-space: normal;
++    overflow-wrap: anywhere;
++  }
++}
+diff --git a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+index d327dcfb397b78bec499df262efd0548ba2bc6cc..24b4491595583c8c6c57fa469054d319614aa7d7 100644
+--- a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
++++ b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+@@ -577,6 +577,35 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    assert.equal(await frame.locator('#power').isEnabled(),true);
+    console.log('CQ_D23_PASS Australia 390px launcher controls, colour swap, pause/resume and language reward');
+   });
++  await scenario('D05 QA: actual Ethiopia briefing and route planning',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
++   await unlock();await seedCountry(page,'ET');
++   const frame=page.frameLocator('#etArcade'),primary=frame.locator('#dlgActions button').first();
++   await frame.locator('#stepChoice').check();
++   await primary.tap();
++   await frame.locator('.r9-note').first().waitFor();
++   await primary.tap();
++   const form=frame.locator('#r9PlanForm');
++   await form.waitFor();
++   const selects=form.locator('select');
++   assert.equal(await selects.count(),3);
++   const layout=await frame.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth);
++   assert.equal(layout,true);
++   const boxes=await frame.locator('#dlgActions button').evaluateAll(buttons=>buttons.map(button=>{
++    const rect=button.getBoundingClientRect();return [rect.width,rect.height,rect.top,rect.right];
++   }));
++   assert.ok(boxes.every(([width,height,,right])=>width>=44&&height>=44&&right<=390));
++   assert.ok(boxes[1][2]>boxes[0][2]);
++   const firstChoice=await selects.first().locator('option').nth(1).getAttribute('value');
++   await selects.first().selectOption(firstChoice);
++   await primary.tap();
++   await form.locator('#r9PlanStatus').filter({hasText:/\S/}).waitFor();
++   await frame.locator('#dlgActions button').nth(1).tap();
++   await frame.locator('.r9-note').first().waitFor();
++   await primary.tap();
++   await form.waitFor();
++   assert.equal(await selects.first().inputValue(),firstChoice);
++   console.log('CQ_D24_PASS Ethiopia 390px briefing, route targets, incomplete feedback and draft recovery');
++  });
+   await scenario('Aurora Iceland cues, ambience, pause and atlas',{reducedMotion:'reduce'},async({page,unlock})=>{
+    await page.addInitScript(()=>{
+     window.cqTestPlayedCues=new Set();
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+index 84c2b24107baa488a0825b0ecd209afd4ffc5dc3..ec5a346443218675cbbca199a5bb2eb9dab5e42d 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+@@ -300,19 +300,49 @@ function assertD23Australia(html,previous){
+  return assertD22Japan(restored,previous);
+ }
+ 
++const D24_GAME='28a5b3b6b1f78bcb474a7c4aadcf1a0c549a55e38ea97f0c91fee62a682b452b';
++const D23_COMMIT='b2f7883aa1b4b48dd5edea4666a9dbd6afb20e82';
++function d23Game(){
++ return cp.execFileSync('git',['show',D23_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++}
++function assertD24Ethiopia(html,previous){
++ a.equal(sha(html),D24_GAME,'exact independent D24 Ethiopia runtime SHA');
++ const baseline=d23Game();
++ const script=/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g;
++ const childPattern=/window\.CQ_ET_DOCUMENT="([A-Za-z0-9+/=]+)"/;
++ const style=/<style>([\s\S]*?)<\/style>/;
++ const findChildRuntime=gameHtml=>[...gameHtml.matchAll(script)].find(match=>childPattern.test(match[1]));
++ const priorRuntime=findChildRuntime(baseline), nextRuntime=findChildRuntime(html);
++ const priorPacket=priorRuntime[1].match(childPattern)[1], nextPacket=nextRuntime[1].match(childPattern)[1];
++ const decode=value=>Buffer.from(value,'base64').toString('utf8');
++ const priorChild=decode(priorPacket), nextChild=decode(nextPacket);
++ const priorStyle=priorChild.match(style), nextStyle=nextChild.match(style);
++ a.notEqual(nextStyle[1],priorStyle[1],'Ethiopia child stylesheet was updated');
++ a.equal(policy(nextChild).split(token(nextStyle[1])).length,2,'Ethiopia child CSP digest occurs once');
++ const restoredChild=nextChild.replace(style,()=>priorStyle[0]).replace(token(nextStyle[1]),()=>token(priorStyle[1]));
++ a.equal(restoredChild,priorChild,'only the Ethiopia child stylesheet and its CSP digest differ');
++ a.equal(nextRuntime[1].replace(nextPacket,()=>priorPacket),priorRuntime[1],'rest of the runtime is byte-identical');
++ a.equal(policy(html).split(token(nextRuntime[1])).length,2,'outer CSP digest occurs once');
++ a.equal(policy(html).split(token(nextStyle[1])).length,2,'outer Ethiopia style digest occurs once');
++ const restored=html.replace(nextRuntime[0],()=>priorRuntime[0]).replace(token(nextRuntime[1]),()=>token(priorRuntime[1]))
++  .replace(token(nextStyle[1]),()=>token(priorStyle[1]));
++ a.equal(restored,baseline,'only the Ethiopia packet and its outer CSP digest differ');
++ return assertD23Australia(restored,previous);
++}
++
+ function assertLive(){
+  const html=read(game),v=read(version);
+  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
+- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D23_GAME,'D23 cannot downgrade or repin runtime');}
+- else a.notEqual(sha(html),D23_GAME,'D23 requires exact I01 media pins');
++ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D24_GAME,'D24 cannot downgrade or repin runtime');}
++ else a.notEqual(sha(html),D24_GAME,'D24 requires exact I01 media pins');
+  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  const previous=pinned(game),previousVersion=pinned(version);
+  assertPair(previous,previousVersion);
+  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD23Australia(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
++ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD24Ethiopia(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+  return true;
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+index d6564ab6762aff86bfffd6e39d3c5da4ad4e4601..c3087287211bfbf81d445b2318970e826bad1894 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+@@ -104,9 +104,17 @@ test('D22 Japan changes only the child stylesheet and carries forward exact D21'
+ });
+ 
+ test('D23 Australia moves pause and updates its child stylesheet, preserving D22',()=>{
+- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ const html=C.d23Game(),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  a.equal(C.assertD23Australia(html,previous),true);
+  a.throws(()=>C.assertD23Australia(C.d22Game(),previous),/exact independent D23/);
+  const repinned=html.replace(/CQ_AU_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_AU_DOCUMENT="'+(first==='A'?'B':'A'));
+  a.throws(()=>C.assertD23Australia(repinned,previous),/exact independent D23/);
+ });
++
++test('D24 Ethiopia changes only the child stylesheet and carries forward exact D23',()=>{
++ const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ a.equal(C.assertD24Ethiopia(html,previous),true);
++ a.throws(()=>C.assertD24Ethiopia(C.d23Game(),previous),/exact independent D24/);
++ const repinned=html.replace(/CQ_ET_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_ET_DOCUMENT="'+(first==='A'?'B':'A'));
++ a.throws(()=>C.assertD24Ethiopia(repinned,previous),/exact independent D24/);
++});
