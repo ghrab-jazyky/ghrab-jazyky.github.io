@@ -1,0 +1,318 @@
+name: Aurora D25 review campaign (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d25-review-campaign.yml']
+permissions:
+  contents: read
+jobs:
+  campaign:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d1a3c7a07e99b7fb59d1e0a4330da08bc1415354
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Run existing regressions plus one clean campaign trace
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.engine }}
+          CQ_REVIEW_SHOTS: ${{ runner.temp }}/aurora-review-shots
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          echo '4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/aurora-review-shots"
+          cat > language-skills-hub/tests/d17-campaign-actions.cjs <<'ACTION_JS'
+          'use strict';
+          
+          function completeChapter(input) {
+           const {country,hold=false}=typeof input==='string'?{country:input}:input;
+           const engine=window.CQ, storage=window.localStorage;
+           const initial=engine.load(storage);
+           if(initial.blocked||initial.state.currentCountry!==country)throw Error('Missing active chapter '+country);
+           let state=initial.state, last, steps=0;
+           const chapter=engine.rules(country);
+           const checkpoint=()=>state.checkpoints[country];
+           const requireValue=(condition,label)=>{if(!condition)throw Error(country+' '+label)};
+           const act=(type,props={})=>{
+            const action={type:'mission',country,action:{type,...props}};
+            const result=engine.reduce(state,action);
+            requireValue(!['stale','chapterUnavailable','wrong','wrongDial','orderMismatch','missingPanels'].includes(result.result),type+' → '+result.result);
+            state=result.state;
+            requireValue(engine.save(storage,state),'save '+type);
+            const loaded=engine.load(storage);
+            requireValue(!loaded.blocked,'reload '+type);
+            state=loaded.state;
+            last=action; steps++;
+           };
+          
+           const defer=(type,props={})=>({country,steps,total:state.artifacts.length,action:{type,...props}});
+           if(country==='IS'){
+            const puzzle=chapter.puzzle(checkpoint().seed);
+            for(let cell=0;cell<12;cell++)act('wipe',{cell});
+            for(let round=0;round<3;round++)act('track',{round,mark:'match'});
+            for(let i=0;i<3;i++)act('ribbon');
+            for(let i=0;i<(puzzle.dial-puzzle.startDial+4)%4;i++)act('turn');
+            act('align');act('box',{shape:puzzle.target});act('claim');
+           }else if(country==='MX'){
+            act('begin',{band:'mid'});
+            const puzzle=chapter.puzzle(checkpoint().seed,'mid');
+            for(const object of puzzle.targets)act('find',{object});
+            for(const [index,object] of puzzle.answers.entries())act('prepare',{index,object});
+            const centre={x:300,y:300};
+            let point;
+            for(let y=150;y<470&&!point;y+=10)for(let x=150;x<470&&!point;x+=10){
+             if(chapter.pinataContains({x,y},centre,0))point={x,y};
+            }
+            requireValue(point,'pinata clickable area');
+            for(let index=0;index<5;index++)act('tapStrike',{index,point,centre,angle:0});
+            if(hold)return defer('claim');
+            act('claim');
+           }else if(country==='ES'){
+            act('openLetter');act('begin',{band:'mid'});
+            const puzzle=chapter.puzzleFor(checkpoint());
+            let order;
+            for(const a of puzzle.destinations)for(const b of puzzle.destinations)for(const c of puzzle.destinations){
+             const candidate=[a,b,c];
+             if(new Set(candidate).size===3&&chapter.eventFor(puzzle,candidate))order??=candidate;
+            }
+            requireValue(order,'route to three addresses');
+            for(const node of order)act('planNode',{node});
+            act('confirmPlan');act('chooseDetour',{choice:0});
+            for(let i=0;i<80&&['deliver','return'].includes(checkpoint().stage);i++){
+             const current=checkpoint(),p=current.payload,node=p.route[p.index];
+             if(chapter.needsDelivery(current))act('deliver',{node,gift:puzzle.answers[node],door:puzzle.doorAnswers[node]});
+             else if(p.index<p.route.length-1)act('move',{index:p.index,node:p.route[p.index+1]});
+             else act('celebrate');
+            }
+            if(hold)return defer('claim');
+            act('claim');
+           }else if(country==='PH'){
+            act('begin',{band:'mid',level:'B1'});
+            for(let slot=0;slot<5;slot++)act('frame',{slot});
+            let design;
+            for(let n=0;n<243&&!design;n++){
+             const candidate=JSON.parse(JSON.stringify(checkpoint()));
+             candidate.payload.design=Array.from({length:5},(_,i)=>chapter.patterns[Math.floor(n/3**i)%3]);
+             if(chapter.orderCheck(candidate))design=candidate.payload.design;
+            }
+            requireValue(design,'lantern pattern solution');
+            for(const [slot,pattern] of design.entries())act('pattern',{slot,pattern});
+            act('light');act('hang');
+            for(let index=0;index<3;index++){
+             if(hold&&index===2)return defer('festivalLight',{index});
+             act('festivalLight',{index});
+            }
+            act('claim');
+           }else if(country==='CO'){
+            act('start',{round:0,pace:'step'});
+            for(let round=0;round<3;round++){
+             for(const [index,id] of chapter.order(checkpoint().seed,round).entries()){
+              if(hold&&round===2&&index===2)return defer('light',{round,id});
+              act('light',{round,id});
+             }
+             if(round<2)act('next',{round});
+            }
+           }else{
+            const locale={lang:state.language,level:state.level,mode:state.mode};
+            for(let round=0;round<3;round++){
+             act('start',{round});
+             if(country==='JP'){
+              const counts=[round+5,round+5];
+              const stats={score:[900,1900,3000][round],correct:[10,22,36][round],wrong:0,bombHits:0,best:5,slowUses:0,energy:0};
+              if(hold&&round===2)return defer('finishRound',{round,counts,stats,...locale});
+              act('finishRound',{round,counts,stats,...locale});
+             }else if(country==='AU'){
+              const hits=[6,8,10][round],stats={score:(round+1)*200,hits,shots:hits,quizCorrect:1,powerUsed:0,emptyBoard:false};
+              if(hold&&round===2)return defer('finishRound',{round,stats,...locale});
+              act('finishRound',{round,stats,...locale});
+             }else if(country==='ET'){
+              const stats={score:[700,1500,2300][round],hearts:3,fragments:window.CQ_ET_R2.orderFor(checkpoint().seed,round),mistakes:0};
+              if(hold&&round===2)return defer('finishRound',{round,stats,...locale});
+              act('finishRound',{round,stats,...locale});
+             }else throw Error('Unknown chapter '+country);
+            }
+           }
+           requireValue(chapter.isComplete(checkpoint()),'completed checkpoint');
+           requireValue(state.artifacts.length===initial.state.artifacts.length+1,'exactly one new artifact');
+           requireValue(state.artifacts.at(-1).countryId===country,'artifact country');
+           const repeated=engine.reduce(state,last).state;
+           requireValue(repeated.artifacts.length===state.artifacts.length,'repeat award is idempotent');
+           return {country,steps,total:state.artifacts.length,next:engine.campaign(state).next};
+          }
+          
+          module.exports={completeChapter};
+          ACTION_JS
+          cat > "$RUNNER_TEMP/clean-scenario.js" <<'SCENARIO_JS'
+            await scenario('D25 clean campaign through all eight destinations and automatic finale',
+             {viewport:{width:1280,height:850}},async({page,requests,unlock,open,pass})=>{
+             const {completeChapter}=require('./d17-campaign-actions.cjs');
+             const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+             const sequence=['IS','MX','ES','PH','CO','JP','AU','ET'];
+             await unlock();
+             assert.deepEqual((await saved()).artifacts,[]);
+             assert.equal((await saved()).visitedIntro,false);
+             const intro=await open();
+             await intro.locator('#start-muted').click();
+             await pass();
+             assert.equal((await saved()).visitedIntro,true);
+             const gotoChapter=async(index)=>{
+              await page.locator('#atlas').waitFor();
+              assert.equal(await page.locator('#atlasMeter').evaluate(m=>m.value),index);
+              assert.equal(await page.locator('#chapterList [aria-pressed=true]').getAttribute('data-country'),sequence[index]);
+              await page.locator('#travel').click();
+              await page.locator('#scene').waitFor();
+              assert.equal((await saved()).currentCountry,sequence[index]);
+             };
+             const assertAward=async(index)=>{
+              await page.waitForFunction(({key,count})=>JSON.parse(localStorage.getItem(key))?.artifacts.length===count,
+               {key:progress,count:index+1});
+              const state=await saved();
+              assert.deepEqual(state.completed,sequence.slice(0,index+1));
+              assert.deepEqual(state.artifacts.map(a=>a.countryId),state.completed);
+              assert.equal(new Set(state.artifacts.map(a=>a.artifactId)).size,index+1);
+              console.log('CQ_CLEAN_PASS '+sequence[index]+' artifacts='+state.artifacts.length);
+             };
+          
+             await gotoChapter(0);
+             if(name==='chromium'){
+              await page.screenshot({path:path.join(process.env.CQ_REVIEW_SHOTS,'IS-D25-desktop.png'),animations:'disabled'});
+              await page.setViewportSize({width:390,height:844});
+              await page.screenshot({path:path.join(process.env.CQ_REVIEW_SHOTS,'IS-D25-mobile.png'),animations:'disabled'});
+              await page.setViewportSize({width:1280,height:850});
+             }
+             const puzzle=await page.evaluate(key=>window.CQ.rules('IS').puzzle(JSON.parse(localStorage.getItem(key)).checkpoints.IS.seed),progress);
+             await openFrost(page);
+             await page.locator('#detailContinue').click();
+             for(let i=0;i<3;i++){
+              await page.locator('#trailLayer [data-track="match"]').click();
+              await page.locator('#sampleConfirm').click();
+             }
+             await page.locator('.h-sled').click();
+             for(let i=0;i<3;i++)await page.locator('#ribbonAction').press('Enter');
+             for(let i=0;i<(puzzle.dial-puzzle.startDial+4)%4;i++)await page.locator('#turnAction').click();
+             await page.locator('#alignAction').click();
+             await page.locator('#detailContinue').click();
+             await page.locator('.mailbox-marker[data-shape="'+puzzle.target+'"]').click();
+             await page.locator('#rewardCollect').click();
+             await assertAward(0);
+             const controls={MX:'#mxClaim',ES:'#esClaim',PH:'[data-ph-lamp-button="2"]'};
+             for(let i=1;i<sequence.length;i++){
+              const country=sequence[i];
+              await page.reload();
+              await page.locator('nav [data-go="atlas"]').click();
+              await gotoChapter(i);
+              const prepared=await page.evaluate(completeChapter,{country,hold:true});
+              assert.equal(prepared.total,i);
+              await page.reload();
+              if(!controls[country]){
+               await page.evaluate(id=>window.addEventListener('message',event=>{
+                const frame=document.getElementById(id.toLowerCase()+'Arcade');
+                if(frame&&event.source===frame.contentWindow&&event.data?.['cq'+id]===true&&event.data.type==='ready')
+                 window.cqCleanFrameReady=id;
+               }),country);
+              }
+              await page.locator('#intro #resume').click();
+              if(controls[country])await page.locator(controls[country]).click();
+              else{
+               await page.waitForFunction(id=>window.cqCleanFrameReady===id,country);
+               const handle=await page.locator('#'+country.toLowerCase()+'Arcade').elementHandle();
+               const child=await handle.contentFrame();
+               await child.evaluate(({country,action})=>parent.postMessage({['cq'+country]:true,session:1,type:'action',requestId:1,action},'*'),
+                {country,action:prepared.action}).catch(e=>{if(!/detached|destroyed/i.test(e.message))throw e;});
+              }
+              await assertAward(i);
+              if(country==='PH'){
+               await page.locator('#cqParolAtlas[data-stage="playing"]').waitFor();
+               await page.locator('#atlas').waitFor();
+               await page.locator('#cqParolAtlas').waitFor({state:'hidden'});
+               assert.equal(await page.locator('#chapterList [aria-pressed=true]').getAttribute('data-country'),'CO');
+               assert.ok(requests.some(url=>/parol-atlas-v1\.(mp4|webm)$/.test(url)));
+              }
+             }
+             await page.locator('#cqFinaleFilm').waitFor();
+             await page.waitForFunction(()=>document.querySelector('#cqFinaleVideo').currentTime>0.15);
+             await page.locator('#cqFinaleContinue').click();
+             assert.equal(await page.locator('#grandArtifacts li').count(),8);
+             assert.deepEqual((await saved()).finalesSeen,['grand']);
+             await page.reload();
+             await page.locator('nav [data-go="atlas"]').click();
+             await page.locator('#atlasFinale').click();
+             await page.locator('#grandArtifacts li').first().waitFor();
+             assert.equal(await page.locator('#grandArtifacts li').count(),8);
+             assert.equal(await page.locator('#cqFinaleFilm').isVisible(),false);
+             assert.deepEqual((await saved()).finalesSeen,['grand']);
+             console.log('CQ_CLEAN_FINALE_PASS automatic film once and eight keepsakes after reload');
+            });
+            await scenario('D25 recovery and accessible atlas across five widths',
+             {viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true},async({page,requests,unlock,pass})=>{
+             const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+             await unlock();
+             await page.locator('#intro #begin').press('Enter');
+             await pass();
+             assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
+             for(const [width,height] of [[320,740],[390,844],[768,1024],[1024,768],[1440,900]]){
+              await page.setViewportSize({width,height});
+              await page.waitForFunction(()=>document.querySelector('#travel:not([hidden])')?.getBoundingClientRect().right<=innerWidth);
+              const layout=await page.evaluate(()=>{
+               const rect=document.querySelector('#travel').getBoundingClientRect();
+               return {left:rect.left,over:document.documentElement.scrollWidth>innerWidth};
+              });
+              console.log('CQ_D25_LAYOUT '+JSON.stringify({width,height,...layout}));
+              assert.ok(layout.left>=0&&!layout.over,'atlas overflow at '+width);
+              assert.equal((await saved()).artifacts.length,0);
+             }
+             await page.setViewportSize({width:390,height:844});
+             await page.locator('#travel').press('Enter');
+             await page.locator('#scene').waitFor();
+             await openFrost(page);
+             assert.equal((await saved()).checkpoints.IS.payload.frost,4095);
+             await page.setViewportSize({width:844,height:390});
+             await page.reload();
+             await page.locator('#intro #resume').press('Enter');
+             await page.locator('#scene').waitFor();
+             assert.equal((await saved()).checkpoints.IS.payload.frost,4095);
+             assert.equal((await saved()).artifacts.length,0);
+             console.log('CQ_D25_RECOVERY_PASS keyboard start, five widths, orientation and persisted partial state');
+            });
+          SCENARIO_JS
+          python3 - "$RUNNER_TEMP/clean-scenario.js" <<'PY'
+          import sys
+          from pathlib import Path
+          test = Path('language-skills-hub/tests/christmas-quest-intro.browser.test.cjs')
+          s = test.read_text().replace('{chromium,webkit}', '{chromium,webkit,firefox}')
+          anchor = "  await scenario('revocation closes player"
+          assert s.count(anchor) == 1
+          test.write_text(s.replace(anchor, Path(sys.argv[1]).read_text() + chr(10) + anchor))
+          PY
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs > "$RUNNER_TEMP/d25-clean.log" 2>&1 || status=$?
+          python3 - "$RUNNER_TEMP/d25-clean.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          for line in Path(sys.argv[1]).read_text(errors='replace').splitlines():
+              if re.search(r'CQ_D25|CQ_CLEAN|✖|ℹ |AssertionError|Error:|Timeout|waiting|locator',line):
+                  print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:480])
+          PY
+          cp "$RUNNER_TEMP/d25-clean.log" "$RUNNER_TEMP/AURORA_D25_CAMPAIGN.log"
+          test "$status" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_D25_CAMPAIGN_${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/AURORA_D25_CAMPAIGN.log
+            ${{ runner.temp }}/aurora-review-shots/*.png
+          if-no-files-found: warn
+          retention-days: 14
