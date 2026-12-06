@@ -38,3 +38,11 @@ Verdikt oponenta zůstává NO-GO pro vydání. Úplný audit je podklad vlastn�
 - D25-S1: opakované měření na připnutých souborech dává S01 −22,9 LUFS a S04 −21,2 LUFS. Zvonek I01 B je o 14,1 a 12,4 dB hlasitější podle integrovaného R128. Korekce −15 dB by dala −23,8 LUFS a špičku −15,2 dBTP. Jde o výpočet nad schválenou nahrávkou. Před změnou zvuku platí přejímka vlastníkem podle D13, poté poslech nové verze v herním mixu.
 - D25-N1 a fyzické kontroly: na iPhonu nebo iPadu v Safari a na Androidu v Chromu ověřit spuštění a přeskočení intra, dotykový zoom a posun na Islandu, pauzu, otočení a návrat z pozadí. Při poslechu zkontrolovat běžný zvonek, první tajemství, návrat do atlasu a ztlumení. Po opětovném otevření ověřit stejný postup a uložené slovo ve slovníčku. Zapsat sestavení, model, verzi OS a výsledek jednotlivých kroků. Výsledek stále NOT RUN.
 - Skutečný průchod do 45 minut má vlastní položku. Do autorizace výukového ověření lze evidovat čas vlastníka nebo kolegy jako zkoušku nanečisto.
+
+
+### Výsledek cílených retestů D26
+
+| Nález | Výsledek a důkaz |
+|---|---|
+| D25-N3 | Opravený a autorsky přetestovaný. D25 vykazoval fokus plátna bez rámečku. D26 vykresluje vnitřní neprůhledný rámeček 3 px. Chromium a WebKit [běh 47665901585](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47665901585), Firefox [cílený retest 47666218024](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47666218024). Test klávesnicí proběhl v rozbaleném dokumentu skutečného sestavení JP. Ve Firefoxu opraven postup: použít Tab z předcházejícího prvku v horní liště, po ověření fokusu při spuštění hry. Kontrola nového kandidáta nezávislým oponentem zůstává otevřená. |
+| D25-N2 | Potvrzené chování D25. Při návratu z Islandu na atlas se běžná smyčka A1 znovu spustila od času 0. Chromium zaznamenalo na obou stranách přechodu vždy jednu hrající instanci A1. Poslech přechodu na fyzickém zařízení a rozhodnutí o případné změně zůstávají otevřené. |
