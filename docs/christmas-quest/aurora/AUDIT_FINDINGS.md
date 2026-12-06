@@ -21,7 +21,7 @@ CQ-A03: přesné modulární HTML 2 294 625 B (+7 741 B vůči D07); ne tvrzení
 
 | Nález | Závažnost a stav | Doklad a další ověření |
 |---|---|---|
-| D25-V1 | Vysoká, otevřený | Chybí doklady ke čtyřem historickým médiím a úplný inventář vložené grafiky. Konkrétní rozsah v ASSET_REGISTRY. |
+| D25-V1 | Vysoká, otevřený | Zdroj znělky byl identifikován, originální export Kling byl přiřazen k přechodu Filipíny–Kolumbie a dodaný MP4 finále odpovídá D25 bajtově. Otevřené zůstávají doklady k užití filmů a vstupů, ověření způsobu distribuce znělky a úplný inventář vložené grafiky. Viz ASSET_REGISTRY. |
 | D25-S1 | Střední, potvrzený | Soubor I01 B odpovídá schválenému SHA-256 `a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd`. Autorský retest EBU R128: −8,8 LUFS, −0,2 dBFS true peak. Lokální simulace `volume=-15dB` → −23,8 LUFS, −15,2 dBFS. Vydávaný soubor nezměněn. Výslednou nahrávku zkontrolovat proti S01/S04 a poslechnout v herním mixu na fyzickém zařízení. |
 | D25-S2 | Střední, částečně doložený | Doplněny historie vývojových přejímek, aktuální checkpoint a checklist. Samostatné schválení GATE A a ruční poslech zůstávají nedoložené. |
 | D25-N1 | Nízká, otevřený | Slyšitelnost náběhu, doznění a korekce gainu na iOS/iPadOS ověřit fyzicky. |

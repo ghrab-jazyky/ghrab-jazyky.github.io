@@ -83,9 +83,15 @@ Freesound creeeeak, bell15.wav, CC0-1.0, 0 Kč. https://freesound.org/people/cre
 | Prostředek | Co je doloženo v projektu | Chybějící doklad |
 |---|---|---|
 | intro-v1.2 | Historický záznam identifikuje Kling klip, formáty a přesné piny. | Autor/účet, datum, tehdejší tarif a doklad k užití konkrétního výstupu, včetně původu vstupů a případné zvukové stopy. |
-| parol-atlas-v1 | Schválený přechod a konkrétní soubory v MP4 a WebM. | Kdo zhotovil obraz a zvuk, identifikace zdrojů a doložené oprávnění k použití. |
-| finale-v1 | Schválené finále a konkrétní soubory v MP4 a WebM. | Kdo zhotovil obraz a zvuk, identifikace zdrojů a doložené oprávnění k použití. |
-| atlas-jingle-v1 | Schválená funkce znělky a identita MP3. | Původ hudby a efektů, autor či zdroj, doklad k užití. |
+| parol-atlas-v1 | Dodaný export Kling má metadata AIGC a prokazatelně odpovídá obrazu herního přechodu. Porovnání časových řad snímků při 8 fps našlo odpovídající snímky v celém klipu, včetně mírně odlišného tempa. | Doklad k užití tohoto exportu, původ vstupů a potvrzení všech složek zvukové stopy. |
+| finale-v1 | Dodaný titulkovaný export je bajtově identický s D25 MP4. Shoda SHA-256 `2473fe0b0b62323f02896947056db0edcc7e8a6a6568853b14b67eaf4e07e0ba`. | Původ obrazových a zvukových podkladů a doklady k oprávnění použít je ve finálním exportu. |
+| atlas-jingle-v1 | Grand_Project, [Jingle Bells Orchestra_35sec, Pixabay #172988](https://pixabay.com/music/christmas-jingle-bells-orchestra-35sec-172988/). Zvukový průběh herního MP3 odpovídá úvodnímu úseku dodaného MP3 (normalizovaná korelace PCM 0,992 při 8 kHz). Položka je označena Pixabay Content License a Content ID Registered. | Uchovat případný doklad o stažení. U způsobu distribuce posoudit [úplné podmínky Pixabay](https://pixabay.com/service/terms/), včetně omezení samostatné distribuce nahrávky. |
 | Vložená grafika | Vyčleněné soubory mají technické identity, části grafiky zůstávají uvnitř runtime. | Úplný inventář zdrojů, autorství a doklady o právech pro jednotlivé skupiny prostředků. |
 
 V1 je otevřený. Schválení obsahu, stávající publikace a hash plní jiné evidenční účely.
+
+### Podklady přiřazené 6. 12. 2026
+
+- Kling zdroj přechodu SHA-256 `c8b047c9376094210a384313121ee2f2e76dc53ff4b75f606ea5391aa70eca4a`, délka 5,041667 s. D25 MP4 přechodu SHA-256 `bad0897811cd4f621819d94e0955bac1fe06ae8eea4a50f68d1c5905ffc11fce`. Vazba na intro se nepotvrdila.
+- Dodaný MP3 podklad pro znělku SHA-256 `4ddcacc12a529df9902f5acb75fc470228e3a9e4dd73b7f5b764bca7aa58f776`. D25 znělka SHA-256 `c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b`.
+- Finále, přechod Filipíny–Kolumbie a znělka byly porovnány s přesnými MP4/MP3 piny D25. Stav doložení práv jednotlivých aktiv je uveden výše.
