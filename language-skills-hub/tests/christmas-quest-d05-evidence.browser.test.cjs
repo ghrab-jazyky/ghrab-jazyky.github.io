@@ -577,6 +577,35 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await frame.locator('#power').isEnabled(),true);
    console.log('CQ_D23_PASS Australia 390px launcher controls, colour swap, pause/resume and language reward');
   });
+  await scenario('D05 QA: actual Ethiopia briefing and route planning',{reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true},async({page,unlock})=>{
+   await unlock();await seedCountry(page,'ET');
+   const frame=page.frameLocator('#etArcade'),primary=frame.locator('#dlgActions button').first();
+   await frame.locator('#stepChoice').check();
+   await primary.tap();
+   await frame.locator('.r9-note').first().waitFor();
+   await primary.tap();
+   const form=frame.locator('#r9PlanForm');
+   await form.waitFor();
+   const selects=form.locator('select');
+   assert.equal(await selects.count(),3);
+   const layout=await frame.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth);
+   assert.equal(layout,true);
+   const boxes=await frame.locator('#dlgActions button').evaluateAll(buttons=>buttons.map(button=>{
+    const rect=button.getBoundingClientRect();return [rect.width,rect.height,rect.top,rect.right];
+   }));
+   assert.ok(boxes.every(([width,height,,right])=>width>=44&&height>=44&&right<=390));
+   assert.ok(boxes[1][2]>boxes[0][2]);
+   const firstChoice=await selects.first().locator('option').nth(1).getAttribute('value');
+   await selects.first().selectOption(firstChoice);
+   await primary.tap();
+   await form.locator('#r9PlanStatus').filter({hasText:/\S/}).waitFor();
+   await frame.locator('#dlgActions button').nth(1).tap();
+   await frame.locator('.r9-note').first().waitFor();
+   await primary.tap();
+   await form.waitFor();
+   assert.equal(await selects.first().inputValue(),firstChoice);
+   console.log('CQ_D24_PASS Ethiopia 390px briefing, route targets, incomplete feedback and draft recovery');
+  });
   await scenario('Aurora Iceland cues, ambience, pause and atlas',{reducedMotion:'reduce'},async({page,unlock})=>{
    await page.addInitScript(()=>{
     window.cqTestPlayedCues=new Set();

@@ -298,3 +298,40 @@ canvas{aspect-ratio:auto;max-height:calc(100dvh - 180px)}.fragment{min-width:37p
  .hero .route,.hero .sub,.hero .chapter{display:none}
 }
 #r9Dossier:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+
+/* Aurora: visually connect the archive briefing with its route plan. */
+.r9-note {
+  border-inline-start: 3px solid #d5ab62;
+  background: linear-gradient(140deg, #34453f, #152e35 80%);
+}
+.r9-note-index {
+  color: #ffe2aa;
+}
+.r9-plan fieldset {
+  background: linear-gradient(145deg, #243e3f, #132c34 78%);
+}
+.r9-plan :is(select, .r9-option):focus-within,
+.r9-reference summary:focus-visible,
+#dlgActions button:focus-visible {
+  outline: 3px solid #ffe2aa;
+  outline-offset: -3px;
+}
+#r9PlanStatus:not(:empty) {
+  padding: 6px 9px;
+  border-inline-start: 3px solid var(--danger);
+  background: #482e2d;
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .dialog:has(.r9-plan) #dlgActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .dialog:has(.r9-plan) #dlgActions button {
+    min-height: 44px;
+    min-width: 0;
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
