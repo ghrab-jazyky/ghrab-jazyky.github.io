@@ -93,3 +93,11 @@ D13 – 4.12.2026: vlastník výslovně schválil variantu B a CQ-CINE-04R podle
 - [ ] Vlastník výslovně schválí přesný výsledný kandidát pro GATE B a rozsah přístupu. Poté standardní autorizovaný release postup.
 
 Tento kontrolní bod je dokumentační a předprodukční. Vývojářský zámek zůstává aktivní.
+
+
+## Aktuální kontrolní bod – D26 / CQ-CINE-08, 6. 12. 2026
+
+- Vývojový kandidát `9e5bcef79cbeb0647526bb117e40f9ca3ea3fa80` opravuje klávesnicový fokus v Japonsku. Herní HTML SHA-256 `d6a948beeb710ba63263d69b9e5401ef8154dcf2326a5f9e5e540870f9dc89b4`. Intro SHA-256 `b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28`. Přesný rozdíl D26 zahrnuje jen styl japonského plátna, sestavenou hru a kontrolní součty. `main` ověřen na `cd6f34c6289bd816902d7606d265ab8ee3d6e74b`.
+- Cílené ověření D26 prošlo v [Chromiu a WebKitu](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47665901585) a v [cíleném Firefox retestu](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47666218024). [Ověřené přenesení binárně shodného herního výstupu na izolovanou větev](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47666195452). Osmidílná kampaň má celoprůchodové důkazy z D25. Nezávislý oponent posuzoval D25 a cílený retest nové identity zůstává k doložení.
+- [Nálezy auditu](AUDIT_FINDINGS.md) obsahují uzavřenou autorskou opravu N3, reprodukci restartu smyčky A1, měření I01 vůči ostatním efektům a krátkou fyzickou přejímku. [Evidence prostředků](ASSET_REGISTRY.md) obsahuje technický soupis grafiky a konkrétní zjištění k distribuci znělky.
+- GATE B zůstává blokovaná. Otevřené jsou zbývající části V1, doklad přejímky GATE A, fyzická zařízení a poslech v herním mixu, skutečný výukový čas a rozhodnutí o případné korekci zvonku. Vydání vyžaduje samostatné schválení výsledného SHA a režimu přístupu.
