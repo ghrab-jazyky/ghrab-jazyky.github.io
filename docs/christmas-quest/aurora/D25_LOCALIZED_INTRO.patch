@@ -1,0 +1,254 @@
+diff --git a/language-skills-hub/authoring/christmas-quest/index.template.html b/language-skills-hub/authoring/christmas-quest/index.template.html
+index bdc07f643316928b11728c6e5f07cd43dfc82659..ca987165047c13a48914a39f45b08f919ab14f70 100644
+--- a/language-skills-hub/authoring/christmas-quest/index.template.html
++++ b/language-skills-hub/authoring/christmas-quest/index.template.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="en" data-lsh-topic-id="cl-christmas-quest" data-cq-access="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="cq-build" content="0.11.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#081b21"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@CQ_HASH:shared_vocabulary@@ @@CQ_HASH:game_runtime@@ @@CQ_HASH:au_script@@ @@CQ_HASH:jp_script@@ @@CQ_HASH:co_script@@ @@CQ_HASH:game_gate@@ @@CQ_HASH:et_script@@; style-src @@CQ_HASH:jp_style@@ @@CQ_HASH:game_style_6@@ @@CQ_HASH:game_style_7@@ @@CQ_HASH:au_style@@ @@CQ_HASH:game_style_0@@ @@CQ_HASH:game_style_1@@ @@CQ_HASH:game_style_2@@ @@CQ_HASH:game_style_3@@ @@CQ_HASH:game_style_4@@ @@CQ_HASH:game_style_5@@ @@CQ_HASH:co_style@@ @@CQ_HASH:game_style_9@@ @@CQ_HASH:et_style@@ @@CQ_HASH:game_style_8@@; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'"><title>Christmas Quest | Campaign</title><style>@@CQ_SLOT:game_style_0@@</style><style id="cq-mission-css-is" media="not all">@@CQ_SLOT:game_style_1@@</style><style id="cq-mission-css-mx" media="not all">@@CQ_SLOT:game_style_2@@</style><style id="cq-mission-css-es" media="not all">@@CQ_SLOT:game_style_3@@</style><style id="cq-mission-css-ph" media="not all">@@CQ_SLOT:game_style_4@@</style><style id="cq-mission-css-co" media="not all">@@CQ_SLOT:game_style_5@@</style><style id="cq-mission-css-jp" media="not all">@@CQ_SLOT:game_style_6@@</style><style id="cq-mission-css-au" media="not all">@@CQ_SLOT:game_style_7@@</style><style id="cq-mission-css-et" media="not all">@@CQ_SLOT:game_style_8@@</style><style id="cqDeveloperGateCss">@@CQ_SLOT:game_style_9@@</style></head><body><section id="cqDeveloperNotice" lang="cs" aria-labelledby="cqDeveloperTitle">
++<!doctype html><html lang="en" data-lsh-topic-id="cl-christmas-quest" data-cq-access="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="cq-build" content="0.12.0"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#081b21"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@CQ_HASH:shared_vocabulary@@ @@CQ_HASH:game_runtime@@ @@CQ_HASH:au_script@@ @@CQ_HASH:jp_script@@ @@CQ_HASH:co_script@@ @@CQ_HASH:game_gate@@ @@CQ_HASH:et_script@@; style-src @@CQ_HASH:jp_style@@ @@CQ_HASH:game_style_6@@ @@CQ_HASH:game_style_7@@ @@CQ_HASH:au_style@@ @@CQ_HASH:game_style_0@@ @@CQ_HASH:game_style_1@@ @@CQ_HASH:game_style_2@@ @@CQ_HASH:game_style_3@@ @@CQ_HASH:game_style_4@@ @@CQ_HASH:game_style_5@@ @@CQ_HASH:co_style@@ @@CQ_HASH:game_style_9@@ @@CQ_HASH:et_style@@ @@CQ_HASH:game_style_8@@; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'"><title>Christmas Quest | Campaign</title><style>@@CQ_SLOT:game_style_0@@</style><style id="cq-mission-css-is" media="not all">@@CQ_SLOT:game_style_1@@</style><style id="cq-mission-css-mx" media="not all">@@CQ_SLOT:game_style_2@@</style><style id="cq-mission-css-es" media="not all">@@CQ_SLOT:game_style_3@@</style><style id="cq-mission-css-ph" media="not all">@@CQ_SLOT:game_style_4@@</style><style id="cq-mission-css-co" media="not all">@@CQ_SLOT:game_style_5@@</style><style id="cq-mission-css-jp" media="not all">@@CQ_SLOT:game_style_6@@</style><style id="cq-mission-css-au" media="not all">@@CQ_SLOT:game_style_7@@</style><style id="cq-mission-css-et" media="not all">@@CQ_SLOT:game_style_8@@</style><style id="cqDeveloperGateCss">@@CQ_SLOT:game_style_9@@</style></head><body><section id="cqDeveloperNotice" lang="cs" aria-labelledby="cqDeveloperTitle">
+ <span class="eyebrow">Christmas Quest | Ve vývoji</span>
+ <h1 id="cqDeveloperTitle">Christmas Quest je zatím ve vývoji</h1>
+ <p>Milá kolegyně, milý kolego,</p>
+diff --git a/language-skills-hub/authoring/christmas-quest/intro/player.js b/language-skills-hub/authoring/christmas-quest/intro/player.js
+index ee6db1af08ff46c33b3dd40d1f1d88bb78fec0a4..7166999a2cb7b3c129c5e8520c38132ff5116c7c 100644
+--- a/language-skills-hub/authoring/christmas-quest/intro/player.js
++++ b/language-skills-hub/authoring/christmas-quest/intro/player.js
+@@ -3,8 +3,80 @@
+ const root=document.getElementById('cq-intro'),$=id=>document.getElementById(id),film=$('film'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(window.parent===window)return;
+ root.hidden=false;
+-const replay=new URLSearchParams(location.search).has('replay');
+-if(replay)$('gate-copy').textContent='Choose whether to hear this replay of the intro.';
++const params=new URLSearchParams(location.search),requestedLanguage=params.get('lang');
++const labels={
++ en:{
++  intro:'Christmas Quest cinematic introduction',scene:'Cinematic sequence',edition:'A festive world adventure',
++  prologue:'Cinematic prologue',heading:'Before the journey begins',
++  choice:'Choose whether to hear the intro and the game. You can change music and sound effects in Settings.',
++  replayChoice:'Choose whether to hear this replay of the intro.',
++  withSound:'Continue with sound',withoutSound:'Continue without sound',skip:'Skip intro',
++  duration:"10-second intro · Starts when you're ready",journey:'The journey begins',
++  tagline:'One world. Many traditions. Your adventure begins.',progress:'Intro progress',status:'A cinematic prologue',
++  play:'Play',pause:'Pause',resume:'Resume',playIntro:'Play intro',pauseIntro:'Pause intro',resumeIntro:'Resume intro',
++  mute:'Turn sound off',unmute:'Turn sound on',soundOn:'Sound on',soundOff:'Sound off',paused:'Intro paused.'
++ },
++ es:{
++  intro:'Introducción cinematográfica de Christmas Quest',scene:'Secuencia cinematográfica',edition:'Una aventura festiva por el mundo',
++  prologue:'Prólogo cinematográfico',heading:'Antes de empezar el viaje',
++  choice:'Elige si quieres escuchar la introducción y el juego. Puedes cambiar la música y los efectos de sonido en Ajustes.',
++  replayChoice:'Elige si quieres volver a ver la introducción con sonido.',
++  withSound:'Continuar con sonido',withoutSound:'Continuar sin sonido',skip:'Saltar introducción',
++  duration:'Introducción de 10 segundos · Empieza cuando quieras',journey:'El viaje comienza',
++  tagline:'Un mundo. Muchas tradiciones. Tu aventura comienza.',progress:'Progreso de la introducción',status:'Prólogo cinematográfico',
++  play:'Reproducir',pause:'Pausar',resume:'Reanudar',playIntro:'Reproducir introducción',pauseIntro:'Pausar introducción',resumeIntro:'Reanudar introducción',
++  mute:'Desactivar sonido',unmute:'Activar sonido',soundOn:'Sonido activado',soundOff:'Sonido desactivado',paused:'Introducción en pausa.'
++ },
++ de:{
++  intro:'Filmisches Intro zu Christmas Quest',scene:'Filmsequenz',edition:'Ein festliches Abenteuer rund um die Welt',
++  prologue:'Filmischer Prolog',heading:'Bevor die Reise beginnt',
++  choice:'Wähle, ob du das Intro und das Spiel mit Ton hören möchtest. Musik und Soundeffekte kannst du in den Einstellungen ändern.',
++  replayChoice:'Wähle, ob du das Intro noch einmal mit Ton ansehen möchtest.',
++  withSound:'Mit Ton weiter',withoutSound:'Ohne Ton weiter',skip:'Intro überspringen',
++  duration:'10 Sekunden Intro · Starte, wenn du bereit bist',journey:'Die Reise beginnt',
++  tagline:'Eine Welt. Viele Traditionen. Dein Abenteuer beginnt.',progress:'Fortschritt des Intros',status:'Filmischer Prolog',
++  play:'Abspielen',pause:'Pause',resume:'Fortsetzen',playIntro:'Intro abspielen',pauseIntro:'Intro pausieren',resumeIntro:'Intro fortsetzen',
++  mute:'Ton ausschalten',unmute:'Ton einschalten',soundOn:'Ton an',soundOff:'Ton aus',paused:'Intro pausiert.'
++ },
++ fr:{
++  intro:'Introduction cinématographique de Christmas Quest',scene:'Séquence cinématographique',edition:'Une aventure festive autour du monde',
++  prologue:'Prologue cinématographique',heading:'Avant le départ',
++  choice:'Choisis si tu veux écouter l’introduction et le jeu. Tu peux modifier la musique et les effets sonores dans les paramètres.',
++  replayChoice:'Choisis si tu veux revoir l’introduction avec le son.',
++  withSound:'Continuer avec le son',withoutSound:'Continuer sans le son',skip:'Passer l’introduction',
++  duration:'Introduction de 10 secondes · Commence quand tu veux',journey:'Le voyage commence',
++  tagline:'Un monde. De nombreuses traditions. Ton aventure commence.',progress:'Progression de l’introduction',status:'Prologue cinématographique',
++  play:'Lire',pause:'Pause',resume:'Reprendre',playIntro:'Lire l’introduction',pauseIntro:'Mettre l’introduction en pause',resumeIntro:'Reprendre l’introduction',
++  mute:'Couper le son',unmute:'Activer le son',soundOn:'Son activé',soundOff:'Son coupé',paused:'Introduction en pause.'
++ }
++};
++const locale=Object.hasOwn(labels,requestedLanguage)?requestedLanguage:'en';
++const copy=labels[locale],replay=params.has('replay');
++document.documentElement.lang=locale;
++if(locale!=='en'){
++ const set=(selector,text)=>{root.querySelector(selector).textContent=text};
++ const rename=(id,label)=>{
++  const button=$(id);
++  for(const node of [...button.childNodes])if(node.nodeType===Node.TEXT_NODE)node.remove();
++  button.append(document.createTextNode(label));
++ };
++ root.setAttribute('aria-label',copy.intro);
++ root.querySelector('.scene').setAttribute('aria-label',copy.scene);
++ set('.edition',copy.edition);
++ set('.preflight-copy > .eyebrow','Christmas Quest · '+copy.prologue);
++ set('#gate-title',copy.heading);
++ set('#gate-copy',copy.choice);
++ rename('start-sound',copy.withSound);
++ rename('start-muted',copy.withoutSound);
++ rename('gate-skip',copy.skip);
++ set('.gate-meta > span',copy.duration);
++ set('.title-kicker',copy.journey);
++ set('.tagline',copy.tagline);
++ $('progress').setAttribute('aria-label',copy.progress);
++ set('#status',copy.status);
++ rename('skip',copy.skip);
++}
++if(replay)$('gate-copy').textContent=copy.replayChoice;
+ let state='preflight',sound=false,soundChosen=false,played=false,run=0,raf=0,watchdog=0,lastPct=-1;
+ function tell(type,smooth=false){
+  window.parent.postMessage({cqIntro:'1.2',type,smooth,withSound:type==='complete'&&sound&&played,
+@@ -22,12 +94,12 @@ function stateUI(next){
+  state=next;root.dataset.state=next;
+  const preflight=next==='preflight',paused=next==='paused',playing=next==='playing',leaving=next==='handoff';
+  $('preflight').hidden=!preflight;$('cinematic-screen').hidden=preflight;$('cinematic-controls').hidden=preflight;
+- $('play-label').textContent=paused?'Resume':playing?'Pause':'Play';
+- $('play').setAttribute('aria-label',`${$('play-label').textContent} intro`);
++ $('play-label').textContent=paused?copy.resume:playing?copy.pause:copy.play;
++ $('play').setAttribute('aria-label',paused?copy.resumeIntro:playing?copy.pauseIntro:copy.playIntro);
+  $('play-icon').innerHTML=playing?'<path d="M9 5V19M15 5V19Z"/>':'<path d="M7 5L19 12L7 19Z"/>';
+  $('cinematic-controls').inert=leaving;
+ }
+-function updateSound(){film.muted=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',sound?'Turn sound off':'Turn sound on');$('sound-label').textContent=sound?'Sound on':'Sound off'}
++function updateSound(){film.muted=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',sound?copy.mute:copy.unmute);$('sound-label').textContent=sound?copy.soundOn:copy.soundOff}
+ function finish(reason){
+  if(state==='handoff')return;
+  run++;stopTimers();film.pause();setProgress(100);
+@@ -43,7 +115,7 @@ function tick(id){
+ }
+ function armWatchdog(id){clearTimeout(watchdog);let t=film.currentTime;watchdog=setTimeout(()=>{if(id===run&&(state==='playing'||state==='loading')){if(film.currentTime<=t+.03)finish('error');else armWatchdog(id)}},4500)}
+ async function start(reset=true){const id=++run;stopTimers();$('notice').textContent='';if(reset){try{film.currentTime=0}catch{}setProgress(0);reveal(0)}updateSound();stateUI('loading');loadClip();armWatchdog(id);try{await film.play();if(id!==run)return;played=true;stateUI('playing');tick(id);armWatchdog(id)}catch(e){if(id===run)finish(film.error?'error':'blocked')}}
+-function pause(){if(state!=='playing')return;run++;stopTimers();film.pause();stateUI('paused');$('notice').textContent='Intro paused.'}
++function pause(){if(state!=='playing')return;run++;stopTimers();film.pause();stateUI('paused');$('notice').textContent=copy.paused}
+ function launch(withSound){if(state!=='preflight')return;soundChosen=true;sound=withSound;start(true);$('play').focus({preventScroll:true})}
+ $('start-sound').addEventListener('click',()=>launch(true));
+ $('start-muted').addEventListener('click',()=>launch(false));
+diff --git a/language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js b/language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js
+index bb344a594c80202d5d9445034f4a69eeb1e0dbe1..30a14aee4ee2af94d01ba95987274958f32357b5 100644
+--- a/language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js
++++ b/language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js
+@@ -123,7 +123,7 @@ function showVideoIntro(complete,replay=false){
+  const modal=document.createElement('dialog');
+  modal.id='cqVideoIntro';modal.setAttribute('aria-label','Christmas Quest');
+  const frame=document.createElement('iframe');
+- frame.title='Christmas Quest cinematic introduction';
++ frame.title=({en:'Christmas Quest cinematic introduction',es:'Introducción cinematográfica de Christmas Quest',de:'Filmisches Intro zu Christmas Quest',fr:'Introduction cinématographique de Christmas Quest'})[lang];
+  frame.setAttribute('sandbox','allow-scripts');frame.allow='autoplay';
+  const events=new AbortController(),signal=events.signal;
+  let timer,advancing=false;
+@@ -156,7 +156,7 @@ function showVideoIntro(complete,replay=false){
+  window.addEventListener('pagehide',close,{signal});
+  modal.addEventListener('cancel',event=>{event.preventDefault();advance()},{signal});
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
+- frame.src='intro-v1.2.html?handoff=2'+(replay?'&replay=1':'');
++ frame.src='intro-v1.2.html?handoff=2&lang='+encodeURIComponent(lang)+(replay?'&replay=1':'');
+  modal.append(frame);document.body.append(modal);
+  try{modal.showModal()}catch(_){advance();return}
+  stopGameAudio();timer=setTimeout(advance,6000);
+diff --git a/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs b/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
+index 58765cf118702fc7a38c7c186b50de96dde942dd..a43c7d1cbf23b0b4e77a9075e0acfd8b53e6cb7b 100644
+--- a/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
++++ b/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
+@@ -275,6 +275,26 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
+    await checkGameSound(page,true,true);
+    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+   });
++  for(const [locale,heading,soundLabel,skipLabel] of [
++   ['es','Antes de empezar el viaje','Continuar con sonido','Saltar introducción'],
++   ['de','Bevor die Reise beginnt','Mit Ton weiter','Intro überspringen'],
++   ['fr','Avant le départ','Continuer avec le son','Passer l’introduction']
++  ])await scenario('D25 localized intro '+locale,{viewport:{width:320,height:740}},async({page,requests,unlock,open,pass})=>{
++   await unlock();
++   const url=new URL(gameUrl);url.searchParams.set('lang',locale);
++   await page.goto(url);
++   const intro=await open();
++   assert.equal(await intro.locator('html').getAttribute('lang'),locale);
++   assert.equal(await intro.locator('#gate-title').textContent(),heading);
++   assert.equal((await intro.locator('#start-sound').textContent()).trim(),soundLabel);
++   const skip=intro.getByRole('button',{name:skipLabel,exact:true});
++   const box=await skip.boundingBox();
++   assert.ok(box.width>=44&&box.height>=44&&box.x>=0&&box.x+box.width<=320);
++   await skip.press('Enter');
++   await pass();
++   assert.ok(requests.every(url=>!/\.(mp4|webm)(?:\?|$)/.test(url)));
++   console.log('CQ_D25_LOCALE_PASS '+locale+' 320px keyboard skip');
++  });
+   await scenario('missing player fallback',{},async({context,page,unlock,pass})=>{
+    await context.route(/intro-v1\.2\.html(\?|$)/,route=>route.fulfill({status:404}));
+    await unlock();
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+index 5bf6364bdaf063c13d77155e424b51cc4d0032c7..9556c542a5dcd490c4656cf86c756f7cfb2589fa 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+@@ -330,21 +330,47 @@ function assertD24Ethiopia(html,previous){
+  return assertD23Australia(restored,previous);
+ }
+ 
++const D25_GAME='4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1',D25_PLAYER='b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28';
++const D24_COMMIT='c5629496b0b62b80445cb901f6e43c3968e46cd7';
++function atD24(file){
++ return cp.execFileSync('git',['show',D24_COMMIT+':'+file],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++}
++function restoreSourceScript(current,prior,source){
++ const tags=/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g;
++ const oldSource=atD24(source),newSource=read(source);
++ const original=[...prior.matchAll(tags)].find(match=>match[1].includes(oldSource));
++ const updated=[...current.matchAll(tags)].find(match=>match[1].includes(newSource));
++ a.ok(original&&updated,'both exact localized script fragments are embedded');
++ a.equal(updated[1].replace(newSource,()=>oldSource),original[1],'the rest of the script is unchanged');
++ a.equal(policy(current).split(token(updated[1])).length,2,'updated CSP digest occurs once');
++ return current.replace(updated[0],()=>original[0]).replace(token(updated[1]),()=>token(original[1]));
++}
++function assertD25Intro(html,player,previous){
++ a.equal(sha(html),D25_GAME,'exact independent D25 game SHA');
++ a.equal(sha(player),D25_PLAYER,'exact independent D25 player SHA');
++ const baseline=atD24(game),oldPlayer=atD24(intro.files.player);
++ const restored=restoreSourceScript(html,baseline,'language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js')
++  .replace('name="cq-build" content="0.12.0"','name="cq-build" content="0.11.0"');
++ a.equal(restored,baseline,'only the intro adapter, game version metadata and its CSP digest differ');
++ a.equal(restoreSourceScript(player,oldPlayer,'language-skills-hub/authoring/christmas-quest/intro/player.js'),oldPlayer,'only the player script and its CSP digest differ');
++ return assertD24Ethiopia(restored,previous);
++}
++
+ function assertLive(){
+  const html=read(game),v=read(version);
+  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
+- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D24_GAME,'D24 cannot downgrade or repin runtime');}
+- else a.notEqual(sha(html),D24_GAME,'D24 requires exact I01 media pins');
++ if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D25_GAME,'D25 cannot downgrade or repin runtime');}
++ else a.notEqual(sha(html),D25_GAME,'D25 requires exact I01 media pins');
+  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  const previous=pinned(game),previousVersion=pinned(version);
+  assertPair(previous,previousVersion);
+  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD24Ethiopia(html,previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
++ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD25Intro(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+  return true;
+ }
+-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia};
++module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia,atD24,assertD25Intro};
+diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+index c3087287211bfbf81d445b2318970e826bad1894..0d9cdadea129674fe76e64759cabc24e0dbde916 100644
+--- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
++++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+@@ -112,9 +112,17 @@ test('D23 Australia moves pause and updates its child stylesheet, preserving D22
+ });
+ 
+ test('D24 Ethiopia changes only the child stylesheet and carries forward exact D23',()=>{
+- const html=read(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ const html=C.atD24(game),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  a.equal(C.assertD24Ethiopia(html,previous),true);
+  a.throws(()=>C.assertD24Ethiopia(C.d23Game(),previous),/exact independent D24/);
+  const repinned=html.replace(/CQ_ET_DOCUMENT="([A-Za-z0-9+/=])/,(_,first)=>'CQ_ET_DOCUMENT="'+(first==='A'?'B':'A'));
+  a.throws(()=>C.assertD24Ethiopia(repinned,previous),/exact independent D24/);
+ });
++
++test('D25 localizes the player and preserves the exact D24 campaign',()=>{
++ const html=read(game),release=require('../../tools/cq-intro-release.cjs');
++ const player=read(release.files.player),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
++ a.equal(C.assertD25Intro(html,player,previous),true);
++ a.throws(()=>C.assertD25Intro(html,C.atD24(release.files.player),previous),/exact independent D25 player/);
++ a.throws(()=>C.assertD25Intro(C.atD24(game),player,previous),/exact independent D25 game/);
++});
