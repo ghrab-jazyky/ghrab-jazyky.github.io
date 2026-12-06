@@ -1,0 +1,55 @@
+name: Aurora D27 verified audio to the development branch
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d27-stage.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply only the candidate verified on the pinned D27 run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-island-remediation'
+          base='1009e533819d77fc2172d0fedb18ee91113e9c94'
+          verified='63a6263814c8f841550780b0b3a2b56e0d4f48d5'
+          run='47674241308'
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD)" = "$base"
+          test -z "$(git status --porcelain)"
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            record="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.head_sha,.status,.conclusion]|@tsv')"
+            test "${record%%$'\t'*}" = "$verified"
+            if [[ "$record" == *$'\tcompleted\t'* ]]; then break; fi
+            sleep 10
+          done
+          test "$record" = "$verified"$'\tcompleted\tsuccess'
+          git show "$verified:.github/workflows/aurora-d27-audio.yml" > "$RUNNER_TEMP/D27-workflow.yml"
+          awk '/- name: Apply exact D27 bell and verification changes/{active=1; next} active && /^      - name:/{exit} active && /^          /{print substr($0,11)}' "$RUNNER_TEMP/D27-workflow.yml" > "$RUNNER_TEMP/D27-build.sh"
+          bash -n "$RUNNER_TEMP/D27-build.sh"
+          bash "$RUNNER_TEMP/D27-build.sh"
+          git add --             docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json             language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3             language-skills-hub/tests/christmas-quest-d05-audio.test.cjs             language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs             language-skills-hub/tests/cq-r9-exact-successor.cjs             language-skills-hub/tests/cq-r9-exact-successor.test.cjs             tools/cq-intro-release.cjs
+          git diff --quiet
+          test "$(git diff --cached --name-only | wc -l)" = 7
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Attenuate the Island bell using the approved D27 audio"
+          git push origin "HEAD:refs/heads/$branch"
+          git log -1 --format='D27 %H %T'
