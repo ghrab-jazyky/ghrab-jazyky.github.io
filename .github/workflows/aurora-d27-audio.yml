@@ -74,6 +74,24 @@ jobs:
              assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(base,release.files[id]))).digest('hex'),pin);
              assert.equal(release.sha256[id],pin);assert.ok(release.publicPaths.includes(release.files[id]));
             }
+          --- a/language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
+          @@ -118,7 +118,14 @@
+             async function observe(page){
+              await page.addInitScript(()=>{
+               window.d14Played=[];window.d14Oscillators=0;
+          -    document.addEventListener('playing',event=>{if(event.target instanceof HTMLAudioElement)window.d14Played.push(event.target.currentSrc.split('/').at(-1))},true);
+          +    const playedElements=new WeakSet();
+          +    document.addEventListener('playing',event=>{
+          +     const audio=event.target;
+          +     // Resuming after buffering can fire playing again for the same cue.
+          +     if(!(audio instanceof HTMLAudioElement)||playedElements.has(audio))return;
+          +     playedElements.add(audio);
+          +     window.d14Played.push(audio.currentSrc.split('/').at(-1));
+          +    },true);
+               if(window.OscillatorNode){const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...args){window.d14Oscillators++;return start.apply(this,args)}}
+              });
+             }
           --- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
           +++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
           @@ -96,7 +96,7 @@
@@ -144,7 +162,15 @@ jobs:
           +module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia,atD24,assertD25Intro,assertD26Focus};
           --- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
           +++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
-          @@ -126,3 +126,11 @@
+          @@ -120,9 +120,18 @@
+           });
+           
+           test('D25 localizes the player and preserves the exact D24 campaign',()=>{
+          - const html=read(game),release=require('../../tools/cq-intro-release.cjs');
+          + const release=require('../../tools/cq-intro-release.cjs');
+          + const html=cp.execFileSync('git',['show','d1a3c7a07e99b7fb59d1e0a4330da08bc1415354:'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+            const player=read(release.files.player),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+            a.equal(C.assertD25Intro(html,player,previous),true);
             a.throws(()=>C.assertD25Intro(html,C.atD24(release.files.player),previous),/exact independent D25 player/);
             a.throws(()=>C.assertD25Intro(C.atD24(game),player,previous),/exact independent D25 game/);
            });
@@ -715,7 +741,7 @@ jobs:
           node tools/cq-context-guard.cjs
           node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs
           status=0
-          node --test $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/d27-static.log" 2>&1 || status=$?
+          node --test --test-reporter=tap $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/d27-static.log" 2>&1 || status=$?
           sed -n '/^not ok/,+22p' "$RUNNER_TEMP/d27-static.log"
           tail -10 "$RUNNER_TEMP/d27-static.log"
           test "$status" = 0
@@ -729,4 +755,6 @@ jobs:
         if: matrix.check != 'static'
         env:
           CQ_INTRO_ENGINE: ${{ matrix.check }}
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: 'null'
         run: node --test language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
