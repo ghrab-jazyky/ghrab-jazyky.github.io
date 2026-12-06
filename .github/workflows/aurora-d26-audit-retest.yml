@@ -1,0 +1,163 @@
+name: Aurora D26 focus and A1 retest (no deploy)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d26-audit-retest.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d1a3c7a07e99b7fb59d1e0a4330da08bc1415354
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify D25 and rebuild candidate with only the focus outline
+        run: |
+          set -euo pipefail
+          game=language-skills-hub/konverzace/christmas-quest/index.html
+          css=language-skills-hub/authoring/christmas-quest/missions/jp/mission.css
+          node tools/build-cq-modular.cjs --check
+          cp "$game" "$RUNNER_TEMP/D25_GAME.html"
+          cp "$css" "$RUNNER_TEMP/jp-before.css"
+          git switch -c cq/aurora-d26-local-retest
+          python - <<'PY'
+          from pathlib import Path
+          file = Path('language-skills-hub/authoring/christmas-quest/missions/jp/mission.css')
+          css = file.read_text()
+          text = ':is(.mobile-tools button, .target-slot, .cover-panel button):focus-visible {\n  outline: 3px solid #ffe2ab;\n  outline-offset: -3px;\n}\n'
+          assert css.count(text) == 1
+          file.write_text(css.replace(text, text + '#game:focus-visible {\n  outline: 3px solid #ffe2ab;\n  outline-offset: -3px;\n}\n'))
+          PY
+          node tools/build-cq-modular.cjs --write
+          printf '%s  %s\n' d6a948beeb710ba63263d69b9e5401ef8154dcf2326a5f9e5e540870f9dc89b4 "$game" | sha256sum --check
+          node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs
+          node tools/cq-context-guard.cjs
+      - name: Install browser for private runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Test tab focus before and after and measure A1 transition in Chromium
+        env:
+          AURORA_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          export AURORA_BASELINE="$RUNNER_TEMP/D25_GAME.html"
+          cat > .aurora-d26-local.cjs <<'TEST_JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const http = require('node:http');
+          const path = require('node:path');
+          const { chromium, firefox, webkit } = require('playwright');
+          const engine = process.env.AURORA_ENGINE;
+          const rel = 'language-skills-hub/konverzace/christmas-quest/';
+          const before = fs.readFileSync(process.env.AURORA_BASELINE, 'utf8');
+          const after = fs.readFileSync(rel + 'index.html', 'utf8');
+          const intro = fs.readFileSync(rel + 'intro-v1.2.html');
+          const media = rel;
+          const child = html => Buffer.from(html.match(/window\.CQ_JP_DOCUMENT="([A-Za-z0-9+/=]+)"/)[1], 'base64').toString('utf8');
+          const server = http.createServer((req, res) => {
+           const p = new URL(req.url, 'http://localhost').pathname;
+           if (p === '/focus') {
+            res.setHeader('content-type', 'text/html');
+            const raw = child(req.url.includes('after') ? after : before).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+            const host = '<script>addEventListener("message",e=>{const frame=document.querySelector("iframe");if(e.source===frame.contentWindow&&e.data?.cqJP&&e.data.type==="ready")frame.contentWindow.postMessage({cqJP:true,type:"init",session:1,lang:"en",level:"B2",mode:"pair",effects:false,reduced:true},"*")})</script>';
+            return res.end('<!doctype html>' + host + '<iframe style="width:100%;height:100vh;border:0" sandbox="allow-scripts" srcdoc="' + raw + '"></iframe>');
+           }
+           if (p === '/' + rel + 'index.html') {res.setHeader('content-type','text/html');return res.end(before)}
+           if (p === '/' + rel + 'intro-v1.2.html') {res.setHeader('content-type','text/html');return res.end(intro)}
+           const file = p.startsWith('/' + rel) ? path.join(media,p.slice(rel.length+1)) : '';
+           if (file && fs.existsSync(file) && fs.statSync(file).isFile()) {
+            const ext = path.extname(file);
+            const type = {'.mp3':'audio/mpeg','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm'}[ext];
+            if(type) res.setHeader('content-type',type);
+            const b = fs.readFileSync(file);
+            const range = req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+            if (range) {
+             const start = Number(range[1]), end = range[2] ? Math.min(Number(range[2]),b.length-1) : b.length-1;
+             if(start>b.length-1){res.statusCode=416;return res.end()}
+             res.writeHead(206, {'Content-Range': 'bytes '+start+'-'+end+'/'+b.length,'Accept-Ranges':'bytes','Content-Length':end-start+1}); return res.end(b.subarray(start,end+1));
+            }
+            return res.end(b);
+           }
+           res.statusCode=404; res.end();
+          });
+          (async()=>{
+           await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+           const origin='http://127.0.0.1:'+server.address().port;
+           let browser;
+           try {
+           browser=await ({chromium, firefox, webkit})[engine].launch();
+            for(const name of ['before','after']){
+             const page = await browser.newPage({viewport:{width:1280,height:850}});
+             const errors=[];
+             page.on('pageerror',error=>errors.push(String(error)));
+             page.on('console',message=>{if(/content security policy/i.test(message.text())) errors.push(message.text())});
+             await page.goto(origin+'/focus?'+name);
+             const child=page.frameLocator('iframe');
+             // Enter the playable round. The standalone child assigns focus to its primary controls.
+             await child.locator('body:not(.jp-awaiting) #keyStart').waitFor();
+             await child.locator('#keyStart').press('Enter');
+             await child.locator('#go').press('Enter');
+             const canvas=child.locator('#game');
+             for(let i=0;i<35 && !(await canvas.evaluate(e=>document.activeElement===e));i++) await page.keyboard.press('Tab');
+             const focus=await canvas.evaluate(e=>{const s=getComputedStyle(e);return {active:document.activeElement===e,focusVisible:e.matches(':focus-visible'),outline:s.outlineStyle,width:s.outlineWidth,offset:s.outlineOffset,color:s.outlineColor}});
+             console.log('N3',name,JSON.stringify(focus));
+             assert(focus.active && focus.focusVisible);
+             assert.equal(focus.outline,name==='before'?'none':'solid');
+             if(name==='after') {assert.equal(focus.width,'3px');assert.equal(focus.offset,'-3px');}
+             assert.deepEqual(errors,[]);
+             if(engine==='chromium') await canvas.screenshot({path:path.join(process.env.RUNNER_TEMP,'focus-'+engine+'-'+name+'.png'),timeout:4000});
+             await page.close();
+            }
+            if(engine!=='chromium')return;
+            const page=await browser.newPage({viewport:{width:1280,height:850}});
+            await page.addInitScript(()=>{
+             if(window===top) {
+              localStorage.setItem('lsh:temporary-test-lock:developer:v1','enabled');
+              window.a1Events=[];
+              for(const type of ['playing','pause','emptied']) document.addEventListener(type,event=>{
+               const node=event.target;
+               if(node instanceof HTMLAudioElement&&node.currentSrc.includes('A1_zimni')) a1Events.push({type,time:node.currentTime,count:Array.from(document.querySelectorAll('audio')).filter(n=>n.currentSrc.includes('A1_zimni')&&!n.paused).length});
+              },true);
+             }
+            });
+            await page.goto(origin+'/'+rel+'index.html?lang=en&level=B1&zamek=1&practice=1');
+            await page.locator('#intro #begin').click();
+            const controls=page.frameLocator('#cqVideoIntro iframe');
+            await controls.locator('#start-sound').click();
+            await controls.locator('#gate-skip').click({timeout:2000}).catch(()=>{});
+            await page.locator('#atlas').waitFor();
+            await page.locator('#travel').click();
+            const skip=page.locator('#skipCinema');
+            if(await skip.isVisible()) await skip.click();
+            await page.locator('#scene:not([hidden]) .obj-bell').waitFor();
+            await page.waitForFunction(()=>a1Events.some(e=>e.type==='playing'));
+            const pre=await page.evaluate(()=>a1Events.length);
+            await page.locator('[data-go="atlas"]').filter({visible:true}).first().click();
+            await page.locator('#atlas').waitFor();
+            await page.waitForFunction(p=>a1Events.slice(p).some(e=>e.type==='playing'),pre);
+            const events=await page.evaluate(()=>a1Events);
+            assert(events.every(e=>e.count<=1));
+            const resumed=events.slice(pre).find(e=>e.type==='playing');
+            assert(resumed.time<0.25);
+            console.log('N2 D25 A1 scene to atlas',JSON.stringify(events));
+           }finally{await browser?.close(); await new Promise(resolve=>server.close(resolve));}
+          })().catch(err=>{console.error(err);process.exitCode=1});
+          TEST_JS
+          node .aurora-d26-local.cjs
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.engine == 'chromium'
+        with:
+          name: AURORA_D26_KEYBOARD_FOCUS
+          path: ${{ runner.temp }}/focus-chromium-*.png
+          retention-days: 7
