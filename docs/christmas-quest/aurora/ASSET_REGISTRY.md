@@ -4,7 +4,7 @@ Identita publikovaných souborů a jejich alternativy jsou v `tools/cq-intro-rel
 
 | Prostředek | Účel, formát a velikost | Alternativa a stav |
 |---|---|---|
-| intro-v1.2 | Úvod, WebM 4 030 153 B / MP4 5 072 022 B, cca 10,05 s. Historický checkpoint identifikuje Kling klip. | Automatický přechod nebo přeskočení na atlas, bez videa při omezeném pohybu. Stávající referenční prostředek, původní licenční doklad k doložení. |
+| intro-v1.2 | Úvod, WebM 4 030 153 B / MP4 5 072 022 B, cca 10,05 s. Dodaný export Kling přiřazen srovnáním obrazu a zvuku. | Automatický přechod nebo přeskočení na atlas, bez videa při omezeném pohybu. Stávající referenční prostředek, původní licenční doklad k doložení. |
 | parol-atlas-v1 | Přechod Filipíny–Kolumbie, WebM 673 866 B / MP4 3 028 858 B, cca 4,58 s. | Stejný atlas s vybranou Kolumbií bez videa. Původ a licence k doložení. |
 | finale-v1 | Závěr, WebM 1 041 431 B / MP4 4 965 842 B, cca 9,02 s. | Přímý přechod do sbírky. Původ a licence k doložení. |
 | atlas-jingle-v1 | Znělka atlasu, MP3 154 687 B, cca 9,64 s. | Ztlumený atlas, jedna znělka při prvním zvukovém přechodu. Původ a licence k doložení. |
@@ -82,7 +82,7 @@ Freesound creeeeak, bell15.wav, CC0-1.0, 0 Kč. https://freesound.org/people/cre
 
 | Prostředek | Co je doloženo v projektu | Chybějící doklad |
 |---|---|---|
-| intro-v1.2 | Historický záznam identifikuje Kling klip, formáty a přesné piny. | Autor/účet, datum, tehdejší tarif a doklad k užití konkrétního výstupu, včetně původu vstupů a případné zvukové stopy. |
+| intro-v1.2 | Dodaný export Kling odpovídá obrazu i zvukové stopě herního intra. Délka obou MP4 je 10,041667 s. Porovnání 80 snímků po 125 ms dalo průměrnou odchylku jasu 0,195 z 255. Zvuk je časově shodný s odlišným dozněním v závěru. | Historie vytvoření či doklad ke konkrétnímu exportu, tarif v době vytvoření a původ případných vstupních podkladů k doložení. |
 | parol-atlas-v1 | Dodaný export Kling má metadata AIGC a prokazatelně odpovídá obrazu herního přechodu. Porovnání časových řad snímků při 8 fps našlo odpovídající snímky v celém klipu, včetně mírně odlišného tempa. | Doklad k užití tohoto exportu, původ vstupů a potvrzení všech složek zvukové stopy. |
 | finale-v1 | Dodaný titulkovaný export je bajtově identický s D25 MP4. Shoda SHA-256 `2473fe0b0b62323f02896947056db0edcc7e8a6a6568853b14b67eaf4e07e0ba`. | Původ obrazových a zvukových podkladů a doklady k oprávnění použít je ve finálním exportu. |
 | atlas-jingle-v1 | Grand_Project, [Jingle Bells Orchestra_35sec, Pixabay #172988](https://pixabay.com/music/christmas-jingle-bells-orchestra-35sec-172988/). Zvukový průběh herního MP3 odpovídá úvodnímu úseku dodaného MP3 (normalizovaná korelace PCM 0,992 při 8 kHz). Položka je označena Pixabay Content License a Content ID Registered. | Uchovat případný doklad o stažení. U způsobu distribuce posoudit [úplné podmínky Pixabay](https://pixabay.com/service/terms/), včetně omezení samostatné distribuce nahrávky. |
@@ -95,3 +95,4 @@ V1 je otevřený. Schválení obsahu, stávající publikace a hash plní jiné 
 - Kling zdroj přechodu SHA-256 `c8b047c9376094210a384313121ee2f2e76dc53ff4b75f606ea5391aa70eca4a`, délka 5,041667 s. D25 MP4 přechodu SHA-256 `bad0897811cd4f621819d94e0955bac1fe06ae8eea4a50f68d1c5905ffc11fce`. Vazba na intro se nepotvrdila.
 - Dodaný MP3 podklad pro znělku SHA-256 `4ddcacc12a529df9902f5acb75fc470228e3a9e4dd73b7f5b764bca7aa58f776`. D25 znělka SHA-256 `c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b`.
 - Finále, přechod Filipíny–Kolumbie a znělka byly porovnány s přesnými MP4/MP3 piny D25. Stav doložení práv jednotlivých aktiv je uveden výše.
+- Zdroj intra, export Kling s datem 1. 12. 2026 v názvu souboru, SHA-256 `2532387134ea55a91b1b6c930cee35825dacd02f7362ae933549fd256dd700ec`. D25 MP4 intra SHA-256 `3c31e3b8bb7b6691ed39da9bd03f9d818731c8c3b28cba92f1e192a6413479e6`. Metadata dodaného souboru uvádějí Kling jako producenta. Zvuková korelace v prvních devíti sekundách dosahuje po sekundách nejméně 0,998 při zaokrouhlení na tři desetinná místa.
