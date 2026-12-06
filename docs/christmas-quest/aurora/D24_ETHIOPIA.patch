@@ -84,10 +84,10 @@ index d327dcfb397b78bec499df262efd0548ba2bc6cc..24b4491595583c8c6c57fa469054d319
     await page.addInitScript(()=>{
      window.cqTestPlayedCues=new Set();
 diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
-index 84c2b24107baa488a0825b0ecd209afd4ffc5dc3..ec5a346443218675cbbca199a5bb2eb9dab5e42d 100644
+index 84c2b24107baa488a0825b0ecd209afd4ffc5dc3..5bf6364bdaf063c13d77155e424b51cc4d0032c7 100644
 --- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
 +++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
-@@ -300,19 +300,49 @@ function assertD23Australia(html,previous){
+@@ -300,21 +300,51 @@ function assertD23Australia(html,previous){
   return assertD22Japan(restored,previous);
  }
  
@@ -140,6 +140,9 @@ index 84c2b24107baa488a0825b0ecd209afd4ffc5dc3..ec5a346443218675cbbca199a5bb2eb9
   else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
   for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
   return true;
+ }
+-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia};
++module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia};
 diff --git a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
 index d6564ab6762aff86bfffd6e39d3c5da4ad4e4601..c3087287211bfbf81d445b2318970e826bad1894 100644
 --- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
