@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        policy: [default]
+        policy: [default, range]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -46,7 +46,7 @@ jobs:
               for(const method of ['pause','load']){
                const native=HTMLMediaElement.prototype[method];
                HTMLMediaElement.prototype[method]=function(...args){
-                if(this.id==='cqAtlasJingle')console.log('CQ_FX_AUDIO '+JSON.stringify({method,time:this.currentTime,ready:this.readyState,src:this.getAttribute('src'),stack:new Error().stack?.slice(0,320)}));
+                if(this.id==='cqAtlasJingle')console.log('CQ_FX_AUDIO '+JSON.stringify({method,error:this.error?.message,time:this.currentTime,ready:this.readyState,src:this.getAttribute('src'),stack:new Error().stack?.slice(0,320)}));
                 return native.apply(this,args);
                };
               }
@@ -67,6 +67,11 @@ jobs:
               };
              });
           """)
+          serve="   res.writeHead(206,{...headers,'Content-Range':"
+          assert s.count(serve)==1
+          s=s.replace(serve,"""   if(pathname.endsWith('/atlas-jingle-v1.mp3'))console.log('CQ_FX_RANGE '+JSON.stringify({range:req.headers.range,start,end,size:bytes.length}));
+             if(process.env.CQ_FX_POLICY==='range'&&start>end){res.writeHead(416,{'Content-Range':'bytes */'+bytes.length});res.end();return}
+          """+serve)
           p.write_text(s)
           PY
           node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
