@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: dbf50a05facd6da533b83a5deaf153f42bf52b74
+          ref: 79a5f3bc62675f87b02df36a47c63242905d3df8
           path: transport
           sparse-checkout: docs/christmas-quest/aurora/D24_ETHIOPIA.patch
           sparse-checkout-cone-mode: false
