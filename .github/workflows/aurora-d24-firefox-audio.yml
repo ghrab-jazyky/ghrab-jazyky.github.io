@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        policy: [default, allow]
+        policy: [default]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -42,11 +42,25 @@ jobs:
              page.on('console',message=>{if(message.text().startsWith('CQ_FX_AUDIO '))console.log(message.text());});
              await page.addInitScript(()=>{
               const original=HTMLMediaElement.prototype.play;
+              const observed=new WeakSet();
+              for(const method of ['pause','load']){
+               const native=HTMLMediaElement.prototype[method];
+               HTMLMediaElement.prototype[method]=function(...args){
+                if(this.id==='cqAtlasJingle')console.log('CQ_FX_AUDIO '+JSON.stringify({method,time:this.currentTime,ready:this.readyState,src:this.getAttribute('src'),stack:new Error().stack.split('\n').slice(1,4)}));
+                return native.apply(this,args);
+               };
+              }
               HTMLMediaElement.prototype.play=function(...args){
                const file=(this.getAttribute('src')||'').split('?')[0].split('/').at(-1);
                const track=['intro-audio-prime.mp3','atlas-jingle-v1.mp3','intro-v1.2.webm','intro-v1.2.mp4'].includes(file);
                const report=detail=>console.log('CQ_FX_AUDIO '+JSON.stringify({file,detail,visible:!document.hidden,active:navigator.userActivation?.isActive,sticky:navigator.userActivation?.hasBeenActive}));
                if(track)report('play requested');
+               if(file==='atlas-jingle-v1.mp3'&&!observed.has(this)){
+                observed.add(this);
+                for(const evt of ['playing','pause','timeupdate','ended','error','emptied','stalled','waiting']){
+                 this.addEventListener(evt,()=>console.log('CQ_FX_AUDIO '+JSON.stringify({evt,time:this.currentTime,duration:this.duration,ready:this.readyState,visible:!document.hidden})));
+                }
+               }
                const pending=original.apply(this,args);
                if(track)pending.then(()=>report('playing'),error=>report(error.name+': '+error.message));
                return pending;
