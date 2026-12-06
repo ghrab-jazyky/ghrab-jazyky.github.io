@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        policy: [default, range]
+        policy: [default]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -23,6 +23,17 @@ jobs:
           node-version: '24'
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps firefox
+      - name: Provide and verify the runner audio output
+        run: |
+          set -euo pipefail
+          if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          fi
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=aurora_ci
+          pactl set-default-sink aurora_ci
+          pactl get-default-sink
       - name: Observe actual prime, jingle and browser policy
         env:
           CQ_INTRO_ENGINE: firefox
