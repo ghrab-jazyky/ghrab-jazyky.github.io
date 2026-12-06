@@ -96,7 +96,7 @@ function assertPilot(html,previous){
 
 const D15_GAME='0bf320be41bafbc7bc07f0371d1635d983d81b4b2e1573cb0da5a1b611377864';
 const D11_COMMIT='bb7d3bd6aa9de1506bde766ca94897316db5f705';
-const I01_SHA='a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd';
+const D27_I01_SHA='c4dc0f3c3614367a8bcd457459da1ede4c5df290d0ddc055bd9eddb9be0759b6';
 function d11Game(){const h=cp.execFileSync('git',['show',D11_COMMIT+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});a.equal(sha(h),D11_GAME,'immutable certified D11 runtime');return h}
 function assertD15(html,previous){
  a.equal(sha(html),D15_GAME,'exact independent D15 remediation runtime SHA');
@@ -356,21 +356,52 @@ function assertD25Intro(html,player,previous){
  return assertD24Ethiopia(restored,previous);
 }
 
+const D26_GAME='d6a948beeb710ba63263d69b9e5401ef8154dcf2326a5f9e5e540870f9dc89b4';
+function assertD26Focus(html,player,previous){
+ a.equal(sha(html),D26_GAME,'exact independent D26 game SHA');
+ const packet=/window\.CQ_JP_DOCUMENT="([A-Za-z0-9+/=]+)"/;
+ const embedded=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].find(match=>packet.test(match[1]));
+ a.ok(embedded,'Japan child script exists');
+ const encoded=embedded[1].match(packet)[1];
+ const child=Buffer.from(encoded,'base64').toString('utf8');
+ const style=child.match(/<style>([\s\S]*?)<\/style>/)[1];
+ const focus='#game:focus-visible {\n  outline: 3px solid #ffe2ab;\n  outline-offset: -3px;\n}\n';
+ a.equal(style.split(focus).length,2,'one Japan canvas focus rule');
+ const priorStyle=style.replace(focus,'');
+ const currentStyleToken=token(style), priorStyleToken=token(priorStyle);
+ a.equal(policy(child).split(currentStyleToken).length,2,'child style CSP digest occurs once');
+ a.equal(policy(html).split(currentStyleToken).length,2,'outer style CSP digest occurs once');
+ a.equal(policy(html).split(token(embedded[1])).length,2,'outer script CSP digest occurs once');
+ const priorChild=child.replace(style,()=>priorStyle).replace(currentStyleToken,()=>priorStyleToken);
+ const priorScript=embedded[1].replace(encoded,()=>Buffer.from(priorChild).toString('base64'));
+ const prior=html.replace(embedded[0],()=>embedded[0].replace(embedded[1],()=>priorScript))
+  .replace(token(embedded[1]),()=>token(priorScript)).replace(currentStyleToken,()=>priorStyleToken);
+ return assertD25Intro(prior,player,previous);
+}
+
 function assertLive(){
  const html=read(game),v=read(version);
  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
  const d15=Object.hasOwn(intro.files,'auroraI01')||Object.hasOwn(intro.sha256,'auroraI01');
- if(d15){a.ok(d05,'D15 requires D05 media pins');a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');a.equal(intro.sha256.auroraI01,I01_SHA);a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),I01_SHA);a.ok(intro.publicPaths.includes(intro.files.auroraI01));a.equal(sha(html),D25_GAME,'D25 cannot downgrade or repin runtime');}
- else a.notEqual(sha(html),D25_GAME,'D25 requires exact I01 media pins');
+ if(d15){
+  a.ok(d05,'D27 requires D05 media pins');
+  a.equal(intro.files.auroraI01,'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3');
+  a.equal(intro.sha256.auroraI01,D27_I01_SHA);
+  a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),D27_I01_SHA);
+  a.ok(intro.publicPaths.includes(intro.files.auroraI01));
+  a.equal(sha(html),D26_GAME,'D27 retains the exact D26 runtime');
+ }else{
+  a.ok(![D25_GAME,D26_GAME].includes(sha(html)),'D25/D26 require exact I01 media pins');
+ }
  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
  a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD25Intro(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD26Focus(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;
 }
-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia,atD24,assertD25Intro};
+module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia,atD24,assertD25Intro,assertD26Focus};

@@ -120,9 +120,18 @@ test('D24 Ethiopia changes only the child stylesheet and carries forward exact D
 });
 
 test('D25 localizes the player and preserves the exact D24 campaign',()=>{
- const html=read(game),release=require('../../tools/cq-intro-release.cjs');
+ const release=require('../../tools/cq-intro-release.cjs');
+ const html=cp.execFileSync('git',['show','d1a3c7a07e99b7fb59d1e0a4330da08bc1415354:'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const player=read(release.files.player),previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  a.equal(C.assertD25Intro(html,player,previous),true);
  a.throws(()=>C.assertD25Intro(html,C.atD24(release.files.player),previous),/exact independent D25 player/);
  a.throws(()=>C.assertD25Intro(C.atD24(game),player,previous),/exact independent D25 game/);
+});
+
+test('D27 retains the exact D26 canvas focus fix and historical D25 proof',()=>{
+ const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const player=read('language-skills-hub/konverzace/christmas-quest/intro-v1.2.html');
+ const html=read(game);
+ a.equal(C.assertD26Focus(html,player,previous),true);
+ a.throws(()=>C.assertD26Focus(html+'<!-- coordinated repin -->',player,previous),/exact independent D26 game SHA/);
 });

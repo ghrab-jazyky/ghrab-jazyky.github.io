@@ -118,7 +118,14 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   async function observe(page){
    await page.addInitScript(()=>{
     window.d14Played=[];window.d14Oscillators=0;
-    document.addEventListener('playing',event=>{if(event.target instanceof HTMLAudioElement)window.d14Played.push(event.target.currentSrc.split('/').at(-1))},true);
+    const playedElements=new WeakSet();
+    document.addEventListener('playing',event=>{
+     const audio=event.target;
+     // Resuming after buffering can fire playing again for the same cue.
+     if(!(audio instanceof HTMLAudioElement)||playedElements.has(audio))return;
+     playedElements.add(audio);
+     window.d14Played.push(audio.currentSrc.split('/').at(-1));
+    },true);
     if(window.OscillatorNode){const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...args){window.d14Oscillators++;return start.apply(this,args)}}
    });
   }

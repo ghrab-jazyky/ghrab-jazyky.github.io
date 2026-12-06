@@ -177,16 +177,17 @@
       "id": "auroraI01",
       "path": "language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3",
       "format": "mp3",
-      "sha256": "a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd",
+      "sha256": "c4dc0f3c3614367a8bcd457459da1ede4c5df290d0ddc055bd9eddb9be0759b6",
       "sourceSha256": "a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd",
-      "bytes": 48528,
+      "bytes": 48317,
       "seconds": 1.985306,
       "license": "CC0-1.0",
       "source": "https://freesound.org/people/creeeeak/sounds/531022/",
       "preview": "https://cdn.freesound.org/previews/531/531022_3160531-hq.mp3",
       "author": "creeeeak",
       "title": "bell15.wav",
-      "status": "D14 owner-approved audition; in-game acceptance pending"
+      "processing": "-15 dB applied to D14 source before 192 kb/s MP3 encoding",
+      "status": "D27 authorized attenuation; in-game listening acceptance pending"
     }
   ]
 }

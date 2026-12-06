@@ -63,9 +63,9 @@ test('D14 I01 keeps original gain, respects mute/pause/lock and releases interru
  h.pause(false);h.run("state.settings.effects=false;playCue('I01')");assert.equal(h.nodes.length,0);
  h.run('state.settings.effects=true');h.lock();h.run("playCue('I01')");assert.equal(h.nodes.length,0);
 });
-test('D14 exact approved bell bytes and unchanged stamp/letter pins; no synthetic IS bell',()=>{
+test('D27 attenuated bell bytes and unchanged stamp/letter pins; no synthetic IS bell',()=>{
  const crypto=require('node:crypto'),release=require('../../tools/cq-intro-release.cjs'),base=path.resolve(__dirname,'../..');
- for(const [id,pin] of [['auroraI01','a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd'],['auroraS05','cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a'],['auroraS07','feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b']]){
+ for(const [id,pin] of [['auroraI01','c4dc0f3c3614367a8bcd457459da1ede4c5df290d0ddc055bd9eddb9be0759b6'],['auroraS05','cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a'],['auroraS07','feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b']]){
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(base,release.files[id]))).digest('hex'),pin);
   assert.equal(release.sha256[id],pin);assert.ok(release.publicPaths.includes(release.files[id]));
  }
