@@ -1,0 +1,79 @@
+name: Aurora D25 verified localized intro candidate to remediation branch
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d25-stage-localized-intro.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurora-d25-stage-localized-intro
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D25_CANDIDATE
+          run-id: 47616726037
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d25
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore and verify the exact verified D25 tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-island-remediation'
+          base='c5629496b0b62b80445cb901f6e43c3968e46cd7'
+          tree='1ac1a4df135d9ca9792008443ad5ddd0792abcae'
+          evidence="$RUNNER_TEMP/aurora-d25"
+
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD)" = "$base"
+          test -z "$(git status --porcelain)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47616726037" \
+            --jq '[.head_sha,.status,.conclusion]|@tsv' \
+            | grep -Fx $'e06b24ecdfb18abd402bdb95adcc8629ba47aaf4\tcompleted\tsuccess'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15973732528" \
+            --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' \
+            | grep -Fx $'15973732528\tsha256:b41be86f121e82b2335e1d5766f66c66680fcb586adca81bb3fd16314af71c74\tfalse\t47616726037'
+
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$evidence/D25_PATCH.sha256")" \
+            "$evidence/D25_CANDIDATE.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$evidence/D25_CANDIDATE.patch"
+          test "$(git write-tree)" = "$tree"
+          echo '4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo 'b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28  language-skills-hub/konverzace/christmas-quest/intro-v1.2.html' | sha256sum --check
+          echo 'a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd  language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3' | sha256sum --check
+          git diff --cached --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+          git diff --quiet
+
+          # Publish only the exact, tested tree and use a fast-forward push.
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$base"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'CQ Aurora D25: localize cinematic intro and align campaign version'
+          commit="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$tree"
+          git push origin "$commit:refs/heads/$branch"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$commit"
+          echo "D25_STAGE PASS $commit $tree"
