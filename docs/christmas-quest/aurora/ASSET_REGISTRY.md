@@ -80,6 +80,8 @@ Freesound creeeeak, bell15.wav, CC0-1.0, 0 Kč. https://freesound.org/people/cre
 
 ## D25 – otevřené doklady k původu a užití (V1)
 
+**Potvrzení vlastníka z 6. 12. 2026.** Videa intra, přechodu Filipíny–Kolumbie a finále byla vytvořena uměle na zadání vlastníka. Vlastník schválil jejich výsledné verze. Technické přiřazení exportů je uvedeno níže. U intra a přechodu je doložen Kling metadaty dodaných exportů. Nástroj a případné převzaté vstupy finále z potvrzení nevyplývají. Samostatná znělka atlasu má vlastní zdroj uvedený v tabulce.
+
 | Prostředek | Co je doloženo v projektu | Chybějící doklad |
 |---|---|---|
 | intro-v1.2 | Dodaný export Kling odpovídá obrazu i zvukové stopě herního intra. Délka obou MP4 je 10,041667 s. Porovnání 80 snímků po 125 ms dalo průměrnou odchylku jasu 0,195 z 255. Zvuk je časově shodný s odlišným dozněním v závěru. | Historie vytvoření či doklad ke konkrétnímu exportu, tarif v době vytvoření a původ případných vstupních podkladů k doložení. |
