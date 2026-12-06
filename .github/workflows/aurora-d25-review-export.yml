@@ -1,0 +1,46 @@
+name: Aurora D25 independent-review evidence (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d25-review-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d1a3c7a07e99b7fb59d1e0a4330da08bc1415354
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export pinned source, review scope and exact build digests
+        run: |
+          set -euo pipefail
+          base='cd6f34c6289bd816902d7606d265ab8ee3d6e74b'
+          head='d1a3c7a07e99b7fb59d1e0a4330da08bc1415354'
+          pilot='b2ea24fd7c7dc33a4c577eead75e1904f07521c0'
+          out="$RUNNER_TEMP/aurora-d25-independent-review"
+          mkdir -p "$out/SOURCE" "$out/DIFF"
+          test "$(git rev-parse HEAD)" = "$head"
+          test "$(git rev-parse 'HEAD^{tree}')" = "1ac1a4df135d9ca9792008443ad5ddd0792abcae"
+          git merge-base --is-ancestor "$base" "$head"
+          git merge-base --is-ancestor "$pilot" "$head"
+          printf '%s\n' "main=$base" "pilot=$pilot" "candidate=$head" "tree=$(git rev-parse HEAD^{tree})" > "$out/IDENTITY.txt"
+          sha256sum language-skills-hub/konverzace/christmas-quest/index.html language-skills-hub/konverzace/christmas-quest/intro-v1.2.html > "$out/BUILD_SHA256.txt"
+          sha256sum --check "$out/BUILD_SHA256.txt"
+          git log --format='%h %s' "$base..$head" > "$out/DIFF/COMMIT_SUBJECTS.txt"
+          git diff --stat "$base..$head" > "$out/DIFF/MAIN_TO_D25_STAT.txt"
+          git diff --name-status "$base..$head" > "$out/DIFF/MAIN_TO_D25_FILES.txt"
+          git diff "$base..$head" -- language-skills-hub/authoring/christmas-quest ':(exclude)language-skills-hub/authoring/christmas-quest/**/assets/**' ':(exclude)language-skills-hub/authoring/christmas-quest/**/media/**' language-skills-hub/tests tools .github/workflows language-skills-hub/version.json language-skills-hub/data/cards.json > "$out/DIFF/MAIN_TO_D25_SOURCE.patch"
+          git diff "$pilot..$head" -- language-skills-hub/authoring/christmas-quest language-skills-hub/tests tools language-skills-hub/version.json > "$out/DIFF/D17_TO_D25_SOURCE.patch"
+          git ls-files -z -- language-skills-hub/authoring/christmas-quest language-skills-hub/tests docs/christmas-quest/aurora tools | python3 -c 'import sys; p=sys.stdin.buffer.read().split(b"\0"); sys.stdout.buffer.write(b"".join(x+b"\0" for x in p if (x.startswith(b"language-skills-hub/authoring/") or x.startswith(b"docs/christmas-quest/aurora/") or b"christmas-quest" in x or b"/cq-" in x or b"/build-cq-" in x or b"/build-lsh-pages-preview" in x) and x.endswith((b".js",b".cjs",b".css",b".json",b".html",b".md",b".txt"))))' | tar --null -T - -cf - | tar -xf - -C "$out/SOURCE"
+          test -f "$out/SOURCE/docs/christmas-quest/aurora/ASSET_REGISTRY.md"
+          test -f "$out/SOURCE/language-skills-hub/authoring/christmas-quest/build-spec.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AURORA_D25_REVIEW_SOURCE
+          path: ${{ runner.temp }}/aurora-d25-independent-review
+          if-no-files-found: error
+          retention-days: 14
