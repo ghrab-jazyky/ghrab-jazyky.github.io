@@ -1,0 +1,78 @@
+name: Aurora D24 verified Ethiopia candidate to remediation branch
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths:
+      - '.github/workflows/aurora-d24-stage-ethiopia.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurora-d24-stage-ethiopia
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: AURORA_D24_CANDIDATE
+          run-id: 47615377105
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/aurora-d24
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore and verify the exact verified D24 tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-island-remediation'
+          base='b2f7883aa1b4b48dd5edea4666a9dbd6afb20e82'
+          tree='a1084d40f58094602784590b7d15793f594fbb01'
+          evidence="$RUNNER_TEMP/aurora-d24"
+
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD)" = "$base"
+          test -z "$(git status --porcelain)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47615377105" \
+            --jq '[.head_sha,.status,.conclusion]|@tsv' \
+            | grep -Fx $'d29a7b8398d32fa5a782c41ea94eba31b70690ad\tcompleted\tsuccess'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15972752995" \
+            --jq '[.id,.digest,.expired,.workflow_run.id]|@tsv' \
+            | grep -Fx $'15972752995\tsha256:a23ca14eaaea9b71a27b3e02aacac8e2e7ba222fb043c2b3a9debc1c9ffcc727\tfalse\t47615377105'
+
+          printf '%s  %s\n' "$(cut -d ' ' -f 1 "$evidence/D24_PATCH.sha256")" \
+            "$evidence/D24_CANDIDATE.patch" | sha256sum --check
+          git apply --index --binary --whitespace=nowarn "$evidence/D24_CANDIDATE.patch"
+          test "$(git write-tree)" = "$tree"
+          echo '28a5b3b6b1f78bcb474a7c4aadcf1a0c549a55e38ea97f0c91fee62a682b452b  language-skills-hub/konverzace/christmas-quest/index.html' | sha256sum --check
+          echo 'a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd  language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3' | sha256sum --check
+          git diff --cached --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+          git diff --quiet
+
+          # Publish only the exact, tested tree and use a fast-forward push.
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$base"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'CQ Aurora D24: refine Ethiopia briefing and mobile route planning'
+          commit="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$tree"
+          git push origin "$commit:refs/heads/$branch"
+          test "$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)" = "$commit"
+          echo "D24_STAGE PASS $commit $tree"
