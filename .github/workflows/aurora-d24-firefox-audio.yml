@@ -46,7 +46,7 @@ jobs:
               for(const method of ['pause','load']){
                const native=HTMLMediaElement.prototype[method];
                HTMLMediaElement.prototype[method]=function(...args){
-                if(this.id==='cqAtlasJingle')console.log('CQ_FX_AUDIO '+JSON.stringify({method,time:this.currentTime,ready:this.readyState,src:this.getAttribute('src'),stack:new Error().stack.split('\n').slice(1,4)}));
+                if(this.id==='cqAtlasJingle')console.log('CQ_FX_AUDIO '+JSON.stringify({method,time:this.currentTime,ready:this.readyState,src:this.getAttribute('src'),stack:new Error().stack?.slice(0,320)}));
                 return native.apply(this,args);
                };
               }
