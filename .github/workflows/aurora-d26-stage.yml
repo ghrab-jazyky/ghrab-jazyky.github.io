@@ -1,0 +1,59 @@
+name: Aurora D26 verified focus fix to the development branch
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d26-stage.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply the verified focus fix to the isolated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-island-remediation'
+          base='dc35dab329beb9a64daf34e1f78c57c712fead5d'
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD)" = "$base"
+          test -z "$(git status --porcelain)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47665901585" --jq .head_sha | grep -Fx b15ce90a5091c6fbed1f0aca3aead0c5b9e6f458
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47665901585/jobs" --jq '.jobs[] | select(.conclusion == "success") | .name' | LC_ALL=C sort > "$RUNNER_TEMP/aurora-jobs"
+          grep -Fx 'audit (chromium)' "$RUNNER_TEMP/aurora-jobs"
+          grep -Fx 'audit (webkit)' "$RUNNER_TEMP/aurora-jobs"
+          node tools/build-cq-modular.cjs --check
+          python - <<'PY'
+          from pathlib import Path
+          file = Path('language-skills-hub/authoring/christmas-quest/missions/jp/mission.css')
+          css = file.read_text()
+          text = ':is(.mobile-tools button, .target-slot, .cover-panel button):focus-visible {\n  outline: 3px solid #ffe2ab;\n  outline-offset: -3px;\n}\n'
+          assert css.count(text) == 1
+          file.write_text(css.replace(text, text + '#game:focus-visible {\n  outline: 3px solid #ffe2ab;\n  outline-offset: -3px;\n}\n'))
+          PY
+          node tools/build-cq-modular.cjs --write
+          game=language-skills-hub/konverzace/christmas-quest/index.html
+          printf '%s  %s\n' d6a948beeb710ba63263d69b9e5401ef8154dcf2326a5f9e5e540870f9dc89b4 "$game" | sha256sum --check
+          node tools/cq-context-guard.cjs
+          git add language-skills-hub/authoring/christmas-quest/missions/jp/mission.css "$game" language-skills-hub/version.json tools/cq-intro-release.cjs
+          printf '%s\n' language-skills-hub/authoring/christmas-quest/missions/jp/mission.css "$game" language-skills-hub/version.json tools/cq-intro-release.cjs | LC_ALL=C sort > "$RUNNER_TEMP/aurora-expected"
+          git diff --cached --name-only | LC_ALL=C sort | diff -u "$RUNNER_TEMP/aurora-expected" -
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fix visible keyboard focus in the Japan arena"
+          git push origin "HEAD:refs/heads/$branch"
+          git log -1 --format='D26 %H %T'
