@@ -121,3 +121,7 @@ Doporučená varianta A. Před zařazením změny do kandidáta je třeba ověř
 ### D29 – vyřazení samostatné znělky, 7. 12. 2026
 
 Vlastník schválil variantu A. Kandidát `44e6c55cdbfcba374309a4c7e53ba1f007c50104` po uzavření intra při povolené hudbě rovnou spouští zimní podkres A1. `atlas-jingle-v1.mp3` je odebrán z kandidátního stromu i publikačního seznamu. [Publikační preflight](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47760696707) potvrdil absenci v novém výstupu. Context Guard nadále ověřuje historickou identitu znělky z připnutého commitu a odmítá její návrat do pracovního stromu. Náprava pokrývá budoucí distribuci D29. Dřívější publikace, historie Git a zbývající části V1 týkající se filmů a grafiky mají svůj vlastní rozsah.
+
+### Rozhodnutí vlastníka o rolničkách – 7. 12. 2026
+
+Vlastník upřesnil, že při prvním otevření atlasu po intru chce slyšet původní rolničky. Vývojový kandidát `02324cbb2e97b30a4bfa249f1e367a2a2b2439fb` obnovuje schválenou zvukovou podobu D27 včetně přesných původních bajtů znělky. Varianta D29 bez znělky byla tímto rozhodnutím překonána. Způsob distribuce samostatného MP3 před vydáním zůstává otevřený v D25-V1.
