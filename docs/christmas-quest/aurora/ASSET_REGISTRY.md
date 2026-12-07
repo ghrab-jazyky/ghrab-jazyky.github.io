@@ -125,3 +125,24 @@ Vlastník schválil variantu A. Kandidát `44e6c55cdbfcba374309a4c7e53ba1f007c50
 ### Rozhodnutí vlastníka o rolničkách – 7. 12. 2026
 
 Vlastník upřesnil, že při prvním otevření atlasu po intru chce slyšet původní rolničky. Vývojový kandidát `02324cbb2e97b30a4bfa249f1e367a2a2b2439fb` obnovuje schválenou zvukovou podobu D27 včetně přesných původních bajtů znělky. Varianta D29 bez znělky byla tímto rozhodnutím překonána. Způsob distribuce samostatného MP3 před vydáním zůstává otevřený v D25-V1.
+
+
+## V1 – prověření podkladů k vydání
+
+Ověřeno proti kandidátu `02324cbb2e97b30a4bfa249f1e367a2a2b2439fb` a dodaným zdrojovým souborům. Níže jsou nové doklady a položky, které je ještě potřeba uzavřít.
+
+| Oblast | Nově ověřeno | Otevřeno před vydáním |
+|---|---|---|
+| Rolničky při prvním otevření atlasu | Oficiální stránka potvrzuje skladbu Grand_Project `Jingle Bells Orchestra_35sec`, položku 172988 a registraci Content ID. SHA-256 dodané delší nahrávky `4ddcacc12a529df9902f5acb75fc470228e3a9e4dd73b7f5b764bca7aa58f776`. Současný krátký střih odpovídá evidovanému SHA-256. Část 5 podmínek Pixabay výslovně řeší samostatnou distribuci i použití v novém tvůrčím díle. | Zvolit konkrétní podobu použití v novém výstupu a před přejímkou prověřit, že kandidát publikuje výslednou scénu bez samostatného MP3 s původním střihem. Aktuální kandidát samostatný soubor nadále obsahuje. |
+| Intro, Filipíny–Kolumbie a finále | Zkontrolovány publikovatelné MP4 i WebM ze stejného herního sestavení. Ve vzorcích všech šesti souborů je čitelné označení Kling AI 4.0. Každé MP4 má vlastní audio stopu. Identity zdrojů odpovídají dříve zaevidovaným exportům. MP4 finále se dodanému exportu rovná bajtově. | Ověřit oprávnění k případným převzatým vstupům v obraze a zvuku. Pokud se na použití vztahují další smluvní podmínky, doložit rozsah oprávnění k užití pro zamýšlený režim vydání. |
+| Grafika | Ověřeno 107 jednotlivých souborů proti SHA-256. Obsahují 80 WebP, 25 SVG a dva JPEG. Kontrola EXIF/XMP a autorských nebo licenčních značek v SVG nepřinesla doklad o původu. Obraz v japonském dokumentu a vložené SVG jsou dále evidovány v D26. | Dohledat původní zdrojový balík nebo produkční záznamy k použitým sadám. Ke každé skupině přiřadit autora či službu, podmínky užití a vazbu na existující soupis. |
+
+Zdroje jsou [stránka skladby](https://pixabay.com/music/christmas-jingle-bells-orchestra-35sec-172988/), [úplné podmínky Pixabay, část 5](https://pixabay.com/service/terms/) a [podmínky Kling AI, čl. 4.3–4.6](https://kling.ai/docs/user-policy/). Podmínky Klingu zveřejněné s účinností od 21. 4. 2026 řeší oprávnění ke vstupům, označení výstupu i komerční použití. Pozorování označení je doklad k otázce označení výstupu.
+
+### Návrh pro rolničky v atlasu
+
+Ponechat tutéž hudební nahrávku při prvním zvukovém otevření atlasu. Dát ji jako zvukovou stopu do krátké samostatně navržené animace rozsvícení trasy, která je součástí herní scény. Atlas a ovládání zůstávají dostupné po celou dobu. Animaci v režimu s omezeným pohybem nahradí statický vzhled. Při ztlumení respektovat volbu hráče a po doběhnutí zvuku navázat stávajícím zimním podkresem A1. Při odchodu z atlasu znělku zastavit.
+
+Lokální technický pokus spojil samostatně nakreslenou trasu s původním střihem do jednoho MP4 s H.264 a AAC. Výstup má 259 710 B. Korelace dekódované zvukové stopy s původním střihem je 0,999366 při převodu na mono 24 kHz. Pokus dokládá použitelnost způsobu sestavení. Produkční animaci je ještě třeba navrhnout, schválit a prohlížečově ověřit, zvlášť ve fyzickém Safari. Přejímka má dále ověřit první otevření, tichý start, opakování, přeskočení, rychlý vstup do Islandu a funkční podkres při selhání média. Původní MP3 nesmí být samostatnou položkou výsledného publikačního balíku. Stávající historické publikace mají samostatný rozsah.
+
+Při požadavku na zachování současného balení by byl přímým dokladem výslovný souhlas oprávněného držitele s distribucí této konkrétní nahrávky v rozdělení, které hra používá. V1 zůstává otevřený.
