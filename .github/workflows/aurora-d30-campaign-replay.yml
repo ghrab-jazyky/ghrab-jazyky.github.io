@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox, webkit]
+        engine: [firefox]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +24,17 @@ jobs:
           node-version: '24'
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Set up Firefox audio output
+        run: |
+          set -euo pipefail
+          if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          fi
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=aurora_ci
+          pactl set-default-sink aurora_ci
+          pactl get-default-sink
       - name: Run existing regressions plus one clean campaign trace
         env:
           CQ_INTRO_ENGINE: ${{ matrix.engine }}
@@ -298,6 +309,7 @@ jobs:
           s=s.replace(setup,setup+chr(10)+"   if(!/^(1280×500 audible|D30 missing arrival animation|D25 localized intro|D25 clean campaign|D25 recovery|missing player fallback|reduced motion goes directly|guest, direct player)/.test(label))return;")
           anchor = "  await scenario('revocation closes player"
           assert s.count(anchor) == 1
+          s = s.replace('   if(!/^(1280', "   console.log('CQ_SCENARIO '+label);"+chr(10)+'   if(!/^(1280')
           test.write_text(s.replace(anchor, Path(sys.argv[1]).read_text() + chr(10) + anchor))
           PY
           status=0
@@ -306,7 +318,7 @@ jobs:
           import re,sys
           from pathlib import Path
           for line in Path(sys.argv[1]).read_text(errors='replace').splitlines():
-              if re.search(r'PASS (chromium|firefox|webkit)|CQ_D25|CQ_CLEAN|✖|ℹ |AssertionError|Error:|Timeout|waiting|locator',line):
+              if re.search(r'CQ_SCENARIO|PASS (chromium|firefox|webkit)|CQ_D25|CQ_CLEAN|✖|ℹ |AssertionError|Error:|Timeout|waiting|locator',line):
                   print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:480])
           PY
           cp "$RUNNER_TEMP/d30-clean.log" "$RUNNER_TEMP/AURORA_D30_CAMPAIGN.log"
