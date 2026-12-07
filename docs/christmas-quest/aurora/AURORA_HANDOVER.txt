@@ -1,22 +1,47 @@
-AURORA D25 – AKTUÁLNÍ CHECKPOINT 6. 12. 2026
-Repo https://github.com/ghrab-jazyky/ghrab-jazyky.github.io
-Vývojová větev cq/aurora-island-remediation.
-Posuzovaný kandidát d1a3c7a07e99b7fb59d1e0a4330da08bc1415354.
-Kandidátní tree 1ac1a4df135d9ca9792008443ad5ddd0792abcae.
-Index SHA-256 4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1.
-Intro SHA-256 b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28.
-Main cd6f34c6289bd816902d7606d265ab8ee3d6e74b.
-D05.1 a D11 zachovány jako historické body obnovy.
-D18–D24 dokončily vývojové iterace všech destinací. D25 lokalizuje intro a sjednocuje metadata.
-CQ-CINE-08: Claude, nezávislá revize přesného D25, NO-GO pro vydání.
-Autor: D25 CI 47616726037, 47617809050 a 47617260000. Revizor: vlastní Chromium PASS, Firefox a WebKit BLOCKED.
-V1 vysoká: dokumentace původu a oprávnění k užití čtyř historických médií a inventář vložené grafiky.
-S1 střední: I01 −8,8 LUFS; laboratorní korekce −15 dB → −23,8 LUFS. Zatím stávající schválený zvuk.
-S2: záznam vývojové návaznosti doplněn. Formální GATE A a ruční fyzický poslech nedoloženy.
-GATE B otevřená, vyžaduje uzavření povinných bodů a výslovné schválení konkrétního kandidáta.
-Fyzický iOS/iPadOS, Android a žákovský čas NOT RUN.
-Nejprve DECISION_LOG, PROJECT_STATE, AUDIT_FINDINGS a ASSET_REGISTRY, poté autoritativní fragmenty.
-Autoritativní zdroj language-skills-hub/authoring/christmas-quest/.
-Build --check; node tools/cq-context-guard.cjs; --write jen explicitní cq/ větev.
-Zachovat save v3, vývojářský zámek, CSP, GARP, obsah, 8 zemí, EN/ES/DE/FR, A1–C2, SOLO/PAIR.
-Rozpočet 0 Kč. Bez merge, deploy nebo změn přístupu před příslušnou autorizací.
+AURORA · CHRISTMAS QUEST · CHECKPOINT D30
+7. 12. 2026
+
+Řídicí plán: MASTER PROMPT AURORA v1.6, zejména oddíly 0, 3, 5 a 6.
+Přílohový START zachycuje historický stav před integrací D05. Aktuální
+výsledky a doložená následná rozhodnutí jsou v PROJECT_STATE,
+DECISION_LOG, ACCEPTANCE_MATRIX, AUDIT_FINDINGS a ASSET_REGISTRY.
+
+Rozsah
+Aurora modernizuje Christmas Quest. Ostatní karty a moduly LSH jsou
+mimo rozsah. Ověření souběhu s produkční větví je technická příprava.
+Zachovat osm destinací, EN/ES/DE/FR, A1–C2, SOLO/PAIR, kompatibilitu
+save v3, obsah úloh, vývojářský zámek, CSP a schválenou zvukovou podobu.
+
+Stav hry
+Auditovaný herní D30: e826e2e69bed597f2a22f4971047d115f185882d.
+Index SHA-256: c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7.
+Všech osm destinací prošly automatizovanou kampaní. Oponent
+reprodukoval pět herních a technických oblastí v Chromiu. Část
+celoprůchodu využívá kroky herního enginu. Rolničky při prvním
+zvukovém otevření atlasu a schválený zvonek na Islandu jsou součástí D30.
+Ověřený integrační kandidát: 29d7a7459b01c4a7788b433aa99a5e6189291dfe,
+větev cq/aurora-d30-integration. Herní soubory odpovídají D30.
+CI integrace: https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47868502247
+
+Pořadí zbývající práce podle plánu
+1. Gate A, pilot Islandu a cinematic engine. Doplnit chybějící důkazy
+   A1–A8, zejména fyzický dotyk, zvuk, přerušení a výkon v rozsahu
+   schválených limitů. Samostatně zaznamenat rozhodnutí vlastníka.
+2. S3, potvrzení jednotlivých dávek atlasu a destinací. Využít existující
+   technické důkazy a záznamy vlastníka o vývojových přejímkách. Tam, kde
+   chybí rozhodnutí, je ponechat otevřené. Znovu nepřepisovat hotové scény.
+3. Gate B, zpevnění a nezávislá revize. Doplnit V1 (původ grafiky a
+   případných převzatých vstupů filmů), reálný průchod do 45 min a
+   vyhodnocení důkazů WebKit/Firefox. Oponentův závěr pro vydání je
+   zatím NO-GO. Uzavřít výslovným souhlasem vlastníka s konkrétním
+   kandidátem a režimem přístupu.
+4. CQ-CINE-09 a S4 až po schválení vydání. Zachovat stávající produkci
+   a zámek do příslušného výslovného rozhodnutí.
+
+Nejbližší práce je přejímka Islandu na fyzickém zařízení a doplnění
+důkazů Gate A. Původ médií lze dokládat souběžně. Protokol zařízení
+je v AUDIT_FINDINGS.md. Náhled vlastníka:
+https://christmas-quest-d30-rolnicky.gymn-zium-os-2330.chatgpt.site/
+
+Autoritativní autorské zdroje: language-skills-hub/authoring/christmas-quest/.
+Generované HTML sestavovat standardním builderem. Rozpočet 0 Kč.
