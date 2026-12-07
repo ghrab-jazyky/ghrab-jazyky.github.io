@@ -227,6 +227,12 @@ html.is-fullscreen #atlas .page-head,html.is-fullscreen #passport .page-head{mar
  content: ""; box-shadow: inset 0 0 26px #071b25a0;
 }
 #atlas .route-art, #atlas .route-pins { z-index: 1; }
+#cqAtlasJingle {
+ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
+ z-index: 0; mix-blend-mode: screen; pointer-events: none;
+}
+#cqAtlasJingle[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { #cqAtlasJingle { visibility: hidden; } }
 #chapterRoutePath, #atlasNextPath { stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 #chapterRoutePath { stroke: #f0d496; }
 #atlasNextPath { stroke: #a5e0dc; stroke-dasharray: 4 5; }

@@ -14,6 +14,7 @@ const repo=path.resolve(__dirname,'../..');
 const gate='lsh:temporary-test-lock:developer:v1';
 const progress='lsh.cq.progress.v3';
 const frameSelector='#cqVideoIntro iframe';
+const arrivalMedia=/\/atlas-arrival-v1\.(?:mp4|webm)$/;
 const routes={
  ['/'+files.game]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.game))],
  ['/'+files.player]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.player))],
@@ -23,7 +24,8 @@ const routes={
  ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
  ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
  ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
- ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
+ ['/'+files.atlasArrival]:['video/mp4',fs.readFileSync(path.join(repo,files.atlasArrival))],
+ ['/'+files.atlasArrivalWebm]:['video/webm',fs.readFileSync(path.join(repo,files.atlasArrivalWebm))],
  ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
  ...Object.fromEntries(
   [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3]
@@ -99,6 +101,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      return frame;
     };
     await exercise({context,page,requests,unlock,open,pass});
+    assert.ok(requests.every(url=>!url.endsWith('/atlas-jingle-v1.mp3')),label+' retired standalone media');
     assert.deepEqual(errors,[],label+' browser errors');
     // WebKit reports media-control resources as same-origin blob URLs.
     const external=requests.filter(url=>!url.startsWith(origin+'/')&&!url.startsWith('blob:'+origin+'/')&&!/^(about|data):/.test(url));
@@ -197,24 +200,31 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await film.evaluate(video=>video.muted),false);
    assert.ok(requests.some(url=>new URL(url).pathname.endsWith('/intro-v1.2.webm')));
    await checkLayout(frame);
-   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+   assert.equal(requests.some(url=>arrivalMedia.test(url)),false);
    await page.locator('#cqVideoIntro[data-stage="atlas"]').waitFor({timeout:20000});
-   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+   assert.equal(requests.some(url=>arrivalMedia.test(url)),false);
    await pass();
    await page.locator(frameSelector).waitFor({state:'detached'});
    const played=await page.evaluate(()=>window.cqTestIntroEnd);
    assert.ok(played?.[0]>=10&&played[1]<10.1,JSON.stringify(played));
    assert.equal(await page.locator(frameSelector).count(),0);
    await page.waitForFunction(()=>document.querySelector('#cqAtlasJingle')?.currentTime>0.15);
+   const arrival=page.locator('#cqAtlasJingle');
+   assert.equal(await arrival.evaluate(video=>({
+    inline:video instanceof HTMLVideoElement&&video.playsInline,
+    inMap:!!video.closest('#atlas .map-frame'),
+    pointerEvents:getComputedStyle(video).pointerEvents,
+    muted:video.muted
+   })).then(data=>JSON.stringify(data)),JSON.stringify({inline:true,inMap:true,pointerEvents:'none',muted:false}));
    await checkGameSound(page,true,true);
-   assert.ok(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')));
+   assert.ok(requests.some(url=>arrivalMedia.test(url)));
    await page.locator('#travel').click();
    await page.locator('#cqAtlasJingle').waitFor({state:'detached',timeout:1700});
    await page.locator('#scene').waitFor();
-   const playedRequests=requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length;
+   const playedRequests=requests.filter(url=>arrivalMedia.test(url)).length;
    await page.locator('nav [data-go="atlas"]').click();
    await pass();
-   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
+   assert.equal(requests.filter(url=>arrivalMedia.test(url)).length,playedRequests);
    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),true);
    await page.reload();
@@ -232,7 +242,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await frame.locator('#skip').click();
    await pass();
    await checkGameSound(page,true,true);
-   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
+   assert.equal(requests.filter(url=>arrivalMedia.test(url)).length,playedRequests);
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
   });
 
@@ -253,9 +263,23 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await pass();
     await checkGameSound(page,false,false);
     assert.equal(await page.locator('#cqAtlasJingle').count(),0);
-    assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+    assert.equal(requests.some(url=>arrivalMedia.test(url)),false);
    });
   }
+
+  await scenario('D30 missing arrival animation falls back to the winter ambience',{},async({context,page,unlock,open,pass})=>{
+   await context.route(arrivalMedia,route=>route.fulfill({status:404}));
+   await unlock();
+   const frame=await open();
+   await frame.locator('#start-sound').click();
+   await frame.locator('main[data-state=playing]').waitFor();
+   await frame.locator('#skip').click();
+   await pass();
+   await page.waitForFunction(()=>[...document.querySelectorAll('audio[loop]')].some(audio=>
+    audio.currentSrc.endsWith('/A1_zimni_prostredi.mp3')&&!audio.paused&&audio.currentTime>0.15));
+   assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+   assert.ok(await page.locator('#travel').isEnabled());
+  });
 
   await scenario('preflight skip preserves sound settings without downloading video',{},async({page,requests,unlock,open,pass})=>{
    await unlock();

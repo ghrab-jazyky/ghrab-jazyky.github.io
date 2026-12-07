@@ -120,6 +120,7 @@ function showFinaleFilm(first){
 }
 $('grandFilm').addEventListener('click',()=>showFinaleFilm(false));
 function showVideoIntro(complete,replay=false){
+ let arrivalVideo=replay?null:prepareAtlasJingle();
  const modal=document.createElement('dialog');
  modal.id='cqVideoIntro';modal.setAttribute('aria-label','Christmas Quest');
  const frame=document.createElement('iframe');
@@ -135,13 +136,18 @@ function showVideoIntro(complete,replay=false){
   events.abort();observer.disconnect();clearTimeout(timer);
   if(modal.open)modal.close();
   modal.remove();
+  releaseAtlasMedia(arrivalVideo);arrivalVideo=null;
  }
  function advance(withSound=false,smooth=false,gameSound=null){
   if(signal.aborted||advancing)return;
   if(!writable()){close();return}
   advancing=true;clearTimeout(timer);
   const after=complete(withSound,gameSound);
-  const finish=()=>{close();if(writable())after?.()};
+  const finish=()=>{
+   const video=arrivalVideo;arrivalVideo=null;
+   close();
+   if(!writable()||!after?.(withSound?video:null))releaseAtlasMedia(video);
+  };
   if(!smooth||reduced()){finish();return}
   modal.dataset.stage='atlas';timer=setTimeout(finish,440);
  }
@@ -161,24 +167,24 @@ function showVideoIntro(complete,replay=false){
  try{modal.showModal()}catch(_){advance();return}
  stopGameAudio();timer=setTimeout(advance,6000);
 }
-function revealAtlas(audio=null){
+function revealAtlas(){
  void nav('atlas',false);
- return ()=>{
+ return video=>{
   if(view!=='atlas')return;
   const title=$('atlasH');title.tabIndex=-1;title.focus({preventScroll:true});
-  if(audio)startAtlasJingle(audio);
+  if(video&&startAtlasJingle(video))return true;
   startMusic();
+  return false;
  };
 }
 all('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));$('begin').addEventListener('click',()=>{
  if(!writable())return;
  if(state.visitedIntro){nav('atlas');return}
  if(reduced()){if(dispatch('intro')!=='stale')nav('atlas');return}
- const audio=prepareAtlasJingle();
- showVideoIntro((withSound,gameSound)=>{
+ showVideoIntro((_,gameSound)=>{
   if(dispatch('intro',{gameSound})==='stale')return;
   renderConfig();
-  return revealAtlas(withSound?audio:null);
+  return revealAtlas();
  });
 });
 $('replayIntro').addEventListener('click',()=>{

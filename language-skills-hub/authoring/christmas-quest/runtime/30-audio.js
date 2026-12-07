@@ -182,43 +182,64 @@ new MutationObserver(()=>{
 function prepareAtlasJingle(){
  // Safari may grant audible playback per media element. A short silent source
  // lets the original start gesture authorize the same element used on the atlas.
- const audio=new Audio('intro-audio-prime.mp3');
- audio.play().catch(()=>{});
- return audio;
+ const video=document.createElement('video');
+ video.playsInline=true;
+ video.disablePictureInPicture=true;
+ video.setAttribute('aria-hidden','true');
+ video.src='intro-audio-prime.mp3';
+ video.play().catch(()=>{});
+ return video;
 }
-function startAtlasJingle(audio){
- if(atlasJingle||document.hidden||!writable())return;
- audio.id='cqAtlasJingle';audio.hidden=true;audio.preload='none';
+function startAtlasJingle(video){
+ if(atlasJingle||gameAudioBlocked()||reduced()||!state.settings.music||!writable())return false;
+ video.id='cqAtlasJingle';video.preload='none';
  const events=new AbortController(),signal=events.signal;
- let timer,fade;
+ let timer,fade,source;
+ const mp4='atlas-arrival-v1.mp4',webm='atlas-arrival-v1.webm';
  const observer=new MutationObserver(()=>{
   if(document.documentElement.dataset.cqAccess!=='developer')dispose(false);
  });
  function dispose(resume){
   if(signal.aborted)return;
   events.abort();observer.disconnect();clearTimeout(timer);clearInterval(fade);
-  audio.pause();audio.removeAttribute('src');audio.load();audio.remove();atlasJingle=null;
+  releaseAtlasMedia(video);atlasJingle=null;
   if((resume&&view==='atlas'||view==='scene')&&writable())startMusic();
  }
  function fadeOut(){
   if(signal.aborted||fade)return;
-  if(audio.paused||audio.currentTime===0){dispose(false);return}
-  const started=performance.now(),from=audio.volume;
+  video.hidden=true;
+  if(video.paused||video.currentTime===0){dispose(false);return}
+  const started=performance.now(),from=video.volume;
   fade=setInterval(()=>{
    const gain=Math.max(0,1-(performance.now()-started)/420);
-   audio.volume=from*gain;
+   video.volume=from*gain;
    if(!gain)dispose(false);
   },25);
  }
+ function fallback(failed){
+  if(signal.aborted||fade||source!==failed)return;
+  if(failed===webm)play(mp4);
+  else dispose(true);
+ }
+ function play(src){
+  source=src;clearTimeout(timer);
+  video.src=src;
+  timer=setTimeout(()=>fallback(src),4000);
+  video.play().catch(()=>fallback(src));
+ }
  atlasJingle={fadeOut};stopGameAudio();
- audio.addEventListener('ended',()=>dispose(true),{signal});
- audio.addEventListener('error',()=>dispose(true),{signal});
- audio.addEventListener('playing',()=>clearTimeout(timer),{signal,once:true});
+ video.addEventListener('ended',()=>dispose(true),{signal});
+ video.addEventListener('error',()=>{if(video.error)fallback(source)},{signal});
+ video.addEventListener('playing',()=>clearTimeout(timer),{signal});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)dispose(false)},{signal});
  window.addEventListener('pagehide',()=>dispose(false),{signal});
  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
- document.body.append(audio);audio.src='atlas-jingle-v1.mp3';
- timer=setTimeout(()=>dispose(true),4000);
- audio.play().catch(()=>dispose(true));
+ $('atlas').querySelector('.map-frame').append(video);
+ play(video.canPlayType('video/webm; codecs="vp9, opus"')?webm:mp4);
+ return true;
 }
 function fadeAtlasJingle(){atlasJingle?.fadeOut()}
+function releaseAtlasMedia(video){
+ if(!video)return;
+ video.pause();video.removeAttribute('src');video.load();video.remove();
+}

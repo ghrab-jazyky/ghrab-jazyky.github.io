@@ -131,7 +131,7 @@ test('D25 localizes the player and preserves the exact D24 campaign',()=>{
 test('D27 retains the exact D26 canvas focus fix and historical D25 proof',()=>{
  const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const player=read('language-skills-hub/konverzace/christmas-quest/intro-v1.2.html');
- const html=read(game);
+ const html=C.atD27(game);
  a.equal(C.assertD26Focus(html,player,previous),true);
  a.throws(()=>C.assertD26Focus(html+'<!-- coordinated repin -->',player,previous),/exact independent D26 game SHA/);
 });
