@@ -653,6 +653,18 @@ jobs:
           -const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.atlasJingle,files.introAudioPrime,files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3,...Object.keys(files).filter(k=>k.startsWith('modImage_')).map(k=>files[k])]);
           +const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.introAudioPrime,files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3,...Object.keys(files).filter(k=>k.startsWith('modImage_')).map(k=>files[k])]);
            module.exports={files,sha256,historicalCommit,historicalGameSha256,publicPaths};
+          --- a/language-skills-hub/tests/christmas-quest-modular.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-modular.test.cjs
+          @@ -20,7 +20,8 @@
+            assert.equal(new Set(publicPaths).size,publicPaths.length);
+           });
+           test('CQ Context Guard checks real checkout: frozen media and no new inline payloads',()=>{
+          - const result=audit(root);assert.equal(result.status,'PASS',JSON.stringify(result.issues));assert.equal(result.frozenVerified,result.frozenExpected);
+          + const result=audit(root);assert.equal(result.status,'PASS',JSON.stringify(result.issues));assert.equal(result.frozenVerified + result.retired,result.frozenExpected);
+          + assert.equal(result.retired,1);
+           });
+           require('../../tools/build-cq-modular.test.cjs');
+           require('../../tools/cq-context-guard.test.cjs');
           D29_PATCH
           git apply --check "$RUNNER_TEMP/D29.patch"
           git apply "$RUNNER_TEMP/D29.patch"
