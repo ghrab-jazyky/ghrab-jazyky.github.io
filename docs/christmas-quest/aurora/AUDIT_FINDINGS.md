@@ -46,3 +46,7 @@ Verdikt oponenta zůstává NO-GO pro vydání. Úplný audit je podklad vlastn�
 |---|---|
 | D25-N3 | Opravený a autorsky přetestovaný. D25 vykazoval fokus plátna bez rámečku. D26 vykresluje vnitřní neprůhledný rámeček 3 px. Chromium a WebKit [běh 47665901585](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47665901585), Firefox [cílený retest 47666218024](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47666218024). Test klávesnicí proběhl v rozbaleném dokumentu skutečného sestavení JP. Ve Firefoxu opraven postup: použít Tab z předcházejícího prvku v horní liště, po ověření fokusu při spuštění hry. Kontrola nového kandidáta nezávislým oponentem zůstává otevřená. |
 | D25-N2 | Potvrzené chování D25. Při návratu z Islandu na atlas se běžná smyčka A1 znovu spustila od času 0. Chromium zaznamenalo na obou stranách přechodu vždy jednu hrající instanci A1. Poslech přechodu na fyzickém zařízení a rozhodnutí o případné změně zůstávají otevřené. |
+
+### D27 – uzavření poslechu zvonku
+
+D25-S1 uzavřen po technickém retestu a poslechové přejímce vlastníka 7. 12. 2026. Poslech se vztahuje ke konkrétnímu zvonku v soukromém herním náhledu D27, `a249e65263c10eb8f976f448d468d78b37be8d2f`. Útlum ve zdrojovém signálu je 15 dB. Vydávaná nahrávka má −24,1 LUFS a −15,4 dBTP. Z potvrzení nelze určit zařízení ani odvodit výsledky celé fyzické matice. D25-N1 a N2 v rozsahu poslechu na fyzickém iOS/iPadOS zůstávají otevřené.
