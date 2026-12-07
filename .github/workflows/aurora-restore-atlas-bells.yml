@@ -1,0 +1,43 @@
+name: Restore the original atlas bells in the Aurora development candidate
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-restore-atlas-bells.yml']
+permissions:
+  contents: read
+jobs:
+  restore:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore and verify the exact D27 game bytes
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-island-remediation'
+          base='2f28a3d3e8f9dddaee8e501de50af8a388cc875f'
+          retired='44e6c55cdbfcba374309a4c7e53ba1f007c50104'
+          reference='a249e65263c10eb8f976f448d468d78b37be8d2f'
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD)" = "$base"
+          test -z "$(git status --porcelain)"
+          git revert --no-commit "$retired"
+          git diff --cached --exit-code "$reference" -- language-skills-hub tools docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json
+          git diff --cached --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test language-skills-hub/tests/christmas-quest-modular.test.cjs language-skills-hub/tests/cq-r9-exact-successor.test.cjs language-skills-hub/tests/christmas-quest-d05-audio.test.cjs
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restore the original bells when the atlas first opens"
+          git push origin "HEAD:refs/heads/$branch"
+          git log -1 --format='%H %T'
