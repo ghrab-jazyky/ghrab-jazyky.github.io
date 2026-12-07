@@ -1,0 +1,47 @@
+name: Aurora D29 focused WebKit Colombia pause retest
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d29-webkit-retest.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1421ae60ac2777f39ed575d62e8785516e427f6b
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          git show '98d73509eefb2664ed9f659224135214c5305e78:.github/workflows/aurora-d29-ambience.yml' > "$RUNNER_TEMP/D29-workflow.yml"
+          awk '/- name: Assemble the D29 candidate and remove the retired MP3/{active=1; next} active && /^      - name:/{exit} active && /^          /{print substr($0,11)}' "$RUNNER_TEMP/D29-workflow.yml" > "$RUNNER_TEMP/D29-build.sh"
+          bash "$RUNNER_TEMP/D29-build.sh"
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps webkit
+      - name: Retest the original mobile-sized control and the Island routes
+        env:
+          CQ_INTRO_ENGINE: webkit
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          file=Path('language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs')
+          s=file.read_text()
+          anchor='  async function scenario(label,options,exercise){'
+          assert s.count(anchor)==1
+          extra="   if(!/^(D05 QA: real sandbox CO pause\/resume|1280×500 audible|phone portrait muted|preflight skip)/.test(label))return;"
+          file.write_text(s.replace(anchor,anchor+'\n'+extra))
+          PY
+          node --test language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+          node --test language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
+          node --test language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
