@@ -129,3 +129,10 @@ Tento kontrolní bod je dokumentační a předprodukční. Vývojářský zámek
 - Vlastník chce původní rolničky při otevření atlasu. Na izolované vývojové větvi je `02324cbb2e97b30a4bfa249f1e367a2a2b2439fb`. Obnovuje chování D27, ve kterém při prvním vstupu na atlas po intru se zvukem zahraje původní krátká znělka a poté naváže A1. Ztišený islandský zvonek je součástí D27.
 - [Kontrola návratu](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47761882851) potvrdila shodu herního a testovacího stromu s už ověřeným D27, včetně sestavení, Context Guardu a cílených statických testů. Pro poslech slouží [soukromý náhled D27](https://christmas-quest-d27-poslech.gymn-zium-os-2330.chatgpt.site/).
 - D29 je archivní varianta bez znělky. Způsob distribuce původního MP3, fyzické přejímky a ostatní podmínky vydání se řeší samostatně.
+
+
+## V1 – prověření médií a návrh přehrání rolniček
+
+- [Aktualizovaná evidence médií](ASSET_REGISTRY.md) obsahuje ověřené podmínky Pixabay a Kling AI, kontrolu značení všech tří filmů v obou formátech a kontrolu metadat 107 obrazových souborů.
+- Lokální zkouška zachovala původní hudební nahrávku jako stopu k nově vytvořené krátké animaci trasy. Herní zapojení proběhne po odsouhlasení návrhu. Výsledná scéna má zůstat plně ovladatelná a budoucí sestavení má vynechat samostatné MP3 znělky.
+- Nadále je potřeba doložit původ a oprávnění k použití grafiky a případných převzatých vstupů filmů. Způsob užití rolniček bude doložen na konkrétním kandidátovi až po zapojení a kontrole výsledné scény.
