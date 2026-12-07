@@ -704,7 +704,7 @@ jobs:
           set -euo pipefail
           branch='cq/aurora-island-remediation'
           test "$(git branch --show-current)" = "$branch"
-          test "$(git rev-parse HEAD)" = 'a25e84cbeaaa2f2e4e27d0ee52ac61475eb6924d7'
+          test "$(git rev-parse HEAD)" = 'a25e84cbeaaa2f2e4e27d0ee52839d94e740d98d'
           test -z "$(git status --porcelain)"
           git show "$GITHUB_SHA:.github/workflows/aurora-d30-atlas-arrival.yml" > "$RUNNER_TEMP/D30-workflow.yml"
           awk '/- name: Assemble exact D30 media and source/{active=1; next} active && /^      - name:/{exit} active && /^          /{print substr($0,11)}' "$RUNNER_TEMP/D30-workflow.yml" > "$RUNNER_TEMP/D30-build.sh"
