@@ -117,3 +117,7 @@ Současný střih znělky trvá 9,639 s. Herní přehrávání i samostatnou pol
 | B · Nová autorská znělka | Krátký hudební nástup zůstává součástí přechodu na atlas. Náhrada potřebuje konkrétní evidovaný zdroj a poslechovou přejímku. |
 
 Doporučená varianta A. Před zařazením změny do kandidáta je třeba ověřit první přechod s povoleným zvukem, tichý start, opakování a přeskočení intra, rychlý vstup do Islandu a automatické spuštění podkresu ve fyzickém Safari. Publikační preflight musí potvrdit absenci původního souboru v novém výstupu. Historické publikace a historie Git jsou samostatný rozsah. Zaznamenané potvrzení vlastníka pro jeho tři filmy platí pro původ a schválení verzí. Části V1 týkající se filmů a grafiky zůstávají otevřené.
+
+### D29 – vyřazení samostatné znělky, 7. 12. 2026
+
+Vlastník schválil variantu A. Kandidát `44e6c55cdbfcba374309a4c7e53ba1f007c50104` po uzavření intra při povolené hudbě rovnou spouští zimní podkres A1. `atlas-jingle-v1.mp3` je odebrán z kandidátního stromu i publikačního seznamu. [Publikační preflight](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47760696707) potvrdil absenci v novém výstupu. Context Guard nadále ověřuje historickou identitu znělky z připnutého commitu a odmítá její návrat do pracovního stromu. Náprava pokrývá budoucí distribuci D29. Dřívější publikace, historie Git a zbývající části V1 týkající se filmů a grafiky mají svůj vlastní rozsah.
