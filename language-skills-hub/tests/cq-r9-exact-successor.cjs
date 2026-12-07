@@ -30,11 +30,12 @@ function assertPair(html,v){
  a.match(html,/data-cq-access="locked"/);a.match(html,/lsh:temporary-test-lock:developer:v1/);a.match(html,/lsh\.cq\.progress\.v3/);
  return true;
 }
-function currentVersion(r9Version){
+function introVersion(r9Version){
  a.equal(sha(r9Version),VERSION,'immutable R9 manifest');
  return r9Version.replace(FORWARD,intro.sha256.game);
 }
-function liveVersion(r9Version){return clashRelease.successorVersion(currentVersion(r9Version));}
+function currentVersion(r9Version){return clashRelease.successorVersion(introVersion(r9Version));}
+const liveVersion=currentVersion;
 function assertLive(){
  const html=read(game),v=read(version);
  if(sha(html)===FORWARD)return assertPair(html,v);
@@ -48,4 +49,4 @@ function assertLive(){
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;
 }
-module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,liveVersion,assertPair,assertLive};
+module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,introVersion,currentVersion,liveVersion,assertPair,assertLive};
