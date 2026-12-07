@@ -60,7 +60,7 @@ jobs:
                 requestAnimationFrame(step);
                });
                const deadline=Date.now()+15500;
-               const keys=['+','ArrowLeft','ArrowUp','ArrowRight','ArrowDown','-'];
+               const keys=['=','ArrowLeft','ArrowUp','ArrowRight','ArrowDown','-'];
                const transforms=new Set();
                let inputs=0;
                while(Date.now()<deadline){
