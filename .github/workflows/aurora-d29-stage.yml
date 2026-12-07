@@ -1,0 +1,58 @@
+name: Aurora D29 verified winter ambience to development branch
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d29-stage.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.repository == 'ghrab-jazyky/ghrab-jazyky.github.io' && github.ref == 'refs/heads/cq/aurora-d05-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cq/aurora-island-remediation
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Transfer the exact verified D29 files to the isolated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-island-remediation'
+          base='1421ae60ac2777f39ed575d62e8785516e427f6b'
+          verified='98d73509eefb2664ed9f659224135214c5305e78'
+          run='47760696707'
+          test "$(git branch --show-current)" = "$branch"
+          test "$(git rev-parse HEAD)" = "$base"
+          test -z "$(git status --porcelain)"
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do
+            record="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.head_sha,.status,.conclusion]|@tsv')"
+            test "${record%%$'\t'*}" = "$verified"
+            if [[ "$record" == *$'\tcompleted\t'* ]]; then break; fi
+            sleep 10
+          done
+          test "$record" = "$verified"$'\tcompleted\tsuccess'
+          git show "$verified:.github/workflows/aurora-d29-ambience.yml" > "$RUNNER_TEMP/D29-workflow.yml"
+          awk '/- name: Assemble the D29 candidate and remove the retired MP3/{active=1; next} active && /^      - name:/{exit} active && /^          / && $0 !~ /git switch -c cq\/aurora-d29-local/{print substr($0,11)}' "$RUNNER_TEMP/D29-workflow.yml" > "$RUNNER_TEMP/D29-build.sh"
+          bash -n "$RUNNER_TEMP/D29-build.sh"
+          bash "$RUNNER_TEMP/D29-build.sh"
+          node tools/cq-context-guard.cjs
+          git add -u -- docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json language-skills-hub tools/cq-context-guard.cjs tools/cq-context-guard.test.cjs tools/cq-intro-release.cjs
+          git diff --quiet
+          git diff --cached --check
+          git diff --cached --name-status
+          test "$(git diff --cached --name-only | wc -l)" = 17
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Open the atlas with winter ambience and retire the separate jingle"
+          git push origin "HEAD:refs/heads/$branch"
+          git log -1 --format='D29 %H %T'
