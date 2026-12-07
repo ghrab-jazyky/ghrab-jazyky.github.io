@@ -155,3 +155,9 @@ Tento kontrolní bod je dokumentační a předprodukční. Vývojářský zámek
 
 - [Zkušební sestavení Pages](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47856721325) z přesného herního commitu D30 prošlo kontrolou zdrojů, historických pinů a výsledného publikačního balíku. V herní složce se shodují cesty a SHA-256 všech 130 souborů s allowlistem a výsledným manifestem. Celá kopie obsahuje 471 povolených souborů, včetně ověřených 36 karet a 96 PDF. Vstup do hry má výchozí stav `locked` a samostatný MP3 soubor znělky v kopii chybí. [Manifest 130 herních souborů](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47856721325/artifacts/16076152418) obsahuje cesty, velikosti a SHA-256. Workflow nemá krok pro nasazení.
 - [Zadání nezávislé revize](D30_REVIEW_HANDOFF.md) vychází z rozdílu mezi nezávisle auditovaným D25 a přesným D30. Obsahuje reprodukční příkazy a protokol zkoušky na 45 minut. Na pokyn vlastníka se v přípravě pokračuje souběžně s otevřenými kontrolami. Fyzické zkoušky, skutečný čas, zbývající doklady V1 a nezávislý výsledek se doplní až po jejich získání. Schvalovací stav vydání se zatím nemění.
+
+### D30 – výsledek nezávislé revize
+
+- Nezávislý oponent potvrdil na přesném D30 pět oblastí R1–R5. Zejména ověřil rolničky v atlasu a návrat k podkresu při nedostupnosti videa, běžné ovládání Islandu a Mexika, průchod EN B1 Single a ES C2 Pair, 577 statických testů a shodu sestavení. WebKit/Firefox oponent sám nespustil. [Rozsah a závěr revize](AUDIT_FINDINGS.md).
+- N4 a N5 jsou uzavřené dokumentační aktualizací. Identita herního sestavení zůstává `e826e2e69bed597f2a22f4971047d115f185882d`. N1 a N2 jsou v seznamu otevřených nízkých nálezů.
+- Vydání NO-GO. Další důkazy: původ grafiky a případných převzatých vstupů filmů, fyzická zařízení, skutečný čas do závěrečné sbírky a vyhodnocení použitelnosti důkazů pro WebKit/Firefox. Formální brány a přístup jsou samostatná rozhodnutí vlastníka.
