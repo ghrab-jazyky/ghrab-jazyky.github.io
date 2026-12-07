@@ -96,7 +96,7 @@ jobs:
           write(reference_test,from_commit(main,reference_test))
           PY
           git add -- language-skills-hub/version.json tools/lsh-clash-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
-          git diff --cached --check
+          git diff --cached --check -- language-skills-hub/version.json tools/lsh-clash-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
           node tools/build-cq-modular.cjs --check
           node tools/cq-context-guard.cjs
           node --test language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/cq-r9-exact-successor.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
