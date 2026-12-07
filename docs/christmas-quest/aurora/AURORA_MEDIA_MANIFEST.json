@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "8927fd99d662e32124d2daef5652aaac17ff14a6",
+  "generatedFrom": "tools/cq-intro-release.cjs",
+  "provenanceAuthority": "ASSET_REGISTRY.md",
+  "hashStatus": "declared from pinned release; byte verification requires checkout",
+  "media": [
+    {
+      "id": "mp4",
+      "path": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.mp4",
+      "format": "mp4",
+      "sha256": "3c31e3b8bb7b6691ed39da9bd03f9d818731c8c3b28cba92f1e192a6413479e6",
+      "bytes": 5072022,
+      "status": "frozen reference"
+    },
+    {
+      "id": "webm",
+      "path": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.webm",
+      "format": "webm",
+      "sha256": "feaa566c729f6d950f218b46b021238ac85a8300abc37c35dbeec335f98d56be",
+      "bytes": 4030153,
+      "status": "frozen reference"
+    },
+    {
+      "id": "finaleMp4",
+      "path": "language-skills-hub/konverzace/christmas-quest/finale-v1.mp4",
+      "format": "mp4",
+      "sha256": "2473fe0b0b62323f02896947056db0edcc7e8a6a6568853b14b67eaf4e07e0ba",
+      "bytes": 4965842,
+      "status": "frozen reference"
+    },
+    {
+      "id": "finaleWebm",
+      "path": "language-skills-hub/konverzace/christmas-quest/finale-v1.webm",
+      "format": "webm",
+      "sha256": "60b729b880c95c3cc13dc224c44a2709e4c26332ca4c678b8a0048de58f3439d",
+      "bytes": 1041431,
+      "status": "frozen reference"
+    },
+    {
+      "id": "parolAtlasMp4",
+      "path": "language-skills-hub/konverzace/christmas-quest/parol-atlas-v1.mp4",
+      "format": "mp4",
+      "sha256": "bad0897811cd4f621819d94e0955bac1fe06ae8eea4a50f68d1c5905ffc11fce",
+      "bytes": 3028858,
+      "status": "frozen reference"
+    },
+    {
+      "id": "parolAtlasWebm",
+      "path": "language-skills-hub/konverzace/christmas-quest/parol-atlas-v1.webm",
+      "format": "webm",
+      "sha256": "07015b97e42aacb6813450ac10b1df65913e97a4938fedffca2c7c4b81f933cb",
+      "bytes": 673866,
+      "status": "frozen reference"
+    },
+    {
+      "id": "introAudioPrime",
+      "path": "language-skills-hub/konverzace/christmas-quest/intro-audio-prime.mp3",
+      "format": "mp3",
+      "sha256": "7a1677bbe28e45e514f41fb8bb558461bcebee2d9b4adaaf4caced5bf886750f",
+      "bytes": 566,
+      "status": "frozen reference"
+    },
+    {
+      "id": "atlasJingle",
+      "path": "language-skills-hub/konverzace/christmas-quest/atlas-jingle-v1.mp3",
+      "format": "mp3",
+      "sha256": "c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b",
+      "bytes": 154687,
+      "status": "retired D30"
+    },
+    {
+      "id": "auroraS01",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S01_nalez.mp3",
+      "format": "mp3",
+      "sha256": "3e71d9217fa2822fb78853dad486b8d5a4a5c05a501dbbc6fbde60c1bbf1345c",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraS03",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S03_chyba.mp3",
+      "format": "mp3",
+      "sha256": "c1daf58eb52af75c739e64a2b5d9caac0753688b8ed69e045f6ee7ec6447d895",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraS04",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S04_artefakt.mp3",
+      "format": "mp3",
+      "sha256": "3c03557098e93e667f67af07efab257e18251f1b1641e920eb3ab637925d778c",
+      "bytes": 29510,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraA1",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/A1_zimni_prostredi.mp3",
+      "format": "mp3",
+      "sha256": "a37e49d4bb8d83fede0000c084ae38c9da390ee204c0a66f7897fa5fe95a2e89",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    },
+    {
+      "id": "auroraI02",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/I02_kroky_snih.mp3",
+      "format": "mp3",
+      "sha256": "7338fe22a45b0c141c3a38320c9b481cadcae269f9d8a22323246a6e0e4da5cb",
+      "bytes": null,
+      "status": "D04-approved candidate"
+    }
+  ],
+  "d05CandidateMedia": [
+    {
+      "id": "auroraS02",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S02_splneno.mp3",
+      "sha256": "aa74e2c20595a5f5ab717eb6403d6e1ee6885db4166286f89b1b8655bda0a6df",
+      "bytes": 16657,
+      "format": "mp3",
+      "sourceSha256": "7b26ed17fb3011780ca7effb4fe81c32cff92ea5bb74a1d9346408ae89a0969b",
+      "license": "CC0-1.0",
+      "status": "D05.1 OWNER PASS; original audio and gain retained"
+    },
+    {
+      "id": "auroraS05",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S05_razitko.mp3",
+      "sha256": "cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a",
+      "bytes": 9761,
+      "format": "mp3",
+      "sourceSha256": "14430f5a6c31df7576f84d1117bab57bd4b047cf164601c94770949f81e3c3b3",
+      "license": "CC0-1.0",
+      "status": "D05.1 OWNER PASS; original audio and gain retained"
+    },
+    {
+      "id": "auroraS06",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S06_tajemstvi.mp3",
+      "sha256": "d087b23489905ad4ab9aebbe480b98d2fad58b0158e46008f76a61d668e7572e",
+      "bytes": 16971,
+      "format": "mp3",
+      "sourceSha256": "3c03557098e93e667f67af07efab257e18251f1b1641e920eb3ab637925d778c",
+      "license": "CC0-1.0",
+      "status": "D05.1 OWNER PASS; original audio and gain retained"
+    },
+    {
+      "id": "auroraS07",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/S07_dopis.mp3",
+      "sha256": "feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b",
+      "bytes": 16344,
+      "format": "mp3",
+      "sourceSha256": "fa9ccaee04a08543c268a6c7d801c4949ad6dfab94838012652b5ceee2308fb8",
+      "license": "CC0-1.0",
+      "status": "D05.1 OWNER PASS; original audio and gain retained"
+    },
+    {
+      "id": "auroraA2",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/A2_teple_prostredi.mp3",
+      "sha256": "49aeeee10acbff0b746725518f31039b9ba8a9d06be0b87ed7e3823b293e363a",
+      "bytes": 641192,
+      "format": "mp3",
+      "sourceSha256": "f8aaa5fa4adc611ad654c2d2405fbcf13409937e96671c9726062ed950402397",
+      "license": "CC0-1.0",
+      "status": "D05.1 OWNER PASS; original audio and gain retained"
+    },
+    {
+      "id": "auroraA3",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/A3_ohen.mp3",
+      "sha256": "012d8ab75d77176a1346fd27f20ff0486f46611968f731c4763faba0ab583184",
+      "bytes": 560944,
+      "format": "mp3",
+      "sourceSha256": "1b865f4c06b59a6db2d8168dd0033fefaeb5310b84a085e08f71771dde12023b",
+      "license": "CC0-1.0",
+      "status": "candidate, inactive pending verified scene"
+    }
+  ],
+  "d13CandidateMedia": [
+    {
+      "id": "auroraI01",
+      "path": "language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3",
+      "format": "mp3",
+      "sha256": "c4dc0f3c3614367a8bcd457459da1ede4c5df290d0ddc055bd9eddb9be0759b6",
+      "sourceSha256": "a1a5fe38bf809a0daf2d05d90d01b203162c27a34adeaf67f5f642c151f324cd",
+      "bytes": 48317,
+      "seconds": 1.985306,
+      "license": "CC0-1.0",
+      "source": "https://freesound.org/people/creeeeak/sounds/531022/",
+      "preview": "https://cdn.freesound.org/previews/531/531022_3160531-hq.mp3",
+      "author": "creeeeak",
+      "title": "bell15.wav",
+      "processing": "-15 dB applied to D14 source before 192 kb/s MP3 encoding",
+      "status": "D27 OWNER PASS in the game mix; physical iOS/iPadOS listening pending"
+    }
+  ],
+  "d30CandidateMedia": [
+    {
+      "id": "atlasArrival",
+      "path": "language-skills-hub/konverzace/christmas-quest/atlas-arrival-v1.mp4",
+      "format": "mp4",
+      "sha256": "c5a1e3b504b46dfc03289355870bcc57c55bbd2fd1eb49395ac95fb1bbddd20f",
+      "bytes": 158610,
+      "status": "D30 active; routing animation with integrated audio"
+    },
+    {
+      "id": "atlasArrivalWebm",
+      "path": "language-skills-hub/konverzace/christmas-quest/atlas-arrival-v1.webm",
+      "format": "webm",
+      "sha256": "e7743badf07b6cd5dfa70afb9438b13883fac3f5a7a6018cf525deed8310b68c",
+      "bytes": 175888,
+      "status": "D30 active; routing animation with integrated audio"
+    }
+  ]
+}

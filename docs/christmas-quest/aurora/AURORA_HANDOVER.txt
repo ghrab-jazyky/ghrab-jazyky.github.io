@@ -1,0 +1,22 @@
+AURORA D25 – AKTUÁLNÍ CHECKPOINT 6. 12. 2026
+Repo https://github.com/ghrab-jazyky/ghrab-jazyky.github.io
+Vývojová větev cq/aurora-island-remediation.
+Posuzovaný kandidát d1a3c7a07e99b7fb59d1e0a4330da08bc1415354.
+Kandidátní tree 1ac1a4df135d9ca9792008443ad5ddd0792abcae.
+Index SHA-256 4a0a77b183e744f7816f71ce6817a44cfdbd9d57b7a6b7d7aa2fec37586526c1.
+Intro SHA-256 b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28.
+Main cd6f34c6289bd816902d7606d265ab8ee3d6e74b.
+D05.1 a D11 zachovány jako historické body obnovy.
+D18–D24 dokončily vývojové iterace všech destinací. D25 lokalizuje intro a sjednocuje metadata.
+CQ-CINE-08: Claude, nezávislá revize přesného D25, NO-GO pro vydání.
+Autor: D25 CI 47616726037, 47617809050 a 47617260000. Revizor: vlastní Chromium PASS, Firefox a WebKit BLOCKED.
+V1 vysoká: dokumentace původu a oprávnění k užití čtyř historických médií a inventář vložené grafiky.
+S1 střední: I01 −8,8 LUFS; laboratorní korekce −15 dB → −23,8 LUFS. Zatím stávající schválený zvuk.
+S2: záznam vývojové návaznosti doplněn. Formální GATE A a ruční fyzický poslech nedoloženy.
+GATE B otevřená, vyžaduje uzavření povinných bodů a výslovné schválení konkrétního kandidáta.
+Fyzický iOS/iPadOS, Android a žákovský čas NOT RUN.
+Nejprve DECISION_LOG, PROJECT_STATE, AUDIT_FINDINGS a ASSET_REGISTRY, poté autoritativní fragmenty.
+Autoritativní zdroj language-skills-hub/authoring/christmas-quest/.
+Build --check; node tools/cq-context-guard.cjs; --write jen explicitní cq/ větev.
+Zachovat save v3, vývojářský zámek, CSP, GARP, obsah, 8 zemí, EN/ES/DE/FR, A1–C2, SOLO/PAIR.
+Rozpočet 0 Kč. Bez merge, deploy nebo změn přístupu před příslušnou autorizací.

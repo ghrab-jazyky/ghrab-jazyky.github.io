@@ -66,7 +66,7 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
  assert.equal(actualPin,integration.CQ,'exact current ET6 release');
  assert.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','version.json'),integration.combinedVersion());
  assert.equal(CQ9.historicalVersion(),integration.combinedVersion().replace(integration.AST,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1'),'immutable RA10 content hash proof');
- assert.equal(read('version.json'),CQ9.currentVersion(CQ9.successorVersion(CQ9.historicalVersion())));
+ assert.equal(read('version.json'),CQ9.liveVersion(CQ9.successorVersion(CQ9.historicalVersion())));
  CQ9.assertLive();
  assert.equal(manifest.contentHashes['rl-asteroids'],asteroids);
  assert.deepEqual({...manifest,contentHashes:{...manifest.contentHashes,'cl-christmas-quest':pinJP,'rl-asteroids':original.contentHashes['rl-asteroids']}},original,'only two independently certified content hashes may differ');

@@ -1,0 +1,63 @@
+{
+  "baseline": "f22d2633497ff8a1226e938f735eefc344756105",
+  "stage": "MOD-03/04",
+  "generatedExact": true,
+  "outputs": [
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/index.html",
+      "bytes": 2286884,
+      "sha256": "b2d4c627fa4a399b348844ee4e4fc0a6a403da7043d382382e51cb32d6355a43"
+    },
+    {
+      "path": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.html",
+      "bytes": 27663,
+      "sha256": "9e5f0cbec024b6b2385fc81a107c07ba1a9ac6ecc0b87c22c0a0e58c9facb1f7"
+    }
+  ],
+  "sourceTextFiles": 71,
+  "sourceTextBytes": 1436364,
+  "runtimeFragments": 41,
+  "childDocuments": [
+    {
+      "id": "co",
+      "originalBytes": 111101,
+      "sha256": "4d2c82401048b3c0425e40178ff7fdeb75c0ef6e253b66939e0e161ed375cdc5",
+      "embeddedImageMoved": 0
+    },
+    {
+      "id": "jp",
+      "originalBytes": 644246,
+      "sha256": "0ce40f4d57a71730f45d391f95b478d0126cca3ac1e6e43625146875d4dd096b",
+      "embeddedImageMoved": 1
+    },
+    {
+      "id": "au",
+      "originalBytes": 104400,
+      "sha256": "142bcd26632942a64376d025f34c11364900deccfee0b49f7ad1680c4d4f460a",
+      "embeddedImageMoved": 0
+    },
+    {
+      "id": "et",
+      "originalBytes": 206228,
+      "sha256": "6a6768bd697104b0383bfec298162c48d91ab15a288875a3d50a3478a866d248",
+      "embeddedImageMoved": 0
+    }
+  ],
+  "sourceOnlyImages": [
+    {
+      "path": "media/jp-festival-0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0.webp",
+      "bytes": 396856,
+      "sha256": "0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0"
+    }
+  ],
+  "builderFixtureTests": {
+    "passed": 6,
+    "total": 6,
+    "node": "22.16.0",
+    "builderGitBlob": "6fca746dc40d0f38b7e3dc7592f2a70684125f11",
+    "testGitBlob": "2bee01375c79bbe45088430109145ca497f57ef2"
+  },
+  "fullCheckout": "BLOCKED locally DNS",
+  "browser": "NOT RUN",
+  "residual": "generated sandboxed mission payloads unchanged; authoring source contains no large opaque Base64"
+}

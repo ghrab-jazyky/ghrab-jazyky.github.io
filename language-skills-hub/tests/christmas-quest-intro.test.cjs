@@ -13,7 +13,7 @@ const read=file=>fs.readFileSync(path.resolve(__dirname,'../..',file));
 
 test('The approved cinematic and locked game have exact release hashes',()=>{
  for(const [kind,file] of Object.entries(release.files)){
-  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.sha256.version:release.sha256[kind],kind);
+  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.combinedVersionSha:release.sha256[kind],kind);
  }
  assert.equal(cq.assertLive(),true);
  assert.equal(log.assertIntro(read(release.files.changelog).toString()),true);
@@ -23,14 +23,15 @@ test('The approved cinematic and locked game have exact release hashes',()=>{
 });
 
 test('CL clash: only two glossary values, the CSP digest and one manifest hash may change',()=>{
- const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=read(clashRelease.files.version).toString('utf8');
+ const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=clashRelease.successorVersion(baseline.version);
+ assert.equal(clashRelease.assertD30Live(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);
  assert.equal(clashRelease.assertPair(card,version,baseline),true);
- assert.equal(cq.sha(baseline.version),release.sha256.version,'retain the original CQ intro manifest pin');
+ assert.equal(cq.sha(baseline.version),clashRelease.prior.version,'retain the original CQ intro manifest pin');
  const bad=card+'\n<!-- unapproved -->';
  assert.throws(()=>clashRelease.assertPair(bad,version,baseline),/exact card SHA/);
  assert.throws(()=>clashRelease.assertPair(bad,version.replace(clashRelease.sha256.card,cq.sha(bad)),baseline),/exact card SHA/);
  assert.throws(()=>clashRelease.assertPair(card,baseline.version,baseline),/exact manifest SHA/);
- assert.throws(()=>clashRelease.assertPair(card,version.replace(release.sha256.game,'0'.repeat(64)),baseline),/exact manifest SHA/);
+ assert.throws(()=>clashRelease.assertPair(card,version.replace(JSON.parse(baseline.version).contentHashes['cl-christmas-quest'],'0'.repeat(64)),baseline),/exact manifest SHA/);
 });
 
 test('The player uses local media, explicit playback and a hash-only policy',()=>{

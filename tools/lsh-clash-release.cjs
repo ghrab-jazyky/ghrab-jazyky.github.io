@@ -55,4 +55,20 @@ function assertPair(card,version,baseline){
  return true;
 }
 function assertLive(){return assertPair(read(files.card),read(files.version),baselinePair());}
-module.exports={files,prior,sha256,baselineCommit,baselinePair,expectedCard,successorVersion,assertPair,assertLive};
+
+// D30 and the published glossary each change one distinct catalogue hash.
+const d30ManifestSha='f42746afc2239b7fa56134e1211baf6857d43b1d69deeb32281f22035de38275';
+const combinedVersionSha='0d5c157eac71c2aa463b22e7fb8d63f7b9f4662ea324e053b284e7a424521191';
+function d30Version(cqVersion){
+ a.equal(sha(cqVersion),d30ManifestSha,'immutable D30 manifest');
+ const merged=once(cqVersion,prior.card,sha256.card);
+ a.equal(sha(merged),combinedVersionSha,'exact D30 and CL clash manifest');
+ return merged;
+}
+function assertD30Live(cqVersion){
+ const baseline=baselinePair();
+ a.equal(read(files.card),expectedCard(baseline.card),'CL clash: exact certified card');
+ a.equal(read(files.version),d30Version(cqVersion),'exact D30 and CL clash manifest bytes');
+ return true;
+}
+module.exports={d30Version,assertD30Live,combinedVersionSha,files,prior,sha256,baselineCommit,baselinePair,expectedCard,successorVersion,assertPair,assertLive};
