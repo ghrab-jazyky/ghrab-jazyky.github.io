@@ -64,7 +64,7 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
  assert.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','version.json'),integration.combinedVersion(),'immutable RA09 combined version');
  const nextVersion=integration.combinedVersion().replace('f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264','a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
  assert.equal(CQ9.historicalVersion(),nextVersion,'immutable RA10 one-hash successor');
- assert.equal(read('version.json'),CQ9.currentVersion(CQ9.successorVersion(nextVersion)),'exact CQ intro successor after the immutable RA10 and CQ R9 releases');
+ assert.equal(read('version.json'),CQ9.liveVersion(CQ9.successorVersion(nextVersion)),'exact CQ intro successor plus the certified CL clash hash after the immutable RA10 and CQ R9 releases');
  CQ9.assertLive();
  assert.deepEqual(core.parseSmartFeedback(html),before.parseSmartFeedback(html));
  let variants=0,questions=0,states=0,prints=0;

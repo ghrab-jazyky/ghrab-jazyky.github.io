@@ -5,6 +5,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const cqIntro=require('./cq-intro-release.cjs');
+const clashRelease=require('./lsh-clash-release.cjs');
 const root=path.resolve(__dirname,'..');
 const output=path.join(root,'release-preview','site'),evidence=path.join(root,'release-preview','evidence');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -124,9 +125,10 @@ const cardChecks=cards.entries.map(c=>{
 assert.equal(sha(pinnedBytes(cqIntro.historicalCommit,cqIntro.files.game)),cqIntro.historicalGameSha256,'CQ R9 historical runtime');
 for(const [kind,p] of Object.entries(cqIntro.files)){
  assert.ok(tracked.includes(p),'Untracked CQ release file: '+p);
- assert.equal(sha(read(p)),cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
+ assert.equal(sha(read(p)),kind==='version'?clashRelease.sha256.version:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
 }
 assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.sha256.game,'CQ intro manifest mismatch');
+assert.equal(clashRelease.assertLive(),true,'Exact CL clash successor of the immutable CQ intro manifest');
 const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
 const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
 assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');
