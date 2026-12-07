@@ -7,11 +7,11 @@ Identita publikovaných souborů a jejich alternativy jsou v `tools/cq-intro-rel
 | intro-v1.2 | Úvod, WebM 4 030 153 B / MP4 5 072 022 B, cca 10,05 s. Dodaný export Kling přiřazen srovnáním obrazu a zvuku. | Automatický přechod nebo přeskočení na atlas, bez videa při omezeném pohybu. Stávající referenční prostředek, původní licenční doklad k doložení. |
 | parol-atlas-v1 | Přechod Filipíny–Kolumbie, WebM 673 866 B / MP4 3 028 858 B, cca 4,58 s. | Stejný atlas s vybranou Kolumbií bez videa. Původ a licence k doložení. |
 | finale-v1 | Závěr, WebM 1 041 431 B / MP4 4 965 842 B, cca 9,02 s. | Přímý přechod do sbírky. Původ a licence k doložení. |
-| atlas-jingle-v1 | Znělka atlasu, MP3 154 687 B, cca 9,64 s. | Ztlumený atlas, jedna znělka při prvním zvukovém přechodu. Původ a licence k doložení. |
+| atlas-arrival-v1 | Animace trasy D30, WebM 175 888 B nebo MP4 158 610 B. Zvukovou stopou je původní atlasová znělka. | Jednou při prvním vstupu se zvukem. Po přehrání nebo chybě média naváže A1. Historický soubor `atlas-jingle-v1.mp3` je evidovaný níže. |
 | intro-audio-prime | Technická audio inicializace, MP3 566 B. | Přehrávač má vlastní fallback, přenos zvuku kryje stávající sada testů. |
 | Vložená grafika | Neprázdné obrázkové datové URI v herním balíku. | Inventarizovat jednotlivé prostředky při vyčleňování nebo novém návrhu, doložit původ a licence. |
 | Aurora S01–S07 a A1–A3 | Společné efekty a ambience, deset povinných zvuků z inventáře v1. | Historický plán, již nahrazen D04/D05. Aktuální stav: D04 zapojena; D05.1 pět aktivních vzorků OWNER PASS, A3 DEFERRED. |
-| Aurora I01–I04, M01–M02, D01, P01–P02; H01 | devět doporučených vzhledem k dokončitelnosti scény, H01 je samostatně volitelná hudba. | Částečně realizováno: I02 zapojeno v D04. I01 B schváleno v D14 a aktivní v D25, poslech v herním mixu na fyzickém zařízení otevřen; H01 odloženo. Ostatní zdroje, použití a licence potvrdit před integrací. |
+| Aurora I01–I04, M01–M02, D01, P01–P02; H01 | devět doporučených vzhledem k dokončitelnosti scény, H01 je samostatně volitelná hudba. | Ve hře jsou I02 z D04 a I01 B z D14. Ztišený I01 vlastník poslechově převzal v D27. Poslech na fyzickém iOS/iPadOS je otevřený. H01 je odložená. Ostatní zdroje, použití a licence potvrdit před integrací. |
 
 ## První poslechová dávka zapojená do vývojového kandidáta
 
