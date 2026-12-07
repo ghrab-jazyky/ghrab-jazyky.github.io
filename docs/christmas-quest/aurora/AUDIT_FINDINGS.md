@@ -50,3 +50,10 @@ Verdikt oponenta zůstává NO-GO pro vydání. Úplný audit je podklad vlastn�
 ### D27 – uzavření poslechu zvonku
 
 D25-S1 uzavřen po technickém retestu a poslechové přejímce vlastníka 7. 12. 2026. Poslech se vztahuje ke konkrétnímu zvonku v soukromém herním náhledu D27, `a249e65263c10eb8f976f448d468d78b37be8d2f`. Útlum ve zdrojovém signálu je 15 dB. Vydávaná nahrávka má −24,1 LUFS a −15,4 dBTP. Z potvrzení nelze určit zařízení ani odvodit výsledky celé fyzické matice. D25-N1 a N2 v rozsahu poslechu na fyzickém iOS/iPadOS zůstávají otevřené.
+
+### D30 – ověření filmových exportů a příprava fyzické přejímky
+
+- D25-V1, vysoká závažnost, otevřený. [Evidence médií](ASSET_REGISTRY.md) dokládá shodu obrazu a části nebo celé zvukové stopy s dodanými exporty podle jednotlivých filmů. [Mapa grafiky](V1_IMAGE_SOURCE_MAP.md) pokrývá všech 107 distribuovaných obrazových souborů. Původ vstupů a grafiky zůstává k doložení. Publikační preflight D30 ověřil odstranění samostatného MP3 rolniček.
+- Všechny fyzické kroky zatím NOT RUN. Použít [soukromý náhled D30](https://christmas-quest-d30-rolnicky.gymn-zium-os-2330.chatgpt.site/) na iPhonu nebo iPadu v Safari a na Androidu v Chromu. Zaznamenat model, OS a výsledek po jednotlivých krocích.
+- V čistém průchodu spustit intro se zvukem. Na atlasu očekávat rozsvícenou trasu, jedny rolničky a poté zimní podkres. Při dalším startu po resetu otevřít Island ještě během rolniček a po návratu ověřit, že se znělka neopakuje. V samostatném tichém startu ověřit přeskočení intra a přechod bez zvuku. Reset používat jen v náhledu s testovacím postupem.
+- Na Islandu ověřit dotykový zoom a posun, nález, zvonek, první tajemství, pauzu, otočení a návrat z jiné aplikace. Zapsat, zda po opětovném otevření přetrval rozehraný checkpoint a zkušební slovo ve slovníčku. Především ověřit slyšitelnost a návaznost zvuků řešenou v D25-N1 a D25-N2.
