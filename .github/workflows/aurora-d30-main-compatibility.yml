@@ -55,6 +55,8 @@ jobs:
           merged = one(cq_v, '81c57a77f01b14c750394a32518c79d1f73facd3a602434cfdba7f3a5f8ae438', 'f3713033d185beb9f8292dc47d239bac3fff86c885a9b052b0ab16a4840dca36')
           assert merged == one(old_v, '2f8e42bbb640e93627e0d1dbbd7e45ad4cb58130e7becfdddd1b463154e2bc0f', 'c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7')
           write(version_path, merged)
+          cq_release = 'tools/cq-intro-release.cjs'
+          write(cq_release, one(from_commit(d30, cq_release), 'f42746afc2239b7fa56134e1211baf6857d43b1d69deeb32281f22035de38275', '0d5c157eac71c2aa463b22e7fb8d63f7b9f4662ea324e053b284e7a424521191'))
           
           release = from_commit(main, release_path)
           addition = """
@@ -95,8 +97,8 @@ jobs:
           write(intro_test,intro)
           write(reference_test,from_commit(main,reference_test))
           PY
-          git add -- language-skills-hub/version.json tools/lsh-clash-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
-          git diff --cached --check -- language-skills-hub/version.json tools/lsh-clash-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
+          git add -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
+          git diff --cached --check -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
           node tools/build-cq-modular.cjs --check
           node tools/cq-context-guard.cjs
           node --test language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/cq-r9-exact-successor.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
