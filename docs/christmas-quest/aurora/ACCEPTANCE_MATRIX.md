@@ -122,4 +122,4 @@ Nezávislá matice A1–A8: A1/A2/A5/A7/A8 CONDITIONAL (A5 v emulaci PASS), A3/A
 | Mobilní ovládání a zvuk | NOT RUN fyzicky | [Protokol](AUDIT_FINDINGS.md) pro iOS/iPadOS Safari a Android Chrome. |
 | Výukový čas do 45 min | NOT RUN | [Protokol časované zkoušky](D30_REVIEW_HANDOFF.md). |
 | Původ grafiky a případných převzatých vstupů filmů | Otevřeno | [Registr médií](ASSET_REGISTRY.md) a [mapa grafiky](V1_IMAGE_SOURCE_MAP.md). |
-| Nezávislá revize D30 a schválení vydání | Otevřeno | [Zadání oponenta](D30_REVIEW_HANDOFF.md) je připravené. Výsledek nezávislé revize, schválení přesného kandidáta a cílový režim přístupu se zapíší po rozhodnutí vlastníka. |
+| Nezávislá revize D30 a schválení vydání | Revize doručena, vydání NO-GO | [Výsledek revize](AUDIT_FINDINGS.md) potvrzuje R1–R5 v Chromiu. WebKit a Firefox mají samostatnou autorskou evidenci. V1, fyzická zařízení, čas a rozhodnutí o vydání zůstávají otevřené. |
