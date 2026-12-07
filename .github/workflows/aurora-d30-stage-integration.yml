@@ -1,0 +1,144 @@
+name: Aurora D30 staged integration (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d30-stage-integration.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9c777efbf95d0b2b546e69a7647d915108206ef0
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble the isolated candidate
+        run: |
+          set -euo pipefail
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git merge --no-commit --no-ff '878f2694477dc6c4ac48c1f3ac5dd66eb84331fe' || test -f .git/MERGE_HEAD
+          test "$(git diff --name-only --diff-filter=U | sort)" = "$(printf '%s\n' language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs)"
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          
+          d30 = 'e826e2e69bed597f2a22f4971047d115f185882d'
+          main = '9c777efbf95d0b2b546e69a7647d915108206ef0'
+          
+          def from_commit(ref, path):
+              return subprocess.check_output(['git', 'show', ref + ':' + path]).decode()
+          
+          def one(text, old, new):
+              assert text.count(old) == 1, old
+              return text.replace(old, new)
+          
+          def write(path, content):
+              Path(path).write_text(content, encoding='utf-8')
+          
+          version_path = 'language-skills-hub/version.json'
+          release_path = 'tools/lsh-clash-release.cjs'
+          helper = 'language-skills-hub/tests/cq-r9-exact-successor.cjs'
+          builder = 'tools/build-lsh-pages-preview.cjs'
+          intro_test = 'language-skills-hub/tests/christmas-quest-intro.test.cjs'
+          reference_test = 'language-skills-hub/tests/ra09-reference.test.cjs'
+          
+          old_v = from_commit(main, version_path)
+          cq_v = from_commit(d30, version_path)
+          merged = one(cq_v, '81c57a77f01b14c750394a32518c79d1f73facd3a602434cfdba7f3a5f8ae438', 'f3713033d185beb9f8292dc47d239bac3fff86c885a9b052b0ab16a4840dca36')
+          assert merged == one(old_v, '2f8e42bbb640e93627e0d1dbbd7e45ad4cb58130e7becfdddd1b463154e2bc0f', 'c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7')
+          write(version_path, merged)
+          cq_release = 'tools/cq-intro-release.cjs'
+          write(cq_release, one(from_commit(d30, cq_release), 'f42746afc2239b7fa56134e1211baf6857d43b1d69deeb32281f22035de38275', '0d5c157eac71c2aa463b22e7fb8d63f7b9f4662ea324e053b284e7a424521191'))
+          
+          release = from_commit(main, release_path)
+          addition = """
+          // D30 and the published glossary each change one distinct catalogue hash.
+          const d30ManifestSha='f42746afc2239b7fa56134e1211baf6857d43b1d69deeb32281f22035de38275';
+          const combinedVersionSha='0d5c157eac71c2aa463b22e7fb8d63f7b9f4662ea324e053b284e7a424521191';
+          function d30Version(cqVersion){
+           a.equal(sha(cqVersion),d30ManifestSha,'immutable D30 manifest');
+           const merged=once(cqVersion,prior.card,sha256.card);
+           a.equal(sha(merged),combinedVersionSha,'exact D30 and CL clash manifest');
+           return merged;
+          }
+          function assertD30Live(cqVersion){
+           const baseline=baselinePair();
+           a.equal(read(files.card),expectedCard(baseline.card),'CL clash: exact certified card');
+           a.equal(read(files.version),d30Version(cqVersion),'exact D30 and CL clash manifest bytes');
+           return true;
+          }
+          """
+          write(release_path, one(release, 'module.exports={files,', addition+'module.exports={d30Version,assertD30Live,combinedVersionSha,files,'))
+          
+          exact = from_commit(d30, helper)
+          exact = one(exact, 'function assertLive(){', "const clashRelease=require('../../tools/lsh-clash-release.cjs');\nfunction liveVersion(r9Version){return clashRelease.d30Version(currentVersion(r9Version));}\nfunction assertLive(){")
+          exact = one(exact, "a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');", "a.equal(v,liveVersion(previousVersion),'exact CQ D30 plus CL clash');\n clashRelease.assertD30Live(currentVersion(previousVersion));")
+          write(helper,one(exact,'module.exports={BASE,','module.exports={liveVersion,BASE,'))
+          
+          site = from_commit(main, builder)
+          site = one(site, "kind==='version'?clashRelease.sha256.version:cqIntro.sha256[kind]", "kind==='version'?clashRelease.combinedVersionSha:cqIntro.sha256[kind]")
+          site = one(site, "assert.equal(clashRelease.assertLive(),true,'Exact CL clash successor of the immutable CQ intro manifest');", """const d30Manifest=pinnedBytes('e826e2e69bed597f2a22f4971047d115f185882d',cqIntro.files.version).toString('utf8');
+          assert.equal(clashRelease.assertD30Live(d30Manifest),true,'Exact D30 plus CL clash');""")
+          write(builder,site)
+          
+          intro = from_commit(main, intro_test)
+          intro = one(intro, "kind==='version'?clashRelease.sha256.version:release.sha256[kind]", "kind==='version'?clashRelease.combinedVersionSha:release.sha256[kind]")
+          intro = one(intro, "const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=read(clashRelease.files.version).toString('utf8');", """const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=clashRelease.successorVersion(baseline.version);
+           assert.equal(clashRelease.assertD30Live(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);""")
+          intro = one(intro, "assert.equal(cq.sha(baseline.version),release.sha256.version,'retain the original CQ intro manifest pin');", "assert.equal(cq.sha(baseline.version),clashRelease.prior.version,'retain the original CQ intro manifest pin');")
+          intro = one(intro, 'version.replace(release.sha256.game,', "version.replace(JSON.parse(baseline.version).contentHashes['cl-christmas-quest'],")
+          write(intro_test,intro)
+          write(reference_test,from_commit(main,reference_test))
+          PY
+          git add -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
+          git diff --cached --check -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
+          git commit -m "Integrate reviewed Christmas Quest D30 with the production baseline"
+          test "$(git rev-parse HEAD^1)" = '9c777efbf95d0b2b546e69a7647d915108206ef0'
+          test "$(git rev-parse HEAD^2)" = '878f2694477dc6c4ac48c1f3ac5dd66eb84331fe'
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          status=0
+          node --test --test-reporter=tap $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/D30-integration-static.log" 2>&1 || status=$?
+          awk 'length($0) < 550' "$RUNNER_TEMP/D30-integration-static.log" | sed -n '/^not ok/,+15p'
+          tail -10 "$RUNNER_TEMP/D30-integration-static.log"
+          test "$status" -eq 0
+          node tools/build-lsh-pages-preview.cjs
+          sha256sum --check <<'PINNED'
+          c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7  release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+          f3713033d185beb9f8292dc47d239bac3fff86c885a9b052b0ab16a4840dca36  release-preview/site/language-skills-hub/konverzace/muzi-a-zeny/index.html
+          0d5c157eac71c2aa463b22e7fb8d63f7b9f4662ea324e053b284e7a424521191  release-preview/site/language-skills-hub/version.json
+          PINNED
+      - name: Check the developer lock and the atlas in Chromium and WebKit
+        env:
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          status=0
+          node --test language-skills-hub/tests/christmas-quest-developer-lock.browser.test.cjs language-skills-hub/tests/christmas-quest-intro.browser.test.cjs > "$RUNNER_TEMP/D30-integration-browser.log" 2>&1 || status=$?
+          awk 'length($0) < 550' "$RUNNER_TEMP/D30-integration-browser.log" | tail -75
+          test "$status" -eq 0
+      - name: Preserve the verified candidate on its own development branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch='cq/aurora-d30-integration'
+          test "${GITHUB_REF}" = 'refs/heads/cq/aurora-d05-validation'
+          gh auth setup-git
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = '9c777efbf95d0b2b546e69a7647d915108206ef0'
+          test -z "$(git ls-remote origin "refs/heads/$branch")"
+          git diff --exit-code
+          git push origin "HEAD:refs/heads/$branch"
+          git log -1 --format='Integrated candidate %H, tree %T'
