@@ -57,3 +57,18 @@ D25-S1 uzavřen po technickém retestu a poslechové přejímce vlastníka 7. 12
 - Všechny fyzické kroky zatím NOT RUN. Použít [soukromý náhled D30](https://christmas-quest-d30-rolnicky.gymn-zium-os-2330.chatgpt.site/) na iPhonu nebo iPadu v Safari a na Androidu v Chromu. Zaznamenat model, OS a výsledek po jednotlivých krocích.
 - V čistém průchodu spustit intro se zvukem. Na atlasu očekávat rozsvícenou trasu, jedny rolničky a poté zimní podkres. Při dalším startu po resetu otevřít Island ještě během rolniček a po návratu ověřit, že se znělka neopakuje. V samostatném tichém startu ověřit přeskočení intra a přechod bez zvuku. Reset používat jen v náhledu s testovacím postupem.
 - Na Islandu ověřit dotykový zoom a posun, nález, zvonek, první tajemství, pauzu, otočení a návrat z jiné aplikace. Zapsat, zda po opětovném otevření přetrval rozehraný checkpoint a zkušební slovo ve slovníčku. Především ověřit slyšitelnost a návaznost zvuků řešenou v D25-N1 a D25-N2.
+
+## D30 – nezávislá revize doručena 7. 12. 2026
+
+Claude testoval čistý checkout `e826e2e69bed597f2a22f4971047d115f185882d` v Chromiu, s Node 22.23.5. Vlastní reprodukce R1–R5 prošly. Kompletní kampaně EN B1 Single a ES C2 Pair použily kombinaci UI a kroků herního enginu. Island a Mexiko oponent ověřil i běžným ovládáním. Autorské výsledky WebKit a Firefox měl k dispozici jako odkazy, vlastní běh obou enginů v jeho prostředí byl blokovaný. Původní zpráva byla předaná vlastníkovi v konverzaci.
+
+| Nález | Stav po revizi |
+|---|---|
+| D25-V1 | Vysoká závažnost, otevřený. Technická inventarizace a identita exportů doloženy. Původ 107 obrázků a případné převzaté vstupy filmů zbývá doložit. Výslovné přijetí rizika samo nedoplňuje chybějící doklad o oprávnění k použití. |
+| D25-S1 a D25-N3 | Nezávisle potvrzena oprava hlasitosti islandského zvonku a viditelného klávesnicového fokusu v Japonsku. |
+| D25-S2 | Dílčí rozhodnutí jsou zaznamenaná. Formální rozhodnutí Gate A zůstává otevřené. |
+| D25-N1 a D25-N2 | Nízká závažnost. N1, náběh a doznění na fyzickém iOS/iPadOS, ověřit v rámci přejímky. N2, restart podkresu při návratu na atlas, potvrzen oponentem. Případná změna zvuku je odložená. |
+| D25-N4 | Aktualizován aktuální stav I01 a zaznamenáno schválení poslechu vlastníkem v D27. |
+| D30-N5 | Doplněny obě varianty animace do [evidence médií](AURORA_MEDIA_MANIFEST.json), včetně velikostí a pinů D30. Historická sada Context Guardu má původní rozsah. |
+
+Verdikt oponenta pro vydání je NO-GO. K vydání zbývají doklady V1, fyzické Safari na iPhonu nebo iPadu a Chrome na Androidu, skutečný čas průchodu, vyhodnocení důkazů WebKit/Firefox a výslovné rozhodnutí ke schválenému sestavení a režimu přístupu. Zpráva neobsahuje novou potvrzenou funkční chybu D30.
