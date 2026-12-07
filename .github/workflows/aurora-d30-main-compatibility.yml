@@ -24,14 +24,85 @@ jobs:
           candidate='e826e2e69bed597f2a22f4971047d115f185882d'
           git config user.name "Aurora validation"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git merge --no-commit --no-ff "$candidate"; then
-            git diff --name-only --diff-filter=U
-            exit 1
-          fi
+          git merge --no-commit --no-ff "$candidate" || test -f .git/MERGE_HEAD
+          test "$(git diff --name-only --diff-filter=U | sort)" = "$(printf '%s\n' language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs)"
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          
+          d30 = 'e826e2e69bed597f2a22f4971047d115f185882d'
+          main = '9c777efbf95d0b2b546e69a7647d915108206ef0'
+          
+          def from_commit(ref, path):
+              return subprocess.check_output(['git', 'show', ref + ':' + path]).decode()
+          
+          def one(text, old, new):
+              assert text.count(old) == 1, old
+              return text.replace(old, new)
+          
+          def write(path, content):
+              Path(path).write_text(content, encoding='utf-8')
+          
+          version_path = 'language-skills-hub/version.json'
+          release_path = 'tools/lsh-clash-release.cjs'
+          helper = 'language-skills-hub/tests/cq-r9-exact-successor.cjs'
+          builder = 'tools/build-lsh-pages-preview.cjs'
+          intro_test = 'language-skills-hub/tests/christmas-quest-intro.test.cjs'
+          reference_test = 'language-skills-hub/tests/ra09-reference.test.cjs'
+          
+          old_v = from_commit(main, version_path)
+          cq_v = from_commit(d30, version_path)
+          merged = one(cq_v, '81c57a77f01b14c750394a32518c79d1f73facd3a602434cfdba7f3a5f8ae438', 'f3713033d185beb9f8292dc47d239bac3fff86c885a9b052b0ab16a4840dca36')
+          assert merged == one(old_v, '2f8e42bbb640e93627e0d1dbbd7e45ad4cb58130e7becfdddd1b463154e2bc0f', 'c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7')
+          write(version_path, merged)
+          
+          release = from_commit(main, release_path)
+          addition = """
+          // D30 and the published glossary each change one distinct catalogue hash.
+          const d30ManifestSha='f42746afc2239b7fa56134e1211baf6857d43b1d69deeb32281f22035de38275';
+          const combinedVersionSha='0d5c157eac71c2aa463b22e7fb8d63f7b9f4662ea324e053b284e7a424521191';
+          function d30Version(cqVersion){
+           a.equal(sha(cqVersion),d30ManifestSha,'immutable D30 manifest');
+           const merged=once(cqVersion,prior.card,sha256.card);
+           a.equal(sha(merged),combinedVersionSha,'exact D30 and CL clash manifest');
+           return merged;
+          }
+          function assertD30Live(cqVersion){
+           const baseline=baselinePair();
+           a.equal(read(files.card),expectedCard(baseline.card),'CL clash: exact certified card');
+           a.equal(read(files.version),d30Version(cqVersion),'exact D30 and CL clash manifest bytes');
+           return true;
+          }
+          """
+          write(release_path, one(release, 'module.exports={files,', addition+'module.exports={d30Version,assertD30Live,combinedVersionSha,files,'))
+          
+          exact = from_commit(d30, helper)
+          exact = one(exact, 'function assertLive(){', "const clashRelease=require('../../tools/lsh-clash-release.cjs');\nfunction liveVersion(r9Version){return clashRelease.d30Version(currentVersion(r9Version));}\nfunction assertLive(){")
+          exact = one(exact, "a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');", "a.equal(v,liveVersion(previousVersion),'exact CQ D30 plus CL clash');\n clashRelease.assertD30Live(currentVersion(previousVersion));")
+          write(helper,one(exact,'module.exports={BASE,','module.exports={liveVersion,BASE,'))
+          
+          site = from_commit(main, builder)
+          site = one(site, "kind==='version'?clashRelease.sha256.version:cqIntro.sha256[kind]", "kind==='version'?clashRelease.combinedVersionSha:cqIntro.sha256[kind]")
+          site = one(site, "assert.equal(clashRelease.assertLive(),true,'Exact CL clash successor of the immutable CQ intro manifest');", """const d30Manifest=pinnedBytes('e826e2e69bed597f2a22f4971047d115f185882d',cqIntro.files.version).toString('utf8');
+          assert.equal(clashRelease.assertD30Live(d30Manifest),true,'Exact D30 plus CL clash');""")
+          write(builder,site)
+          
+          intro = from_commit(main, intro_test)
+          intro = one(intro, "kind==='version'?clashRelease.sha256.version:release.sha256[kind]", "kind==='version'?clashRelease.combinedVersionSha:release.sha256[kind]")
+          intro = one(intro, "const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=read(clashRelease.files.version).toString('utf8');", """const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=clashRelease.successorVersion(baseline.version);
+           assert.equal(clashRelease.assertD30Live(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);""")
+          intro = one(intro, "assert.equal(cq.sha(baseline.version),release.sha256.version,'retain the original CQ intro manifest pin');", "assert.equal(cq.sha(baseline.version),clashRelease.prior.version,'retain the original CQ intro manifest pin');")
+          write(intro_test,intro)
+          write(reference_test,from_commit(main,reference_test))
+          PY
+          git add -- language-skills-hub/version.json tools/lsh-clash-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
           git diff --cached --check
           node tools/build-cq-modular.cjs --check
           node tools/cq-context-guard.cjs
+          node --test language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/cq-r9-exact-successor.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
           node tools/build-lsh-pages-preview.cjs
           sha256sum --check <<'PINNED'
           c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7  release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+          f3713033d185beb9f8292dc47d239bac3fff86c885a9b052b0ab16a4840dca36  release-preview/site/language-skills-hub/konverzace/muzi-a-zeny/index.html
+          0d5c157eac71c2aa463b22e7fb8d63f7b9f4662ea324e053b284e7a424521191  release-preview/site/language-skills-hub/version.json
           PINNED
