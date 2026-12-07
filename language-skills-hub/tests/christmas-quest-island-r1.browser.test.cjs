@@ -23,7 +23,6 @@ const routes={
  ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
  ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
  ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
- ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
  ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
  ...Object.fromEntries(
   [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3]

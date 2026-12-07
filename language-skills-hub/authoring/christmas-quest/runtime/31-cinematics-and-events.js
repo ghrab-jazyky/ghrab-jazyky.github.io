@@ -120,6 +120,7 @@ function showFinaleFilm(first){
 }
 $('grandFilm').addEventListener('click',()=>showFinaleFilm(false));
 function showVideoIntro(complete,replay=false){
+ let preparedAudio=!replay||state.settings.music?prepareIntroAmbience():null;
  const modal=document.createElement('dialog');
  modal.id='cqVideoIntro';modal.setAttribute('aria-label','Christmas Quest');
  const frame=document.createElement('iframe');
@@ -135,13 +136,18 @@ function showVideoIntro(complete,replay=false){
   events.abort();observer.disconnect();clearTimeout(timer);
   if(modal.open)modal.close();
   modal.remove();
+  releasePreparedAudio(preparedAudio);preparedAudio=null;
  }
- function advance(withSound=false,smooth=false,gameSound=null){
+ function advance(smooth=false,gameSound=null){
   if(signal.aborted||advancing)return;
   if(!writable()){close();return}
   advancing=true;clearTimeout(timer);
-  const after=complete(withSound,gameSound);
-  const finish=()=>{close();if(writable())after?.()};
+  const after=complete(gameSound);
+  const finish=()=>{
+   const audio=preparedAudio;preparedAudio=null;
+   close();
+   if(!writable()||!after?.(audio))releasePreparedAudio(audio);
+  };
   if(!smooth||reduced()){finish();return}
   modal.dataset.stage='atlas';timer=setTimeout(finish,440);
  }
@@ -150,7 +156,7 @@ function showVideoIntro(complete,replay=false){
   if(event.data.type==='ready')clearTimeout(timer);
   if(event.data.type==='complete'){
    const gameSound=typeof event.data.gameSound==='boolean'?event.data.gameSound:null;
-   advance(event.data.withSound===true,event.data.smooth===true,gameSound);
+   advance(event.data.smooth===true,gameSound);
   }
  },{signal});
  window.addEventListener('pagehide',close,{signal});
@@ -161,24 +167,26 @@ function showVideoIntro(complete,replay=false){
  try{modal.showModal()}catch(_){advance();return}
  stopGameAudio();timer=setTimeout(advance,6000);
 }
-function revealAtlas(audio=null){
+function releasePreparedAudio(audio){
+ if(!audio)return;
+ audio.pause();audio.removeAttribute('src');audio.load();
+}
+function revealAtlas(){
  void nav('atlas',false);
- return ()=>{
+ return audio=>{
   if(view!=='atlas')return;
   const title=$('atlasH');title.tabIndex=-1;title.focus({preventScroll:true});
-  if(audio)startAtlasJingle(audio);
-  startMusic();
+  return startMusic(audio??undefined);
  };
 }
 all('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));$('begin').addEventListener('click',()=>{
  if(!writable())return;
  if(state.visitedIntro){nav('atlas');return}
  if(reduced()){if(dispatch('intro')!=='stale')nav('atlas');return}
- const audio=prepareAtlasJingle();
- showVideoIntro((withSound,gameSound)=>{
+ showVideoIntro(gameSound=>{
   if(dispatch('intro',{gameSound})==='stale')return;
   renderConfig();
-  return revealAtlas(withSound?audio:null);
+  return revealAtlas();
  });
 });
 $('replayIntro').addEventListener('click',()=>{

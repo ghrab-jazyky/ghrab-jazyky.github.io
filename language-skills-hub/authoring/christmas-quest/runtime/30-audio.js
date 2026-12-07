@@ -11,7 +11,7 @@ const cueFiles=Object.freeze({
 });
 const ambientFiles=Object.freeze({A1:'audio/A1_zimni_prostredi.mp3',A2:'audio/A2_teple_prostredi.mp3',A3:'audio/A3_ohen.mp3'});
 const lastCueAt=new Map(),legacyEffects=new Set();
-let ctx=null,musicTimer=null,musicIndex=0,legacyNote=null,atlasJingle=null;
+let ctx=null,musicTimer=null,musicIndex=0,legacyNote=null;
 let ambience=null,activeCue=null,ambienceKey=null,pendingD05Award=null,childAudioPaused=false;
 let ambienceFade=null,ambienceTarget=undefined;
 const ambienceUnavailable=new Set();
@@ -28,8 +28,8 @@ function releaseSample(sample){
  audio.load();
  audio.remove();
 }
-function startSample(src,loop,onStop,initialVolume=1){
- const audio=document.createElement('audio'),events=new AbortController();
+function startSample(src,loop,onStop,initialVolume=1,audio=document.createElement('audio')){
+ const events=new AbortController();
  const sample={audio,events};
  audio.hidden=true;audio.preload='none';audio.loop=loop;audio.volume=initialVolume;
  audio.addEventListener('ended',()=>onStop(sample),{signal:events.signal,once:true});
@@ -127,9 +127,8 @@ function fadeAmbience(sample,to,done,target=undefined){
  };
  ambienceFade=setInterval(step,25);
 }
-function startMusic(){
+function startMusic(preparedAudio){
  if(gameAudioBlocked()||!state.settings.music){stopMusic();return}
- if(atlasJingle)return;
  const key=d05AmbientKey(view,activeId,state.checkpoints?.[activeId]);
  if(key===null){stopMusic();return}
  if(ambienceFade!==null&&ambienceTarget===key)return;
@@ -153,14 +152,14 @@ function startMusic(){
    if(ambience!==failed)return;
    clearAmbienceFade();ambience=null;ambienceKey=null;releaseSample(failed);
    if(reason==='mediaError'||reason==='NotSupportedError')ambienceUnavailable.add(key);
-  },0);
+  },0,preparedAudio);
   ambience=sample;
   // Do not spend the fade-in while buffering. WebKit/iOS may ignore
   // element volume; preserve normal playback without promising an iOS fade.
   sample.audio.addEventListener('playing',()=>{
    if(ambience===sample&&ambienceTarget===undefined&&!gameAudioBlocked()&&state.settings.music)fadeAmbience(sample,1);
   },{signal:sample.events.signal,once:true});
-  return;
+  return true;
  }
  if(key!=='legacy')return;
  ambienceKey='legacy';
@@ -179,46 +178,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelD05A
 new MutationObserver(()=>{
  if(document.documentElement.dataset.cqAccess!=='developer'){cancelD05Award();stopGameAudio()}
 }).observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
-function prepareAtlasJingle(){
- // Safari may grant audible playback per media element. A short silent source
- // lets the original start gesture authorize the same element used on the atlas.
+function prepareIntroAmbience(){
+ // Safari can authorize an individual element during the start gesture.
  const audio=new Audio('intro-audio-prime.mp3');
  audio.play().catch(()=>{});
  return audio;
 }
-function startAtlasJingle(audio){
- if(atlasJingle||document.hidden||!writable())return;
- audio.id='cqAtlasJingle';audio.hidden=true;audio.preload='none';
- const events=new AbortController(),signal=events.signal;
- let timer,fade;
- const observer=new MutationObserver(()=>{
-  if(document.documentElement.dataset.cqAccess!=='developer')dispose(false);
- });
- function dispose(resume){
-  if(signal.aborted)return;
-  events.abort();observer.disconnect();clearTimeout(timer);clearInterval(fade);
-  audio.pause();audio.removeAttribute('src');audio.load();audio.remove();atlasJingle=null;
-  if((resume&&view==='atlas'||view==='scene')&&writable())startMusic();
- }
- function fadeOut(){
-  if(signal.aborted||fade)return;
-  if(audio.paused||audio.currentTime===0){dispose(false);return}
-  const started=performance.now(),from=audio.volume;
-  fade=setInterval(()=>{
-   const gain=Math.max(0,1-(performance.now()-started)/420);
-   audio.volume=from*gain;
-   if(!gain)dispose(false);
-  },25);
- }
- atlasJingle={fadeOut};stopGameAudio();
- audio.addEventListener('ended',()=>dispose(true),{signal});
- audio.addEventListener('error',()=>dispose(true),{signal});
- audio.addEventListener('playing',()=>clearTimeout(timer),{signal,once:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)dispose(false)},{signal});
- window.addEventListener('pagehide',()=>dispose(false),{signal});
- observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
- document.body.append(audio);audio.src='atlas-jingle-v1.mp3';
- timer=setTimeout(()=>dispose(true),4000);
- audio.play().catch(()=>dispose(true));
-}
-function fadeAtlasJingle(){atlasJingle?.fadeOut()}

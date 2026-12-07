@@ -11,17 +11,17 @@ const scope='language-skills-hub/konverzace/christmas-quest/';
 const game=scope+'index.html', media=scope+'film.mp4', release='tools/cq-intro-release.cjs';
 const manifest='docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json';
 const uri='data:image/png;base64,QUJDRA==';
-function fixture(t) {
+function fixture(t,id='mp4',asset=media) {
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'cq-guard-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:['ignore','pipe','pipe']}).toString().trim();
   const put=(rel,data)=>{const p=path.join(root,rel);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data);};
   const sha=crypto.createHash('sha256').update('fake-film').digest('hex');
-  const rel=(h=sha)=>`const files=Object.freeze(${JSON.stringify({mp4:media})});\nconst sha256=Object.freeze(${JSON.stringify({mp4:h})});\n`;
+  const rel=(h=sha)=>`const files=Object.freeze(${JSON.stringify({[id]:asset})});\nconst sha256=Object.freeze(${JSON.stringify({[id]:h})});\n`;
   git('init','-q');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
-  put(game,`<img src="${uri}"><img src="${uri}">`);put(media,'fake-film');put(release,rel());
+  put(game,`<img src="${uri}"><img src="${uri}">`);put(asset,'fake-film');put(release,rel());
   git('add','.');git('commit','-qm','baseline');const baselineCommit=git('rev-parse','HEAD');
-  const data={baselineCommit,media:[{id:'mp4',path:media,sha256:sha,bytes:9}]};put(manifest,JSON.stringify(data));
+  const data={baselineCommit,media:[{id,path:asset,sha256:sha,bytes:9}]};put(manifest,JSON.stringify(data));
   return {root,put,data,rel};
 }
 test('legacy duplicates allowed and compact output does not leak payload',t=>{const f=fixture(t),r=audit(f.root);assert.equal(r.status,'PASS');assert.equal(r.total.duplicateOccurrences,1);assert.equal(r.frozenVerified,1);assert.ok(!compact(r).includes('QUJDRA=='));});
@@ -35,3 +35,15 @@ test('current release hash drift is blocked',t=>{const f=fixture(t);f.put(releas
 test('non-base64 media URI detected; CSP source token ignored',()=>{const r=fingerprints(Buffer.from('img-src data:; data:image/svg+xml,%3Csvg%3E'));assert.equal(r.occurrences,1);assert.equal(r.base64Chars,0);});
 test('missing baseline produces bounded BLOCKED exit code 2',t=>{const f=fixture(t);f.data.baselineCommit='a'.repeat(40);f.put(manifest,JSON.stringify(f.data));const r=spawnSync(process.execPath,[path.join(__dirname,'cq-context-guard.cjs'),f.root],{encoding:'utf8'});assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).status,'BLOCKED');assert.equal(r.stderr,'');});
 test('output budget never exceeded',()=>{const r={status:'FAIL',failures:999,issues:Array.from({length:12},()=>({file:'x'.repeat(4000)})),details:Array.from({length:12},()=>({file:'y'.repeat(4000)}))};assert.ok(Buffer.byteLength(compact(r))<=7900);});
+test('explicit retirement verifies the atlas jingle only in pinned history',t=>{
+ const retired=scope+'atlas-jingle-v1.mp3',f=fixture(t,'atlasJingle',retired);
+ f.data.media[0].status='retired D29';
+ f.put(manifest,JSON.stringify(f.data));
+ fs.unlinkSync(path.join(f.root,retired));
+ f.put(release,'const files=Object.freeze({});\nconst sha256=Object.freeze({});\n');
+ const result=audit(f.root);
+ assert.equal(result.status,'PASS');
+ assert.equal(result.retired,1);
+ f.put(retired,'fake-film');
+ assert.ok(audit(f.root).issues.some(issue=>issue.code==='RETIRED_MEDIA_PRESENT'));
+});

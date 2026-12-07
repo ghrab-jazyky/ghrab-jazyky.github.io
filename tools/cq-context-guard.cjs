@@ -54,10 +54,16 @@ function audit(root) {
   const failures = [], details = [];
   const fail = (code, file) => failures.push({code,file});
   if (new Set(manifest.media.map(m=>m.id)).size !== manifest.media.length || frozen.length !== manifest.media.length) fail('MANIFEST_COVERAGE',MANIFEST);
-  let verified = 0;
+  let verified = 0, retired = 0;
   for (const id of frozen) {
     const rel = pinned.files[id], sha = pinned.sha256[id], m = manifest.media.find(e=>e.id===id);
     if (!rel.startsWith(SCOPE) || !/^[a-f0-9]{64}$/.test(sha) || !m || m.path!==rel || m.sha256!==sha) {fail('MANIFEST_DRIFT',rel);continue;}
+    if (id==='atlasJingle' && m.status==='retired D29' && rel===SCOPE+'atlas-jingle-v1.mp3') {
+      if (Object.hasOwn(current.files,id)||Object.values(current.files).includes(rel)||Object.hasOwn(current.sha256,id)||fs.existsSync(path.resolve(root,rel))) fail('RETIRED_MEDIA_PRESENT',rel);
+      else if (hash(run(root,['show',manifest.baselineCommit+':'+rel]))!==sha) fail('RETIRED_HISTORY_DRIFT',rel);
+      else retired++;
+      continue;
+    }
     if (current.files[id]!==rel || current.sha256[id]!==sha) fail('RELEASE_DRIFT',rel);
     try {
       const b = read(root,rel);
@@ -81,7 +87,7 @@ function audit(root) {
     if (before.occurrences||after.occurrences) details.push({file:rel,bytes:workPaths.has(rel)&&fs.existsSync(path.resolve(root,rel))?fs.statSync(path.resolve(root,rel)).size:0,baseline:before.occurrences,current:after.occurrences,base64Chars:after.base64Chars,types:after.types,new:added});
   }
   total.duplicateOccurrences=[...allCounts.values()].reduce((s,n)=>s+Math.max(0,n-1),0);
-  return {status:failures.length?'FAIL':'PASS',baseline:manifest.baselineCommit,frozenExpected:frozen.length,frozenVerified:verified,total,failures:failures.length,issues:failures.slice(0,12),details:details.slice(0,12),omittedDetails:Math.max(0,details.length-12)};
+  return {status:failures.length?'FAIL':'PASS',baseline:manifest.baselineCommit,frozenExpected:frozen.length,frozenVerified:verified,retired,total,failures:failures.length,issues:failures.slice(0,12),details:details.slice(0,12),omittedDetails:Math.max(0,details.length-12)};
 }
 function compact(result) {
   let r={...result};
