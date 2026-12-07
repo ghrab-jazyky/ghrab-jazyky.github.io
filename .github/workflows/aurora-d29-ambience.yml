@@ -1,0 +1,700 @@
+name: Aurora D29 direct winter ambience verification
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d29-ambience.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [static, chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1421ae60ac2777f39ed575d62e8785516e427f6b
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble the D29 candidate and remove the retired MP3
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/D29.patch" <<'D29_PATCH'
+          --- a/docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json
+          +++ b/docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json
+          @@ -67,7 +67,7 @@
+                 "format": "mp3",
+                 "sha256": "c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b",
+                 "bytes": 154687,
+          -      "status": "frozen reference"
+          +      "status": "retired D29"
+               },
+               {
+                 "id": "auroraS01",
+          --- a/language-skills-hub/authoring/christmas-quest/runtime/29-campaign-shell.js
+          +++ b/language-skills-hub/authoring/christmas-quest/runtime/29-campaign-shell.js
+          @@ -27,7 +27,7 @@
+           async function mountMission(id,epoch){if(activeId===id&&active)return active;if(!C.canEnter(state,id)||state.currentCountry!==id)throw Error('Chapter unavailable');disposeMission();const factory=await A.mission(id);if(epoch!==navEpoch)return null;const cleanup=await A.style(id);if(epoch!==navEpoch){cleanup();return null}try{removeStyle=cleanup;activeId=id;const host=Object.freeze({root:$('missionMount'),engine:C,state:()=>state,lang:()=>lang,level:()=>level,view:()=>view,asset:name=>A.asset(id,name),setAsset:(el,name)=>A.setAsset(el,id,name),hydrate:root=>A.hydrate(root,id),act:(type,props)=>{if(activeId!==id||type!=='resetMission')return 'chapterUnavailable';return dispatch(type,{...props,country:id})},missionAct:(type,props,localEffects=true)=>activeId===id&&view==='scene'?dispatch('mission',{country:id,action:{type,...props}},localEffects):'chapterUnavailable',nav,parolAtlas:showParolAtlas,confirm:confirmAction,fullscreenActive,reduced,renderAtlas:()=>{if(view==='atlas')renderAtlas()},startMusic,stopMusic:stopGameAudio,setMissionAudioPaused:paused=>{if(id===activeId&&view==='scene')setD05ChildPaused(paused)},chime,playCue:cue=>{if(id===activeId&&id==='IS')playCue(cue)},cinemaActive:()=>!!cinemaFinish});active=factory(host);return active}catch(e){disposeMission();throw e}}
+           function requestProgressReset(){confirmAction('resetProgressAsk',()=>{if(dispatch('resetProgress')!=='ok')return;navEpoch++;disposeMission();selectedChapter=C.CHAPTERS[0];journalChapter=null;returnView='intro';stopGameAudio();$('cultureDetails').open=false;nav('intro');renderStatic()})}
+           function renderStatic(){document.documentElement.lang=lang;document.title='Christmas Quest · '+t('subtitle');for(const n of all('[data-t]'))if(!n.closest('#missionMount'))n.textContent=t(n.dataset.t);all('.locknote').forEach(n=>n.hidden=!locked);setText('variant',lang.toUpperCase()+' · '+level);show('lockWarning',new URLSearchParams(location.search).has('zamek')&&!locked);text('lockWarning','invalidLock');setText('storageMsg',assetFailed?t('assetError'):storageError?t(storageError):'');renderConfig();applyQuality();if(view==='atlas')renderAtlas();if(view==='scene')active?.refresh(true);if(view==='passport')renderPassport();if(view==='vocab')renderVocab();if(view==='finale')renderBridge();if(view==='help')renderHelp();updateFullscreen()}
+          -function switchView(id,focus){if(view==='atlas'&&id!=='atlas')fadeAtlasJingle();if(view==='finale'&&id!=='finale')stopGrandReveal();if(view!==id)stopGameAudio();view=id;all('.view').forEach(n=>n.hidden=n.id!==id);all('nav button').forEach(n=>n.dataset.go===id?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));window.scrollTo(0,0);$('main').scrollTop=0;if(focus&&id!=='finale'){const h=$(id)?.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+          +function switchView(id,focus){if(view==='finale'&&id!=='finale')stopGrandReveal();if(view!==id)stopGameAudio();view=id;all('.view').forEach(n=>n.hidden=n.id!==id);all('nav button').forEach(n=>n.dataset.go===id?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));window.scrollTo(0,0);$('main').scrollTop=0;if(focus&&id!=='finale'){const h=$(id)?.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+           async function nav(id,focus=true,passportChapter=null){if(!['intro','atlas','scene','passport','settings','help','vocab','finale'].includes(id))return;if(id==='finale'&&!state.completed.length)return;if(id==='scene'&&!C.canEnter(state,state.currentCountry))return;pruneD05Award(id);const epoch=++navEpoch;renderEpoch++;if(['settings','help','vocab'].includes(id)&&!['settings','help','vocab'].includes(view))returnView=view;if(view==='scene'&&(id!=='scene'||activeId!==state.currentCountry)){active?.leave();clearD05ChildPause();stopGameAudio()}if(id==='scene'){try{if(activeId!==state.currentCountry){toast('loadingChapter');await mountMission(state.currentCountry,epoch)}if(epoch!==navEpoch||!active)return;show('toast',false);switchView('scene',false);clearD05ChildPause();active.enter({freshView:travelFresh});travelFresh=false;applyQuality();if(focus){const h=$('scene')?.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}catch(e){console.error(e);if(epoch===navEpoch){disposeMission();switchView('atlas',true);renderAtlas();toast('chapterLoadFail')}}}else{switchView(id,focus);if(id==='atlas'){selectedChapter=nextSelection();renderAtlas()}if(id==='passport'){if(passportChapter&&state.completed.includes(passportChapter))journalChapter=passportChapter;else if(state.currentCountry&&state.completed.includes(state.currentCountry))journalChapter=state.currentCountry;await renderPassport()}if(id==='vocab')await renderVocab();if(id==='help')renderHelp();if(id==='finale'){await renderBridge();if(epoch!==navEpoch)return;if(journey().complete){if(focus)$('grandTitle').focus({preventScroll:true})}else{if(focus){const h=$('cqChapterBridge').querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}$('cqChapterBridge').classList.remove('skipped');show('skipFinal',!reduced());setTimeout(()=>{if(epoch===navEpoch&&view==='finale'&&!journey().complete)show('skipFinal',false)},5000)}}applyQuality()}if(epoch===navEpoch&&state.settings.music&&!document.hidden&&!$('cqFinaleFilm').open&&!$('cqParolAtlas').open&&!$('cqVideoIntro')?.open)startMusic();if(epoch===navEpoch)flushD05Award()}
+           function setLang(v){if(locked||!C.LANG.includes(v))return;dispatch('language',{value:v,lock:locked});lang=v;renderStatic()}
+           function setLevel(v){if(locked||!C.LEVEL.includes(v))return;dispatch('level',{value:v,lock:locked});level=v;renderStatic()}
+          @@ -120,7 +120,7 @@
+            const start=(resume)=>{
+             if(travelPending||dispatch('enter',{country:id})==='chapterUnavailable')return;
+             travelPending=true;
+          -  fadeAtlasJingle();
+          +  stopMusic();
+             travelFresh=true;
+             const enter=()=>nav('scene').finally(()=>{travelPending=false});
+             if(resume)enter();
+          --- a/language-skills-hub/authoring/christmas-quest/runtime/30-audio.js
+          +++ b/language-skills-hub/authoring/christmas-quest/runtime/30-audio.js
+          @@ -11,7 +11,7 @@
+           });
+           const ambientFiles=Object.freeze({A1:'audio/A1_zimni_prostredi.mp3',A2:'audio/A2_teple_prostredi.mp3',A3:'audio/A3_ohen.mp3'});
+           const lastCueAt=new Map(),legacyEffects=new Set();
+          -let ctx=null,musicTimer=null,musicIndex=0,legacyNote=null,atlasJingle=null;
+          +let ctx=null,musicTimer=null,musicIndex=0,legacyNote=null;
+           let ambience=null,activeCue=null,ambienceKey=null,pendingD05Award=null,childAudioPaused=false;
+           let ambienceFade=null,ambienceTarget=undefined;
+           const ambienceUnavailable=new Set();
+          @@ -28,8 +28,8 @@
+            audio.load();
+            audio.remove();
+           }
+          -function startSample(src,loop,onStop,initialVolume=1){
+          - const audio=document.createElement('audio'),events=new AbortController();
+          +function startSample(src,loop,onStop,initialVolume=1,audio=document.createElement('audio')){
+          + const events=new AbortController();
+            const sample={audio,events};
+            audio.hidden=true;audio.preload='none';audio.loop=loop;audio.volume=initialVolume;
+            audio.addEventListener('ended',()=>onStop(sample),{signal:events.signal,once:true});
+          @@ -127,9 +127,8 @@
+            };
+            ambienceFade=setInterval(step,25);
+           }
+          -function startMusic(){
+          +function startMusic(preparedAudio){
+            if(gameAudioBlocked()||!state.settings.music){stopMusic();return}
+          - if(atlasJingle)return;
+            const key=d05AmbientKey(view,activeId,state.checkpoints?.[activeId]);
+            if(key===null){stopMusic();return}
+            if(ambienceFade!==null&&ambienceTarget===key)return;
+          @@ -153,14 +152,14 @@
+              if(ambience!==failed)return;
+              clearAmbienceFade();ambience=null;ambienceKey=null;releaseSample(failed);
+              if(reason==='mediaError'||reason==='NotSupportedError')ambienceUnavailable.add(key);
+          -  },0);
+          +  },0,preparedAudio);
+             ambience=sample;
+             // Do not spend the fade-in while buffering. WebKit/iOS may ignore
+             // element volume; preserve normal playback without promising an iOS fade.
+             sample.audio.addEventListener('playing',()=>{
+              if(ambience===sample&&ambienceTarget===undefined&&!gameAudioBlocked()&&state.settings.music)fadeAmbience(sample,1);
+             },{signal:sample.events.signal,once:true});
+          -  return;
+          +  return true;
+            }
+            if(key!=='legacy')return;
+            ambienceKey='legacy';
+          @@ -179,46 +178,9 @@
+           new MutationObserver(()=>{
+            if(document.documentElement.dataset.cqAccess!=='developer'){cancelD05Award();stopGameAudio()}
+           }).observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
+          -function prepareAtlasJingle(){
+          - // Safari may grant audible playback per media element. A short silent source
+          - // lets the original start gesture authorize the same element used on the atlas.
+          +function prepareIntroAmbience(){
+          + // Safari can authorize an individual element during the start gesture.
+            const audio=new Audio('intro-audio-prime.mp3');
+            audio.play().catch(()=>{});
+            return audio;
+           }
+          -function startAtlasJingle(audio){
+          - if(atlasJingle||document.hidden||!writable())return;
+          - audio.id='cqAtlasJingle';audio.hidden=true;audio.preload='none';
+          - const events=new AbortController(),signal=events.signal;
+          - let timer,fade;
+          - const observer=new MutationObserver(()=>{
+          -  if(document.documentElement.dataset.cqAccess!=='developer')dispose(false);
+          - });
+          - function dispose(resume){
+          -  if(signal.aborted)return;
+          -  events.abort();observer.disconnect();clearTimeout(timer);clearInterval(fade);
+          -  audio.pause();audio.removeAttribute('src');audio.load();audio.remove();atlasJingle=null;
+          -  if((resume&&view==='atlas'||view==='scene')&&writable())startMusic();
+          - }
+          - function fadeOut(){
+          -  if(signal.aborted||fade)return;
+          -  if(audio.paused||audio.currentTime===0){dispose(false);return}
+          -  const started=performance.now(),from=audio.volume;
+          -  fade=setInterval(()=>{
+          -   const gain=Math.max(0,1-(performance.now()-started)/420);
+          -   audio.volume=from*gain;
+          -   if(!gain)dispose(false);
+          -  },25);
+          - }
+          - atlasJingle={fadeOut};stopGameAudio();
+          - audio.addEventListener('ended',()=>dispose(true),{signal});
+          - audio.addEventListener('error',()=>dispose(true),{signal});
+          - audio.addEventListener('playing',()=>clearTimeout(timer),{signal,once:true});
+          - document.addEventListener('visibilitychange',()=>{if(document.hidden)dispose(false)},{signal});
+          - window.addEventListener('pagehide',()=>dispose(false),{signal});
+          - observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-cq-access']});
+          - document.body.append(audio);audio.src='atlas-jingle-v1.mp3';
+          - timer=setTimeout(()=>dispose(true),4000);
+          - audio.play().catch(()=>dispose(true));
+          -}
+          -function fadeAtlasJingle(){atlasJingle?.fadeOut()}
+          --- a/language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js
+          +++ b/language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js
+          @@ -120,6 +120,7 @@
+           }
+           $('grandFilm').addEventListener('click',()=>showFinaleFilm(false));
+           function showVideoIntro(complete,replay=false){
+          + let preparedAudio=!replay||state.settings.music?prepareIntroAmbience():null;
+            const modal=document.createElement('dialog');
+            modal.id='cqVideoIntro';modal.setAttribute('aria-label','Christmas Quest');
+            const frame=document.createElement('iframe');
+          @@ -135,13 +136,18 @@
+             events.abort();observer.disconnect();clearTimeout(timer);
+             if(modal.open)modal.close();
+             modal.remove();
+          +  releasePreparedAudio(preparedAudio);preparedAudio=null;
+            }
+          - function advance(withSound=false,smooth=false,gameSound=null){
+          + function advance(smooth=false,gameSound=null){
+             if(signal.aborted||advancing)return;
+             if(!writable()){close();return}
+             advancing=true;clearTimeout(timer);
+          -  const after=complete(withSound,gameSound);
+          -  const finish=()=>{close();if(writable())after?.()};
+          +  const after=complete(gameSound);
+          +  const finish=()=>{
+          +   const audio=preparedAudio;preparedAudio=null;
+          +   close();
+          +   if(!writable()||!after?.(audio))releasePreparedAudio(audio);
+          +  };
+             if(!smooth||reduced()){finish();return}
+             modal.dataset.stage='atlas';timer=setTimeout(finish,440);
+            }
+          @@ -150,7 +156,7 @@
+             if(event.data.type==='ready')clearTimeout(timer);
+             if(event.data.type==='complete'){
+              const gameSound=typeof event.data.gameSound==='boolean'?event.data.gameSound:null;
+          -   advance(event.data.withSound===true,event.data.smooth===true,gameSound);
+          +   advance(event.data.smooth===true,gameSound);
+             }
+            },{signal});
+            window.addEventListener('pagehide',close,{signal});
+          @@ -161,24 +167,26 @@
+            try{modal.showModal()}catch(_){advance();return}
+            stopGameAudio();timer=setTimeout(advance,6000);
+           }
+          -function revealAtlas(audio=null){
+          +function releasePreparedAudio(audio){
+          + if(!audio)return;
+          + audio.pause();audio.removeAttribute('src');audio.load();
+          +}
+          +function revealAtlas(){
+            void nav('atlas',false);
+          - return ()=>{
+          + return audio=>{
+             if(view!=='atlas')return;
+             const title=$('atlasH');title.tabIndex=-1;title.focus({preventScroll:true});
+          -  if(audio)startAtlasJingle(audio);
+          -  startMusic();
+          +  return startMusic(audio??undefined);
+            };
+           }
+           all('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));$('begin').addEventListener('click',()=>{
+            if(!writable())return;
+            if(state.visitedIntro){nav('atlas');return}
+            if(reduced()){if(dispatch('intro')!=='stale')nav('atlas');return}
+          - const audio=prepareAtlasJingle();
+          - showVideoIntro((withSound,gameSound)=>{
+          + showVideoIntro(gameSound=>{
+             if(dispatch('intro',{gameSound})==='stale')return;
+             renderConfig();
+          -  return revealAtlas(withSound?audio:null);
+          +  return revealAtlas();
+            });
+           });
+           $('replayIntro').addEventListener('click',()=>{
+          --- a/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-d05-evidence.browser.test.cjs
+          @@ -14,6 +14,11 @@
+           const gate='lsh:temporary-test-lock:developer:v1';
+           const progress='lsh.cq.progress.v3';
+           const frameSelector='#cqVideoIntro iframe';
+          +const winterAudio='audio[loop][src$="A1_zimni_prostredi.mp3"]';
+          +const winterPlaying=page=>page.waitForFunction(selector=>{
+          + const audio=document.querySelector(selector);
+          + return audio&&!audio.paused&&audio.currentTime>0.15;
+          +},winterAudio);
+           const routes={
+            ['/'+files.game]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.game))],
+            ['/'+files.player]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.player))],
+          @@ -23,7 +28,6 @@
+            ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
+            ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
+            ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
+          - ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
+            ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
+            ...Object.fromEntries(
+             [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3]
+          @@ -101,6 +105,7 @@
+                return frame;
+               };
+               await exercise({context,page,requests,unlock,open,pass});
+          +    assert.ok(requests.every(url=>!url.endsWith('/atlas-jingle-v1.mp3')),label+' retired jingle request');
+               assert.deepEqual(errors,[],label+' browser errors');
+               // WebKit reports media-control resources as same-origin blob URLs.
+               const external=requests.filter(url=>!url.startsWith(origin+'/')&&!url.startsWith('blob:'+origin+'/')&&!/^(about|data):/.test(url));
+          @@ -199,25 +204,26 @@
+              assert.equal(await film.evaluate(video=>video.muted),false);
+              assert.ok(requests.some(url=>new URL(url).pathname.endsWith('/intro-v1.2.webm')));
+              await checkLayout(frame);
+          -   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+          +   assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
+              await page.locator('#cqVideoIntro[data-stage="atlas"]').waitFor({timeout:20000});
+          -   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+          +   assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
+              await pass();
+              await page.locator(frameSelector).waitFor({state:'detached'});
+              const played=await page.evaluate(()=>window.cqTestIntroEnd);
+              assert.ok(played?.[0]>=10&&played[1]<10.1,JSON.stringify(played));
+              assert.equal(await page.locator(frameSelector).count(),0);
+          -   await page.waitForFunction(()=>document.querySelector('#cqAtlasJingle')?.currentTime>0.15);
+          +   await winterPlaying(page);
+              await checkGameSound(page,true,true);
+          -   assert.ok(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')));
+          +   assert.ok(requests.some(url=>url.endsWith('/'+files.auroraA1)));
+              await page.locator('#travel').click();
+          -   await page.locator('#cqAtlasJingle').waitFor({state:'detached',timeout:1700});
+              await page.locator('#scene').waitFor();
+          -   const playedRequests=requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length;
+          +   await winterPlaying(page);
+          +   assert.equal(await page.locator(winterAudio).count(),1);
+              await page.locator('nav [data-go="atlas"]').click();
+              await pass();
+          -   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
+          -   assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+          +   await winterPlaying(page);
+          +   assert.equal(await page.locator(winterAudio).count(),1);
+          +
+              assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),true);
+              await page.reload();
+              await page.locator('#intro #begin').click();
+          @@ -234,7 +240,8 @@
+              await frame.locator('#skip').click();
+              await pass();
+              await checkGameSound(page,true,true);
+          -   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
+          +   await winterPlaying(page);
+          +   assert.equal(await page.locator(winterAudio).count(),1);
+              assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
+             });
+           
+          @@ -254,8 +261,8 @@
+               await frame.locator('#skip').tap();
+               await pass();
+               await checkGameSound(page,false,false);
+          -    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+          -    assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+          + 
+          +    assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
+              });
+             }
+           
+          @@ -266,6 +273,7 @@
+              await frame.locator('#gate-skip').click();
+              await pass();
+              await checkGameSound(page,true,false);
+          +   await winterPlaying(page);
+              assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
+             });
+             await scenario('missing media falls back while retaining the sound choice',{},async({context,page,unlock,open,pass})=>{
+          @@ -275,7 +283,7 @@
+              await frame.locator('#start-sound').click();
+              await pass();
+              await checkGameSound(page,true,true);
+          -   assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+          +   await winterPlaying(page);
+             });
+             await scenario('missing player fallback',{},async({context,page,unlock,pass})=>{
+              await context.route(/intro-v1\.2\.html(\?|$)/,route=>route.fulfill({status:404}));
+          --- a/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-intro.browser.test.cjs
+          @@ -14,6 +14,11 @@
+           const gate='lsh:temporary-test-lock:developer:v1';
+           const progress='lsh.cq.progress.v3';
+           const frameSelector='#cqVideoIntro iframe';
+          +const winterAudio='audio[loop][src$="A1_zimni_prostredi.mp3"]';
+          +const winterPlaying=page=>page.waitForFunction(selector=>{
+          + const audio=document.querySelector(selector);
+          + return audio&&!audio.paused&&audio.currentTime>0.15;
+          +},winterAudio);
+           const routes={
+            ['/'+files.game]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.game))],
+            ['/'+files.player]:['text/html; charset=utf-8',fs.readFileSync(path.join(repo,files.player))],
+          @@ -23,7 +28,6 @@
+            ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
+            ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
+            ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
+          - ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
+            ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
+            ...Object.fromEntries(
+             [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3]
+          @@ -99,6 +103,7 @@
+                return frame;
+               };
+               await exercise({context,page,requests,unlock,open,pass});
+          +    assert.ok(requests.every(url=>!url.endsWith('/atlas-jingle-v1.mp3')),label+' retired jingle request');
+               assert.deepEqual(errors,[],label+' browser errors');
+               // WebKit reports media-control resources as same-origin blob URLs.
+               const external=requests.filter(url=>!url.startsWith(origin+'/')&&!url.startsWith('blob:'+origin+'/')&&!/^(about|data):/.test(url));
+          @@ -197,25 +202,26 @@
+              assert.equal(await film.evaluate(video=>video.muted),false);
+              assert.ok(requests.some(url=>new URL(url).pathname.endsWith('/intro-v1.2.webm')));
+              await checkLayout(frame);
+          -   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+          +   assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
+              await page.locator('#cqVideoIntro[data-stage="atlas"]').waitFor({timeout:20000});
+          -   assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+          +   assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
+              await pass();
+              await page.locator(frameSelector).waitFor({state:'detached'});
+              const played=await page.evaluate(()=>window.cqTestIntroEnd);
+              assert.ok(played?.[0]>=10&&played[1]<10.1,JSON.stringify(played));
+              assert.equal(await page.locator(frameSelector).count(),0);
+          -   await page.waitForFunction(()=>document.querySelector('#cqAtlasJingle')?.currentTime>0.15);
+          +   await winterPlaying(page);
+              await checkGameSound(page,true,true);
+          -   assert.ok(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')));
+          +   assert.ok(requests.some(url=>url.endsWith('/'+files.auroraA1)));
+              await page.locator('#travel').click();
+          -   await page.locator('#cqAtlasJingle').waitFor({state:'detached',timeout:1700});
+              await page.locator('#scene').waitFor();
+          -   const playedRequests=requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length;
+          +   await winterPlaying(page);
+          +   assert.equal(await page.locator(winterAudio).count(),1);
+              await page.locator('nav [data-go="atlas"]').click();
+              await pass();
+          -   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
+          -   assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+          +   await winterPlaying(page);
+          +   assert.equal(await page.locator(winterAudio).count(),1);
+          +
+              assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),true);
+              await page.reload();
+              await page.locator('#intro #begin').click();
+          @@ -232,7 +238,8 @@
+              await frame.locator('#skip').click();
+              await pass();
+              await checkGameSound(page,true,true);
+          -   assert.equal(requests.filter(url=>url.endsWith('/atlas-jingle-v1.mp3')).length,playedRequests);
+          +   await winterPlaying(page);
+          +   assert.equal(await page.locator(winterAudio).count(),1);
+              assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
+             });
+           
+          @@ -252,8 +259,8 @@
+               await frame.locator('#skip').tap();
+               await pass();
+               await checkGameSound(page,false,false);
+          -    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+          -    assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
+          + 
+          +    assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
+              });
+             }
+           
+          @@ -264,6 +271,7 @@
+              await frame.locator('#gate-skip').click();
+              await pass();
+              await checkGameSound(page,true,false);
+          +   await winterPlaying(page);
+              assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
+             });
+             await scenario('missing media falls back while retaining the sound choice',{},async({context,page,unlock,open,pass})=>{
+          @@ -273,7 +281,7 @@
+              await frame.locator('#start-sound').click();
+              await pass();
+              await checkGameSound(page,true,true);
+          -   assert.equal(await page.locator('#cqAtlasJingle').count(),0);
+          +   await winterPlaying(page);
+             });
+             for(const [locale,heading,soundLabel,skipLabel] of [
+              ['es','Antes de empezar el viaje','Continuar con sonido','Saltar introducción'],
+          --- a/language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs
+          @@ -23,7 +23,6 @@
+            ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
+            ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
+            ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
+          - ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
+            ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
+            ...Object.fromEntries(
+             [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3]
+          --- a/language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-island-r2.browser.test.cjs
+          @@ -23,7 +23,6 @@
+            ['/'+files.finaleWebm]:['video/webm',fs.readFileSync(path.join(repo,files.finaleWebm))],
+            ['/'+files.parolAtlasMp4]:['video/mp4',fs.readFileSync(path.join(repo,files.parolAtlasMp4))],
+            ['/'+files.parolAtlasWebm]:['video/webm',fs.readFileSync(path.join(repo,files.parolAtlasWebm))],
+          - ['/'+files.atlasJingle]:['audio/mpeg',fs.readFileSync(path.join(repo,files.atlasJingle))],
+            ['/'+files.introAudioPrime]:['audio/mpeg',fs.readFileSync(path.join(repo,files.introAudioPrime))],
+            ...Object.fromEntries(
+             [files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3]
+          --- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          +++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          @@ -335,9 +335,9 @@
+           function atD24(file){
+            return cp.execFileSync('git',['show',D24_COMMIT+':'+file],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+           }
+          -function restoreSourceScript(current,prior,source){
+          +function restoreSourceScript(current,prior,source,newSource){
+            const tags=/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g;
+          - const oldSource=atD24(source),newSource=read(source);
+          + const oldSource=atD24(source);
+            const original=[...prior.matchAll(tags)].find(match=>match[1].includes(oldSource));
+            const updated=[...current.matchAll(tags)].find(match=>match[1].includes(newSource));
+            a.ok(original&&updated,'both exact localized script fragments are embedded');
+          @@ -345,14 +345,19 @@
+            a.equal(policy(current).split(token(updated[1])).length,2,'updated CSP digest occurs once');
+            return current.replace(updated[0],()=>original[0]).replace(token(updated[1]),()=>token(original[1]));
+           }
+          +function atD25(file){
+          + return cp.execFileSync('git',['show','d1a3c7a07e99b7fb59d1e0a4330da08bc1415354:'+file],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+          +}
+           function assertD25Intro(html,player,previous){
+            a.equal(sha(html),D25_GAME,'exact independent D25 game SHA');
+            a.equal(sha(player),D25_PLAYER,'exact independent D25 player SHA');
+            const baseline=atD24(game),oldPlayer=atD24(intro.files.player);
+          - const restored=restoreSourceScript(html,baseline,'language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js')
+          + const adapter='language-skills-hub/authoring/christmas-quest/runtime/31-cinematics-and-events.js';
+          + const restored=restoreSourceScript(html,baseline,adapter,atD25(adapter))
+             .replace('name="cq-build" content="0.12.0"','name="cq-build" content="0.11.0"');
+            a.equal(restored,baseline,'only the intro adapter, game version metadata and its CSP digest differ');
+          - a.equal(restoreSourceScript(player,oldPlayer,'language-skills-hub/authoring/christmas-quest/intro/player.js'),oldPlayer,'only the player script and its CSP digest differ');
+          + const source='language-skills-hub/authoring/christmas-quest/intro/player.js';
+          + a.equal(restoreSourceScript(player,oldPlayer,source,atD25(source)),oldPlayer,'only the player script and its CSP digest differ');
+            return assertD24Ethiopia(restored,previous);
+           }
+           
+          @@ -379,6 +384,27 @@
+            return assertD25Intro(prior,player,previous);
+           }
+           
+          +const D29_GAME='e8c4e1e2fa8fa3e811a289bc87673cf422db8d78cfec03ca22a70b9f13ccc745';
+          +function atD27(file){
+          + return cp.execFileSync('git',['show','a249e65263c10eb8f976f448d468d78b37be8d2f:'+file],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+          +}
+          +function assertD29Ambience(html,player,previous){
+          + a.equal(sha(html),D29_GAME,'exact independent D29 game SHA');
+          + const baseline=atD27(game), live=runtime(html), prior=runtime(baseline);
+          + let restored=live;
+          + for(const fragment of ['29-campaign-shell.js','30-audio.js','31-cinematics-and-events.js']){
+          +  const file='language-skills-hub/authoring/christmas-quest/runtime/'+fragment;
+          +  const source=read(file);
+          +  a.equal(restored.split(source).length,2,'one exact modified fragment '+file);
+          +  restored=restored.replace(source,()=>atD27(file));
+          + }
+          + a.equal(restored,prior,'D29 runtime differs only in the three audio handoff fragments');
+          + const tag=token(live);
+          + a.equal(policy(html).split(tag).length,2,'one exact D29 runtime CSP digest');
+          + a.equal(html.replace(live,()=>prior).replace(tag,()=>token(prior)),baseline,'D29 shell preserved');
+          + return assertD26Focus(baseline,player,previous);
+          +}
+          +
+           function assertLive(){
+            const html=read(game),v=read(version);
+            const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+          @@ -389,9 +415,12 @@
+             a.equal(intro.sha256.auroraI01,D27_I01_SHA);
+             a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),D27_I01_SHA);
+             a.ok(intro.publicPaths.includes(intro.files.auroraI01));
+          -  a.equal(sha(html),D26_GAME,'D27 retains the exact D26 runtime');
+          +  a.equal(sha(html),D29_GAME,'D29 cannot downgrade or repin the runtime');
+          +  const retired='language-skills-hub/konverzace/christmas-quest/atlas-jingle-v1.mp3';
+          +  a.ok(!intro.publicPaths.includes(retired)&&!fs.existsSync(path.join(root,retired)),'retired atlas jingle excluded');
+          +  a.doesNotMatch(html,/atlas-jingle-v1\.mp3/);
+            }else{
+          -  a.ok(![D25_GAME,D26_GAME].includes(sha(html)),'D25/D26 require exact I01 media pins');
+          +  a.ok(![D25_GAME,D26_GAME,D29_GAME].includes(sha(html)),'D25 and later require exact I01 media pins');
+            }
+            if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+            const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+          @@ -399,9 +428,9 @@
+            assertPair(previous,previousVersion);
+            a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+            a.equal(v,currentVersion(previousVersion),'only CQ runtime hash changes in the manifest');
+          - if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD26Focus(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+          + if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD29Ambience(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+            else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+            for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+            return true;
+           }
+          -module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia,atD24,assertD25Intro,assertD26Focus};
+          +module.exports={BASE,OLD,FORWARD,FORWARD_BLOB,CHILD,VERSION,sha,blob,token,runtime,policy,historicalGame,historicalVersion,successorVersion,currentVersion,assertPair,assertLive,assertD05Children,assertPilot,d05Game,assertD15,d11Game,d15Game,assertD16Vocabulary,d16Game,assertD17Atlas,d17Game,assertD18Mexico,d18Game,assertD19Spain,d19Game,assertD20Philippines,d20Game,assertD21Colombia,d21Game,assertD22Japan,d22Game,assertD23Australia,d23Game,assertD24Ethiopia,atD24,assertD25Intro,assertD26Focus,atD27};
+          --- a/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+          +++ b/language-skills-hub/tests/cq-r9-exact-successor.test.cjs
+          @@ -131,7 +131,7 @@
+           test('D27 retains the exact D26 canvas focus fix and historical D25 proof',()=>{
+            const previous=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+            const player=read('language-skills-hub/konverzace/christmas-quest/intro-v1.2.html');
+          - const html=read(game);
+          + const html=C.atD27(game);
+            a.equal(C.assertD26Focus(html,player,previous),true);
+            a.throws(()=>C.assertD26Focus(html+'<!-- coordinated repin -->',player,previous),/exact independent D26 game SHA/);
+           });
+          --- a/tools/cq-context-guard.cjs
+          +++ b/tools/cq-context-guard.cjs
+          @@ -54,10 +54,16 @@
+             const failures = [], details = [];
+             const fail = (code, file) => failures.push({code,file});
+             if (new Set(manifest.media.map(m=>m.id)).size !== manifest.media.length || frozen.length !== manifest.media.length) fail('MANIFEST_COVERAGE',MANIFEST);
+          -  let verified = 0;
+          +  let verified = 0, retired = 0;
+             for (const id of frozen) {
+               const rel = pinned.files[id], sha = pinned.sha256[id], m = manifest.media.find(e=>e.id===id);
+               if (!rel.startsWith(SCOPE) || !/^[a-f0-9]{64}$/.test(sha) || !m || m.path!==rel || m.sha256!==sha) {fail('MANIFEST_DRIFT',rel);continue;}
+          +    if (id==='atlasJingle' && m.status==='retired D29' && rel===SCOPE+'atlas-jingle-v1.mp3') {
+          +      if (Object.hasOwn(current.files,id)||Object.values(current.files).includes(rel)||Object.hasOwn(current.sha256,id)||fs.existsSync(path.resolve(root,rel))) fail('RETIRED_MEDIA_PRESENT',rel);
+          +      else if (hash(run(root,['show',manifest.baselineCommit+':'+rel]))!==sha) fail('RETIRED_HISTORY_DRIFT',rel);
+          +      else retired++;
+          +      continue;
+          +    }
+               if (current.files[id]!==rel || current.sha256[id]!==sha) fail('RELEASE_DRIFT',rel);
+               try {
+                 const b = read(root,rel);
+          @@ -81,7 +87,7 @@
+               if (before.occurrences||after.occurrences) details.push({file:rel,bytes:workPaths.has(rel)&&fs.existsSync(path.resolve(root,rel))?fs.statSync(path.resolve(root,rel)).size:0,baseline:before.occurrences,current:after.occurrences,base64Chars:after.base64Chars,types:after.types,new:added});
+             }
+             total.duplicateOccurrences=[...allCounts.values()].reduce((s,n)=>s+Math.max(0,n-1),0);
+          -  return {status:failures.length?'FAIL':'PASS',baseline:manifest.baselineCommit,frozenExpected:frozen.length,frozenVerified:verified,total,failures:failures.length,issues:failures.slice(0,12),details:details.slice(0,12),omittedDetails:Math.max(0,details.length-12)};
+          +  return {status:failures.length?'FAIL':'PASS',baseline:manifest.baselineCommit,frozenExpected:frozen.length,frozenVerified:verified,retired,total,failures:failures.length,issues:failures.slice(0,12),details:details.slice(0,12),omittedDetails:Math.max(0,details.length-12)};
+           }
+           function compact(result) {
+             let r={...result};
+          --- a/tools/cq-context-guard.test.cjs
+          +++ b/tools/cq-context-guard.test.cjs
+          @@ -11,17 +11,17 @@
+           const game=scope+'index.html', media=scope+'film.mp4', release='tools/cq-intro-release.cjs';
+           const manifest='docs/christmas-quest/aurora/AURORA_MEDIA_MANIFEST.json';
+           const uri='data:image/png;base64,QUJDRA==';
+          -function fixture(t) {
+          +function fixture(t,id='mp4',asset=media) {
+             const root=fs.mkdtempSync(path.join(os.tmpdir(),'cq-guard-'));
+             t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+             const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:['ignore','pipe','pipe']}).toString().trim();
+             const put=(rel,data)=>{const p=path.join(root,rel);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data);};
+             const sha=crypto.createHash('sha256').update('fake-film').digest('hex');
+          -  const rel=(h=sha)=>`const files=Object.freeze(${JSON.stringify({mp4:media})});\nconst sha256=Object.freeze(${JSON.stringify({mp4:h})});\n`;
+          +  const rel=(h=sha)=>`const files=Object.freeze(${JSON.stringify({[id]:asset})});\nconst sha256=Object.freeze(${JSON.stringify({[id]:h})});\n`;
+             git('init','-q');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+          -  put(game,`<img src="${uri}"><img src="${uri}">`);put(media,'fake-film');put(release,rel());
+          +  put(game,`<img src="${uri}"><img src="${uri}">`);put(asset,'fake-film');put(release,rel());
+             git('add','.');git('commit','-qm','baseline');const baselineCommit=git('rev-parse','HEAD');
+          -  const data={baselineCommit,media:[{id:'mp4',path:media,sha256:sha,bytes:9}]};put(manifest,JSON.stringify(data));
+          +  const data={baselineCommit,media:[{id,path:asset,sha256:sha,bytes:9}]};put(manifest,JSON.stringify(data));
+             return {root,put,data,rel};
+           }
+           test('legacy duplicates allowed and compact output does not leak payload',t=>{const f=fixture(t),r=audit(f.root);assert.equal(r.status,'PASS');assert.equal(r.total.duplicateOccurrences,1);assert.equal(r.frozenVerified,1);assert.ok(!compact(r).includes('QUJDRA=='));});
+          @@ -35,3 +35,15 @@
+           test('non-base64 media URI detected; CSP source token ignored',()=>{const r=fingerprints(Buffer.from('img-src data:; data:image/svg+xml,%3Csvg%3E'));assert.equal(r.occurrences,1);assert.equal(r.base64Chars,0);});
+           test('missing baseline produces bounded BLOCKED exit code 2',t=>{const f=fixture(t);f.data.baselineCommit='a'.repeat(40);f.put(manifest,JSON.stringify(f.data));const r=spawnSync(process.execPath,[path.join(__dirname,'cq-context-guard.cjs'),f.root],{encoding:'utf8'});assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).status,'BLOCKED');assert.equal(r.stderr,'');});
+           test('output budget never exceeded',()=>{const r={status:'FAIL',failures:999,issues:Array.from({length:12},()=>({file:'x'.repeat(4000)})),details:Array.from({length:12},()=>({file:'y'.repeat(4000)}))};assert.ok(Buffer.byteLength(compact(r))<=7900);});
+          +test('explicit retirement verifies the atlas jingle only in pinned history',t=>{
+          + const retired=scope+'atlas-jingle-v1.mp3',f=fixture(t,'atlasJingle',retired);
+          + f.data.media[0].status='retired D29';
+          + f.put(manifest,JSON.stringify(f.data));
+          + fs.unlinkSync(path.join(f.root,retired));
+          + f.put(release,'const files=Object.freeze({});\nconst sha256=Object.freeze({});\n');
+          + const result=audit(f.root);
+          + assert.equal(result.status,'PASS');
+          + assert.equal(result.retired,1);
+          + f.put(retired,'fake-film');
+          + assert.ok(audit(f.root).issues.some(issue=>issue.code==='RETIRED_MEDIA_PRESENT'));
+          +});
+          --- a/tools/cq-intro-release.cjs
+          +++ b/tools/cq-intro-release.cjs
+          @@ -11,7 +11,6 @@
+             "parolAtlasMp4": "language-skills-hub/konverzace/christmas-quest/parol-atlas-v1.mp4",
+             "parolAtlasWebm": "language-skills-hub/konverzace/christmas-quest/parol-atlas-v1.webm",
+             "introAudioPrime": "language-skills-hub/konverzace/christmas-quest/intro-audio-prime.mp3",
+          -  "atlasJingle": "language-skills-hub/konverzace/christmas-quest/atlas-jingle-v1.mp3",
+             "changelog": "language-skills-hub/data/teacher-changelog.json",
+             "auroraS01": "language-skills-hub/konverzace/christmas-quest/audio/S01_nalez.mp3",
+             "auroraS03": "language-skills-hub/konverzace/christmas-quest/audio/S03_chyba.mp3",
+          @@ -144,7 +143,6 @@
+             "parolAtlasMp4": "bad0897811cd4f621819d94e0955bac1fe06ae8eea4a50f68d1c5905ffc11fce",
+             "parolAtlasWebm": "07015b97e42aacb6813450ac10b1df65913e97a4938fedffca2c7c4b81f933cb",
+             "introAudioPrime": "7a1677bbe28e45e514f41fb8bb558461bcebee2d9b4adaaf4caced5bf886750f",
+          -  "atlasJingle": "c1da5b40589911e21ffc9d1ea342aeb5bd19e58b6b157e5a9702a0b732f8c84b",
+             "changelog": "b7ca87a29b05f43be22e6a51cf8d54a6ebf236647d8fb363a7ebecd4ea6f9c60",
+             "auroraS01": "3e71d9217fa2822fb78853dad486b8d5a4a5c05a501dbbc6fbde60c1bbf1345c",
+             "auroraS03": "c1daf58eb52af75c739e64a2b5d9caac0753688b8ed69e045f6ee7ec6447d895",
+          @@ -269,5 +267,5 @@
+           });
+           const historicalCommit='ebc0b08961aede42133271f5d98c57cc78f1437a';
+           const historicalGameSha256='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
+          -const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.atlasJingle,files.introAudioPrime,files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3,...Object.keys(files).filter(k=>k.startsWith('modImage_')).map(k=>files[k])]);
+          +const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.introAudioPrime,files.auroraS01,files.auroraS03,files.auroraS04,files.auroraA1,files.auroraI02,files.auroraI01,files.auroraS02,files.auroraS05,files.auroraS06,files.auroraS07,files.auroraA2,files.auroraA3,...Object.keys(files).filter(k=>k.startsWith('modImage_')).map(k=>files[k])]);
+           module.exports={files,sha256,historicalCommit,historicalGameSha256,publicPaths};
+          D29_PATCH
+          git apply --check "$RUNNER_TEMP/D29.patch"
+          git apply "$RUNNER_TEMP/D29.patch"
+          git switch -c cq/aurora-d29-local
+          git rm -- language-skills-hub/konverzace/christmas-quest/atlas-jingle-v1.mp3
+          node tools/build-cq-modular.cjs --write
+          sha256sum --check <<'PINNED'
+          e8c4e1e2fa8fa3e811a289bc87673cf422db8d78cfec03ca22a70b9f13ccc745  language-skills-hub/konverzace/christmas-quest/index.html
+          b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28  language-skills-hub/konverzace/christmas-quest/intro-v1.2.html
+          c4dc0f3c3614367a8bcd457459da1ede4c5df290d0ddc055bd9eddb9be0759b6  language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3
+          PINNED
+          git diff --check
+      - name: Check frozen media, exact build and published file list
+        if: matrix.check == 'static'
+        run: |
+          set -euo pipefail
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node --test tools/build-cq-modular.test.cjs tools/cq-context-guard.test.cjs
+          status=0
+          node --test --test-reporter=tap $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/d29-static.log" 2>&1 || status=$?
+          sed -n '/^not ok/,+15p' "$RUNNER_TEMP/d29-static.log"
+          tail -10 "$RUNNER_TEMP/d29-static.log"
+          test "$status" = 0
+          node tools/build-lsh-pages-preview.cjs
+          test -z "$(find . -path './.git' -prune -o -name atlas-jingle-v1.mp3 -print -quit)"
+      - name: Install browser
+        if: matrix.check != 'static'
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.check }}
+      - name: Verify the intro, direct A1, mute, replay and Island regressions
+        if: matrix.check != 'static'
+        env:
+          CQ_INTRO_ENGINE: ${{ matrix.check }}
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          set -euo pipefail
+          for test in christmas-quest-intro.browser.test.cjs christmas-quest-d05-evidence.browser.test.cjs christmas-quest-island-r1.browser.test.cjs christmas-quest-island-r2.browser.test.cjs; do
+            status=0
+            node --test "language-skills-hub/tests/$test" > "$RUNNER_TEMP/d29-browser.log" 2>&1 || status=$?
+            awk 'length($0) < 550' "$RUNNER_TEMP/d29-browser.log" | tail -65
+            test "$status" -eq 0
+          done
