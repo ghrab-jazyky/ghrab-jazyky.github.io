@@ -146,3 +146,15 @@ Ponechat tutéž hudební nahrávku při prvním zvukovém otevření atlasu. D�
 Lokální technický pokus spojil samostatně nakreslenou trasu s původním střihem do jednoho MP4 s H.264 a AAC. Výstup má 259 710 B. Korelace dekódované zvukové stopy s původním střihem je 0,999366 při převodu na mono 24 kHz. Pokus dokládá použitelnost způsobu sestavení. Produkční animaci je ještě třeba navrhnout, schválit a prohlížečově ověřit, zvlášť ve fyzickém Safari. Přejímka má dále ověřit první otevření, tichý start, opakování, přeskočení, rychlý vstup do Islandu a funkční podkres při selhání média. Původní MP3 nesmí být samostatnou položkou výsledného publikačního balíku. Stávající historické publikace mají samostatný rozsah.
 
 Při požadavku na zachování současného balení by byl přímým dokladem výslovný souhlas oprávněného držitele s distribucí této konkrétní nahrávky v rozdělení, které hra používá. V1 zůstává otevřený.
+
+
+### D30 – schválené rolničky v animaci atlasu, 7. 12. 2026
+
+Vlastník schválil začlenění původní nahrávky Grand_Project do nové autorské animace. Při prvním otevření atlasu po intru s povoleným zvukem se přibližně na 2,2 s rozsvítí trasa přes osm skutečných bodů mapy. Původní střih zní přibližně 9,6 s a poté navazuje zimní podkres A1. Mapa je během animace ovladatelná. Při ztlumení nebo omezeném pohybu hra animaci vynechá. Při nedostupnosti videa přejde na A1 podle nastavení hráče.
+
+| Výstup | Obraz a zvuk | SHA-256 |
+|---|---|---|
+| atlas-arrival-v1.webm | VP9 a Opus, 175 888 B | `e7743badf07b6cd5dfa70afb9438b13883fac3f5a7a6018cf525deed8310b68c` |
+| atlas-arrival-v1.mp4 | H.264 a AAC, 158 610 B | `c5a1e3b504b46dfc03289355870bcc57c55bbd2fd1eb49395ac95fb1bbddd20f` |
+
+Původní střih byl překódován do zvukových stop obou souborů. Korelace po dekódování do mono 24 kHz dosáhla 0,9928 u WebM a 0,9889 u MP4. [Kontrola sestavení](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47764862174) potvrdila, že v novém výstupu chybí samostatný soubor `atlas-jingle-v1.mp3`. Ověření v Safari na fyzickém iPhonu nebo iPadu je otevřené. V1 zůstává otevřený pro filmy a grafiku. Historické publikace a historie Git mají samostatný rozsah.
