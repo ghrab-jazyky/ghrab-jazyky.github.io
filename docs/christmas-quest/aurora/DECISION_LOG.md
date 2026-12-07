@@ -63,3 +63,7 @@ Zdrojem je navazující vývojová konverzace a technické důkazy v uvedených 
 **GATE A:** samostatné formální schválení a úplné fyzické důkazy nedohledány. Přejímky etap dokládají vývojovou návaznost a ponechávají formální bránu otevřenou.
 **GATE B:** NO-GO. Výslovné schválení konkrétního kandidáta pro release, režimu přístupu ani přijetí důkazů CI vlastníkem nebylo doloženo.
 **Poslech v herním mixu:** NOT RUN na fyzickém iPhonu nebo iPadu. D14 schválil konkrétní zdroj mimo herní mix. Změnu gainu předložit k samostatné zvukové přejímce.
+
+## D27 – poslechová přejímka zvonku, 7. 12. 2026
+
+Vlastník potvrdil, že mu předložený soukromý náhled D27 vyhovuje. Přejímka uzavírá D25-S1 pro zvonek I01 B ve verzi se ztišením o 15 dB (`a249e65263c10eb8f976f448d468d78b37be8d2f`). Výsledek se týká poslechu zvonku ve hře. Fyzický mobilní Safari a další ověření se evidují podle skutečně uvedeného zařízení a scénářů.
