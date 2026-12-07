@@ -1,0 +1,37 @@
+name: Aurora D30 compatibility with current main
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d30-main-compatibility.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9c777efbf95d0b2b546e69a7647d915108206ef0
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Simulate the merge on the runner
+        run: |
+          set -euo pipefail
+          candidate='e826e2e69bed597f2a22f4971047d115f185882d'
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git merge --no-commit --no-ff "$candidate"; then
+            git diff --name-only --diff-filter=U
+            exit 1
+          fi
+          git diff --cached --check
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node tools/build-lsh-pages-preview.cjs
+          sha256sum --check <<'PINNED'
+          c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7  release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+          PINNED
