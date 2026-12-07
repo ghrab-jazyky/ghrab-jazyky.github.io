@@ -13,6 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [firefox]
+        audio: [default, pulse]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +26,7 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - name: Set up Firefox audio output
+        if: matrix.audio == 'pulse'
         run: |
           set -euo pipefail
           if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
@@ -310,7 +312,41 @@ jobs:
           anchor = "  await scenario('revocation closes player"
           assert s.count(anchor) == 1
           s = s.replace('   if(!/^(1280', "   console.log('CQ_SCENARIO '+label);"+chr(10)+'   if(!/^(1280')
-          test.write_text(s.replace(anchor, Path(sys.argv[1]).read_text() + chr(10) + anchor))
+          s = s.replace('  async function scenario(label,options,exercise){', '  let diagnosticFailures=[];'+chr(10)+'  async function scenario(label,options,exercise){')
+          s = s.replace("    await exercise({context,page,requests,unlock,open,pass});", """    const trace=[];
+            page.on('console',message=>{if(message.text().startsWith('CQ_MEDIA '))trace.push(message.text())});
+            await context.addInitScript(()=>{
+             for(const type of ['playing','ended','error','stalled']){
+              document.addEventListener(type,event=>{
+               const media=event.target;
+               if(media instanceof HTMLMediaElement)console.log('CQ_MEDIA '+JSON.stringify(
+                {type,path:media.currentSrc.split('/').pop(),time:media.currentTime,error:media.error?.code}));
+              },true);
+             }
+             const play=HTMLMediaElement.prototype.play;
+             HTMLMediaElement.prototype.play=function(){
+              const result=play.call(this);
+              result.catch(error=>console.log('CQ_MEDIA '+error.name+' '+this.currentSrc.split('/').pop()));
+              return result;
+             };
+            });
+            try{await exercise({context,page,requests,unlock,open,pass});}
+            catch(error){
+             diagnosticFailures.push(label+': '+String(error));
+             console.log('CQ_ERROR '+label+' '+String(error));
+             for(const item of trace)console.log(item);
+             console.log('CQ_MEDIA_REQUESTS '+requests.filter(url=>/\\.(?:mp3|webm|mp4)(?:\\?|$)/.test(url)).map(url=>url.split('/').pop()).join(','));
+             return;
+            }""")
+          s = s.replace(anchor, Path(sys.argv[1]).read_text() + chr(10) + anchor)
+          final_use = "   console.log('PASS '+name+' '+label);"
+          assert final_use in s
+          end_case = "  });"+chr(10)+" });"+chr(10)+"}"
+          start = s.index(anchor)
+          end = s.index(end_case, start)
+          end += len("  });")
+          s = s[:end]+chr(10)+"  assert.deepEqual(diagnosticFailures,[],'Campaign and media scenarios');"+s[end:]
+          test.write_text(s)
           PY
           status=0
           node --test language-skills-hub/tests/christmas-quest-intro.browser.test.cjs > "$RUNNER_TEMP/d30-clean.log" 2>&1 || status=$?
@@ -318,7 +354,7 @@ jobs:
           import re,sys
           from pathlib import Path
           for line in Path(sys.argv[1]).read_text(errors='replace').splitlines():
-              if re.search(r'CQ_SCENARIO|PASS (chromium|firefox|webkit)|CQ_D25|CQ_CLEAN|✖|ℹ |AssertionError|Error:|Timeout|waiting|locator',line):
+              if re.search(r'CQ_ERROR|CQ_MEDIA|CQ_SCENARIO|PASS (chromium|firefox|webkit)|CQ_D25|CQ_CLEAN|✖|ℹ |AssertionError|Error:|Timeout|waiting|locator',line):
                   print(re.sub(r'[A-Za-z0-9+/=]{160,}','[long payload omitted]',line)[:480])
           PY
           cp "$RUNNER_TEMP/d30-clean.log" "$RUNNER_TEMP/AURORA_D30_CAMPAIGN.log"
@@ -326,7 +362,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: AURORA_D30_CAMPAIGN_${{ matrix.engine }}
+          name: AURORA_D30_CAMPAIGN_${{ matrix.engine }}_${{ matrix.audio }}
           path: ${{ runner.temp }}/AURORA_D30_CAMPAIGN.log
           if-no-files-found: warn
           retention-days: 14
