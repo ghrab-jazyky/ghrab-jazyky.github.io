@@ -136,3 +136,10 @@ Tento kontrolní bod je dokumentační a předprodukční. Vývojářský zámek
 - [Aktualizovaná evidence médií](ASSET_REGISTRY.md) obsahuje ověřené podmínky Pixabay a Kling AI, kontrolu značení všech tří filmů v obou formátech a kontrolu metadat 107 obrazových souborů.
 - Lokální zkouška zachovala původní hudební nahrávku jako stopu k nově vytvořené krátké animaci trasy. Herní zapojení proběhne po odsouhlasení návrhu. Výsledná scéna má zůstat plně ovladatelná a budoucí sestavení má vynechat samostatné MP3 znělky.
 - Nadále je potřeba doložit původ a oprávnění k použití grafiky a případných převzatých vstupů filmů. Způsob užití rolniček bude doložen na konkrétním kandidátovi až po zapojení a kontrole výsledné scény.
+
+
+## Aktuální kontrolní bod – D30 / rolničky v atlasu, 7. 12. 2026
+
+- Vlastník schválil původní znělku jako zvukovou stopu nové animace atlasu. Přesná herní identita `e826e2e69bed597f2a22f4971047d115f185882d` na větvi `cq/aurora-island-remediation`. Herní HTML SHA-256 `c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7`. Atlas zůstává během animace ovladatelný a po znělce navazuje A1. Při tichém startu a v režimu s omezeným pohybem se animace vynechá. Přehrávač intra a schválený zvonek na Islandu odpovídají D27.
+- [CI přesného kandidáta](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47764862174) ověřilo 577 statických testů, Context Guard, publikační preflight a cílené scénáře v Chromiu a WebKitu včetně přehrání, opakování, ztlumení, nedostupného videa a islandského zvonku. [Evidence médií](ASSET_REGISTRY.md) uvádí oba dostupné formáty a původ nahrávky.
+- [Soukromý náhled D30](https://christmas-quest-d30-rolnicky.gymn-zium-os-2330.chatgpt.site/) má 130 ověřených herních souborů a přístup pro účet vlastníka. Pokrok se ukládá na samostatné adrese. K přejímce zůstává fyzické Safari. Před vydáním zůstávají otevřené zbývající části V1 a schvalovací brány, fyzická matice, výukový čas a nezávislý retest finálního kandidáta. Produkční `main` ověřena na `cd6f34c6289bd816902d7606d265ab8ee3d6e74b`.
