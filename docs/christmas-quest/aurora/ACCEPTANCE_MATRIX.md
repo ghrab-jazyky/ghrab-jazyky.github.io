@@ -112,3 +112,14 @@ Nezávislá matice A1–A8: A1/A2/A5/A7/A8 CONDITIONAL (A5 v emulaci PASS), A3/A
 | Výkon | Přenos a první ovládání PASS. Aktivní p95 NOT RUN, 30 startů v nezávislém prostředí BLOCKED. | Laboratoř D25 CI 47616726037. Fyzická zařízení, školní síť a cache NOT RUN. |
 | Původ médií | T29 FAIL V1. | Viz ASSET_REGISTRY, položka V1 otevřená. |
 | GATE A a GATE B | Formální GATE A nedoložena. GATE B NO-GO. | Záznam vývojových přejímek viz DECISION_LOG. Vydání vyžaduje výslovné schválení přesného kandidáta a cílového přístupu. |
+
+## D30 – stav pro závěrečnou přejímku
+
+| Oblast | Stav | Doklad nebo zbývající ověření |
+|---|---|---|
+| Identita, modularita, Context Guard a výstup Pages | PASS technicky | [Zkušební sestavení](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47856721325) z přesného D30. 130 herních souborů odpovídá SHA-256 a allowlistu. Ověřeno také 36 karet a 96 PDF. |
+| Atlas, zvuk, kampaň, save a slovníček | PASS v rozsahu autorského CI | [Stav projektu](PROJECT_STATE.md) dokládá všech osm odměn, jednorázové finále, obnovení postupu a přehrání rolniček i náhradního podkresu v Chromiu, WebKitu a Firefoxu s aktivním zvukovým výstupem. |
+| Mobilní ovládání a zvuk | NOT RUN fyzicky | [Protokol](AUDIT_FINDINGS.md) pro iOS/iPadOS Safari a Android Chrome. |
+| Výukový čas do 45 min | NOT RUN | [Protokol časované zkoušky](D30_REVIEW_HANDOFF.md). |
+| Původ grafiky a případných převzatých vstupů filmů | Otevřeno | [Registr médií](ASSET_REGISTRY.md) a [mapa grafiky](V1_IMAGE_SOURCE_MAP.md). |
+| Nezávislá revize D30 a schválení vydání | Otevřeno | [Zadání oponenta](D30_REVIEW_HANDOFF.md) je připravené. Výsledek nezávislé revize, schválení přesného kandidáta a cílový režim přístupu se zapíší po rozhodnutí vlastníka. |
