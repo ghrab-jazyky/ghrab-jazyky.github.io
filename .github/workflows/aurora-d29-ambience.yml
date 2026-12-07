@@ -312,7 +312,7 @@ jobs:
                await checkGameSound(page,false,false);
           -    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
           -    assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
-          + 
+          +
           +    assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
               });
              }
@@ -415,7 +415,7 @@ jobs:
                await checkGameSound(page,false,false);
           -    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
           -    assert.equal(requests.some(url=>url.endsWith('/atlas-jingle-v1.mp3')),false);
-          + 
+          +
           +    assert.ok(requests.every(url=>!url.endsWith('/'+files.auroraA1)));
               });
              }
