@@ -187,7 +187,25 @@
       "author": "creeeeak",
       "title": "bell15.wav",
       "processing": "-15 dB applied to D14 source before 192 kb/s MP3 encoding",
-      "status": "D27 authorized attenuation; in-game listening acceptance pending"
+      "status": "D27 OWNER PASS in the game mix; physical iOS/iPadOS listening pending"
+    }
+  ],
+  "d30CandidateMedia": [
+    {
+      "id": "atlasArrival",
+      "path": "language-skills-hub/konverzace/christmas-quest/atlas-arrival-v1.mp4",
+      "format": "mp4",
+      "sha256": "c5a1e3b504b46dfc03289355870bcc57c55bbd2fd1eb49395ac95fb1bbddd20f",
+      "bytes": 158610,
+      "status": "D30 active; routing animation with integrated audio"
+    },
+    {
+      "id": "atlasArrivalWebm",
+      "path": "language-skills-hub/konverzace/christmas-quest/atlas-arrival-v1.webm",
+      "format": "webm",
+      "sha256": "e7743badf07b6cd5dfa70afb9438b13883fac3f5a7a6018cf525deed8310b68c",
+      "bytes": 175888,
+      "status": "D30 active; routing animation with integrated audio"
     }
   ]
 }
