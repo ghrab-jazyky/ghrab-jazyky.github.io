@@ -123,3 +123,17 @@ Nezávislá matice A1–A8: A1/A2/A5/A7/A8 CONDITIONAL (A5 v emulaci PASS), A3/A
 | Výukový čas do 45 min | NOT RUN | [Protokol časované zkoušky](D30_REVIEW_HANDOFF.md). |
 | Původ grafiky a případných převzatých vstupů filmů | Otevřeno | [Registr médií](ASSET_REGISTRY.md) a [mapa grafiky](V1_IMAGE_SOURCE_MAP.md). |
 | Nezávislá revize D30 a schválení vydání | Revize doručena, vydání NO-GO | [Výsledek revize](AUDIT_FINDINGS.md) potvrzuje R1–R5 v Chromiu. WebKit a Firefox mají samostatnou autorskou evidenci. V1, fyzická zařízení, čas a rozhodnutí o vydání zůstávají otevřené. |
+
+### D30 – Gate A / A7 při aktivním ovládání Islandu
+
+Přesný herní commit `e826e2e69bed597f2a22f4971047d115f185882d`. Místní Linux, Chromium 158.0.8127.0 headless, Playwright 1.62.1, místní HTTPS. Tři 15s vzorky na profil. Měření `requestAnimationFrame` v popředí při opakovaném zoomu a posunu klávesnicí, 80–93 vstupů na vzorek. Limit p95 intervalu je 33,3 ms. Kontrola ověřila také změnu kamery a otevření stopy na okně po každém vzorku. [Naměřené intervaly v desetinách ms](D30_GATE_A_FRAME_EVIDENCE.json).
+
+| Profil | p95 v jednotlivých vzorcích | Výsledek |
+|---|---|---|
+| 1440 × 900, plné efekty, bez zpomalení | 16,7 / 16,8 / 16,8 ms | PASS 3/3 |
+| 390 × 844, plné efekty, bez zpomalení | 16,7 / 16,7 / 16,7 ms | PASS 3/3 |
+| 390 × 844, plné efekty, CPU 4× pomalejší | 50,0 / 33,4 / 49,9 ms | FAIL 0/3 |
+| 390 × 844, režim Výkon, CPU 4× pomalejší | 16,8 / 16,7 / 16,8 ms | PASS 3/3 |
+| 390 × 844, výchozí Auto, CPU 4× pomalejší | 50,0 / 49,9 / 50,0 ms | FAIL 0/3 |
+
+Auto přešlo do statického vykreslování v jednom ze tří vzorků. Interakce fungovala v každém profilu. Ovládání v laboratorním testu používalo klávesnici i v mobilním rozměru. Na fyzickém iOS/iPadOS je třeba ověřit plynulost při dotyku a přechod režimu Auto. A7 zůstává částečně doložený. Kód hry i výchozí nastavení mají identitu D30.
