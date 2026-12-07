@@ -94,6 +94,7 @@ jobs:
           intro = one(intro, "const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=read(clashRelease.files.version).toString('utf8');", """const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=clashRelease.successorVersion(baseline.version);
            assert.equal(clashRelease.assertD30Live(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);""")
           intro = one(intro, "assert.equal(cq.sha(baseline.version),release.sha256.version,'retain the original CQ intro manifest pin');", "assert.equal(cq.sha(baseline.version),clashRelease.prior.version,'retain the original CQ intro manifest pin');")
+          intro = one(intro, 'version.replace(release.sha256.game,', "version.replace(JSON.parse(baseline.version).contentHashes['cl-christmas-quest'],")
           write(intro_test,intro)
           write(reference_test,from_commit(main,reference_test))
           PY
