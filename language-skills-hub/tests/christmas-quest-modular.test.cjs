@@ -20,8 +20,7 @@ test('CQ published image files have exact explicit release pins and no direct st
  assert.equal(new Set(publicPaths).size,publicPaths.length);
 });
 test('CQ Context Guard checks real checkout: frozen media and no new inline payloads',()=>{
- const result=audit(root);assert.equal(result.status,'PASS',JSON.stringify(result.issues));assert.equal(result.frozenVerified + result.retired,result.frozenExpected);
- assert.equal(result.retired,1);
+ const result=audit(root);assert.equal(result.status,'PASS',JSON.stringify(result.issues));assert.equal(result.frozenVerified,result.frozenExpected);
 });
 require('../../tools/build-cq-modular.test.cjs');
 require('../../tools/cq-context-guard.test.cjs');
