@@ -1,0 +1,73 @@
+name: Aurora D30 publication dry run
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d30-release-dry-run.yml']
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e826e2e69bed597f2a22f4971047d115f185882d
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate source and construct the Pages preview
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'e826e2e69bed597f2a22f4971047d115f185882d'
+          node tools/build-cq-modular.cjs --check
+          node tools/cq-context-guard.cjs
+          node tools/build-lsh-pages-preview.cjs
+      - name: Verify the exact copied game and attached release evidence
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const {files, sha256, publicPaths} = require('./tools/cq-intro-release.cjs');
+          const evidence = 'release-preview/evidence';
+          const site = 'release-preview/site';
+          const base = path.dirname(files.game);
+          const manifest = JSON.parse(fs.readFileSync(path.join(evidence, 'publication-manifest.json'), 'utf8'));
+          const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+          const discovered = fs.readdirSync(path.join(site, base), {recursive: true, withFileTypes: true})
+            .filter(entry => entry.isFile()).map(entry => path.relative(site, path.join(entry.parentPath, entry.name)));
+          assert.equal(publicPaths.length, 130);
+          assert.deepEqual(discovered.sort(), [...publicPaths].sort());
+          assert.equal(manifest.pdfs, 96);
+          assert.equal(manifest.cardChecks.length, 36);
+          const manifestPaths = new Map(manifest.files.map(item => [item.path, item.sha256]));
+          const idsByPath = new Map(Object.entries(files).map(([id, relative]) => [relative, id]));
+          const gameFiles = publicPaths.map(relative => {
+            const content = fs.readFileSync(path.join(site, relative));
+            const hash = digest(content);
+            assert.equal(hash, sha256[idsByPath.get(relative)], relative);
+            assert.equal(hash, manifestPaths.get(relative), relative);
+            return {path: relative, bytes: content.length, sha256: hash};
+          });
+          assert.match(fs.readFileSync(path.join(site, files.game), 'utf8'), /data-cq-access="locked"/);
+          assert.ok(!fs.existsSync(path.join(site, base, 'atlas-jingle-v1.mp3')));
+          assert.ok(!fs.existsSync(path.join(site, 'language-skills-hub', 'authoring')));
+          const result = {
+            commit: manifest.sha, gameFiles,
+            cards: manifest.cardChecks.length, pdfs: manifest.pdfs,
+            developerGateAtEntry: 'locked', standaloneJingle: 'absent',
+          };
+          fs.writeFileSync(path.join(evidence, 'd30-game-manifest.json'), JSON.stringify(result, null, 2)+'\n');
+          console.log(`PASS ${gameFiles.length} exact game files, ${result.cards} catalogue cards and ${result.pdfs} PDF files`);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: D30_RELEASE_DRY_RUN_EVIDENCE
+          path: release-preview/evidence/d30-game-manifest.json
+          if-no-files-found: error
+          retention-days: 14
