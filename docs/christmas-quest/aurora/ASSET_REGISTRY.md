@@ -106,3 +106,14 @@ V1 je otevřený. Schválení obsahu, stávající publikace a hash plní jiné 
 - Publikační seznam obsahuje 107 samostatných obrazových souborů typu JPEG, WebP a SVG s piny v `tools/cq-intro-release.cjs`. Jediný pevný rastrový obraz zakódovaný v HTML je WebP japonské scény, SHA-256 `0bb0cbe70a0c8bc9d516f091f5578272b89d05a227c9d23311580c044a5bfcd0`. Jeho zdroj je v autorském adresáři `media` a mapuje ho položka `jp_festival_image` v `build-spec.json`.
 - Ve zdrojích výstupu je 19 výskytů značky SVG. Hra 6, intro 9, CO 2, JP 2. Jde o značky včetně těch, které se vykreslují z šablon při hře. Mimo ně je jeden procentně kódovaný SVG vzor v CSS a SVG artefakt Filipín generovaný z postupu v `runtime/07-ph-rules.js`. Technický soupis eviduje umístění a způsob začlenění. Autorství a doklady o oprávnění k použití zůstávají k ověření.
 - `atlas-jingle-v1.mp3` je v `publicPaths` samostatnou položkou a do stránek se kopíruje jako samostatný soubor. Při hře se přehrává v návaznosti na intro a atlas. [Podmínky Pixabay, část 5](https://pixabay.com/service/terms/) omezují samostatnou distribuci nahrávky a pouhý ořez. Začlenění do hry a distribuci samostatného souboru je potřeba posoudit odděleně. Aktuální způsob distribuce zůstává otevřený v D25-V1.
+
+### D27 – varianty nápravy distribuce znělky, 7. 12. 2026
+
+Současný střih znělky trvá 9,639 s. Herní přehrávání i samostatnou položku v publikačním seznamu lze v příští verzi řešit společně. Aktuální oddíl 5 podmínek Pixabay rozlišuje samostatnou distribuci a použití ve výsledném novém díle. Tento záznam nehodnotí právní stav konkrétního dřívějšího vydání.
+
+| Varianta | Dopad na hráče a distribuci |
+|---|---|
+| A · Rovnou stávající zimní podkres A1 | Po intru navazuje existující atmosféra atlasu. Z budoucího sestavení se odebere původní atlasová MP3 i jednorázová znělka. Nevzniká nový hudební podklad ani výdaj. |
+| B · Nová autorská znělka | Krátký hudební nástup zůstává součástí přechodu na atlas. Náhrada potřebuje konkrétní evidovaný zdroj a poslechovou přejímku. |
+
+Doporučená varianta A. Před zařazením změny do kandidáta je třeba ověřit první přechod s povoleným zvukem, tichý start, opakování a přeskočení intra, rychlý vstup do Islandu a automatické spuštění podkresu ve fyzickém Safari. Publikační preflight musí potvrdit absenci původního souboru v novém výstupu. Historické publikace a historie Git jsou samostatný rozsah. Zaznamenané potvrzení vlastníka pro jeho tři filmy platí pro původ a schválení verzí. Části V1 týkající se filmů a grafiky zůstávají otevřené.
