@@ -129,7 +129,7 @@ Vlastník upřesnil, že při prvním otevření atlasu po intru chce slyšet p�
 
 ## V1 – prověření podkladů k vydání
 
-Ověřeno proti kandidátu `02324cbb2e97b30a4bfa249f1e367a2a2b2439fb` a dodaným zdrojovým souborům. Níže jsou nové doklady a položky, které je ještě potřeba uzavřít.
+Historický kontrolní bod ověřený proti kandidátu `02324cbb2e97b30a4bfa249f1e367a2a2b2439fb` a dodaným zdrojovým souborům. Aktuální způsob použití znělky a doplňující doklady popisují následné oddíly D30.
 
 | Oblast | Nově ověřeno | Otevřeno před vydáním |
 |---|---|---|
@@ -158,3 +158,17 @@ Vlastník schválil začlenění původní nahrávky Grand_Project do nové auto
 | atlas-arrival-v1.mp4 | H.264 a AAC, 158 610 B | `c5a1e3b504b46dfc03289355870bcc57c55bbd2fd1eb49395ac95fb1bbddd20f` |
 
 Původní střih byl překódován do zvukových stop obou souborů. Korelace po dekódování do mono 24 kHz dosáhla 0,9928 u WebM a 0,9889 u MP4. [Kontrola sestavení](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47764862174) potvrdila, že v novém výstupu chybí samostatný soubor `atlas-jingle-v1.mp3`. Ověření v Safari na fyzickém iPhonu nebo iPadu je otevřené. V1 zůstává otevřený pro filmy a grafiku. Historické publikace a historie Git mají samostatný rozsah.
+
+### D30 – doplnění dokladů V1 pro filmy a grafiku
+
+Zdrojové exporty dodal a jako výsledné verze potvrdil vlastník. Pro každý film byly porovnány zvukové stopy původního exportu a obou variant z připnutého herního sestavení D30. Zdrojové cesty ve hře a SHA-256 odpovídají publikačním pinům v `tools/cq-intro-release.cjs`. Zvuk byl dekódován do mono PCM 16 kHz a porovnán normalizovanou korelací v oknech 0,75 s po 0,5 s s lokálním zarovnáním.
+
+| Film | Doložená vazba na dodaný export |
+|---|---|
+| Intro | MP4 i WebM odpovídají týmž časovým úsekům zdroje Kling. Medián korelace MP4 0,9998 a WebM 0,9923 v 19 oknech. Největší rozdíl je v závěrečném doznění. |
+| Filipíny–Kolumbie | MP4 i WebM odpovídají začátku a konci zdroje Kling. Poslední okno, od 3,75 s herního klipu a od 4,236 s zdroje, dosahuje 0,9979 u MP4 a 0,9944 u WebM. Střední část nelze pomocí tohoto porovnání jednoznačně přiřadit v celém rozsahu. Obě herní varianty se přitom v opakované kontrole po 0,25 s shodují v průběhu zvuku s korelací nejméně 0,994 v měřených oknech. Původ jednotlivých složek středního úseku zůstává otevřený. |
+| Finále | MP4 je bajtově totožné s dodaným titulkovaným exportem. Všech 16 měřených oken s nenulovým signálem před koncovým tichem odpovídá ve WebM zvuku titulkovaného exportu, korelace 0,9941 až 0,9985. |
+
+[Mapa grafiky](V1_IMAGE_SOURCE_MAP.md) přiřazuje všech 107 distribuovaných obrazových souborů ke konkrétním odkazům v autorském stromu a připomíná zdrojovou cestu vloženého WebP. Kontrola ověřila shodu názvu se SHA-256 všech 107 souborů.
+
+Projekt má doložené schválení tří filmů vlastníkem a technické přiřazení exportů. K dokončení V1 je u filmů potřeba zjistit, zda byly použity přidané fotografie, obrázky, hudba nebo jiné externí vstupy, a případné vstupy doložit. U grafiky je potřeba dohledat zdroj projektu nebo záznamy o jejím vzniku. V dostupných projektových podkladech se takový doklad nenašel. Samostatná znělka je vyřešena technickou změnou D30 popsanou výše. V1 zůstává otevřený.
