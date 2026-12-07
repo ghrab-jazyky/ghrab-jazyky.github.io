@@ -1,0 +1,58 @@
+'use strict';
+
+// Exact, additive successor of the previously certified CQ intro manifest.
+// No CQ runtime, media, teacher changelog or Asteroids pin is changed.
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),a=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const baselineCommit='cd6f34c6289bd816902d7606d265ab8ee3d6e74b';
+const files=Object.freeze({
+ card:'language-skills-hub/konverzace/muzi-a-zeny/index.html',
+ version:'language-skills-hub/version.json'
+});
+const prior=Object.freeze({
+ card:'81c57a77f01b14c750394a32518c79d1f73facd3a602434cfdba7f3a5f8ae438',
+ version:'36e63cab3d3e5cf7ce32301f816ae0e4a297afa5e05e17da9c76c44ead03611a'
+});
+const sha256=Object.freeze({
+ card:'f3713033d185beb9f8292dc47d239bac3fff86c885a9b052b0ab16a4840dca36',
+ version:'f8e45705e7f8699fd6f4776244c5fa6d4686c21e26274deae764a7bc0131b5ca'
+});
+const oldCsp='sha256-8P4XsC7jfh7CAbrtpy5b6LWBxruCYFb0Vd7yb7Cj1hw=',newCsp='sha256-wiM7e4qtDCFLVb86iJwWlhHnFgRBzmkdAHY/cTL33Rk=';
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const at=p=>cp.execFileSync('git',['show',baselineCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:4000000});
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function once(src,before,after){
+ a.equal(src.split(before).length,2,'CL clash: unique source token');
+ return src.replace(before,after);
+}
+function cspHash(html){
+ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+ a.equal(scripts.length,1,'CL clash: exactly one inline script');
+ return 'sha256-'+crypto.createHash('sha256').update(scripts[0][1],'utf8').digest('base64');
+}
+function expectedCard(old){
+ a.equal(sha(old),prior.card,'CL clash: immutable card baseline');
+ a.equal(cspHash(old),oldCsp);
+ const next=once(once(once(old,'"clash":"střetávat se"','"clash":"být v rozporu; rozcházet se"'),'"clashes":"střetává se"','"clashes":"je v rozporu; rozchází se"'),oldCsp,newCsp);
+ a.equal(cspHash(next),newCsp);
+ a.equal(sha(next),sha256.card,'CL clash: exact certified card');
+ return next;
+}
+function successorVersion(old){
+ a.equal(sha(old),prior.version,'CL clash: immutable CQ intro manifest');
+ a.equal(JSON.parse(old).contentHashes['cl-muzi-a-zeny'],prior.card);
+ const next=once(old,prior.card,sha256.card);
+ a.equal(JSON.parse(next).contentHashes['cl-muzi-a-zeny'],sha256.card);
+ a.equal(sha(next),sha256.version,'CL clash: exact one-hash manifest successor');
+ return next;
+}
+function baselinePair(){return {card:at(files.card),version:at(files.version)};}
+function assertPair(card,version,baseline){
+ a.equal(sha(card),sha256.card,'CL clash: exact card SHA');
+ a.equal(sha(version),sha256.version,'CL clash: exact manifest SHA');
+ a.equal(card,expectedCard(baseline.card),'CL clash: exact two glossary edits and CSP digest');
+ a.equal(version,successorVersion(baseline.version),'CL clash: exact manifest successor');
+ return true;
+}
+function assertLive(){return assertPair(read(files.card),read(files.version),baselinePair());}
+module.exports={files,prior,sha256,baselineCommit,baselinePair,expectedCard,successorVersion,assertPair,assertLive};

@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const release=require('../../tools/cq-intro-release.cjs');
+const clashRelease=require('../../tools/lsh-clash-release.cjs');
 const cq=require('./cq-r9-exact-successor.cjs');
 const log=require('./cq-r9-changelog.cjs');
 
@@ -12,13 +13,24 @@ const read=file=>fs.readFileSync(path.resolve(__dirname,'../..',file));
 
 test('The approved cinematic and locked game have exact release hashes',()=>{
  for(const [kind,file] of Object.entries(release.files)){
-  assert.equal(cq.sha(read(file)),release.sha256[kind],kind);
+  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.sha256.version:release.sha256[kind],kind);
  }
  assert.equal(cq.assertLive(),true);
  assert.equal(log.assertIntro(read(release.files.changelog).toString()),true);
  const clip=read(release.files.mp4);
  assert.equal(clip.toString('ascii',4,8),'ftyp');
  assert.equal(read(release.files.webm).readUInt32BE(),0x1a45dfa3);
+});
+
+test('CL clash: only two glossary values, the CSP digest and one manifest hash may change',()=>{
+ const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=read(clashRelease.files.version).toString('utf8');
+ assert.equal(clashRelease.assertPair(card,version,baseline),true);
+ assert.equal(cq.sha(baseline.version),release.sha256.version,'retain the original CQ intro manifest pin');
+ const bad=card+'\n<!-- unapproved -->';
+ assert.throws(()=>clashRelease.assertPair(bad,version,baseline),/exact card SHA/);
+ assert.throws(()=>clashRelease.assertPair(bad,version.replace(clashRelease.sha256.card,cq.sha(bad)),baseline),/exact card SHA/);
+ assert.throws(()=>clashRelease.assertPair(card,baseline.version,baseline),/exact manifest SHA/);
+ assert.throws(()=>clashRelease.assertPair(card,version.replace(release.sha256.game,'0'.repeat(64)),baseline),/exact manifest SHA/);
 });
 
 test('The player uses local media, explicit playback and a hash-only policy',()=>{
