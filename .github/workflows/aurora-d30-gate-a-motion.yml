@@ -1,0 +1,106 @@
+name: Aurora D30 Gate A active Island measurement
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-d30-gate-a-motion.yml']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e826e2e69bed597f2a22f4971047d115f185882d
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Record 15 seconds of active zoom and pan per sample
+        env:
+          CQ_INTRO_ENGINE: chromium
+          CQ_R1_EVIDENCE: ${{ runner.temp }}/aurora-d30-a7
+        run: |
+          set -euo pipefail
+          mkdir -p "$CQ_R1_EVIDENCE"
+          sha256sum --check <<'PINNED'
+          c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7  language-skills-hub/konverzace/christmas-quest/index.html
+          PINNED
+          cat > "$RUNNER_TEMP/aurora-scenario.js" <<'SCENARIO'
+            const samples=[];
+            const profiles=[
+             {label:'desktop',width:1440,height:900,cpu:1},
+             {label:'mobile-cpu4',width:390,height:844,cpu:4}
+            ];
+            for(const {label,width,height,cpu} of profiles){
+             for(let repeat=1;repeat<=3;repeat++){
+              await scenario('D30 Gate A active Island '+label+' '+repeat,{viewport:{width,height},hasTouch:cpu!==1,reducedMotion:'no-preference'},async({page,context,unlock})=>{
+               await unlock();await seed(page);
+               const frame=page.locator('#sceneFrame'),world=page.locator('#world');
+               await frame.focus();
+               await page.evaluate(()=>document.fonts.ready);
+               const devtools=await context.newCDPSession(page);
+               await devtools.send('Emulation.setCPUThrottlingRate',{rate:cpu});
+               await page.waitForTimeout(500);
+               assert.equal(await page.locator('#scene').getAttribute('data-aurora-motion'),'full');
+               await page.evaluate(()=>{
+                const sample=window.auroraFrameSample={intervals:[],modes:[],duration:0};
+                let first,previous;
+                function step(now){
+                 first??=now;
+                 if(previous!==undefined)sample.intervals.push(now-previous);
+                 previous=now;sample.duration=now-first;
+                 const mode=document.querySelector('#scene').dataset.auroraMotion;
+                 if(!sample.modes.includes(mode))sample.modes.push(mode);
+                 if(sample.duration<15000)requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+               });
+               const deadline=Date.now()+15500;
+               const keys=['+','ArrowLeft','ArrowUp','ArrowRight','ArrowDown','-'];
+               const transforms=new Set();
+               let inputs=0;
+               while(Date.now()<deadline){
+                await page.keyboard.press(keys[inputs%keys.length]);
+                inputs++;
+                if(inputs<=8)transforms.add(await world.evaluate(el=>el.style.transform));
+                await page.waitForTimeout(160);
+               }
+               await page.waitForFunction(()=>window.auroraFrameSample.duration>=15000);
+               const raw=await page.evaluate(()=>window.auroraFrameSample);
+               const ordered=raw.intervals.slice().sort((a,b)=>a-b);
+               const p95=ordered[Math.ceil(ordered.length*.95)-1];
+               const result={label,repeat,width,height,cpu,inputs,mode:raw.modes,frames:ordered.length,p95,max:ordered.at(-1),intervals:raw.intervals};
+               console.log('AURORA_A7 '+JSON.stringify({...result,intervals:undefined}));
+               samples.push(result);
+               if(evidence)fs.writeFileSync(path.join(evidence,'D30-A7.json'),JSON.stringify(samples,null,2));
+               assert.ok(inputs>=30&&transforms.size>=3,'active zoom and pan must change the camera');
+               assert.ok(ordered.length>=60,'at least 60 intervals measured');
+               assert.deepEqual(raw.modes,['full'],'balanced mode remained fully animated');
+               await devtools.send('Emulation.setCPUThrottlingRate',{rate:1});
+               await page.keyboard.press('0');
+               await page.locator('.h-window').click();await page.locator('#frostGrid').waitFor();
+              });
+             }
+            }
+            assert.ok(samples.every(x=>x.p95<=33.3),'D30 Gate A p95 frame interval exceeds 33.3 ms');
+          SCENARIO
+          python3 - "$RUNNER_TEMP/aurora-scenario.js" <<'PY'
+          import sys
+          from pathlib import Path
+          original = Path('language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs')
+          setup = original.read_text().split('  for(const [label,width,height]', 1)[0]
+          assert setup.count('  const evidence=') == 1
+          original.with_name('aurora-d30-a7.browser.test.cjs').write_text(setup + Path(sys.argv[1]).read_text() + ' });\n}\n')
+          PY
+          node --test language-skills-hub/tests/aurora-d30-a7.browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AURORA_D30_A7_FRAME_INTERVALS
+          path: ${{ runner.temp }}/aurora-d30-a7/D30-A7.json
+          if-no-files-found: warn
+          retention-days: 14
