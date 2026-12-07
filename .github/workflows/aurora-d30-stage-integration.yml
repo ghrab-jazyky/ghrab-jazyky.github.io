@@ -98,9 +98,12 @@ jobs:
           intro = one(intro, 'version.replace(release.sha256.game,', "version.replace(JSON.parse(baseline.version).contentHashes['cl-christmas-quest'],")
           write(intro_test,intro)
           write(reference_test,from_commit(main,reference_test))
+          for name in ['ra10-release-changelog.test.cjs', 'smart-feedback-asteroids-f6.test.cjs']:
+            test_file = 'language-skills-hub/tests/' + name
+            write(test_file, one(from_commit(d30, test_file), 'CQ9.currentVersion(CQ9.successorVersion(', 'CQ9.liveVersion(CQ9.successorVersion('))
           PY
-          git add -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
-          git diff --cached --check -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs
+          git add -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs language-skills-hub/tests/ra10-release-changelog.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs
+          git diff --cached --check -- language-skills-hub/version.json tools/lsh-clash-release.cjs tools/cq-intro-release.cjs language-skills-hub/tests/cq-r9-exact-successor.cjs tools/build-lsh-pages-preview.cjs language-skills-hub/tests/christmas-quest-intro.test.cjs language-skills-hub/tests/ra09-reference.test.cjs language-skills-hub/tests/ra10-release-changelog.test.cjs language-skills-hub/tests/smart-feedback-asteroids-f6.test.cjs
           git commit -m "Integrate reviewed Christmas Quest D30 with the production baseline"
           test "$(git rev-parse HEAD^1)" = '9c777efbf95d0b2b546e69a7647d915108206ef0'
           test "$(git rev-parse HEAD^2)" = '878f2694477dc6c4ac48c1f3ac5dd66eb84331fe'
