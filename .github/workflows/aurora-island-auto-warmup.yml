@@ -1,0 +1,224 @@
+name: Aurora Island Auto startup warm-up (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-island-auto-warmup.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 52152c824e327bd395d429cb96d44258f53fd0af
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply exact source and verify the assembled package
+        run: |
+          set -euo pipefail
+          git switch -c cq/aurora-island-auto-warmup
+          cat > "$RUNNER_TEMP/aurora-auto.patch" <<'SOURCE_PATCH'
+          diff --git a/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js b/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          index e994d29..4cbe498 100644
+          --- a/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          +++ b/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          @@ -1,10 +1,11 @@
+           /* Aurora D11: presentation lifecycle around existing motion; no game state or audio ownership. */
+           (function(root){'use strict';
+           // React to repeated missed frames before they disappear into a long average.
+          -const AUTO_SAMPLE_SIZE=24, AUTO_SLOW_INTERVAL=34, AUTO_SLOW_FRAMES=2, AUTO_SLOW_MEAN=27;
+          +const AUTO_WARMUP_MS=1000, AUTO_SAMPLE_SIZE=24, AUTO_SLOW_INTERVAL=34, AUTO_SLOW_FRAMES=2, AUTO_SLOW_MEAN=27;
+           function create({motion,read,onMode,onAutoLow,requestFrame,cancelFrame}){
+          - let mounted=false,disposed=false,failed=false,mode=null,id=null,last=null,samples=[];
+          - const reset=()=>{last=null;samples=[]};
+          + let mounted=false,disposed=false,failed=false,mode=null,id=null,autoStartedAt=null,last=null,samples=[];
+          + const clearSample=()=>{last=null;samples=[]};
+          + const reset=()=>{autoStartedAt=null;clearSample()};
+            function cancel(){if(id!==null)cancelFrame(id);id=null;reset()}
+            function policy(s){return !s.entered?'idle':s.paused||s.hidden?'paused':failed||s.reduced||s.quality==='performance'||(s.quality==='auto'&&s.autoLow)?'static':'full'}
+            function sync(){
+          @@ -20,12 +21,15 @@ function create({motion,read,onMode,onAutoLow,requestFrame,cancelFrame}){
+             if(policy(s)!=='full'){sync();return}
+             try{motion.tick(ts,s.mood,s.quality)}catch(_){failed=true;sync();return}
+             if(s.quality==='auto'){
+          +   // Let entry and resume finish rendering before judging steady performance.
+          +   autoStartedAt??=ts;
+          +   if(ts-autoStartedAt<AUTO_WARMUP_MS){sync();return}
+              if(last!==null&&ts-last>0&&ts-last<200)samples.push(ts-last);
+              last=ts;
+              if(samples.length>=AUTO_SAMPLE_SIZE){
+               const mean=samples.reduce((total,interval)=>total+interval,0)/samples.length;
+               const slowFrames=samples.filter(interval=>interval>AUTO_SLOW_INTERVAL).length;
+          -    reset();
+          +    clearSample();
+               if(mean>AUTO_SLOW_MEAN||slowFrames>=AUTO_SLOW_FRAMES)onAutoLow();
+              }
+             }else reset();
+          diff --git a/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs b/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          index 20147c0..f651873 100644
+          --- a/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          @@ -10,19 +10,22 @@ function fixture(){
+           test('mount once and exactly one frame while entered',()=>{let f=fixture();f.api.mount();f.api.mount();a.equal(f.stats().init,1);a.equal(f.queue.size,0);f.state.entered=true;f.api.sync();f.api.sync();a.equal(f.queue.size,1);f.step(16);a.equal(f.stats().ticks,1);a.equal(f.queue.size,1)});
+           test('pause, hide, leave cancel all frames and renderer',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();for(const key of ['paused','hidden']){f.state[key]=true;f.api.sync();a.equal(f.queue.size,0);a.equal(f.stats().active,false);f.state[key]=false;f.api.sync();a.equal(f.queue.size,1)}f.state.entered=false;f.api.sync();a.equal(f.queue.size,0);a.equal(f.stats().mode,'idle')});
+           test('reduced and performance render no frame, restore only one',()=>{let f=fixture();f.api.mount();f.state.entered=true;for(const key of ['reduced','autoLow']){f.state[key]=true;f.api.sync();a.equal(f.stats().mode,'static');a.equal(f.queue.size,0);f.state[key]=false;f.api.sync();a.equal(f.queue.size,1)}f.state.quality='performance';f.api.sync();a.equal(f.queue.size,0)});
+          -function playSample(f,slowIntervals,usual=16.7){
+          - let ts=0;
+          - f.step(ts);
+          - for(let i=0;i<24;i++){
+          -  ts+=slowIntervals[i]??usual;
+          -  f.step(ts);
+          - }
+          +function playFrames(f,ts,intervals){
+          + for(const interval of intervals){ts+=interval; f.step(ts)}
+          + return ts;
+           }
+          +const regular=(count,interval=16.7)=>Array(count).fill(interval);
+          +const warm=(f,ts)=>playFrames(f,ts,regular(60));
+           test('Auto falls back on repeated misses even below the mean threshold',()=>{
+            const f=fixture();
+            f.state.entered=true;
+            f.api.mount();
+          - playSample(f,{1:50,7:50});
+          + f.step(0);
+          + const start=warm(f,0);
+          + const intervals=regular(24);
+          + intervals[1]=50;
+          + intervals[7]=50;
+          + playFrames(f,start,intervals);
+            a.equal(f.stats().auto,1);
+            a.equal(f.stats().mode,'static');
+            a.equal(f.queue.size,0);
+          @@ -35,17 +38,38 @@ test('Auto ignores a single missed frame and catches sustained slower rendering'
+            const f=fixture();
+            f.state.entered=true;
+            f.api.mount();
+          - playSample(f,{1:50});
+          + f.step(0);
+          + let ts=warm(f,0);
+          + const intervals=regular(24);
+          + intervals[1]=50;
+          + ts=playFrames(f,ts,intervals);
+            a.equal(f.stats().auto,0);
+            a.equal(f.queue.size,1);
+          - f.state.paused=true;
+          - f.api.sync();
+          - f.state.paused=false;
+          - f.api.sync();
+          - playSample(f,{},33);
+          + ts=playFrames(f,ts,[33,...regular(24,33)]);
+            a.equal(f.stats().auto,1);
+            a.equal(f.stats().mode,'static');
+            a.equal(f.queue.size,0);
+           });
+          +test('Auto excludes initial frame spikes on entry, resume and return from a hidden tab',()=>{
+          + const f=fixture();
+          + f.state.entered=true;
+          + f.api.mount();
+          + let ts=0;
+          + for(const boundary of ['entered','paused','hidden']){
+          +  if(boundary!=='entered'){
+          +   f.state[boundary]=true;
+          +   f.api.sync();
+          +   a.equal(f.queue.size,0);
+          +   f.state[boundary]=false;
+          +   f.api.sync();
+          +   ts+=2000;
+          +  }
+          +  f.step(ts);
+          +  ts=playFrames(f,ts,[50,133,66.7,...regular(120)]);
+          +  a.equal(f.stats().auto,0);
+          +  a.equal(f.stats().mode,'full');
+          +  a.equal(f.queue.size,1);
+          + }
+          +});
+           test('renderer failure has static fallback without retry storm',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();f.fail();f.step(16);a.equal(f.stats().mode,'static');a.equal(f.queue.size,0);f.api.sync();a.equal(f.queue.size,0)});
+           test('dispose idempotent and never schedules again',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();f.api.dispose();f.api.dispose();f.api.sync();f.api.mount();a.equal(f.queue.size,0);a.equal(f.stats().active,false);a.equal(f.stats().mode,'disposed')});
+          diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          index 029fd93..eb3f7bf 100644
+          --- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          +++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          @@ -408,7 +408,7 @@ function assertD30Arrival(html,player,previous){
+           }
+           
+           const clashRelease=require('../../tools/lsh-clash-release.cjs');
+          -const AUTO_GAME='ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b';
+          +const AUTO_GAME='a512146278da593d33dd2e2ecacbb372f1122c04f271eff05ea577776bc2b6b3';
+           function liveVersion(r9Version){return clashRelease.islandAutoVersion(currentVersion(r9Version));}
+           function assertIslandAuto(html,player,previous){
+            const source='language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js';
+          diff --git a/tools/lsh-clash-release.cjs b/tools/lsh-clash-release.cjs
+          index 315df07..07de552 100644
+          --- a/tools/lsh-clash-release.cjs
+          +++ b/tools/lsh-clash-release.cjs
+          @@ -71,11 +71,14 @@ function assertD30Live(cqVersion){
+            a.equal(read(files.version),d30Version(cqVersion),'exact D30 and CL clash manifest bytes');
+            return true;
+           }
+          -const islandAutoVersionSha='2d09ad49fd5ffb5a8e3f797af22c54042b5fd94008082d432fc191282acf3561';
+          +const islandAutoOriginalVersionSha='2d09ad49fd5ffb5a8e3f797af22c54042b5fd94008082d432fc191282acf3561';
+          +const islandAutoVersionSha='675a9dc6881d426cb59ee463bdd0a82f2352fdb36d5d91b3fd0f04bfbdb85a6e';
+           function islandAutoVersion(cqVersion){
+            const result=once(d30Version(cqVersion),'c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7','ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b');
+          - a.equal(sha(result),islandAutoVersionSha,'exact Island Auto and CL clash manifest');
+          - return result;
+          + a.equal(sha(result),islandAutoOriginalVersionSha,'exact original Island Auto and CL clash manifest');
+          + const warmup=once(result,'ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b','a512146278da593d33dd2e2ecacbb372f1122c04f271eff05ea577776bc2b6b3');
+          + a.equal(sha(warmup),islandAutoVersionSha,'exact Island Auto warm-up and CL clash manifest');
+          + return warmup;
+           }
+           function assertIslandAutoLive(cqVersion){
+            a.equal(read(files.card),expectedCard(at(files.card)),'CL clash: exact certified card');
+          SOURCE_PATCH
+          git apply --check "$RUNNER_TEMP/aurora-auto.patch"
+          git apply "$RUNNER_TEMP/aurora-auto.patch"
+          node tools/build-cq-modular.cjs --write
+          git diff --check
+          node tools/cq-context-guard.cjs
+          node tools/build-lsh-pages-preview.cjs
+          sha256sum --check <<'PINNED'
+          a512146278da593d33dd2e2ecacbb372f1122c04f271eff05ea577776bc2b6b3  release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+          b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28  release-preview/site/language-skills-hub/konverzace/christmas-quest/intro-v1.2.html
+          675a9dc6881d426cb59ee463bdd0a82f2352fdb36d5d91b3fd0f04bfbdb85a6e  release-preview/site/language-skills-hub/version.json
+          PINNED
+          status=0
+          node --test --test-reporter=tap $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/D30-auto-static.log" 2>&1 || status=$?
+          awk 'length($0) < 550' "$RUNNER_TEMP/D30-auto-static.log" | sed -n '/^not ok/,+15p'
+          tail -10 "$RUNNER_TEMP/D30-auto-static.log"
+          test "$status" -eq 0
+      - name: Verify the Island in Chromium
+        env:
+          CQ_INTRO_ENGINE: chromium
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node --test language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs > "$RUNNER_TEMP/D30-auto-browser.log" 2>&1 || { tail -60 "$RUNNER_TEMP/D30-auto-browser.log" | cut -c1-425; exit 1; }
+          grep 'R1_PASS' "$RUNNER_TEMP/D30-auto-browser.log"
+      - name: Preserve the verified development candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/cq/aurora-d05-validation'
+          branch='cq/aurora-island-auto-warmup'
+          test "$(git branch --show-current)" = "$branch"
+          gh auth setup-git
+          test -z "$(git ls-remote origin "refs/heads/$branch")"
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -u -- language-skills-hub tools
+          git diff --cached --check
+          test "$(git diff --cached --name-only | wc -l)" = 7
+          git commit -m "Ignore Island startup frames before adapting Auto motion"
+          git push origin "HEAD:refs/heads/$branch"
+          git log -1 --format='Island Auto candidate %H, tree %T'
