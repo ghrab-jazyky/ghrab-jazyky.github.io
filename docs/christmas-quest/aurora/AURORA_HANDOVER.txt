@@ -1,5 +1,5 @@
 AURORA · CHRISTMAS QUEST · CHECKPOINT D30
-7. 12. 2026
+8. 12. 2026
 
 Řídicí plán: MASTER PROMPT AURORA v1.6, zejména oddíly 0, 3, 5 a 6.
 Přílohový START zachycuje historický stav před integrací D05. Aktuální
@@ -19,9 +19,10 @@ Všech osm destinací prošly automatizovanou kampaní. Oponent
 reprodukoval pět herních a technických oblastí v Chromiu. Část
 celoprůchodu využívá kroky herního enginu. Rolničky při prvním
 zvukovém otevření atlasu a schválený zvonek na Islandu jsou součástí D30.
-Ověřený integrační kandidát: 29d7a7459b01c4a7788b433aa99a5e6189291dfe,
-větev cq/aurora-d30-integration. Herní soubory odpovídají D30.
-CI integrace: https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/47868502247
+Kandidát pro fyzickou přejímku: 52152c824e327bd395d429cb96d44258f53fd0af,
+větev cq/aurora-d30-auto-integration. Obsahuje ověřenou úpravu režimu
+Auto na Islandu. CI: 579 statických testů a kampaň ve třech prohlížečích.
+https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/48005837445
 
 Pořadí zbývající práce podle plánu
 1. Gate A, pilot Islandu a cinematic engine. Doplnit chybějící důkazy
@@ -40,7 +41,7 @@ Pořadí zbývající práce podle plánu
 
 Nejbližší práce je přejímka Islandu na fyzickém zařízení a doplnění
 důkazů Gate A. Původ médií lze dokládat souběžně. Protokol zařízení
-je v AUDIT_FINDINGS.md. Náhled vlastníka:
+je v AUDIT_FINDINGS.md. Náhled vlastníka (na úvodu má být 52152c8):
 https://christmas-quest-d30-rolnicky.gymn-zium-os-2330.chatgpt.site/
 
 Autoritativní autorské zdroje: language-skills-hub/authoring/christmas-quest/.
