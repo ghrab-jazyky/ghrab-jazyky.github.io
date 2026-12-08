@@ -185,3 +185,7 @@ Pro fyzickou přejímku použít aktuální náhled a zaznamenat plynulost Auto 
 ### D30 – rozdělení závěrečných úkolů, 8. 12. 2026
 
 Fyzickou zkoušku a měření průchodu provede vlastník na soukromém náhledu s označením `52152c8`. Vlastník potvrdil vlastní tvorbu médií v Kling AI a ukončil další dohledávání. [Registr médií](ASSET_REGISTRY.md) obsahuje jeho prohlášení a známé samostatné zdroje externích zvuků. Pro oponenta se připravuje cílený retest úpravy Auto na Islandu. Výsledek přejímky, nezávislé stanovisko k aktuálnímu sestavení a vydání zůstávají otevřené.
+
+### D30 – reakce na nezávislou regresi režimu Auto
+
+Nezávislý oponent pro `52152c8` doporučil NO-GO kvůli předčasnému vypínání efektů na Islandu. Kandidát `ff9b5391114cb8d967ec7cb923ab59e13607270a` na `cq/aurora-island-auto-warmup` hotový pro cílený retest. Autorská oprava obnovila 10/10 běžných startů a prošla statickým a prohlížečovým [CI](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/48023522098). [Nález a limity měření](AUDIT_FINDINGS.md). Soukromý náhled zatím ukazuje `52152c8`. Fyzická přejímka má následovat na opraveném a sjednoceném kandidátovi.
