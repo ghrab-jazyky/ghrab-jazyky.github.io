@@ -67,3 +67,9 @@ Zdrojem je navazující vývojová konverzace a technické důkazy v uvedených 
 ## D27 – poslechová přejímka zvonku, 7. 12. 2026
 
 Vlastník potvrdil, že mu předložený soukromý náhled D27 vyhovuje. Přejímka uzavírá D25-S1 pro zvonek I01 B ve verzi se ztišením o 15 dB (`a249e65263c10eb8f976f448d468d78b37be8d2f`). Výsledek se týká poslechu zvonku ve hře. Fyzický mobilní Safari a další ověření se evidují podle skutečně uvedeného zařízení a scénářů.
+
+## D30 – rozdělení závěrečné přejímky, 8. 12. 2026
+
+- Vlastník provede fyzickou zkoušku a změří skutečný průchod. Oba výsledky se doplní až po dodání.
+- Vlastník potvrdil, že média pro Auroru vytvářel sám v Kling AI. Na jeho pokyn je dohledávání podkladů k původu média ukončeno a prohlášení je evidováno v [registru médií](ASSET_REGISTRY.md). Dříve identifikované externí zvuky zůstávají přiřazeny k původním zdrojům.
+- Pro aktuální `52152c8` probíhá cílený retest Islandu po změně Auto. Rozhodnutí o schválení vydání a režimu přístupu má samostatný krok.
