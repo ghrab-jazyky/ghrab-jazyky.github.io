@@ -72,3 +72,11 @@ Claude testoval čistý checkout `e826e2e69bed597f2a22f4971047d115f185882d` v Ch
 | D30-N5 | Doplněny obě varianty animace do [evidence médií](AURORA_MEDIA_MANIFEST.json), včetně velikostí a pinů D30. Historická sada Context Guardu má původní rozsah. |
 
 Verdikt oponenta pro vydání je NO-GO. K vydání zbývají doklady V1, fyzické Safari na iPhonu nebo iPadu a Chrome na Androidu, skutečný čas průchodu, vyhodnocení důkazů WebKit/Firefox a výslovné rozhodnutí ke schválenému sestavení a režimu přístupu. Zpráva neobsahuje novou potvrzenou funkční chybu D30.
+
+## AURORA-AUTO-A1 – režim Auto na Islandu, 8. 12. 2026
+
+Nezávislý oponent Claude v `52152c8` potvrdil problém vysoké závažnosti pro vydání. Úvodní intervaly při rozběhu vykreslování způsobovaly předčasný přechod do úsporného režimu i při plynulém běhu. Autorský retest zachoval plné efekty ve 3/10 vstupů a nález reprodukoval v 7/10.
+
+Opravný kandidát [`ff9b5391114cb8d967ec7cb923ab59e13607270a`](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/commit/ff9b5391114cb8d967ec7cb923ab59e13607270a) vynechává první sekundu měření po vstupu nebo obnovení vykreslování. V místním Chromiu ponechal plné efekty 10/10 při běžné rychlosti (390 × 844 a 1280 × 800). Při 4× pomalejším CPU v mobilním rozměru prošly tři 15s pokusy s aktivním zoomem a posunem, p95 16,8 ms. Při zátěži již od načítání krátký desktopový test s aktivním ovládáním přepnul v opakovaném běhu za 1,63–1,86 s ve 3/3 případech. V mobilním rozměru přepnul v 1/3 do 2 s a ve 2/3 ponechal plné efekty s p95 33,4 ms po počáteční sekundě. Limit je 33,3 ms. Povinný limit nebyl dosažen ve všech laboratorních variantách této kontroly.
+
+[CI](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/48023522098) 580/580 statických testů, osm scénářů Islandu v Chromiu a preflight PASS. Výsledek nezávislého retestu opravného kandidáta je otevřený. Známý nález se vztahuje k původnímu `52152c8`.
