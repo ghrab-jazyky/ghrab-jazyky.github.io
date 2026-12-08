@@ -172,3 +172,7 @@ Zdrojové exporty dodal a jako výsledné verze potvrdil vlastník. Pro každý 
 [Mapa grafiky](V1_IMAGE_SOURCE_MAP.md) přiřazuje všech 107 distribuovaných obrazových souborů ke konkrétním odkazům v autorském stromu a připomíná zdrojovou cestu vloženého WebP. Kontrola ověřila shodu názvu se SHA-256 všech 107 souborů.
 
 Projekt má doložené schválení tří filmů vlastníkem a technické přiřazení exportů. K dokončení V1 je u filmů potřeba zjistit, zda byly použity přidané fotografie, obrázky, hudba nebo jiné externí vstupy, a případné vstupy doložit. U grafiky je potřeba dohledat zdroj projektu nebo záznamy o jejím vzniku. V dostupných projektových podkladech se takový doklad nenašel. Samostatná znělka je vyřešena technickou změnou D30 popsanou výše. V1 zůstává otevřený.
+
+### D30 – vyjádření vlastníka k médiím, 8. 12. 2026
+
+Vlastník potvrdil, že média pro Auroru vytvářel sám v Kling AI, a uzavřel další dohledávání podkladů k jejich vzniku. Pro grafiku a filmy se eviduje toto prohlášení vlastníka. Dříve identifikované externí zvuky mají zdroje uvedené jednotlivě v tomto registru. Technické přiřazení exportů a dřívější zjištění jsou ponechána výše.
