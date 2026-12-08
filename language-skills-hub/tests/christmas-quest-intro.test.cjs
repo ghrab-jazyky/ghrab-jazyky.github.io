@@ -13,7 +13,7 @@ const read=file=>fs.readFileSync(path.resolve(__dirname,'../..',file));
 
 test('The approved cinematic and locked game have exact release hashes',()=>{
  for(const [kind,file] of Object.entries(release.files)){
-  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.combinedVersionSha:release.sha256[kind],kind);
+  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.islandAutoVersionSha:release.sha256[kind],kind);
  }
  assert.equal(cq.assertLive(),true);
  assert.equal(log.assertIntro(read(release.files.changelog).toString()),true);
@@ -24,7 +24,7 @@ test('The approved cinematic and locked game have exact release hashes',()=>{
 
 test('CL clash: only two glossary values, the CSP digest and one manifest hash may change',()=>{
  const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=clashRelease.successorVersion(baseline.version);
- assert.equal(clashRelease.assertD30Live(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);
+ assert.equal(clashRelease.assertIslandAutoLive(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);
  assert.equal(clashRelease.assertPair(card,version,baseline),true);
  assert.equal(cq.sha(baseline.version),clashRelease.prior.version,'retain the original CQ intro manifest pin');
  const bad=card+'\n<!-- unapproved -->';

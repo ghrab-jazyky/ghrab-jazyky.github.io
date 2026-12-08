@@ -71,4 +71,15 @@ function assertD30Live(cqVersion){
  a.equal(read(files.version),d30Version(cqVersion),'exact D30 and CL clash manifest bytes');
  return true;
 }
-module.exports={d30Version,assertD30Live,combinedVersionSha,files,prior,sha256,baselineCommit,baselinePair,expectedCard,successorVersion,assertPair,assertLive};
+const islandAutoVersionSha='2d09ad49fd5ffb5a8e3f797af22c54042b5fd94008082d432fc191282acf3561';
+function islandAutoVersion(cqVersion){
+ const result=once(d30Version(cqVersion),'c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7','ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b');
+ a.equal(sha(result),islandAutoVersionSha,'exact Island Auto and CL clash manifest');
+ return result;
+}
+function assertIslandAutoLive(cqVersion){
+ a.equal(read(files.card),expectedCard(at(files.card)),'CL clash: exact certified card');
+ a.equal(read(files.version),islandAutoVersion(cqVersion),'exact Island Auto and CL clash manifest bytes');
+ return true;
+}
+module.exports={islandAutoVersion,assertIslandAutoLive,islandAutoVersionSha,d30Version,assertD30Live,combinedVersionSha,files,prior,sha256,baselineCommit,baselinePair,expectedCard,successorVersion,assertPair,assertLive};

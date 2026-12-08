@@ -1,10 +1,12 @@
 /* Aurora D11: presentation lifecycle around existing motion; no game state or audio ownership. */
 (function(root){'use strict';
+// React to repeated missed frames before they disappear into a long average.
+const AUTO_SAMPLE_SIZE=24, AUTO_SLOW_INTERVAL=34, AUTO_SLOW_FRAMES=2, AUTO_SLOW_MEAN=27;
 function create({motion,read,onMode,onAutoLow,requestFrame,cancelFrame}){
  let mounted=false,disposed=false,failed=false,mode=null,id=null,last=null,samples=[];
  const reset=()=>{last=null;samples=[]};
  function cancel(){if(id!==null)cancelFrame(id);id=null;reset()}
- function policy(s){return !s.entered?'idle':s.paused||s.hidden?'paused':failed||s.reduced||s.quality==='performance'||s.autoLow?'static':'full'}
+ function policy(s){return !s.entered?'idle':s.paused||s.hidden?'paused':failed||s.reduced||s.quality==='performance'||(s.quality==='auto'&&s.autoLow)?'static':'full'}
  function sync(){
   if(!mounted||disposed)return;
   const next=policy(read());
@@ -20,7 +22,12 @@ function create({motion,read,onMode,onAutoLow,requestFrame,cancelFrame}){
   if(s.quality==='auto'){
    if(last!==null&&ts-last>0&&ts-last<200)samples.push(ts-last);
    last=ts;
-   if(samples.length>=60){const mean=samples.reduce((a,b)=>a+b,0)/samples.length;reset();if(mean>27&&!s.autoLow)onAutoLow();}
+   if(samples.length>=AUTO_SAMPLE_SIZE){
+    const mean=samples.reduce((total,interval)=>total+interval,0)/samples.length;
+    const slowFrames=samples.filter(interval=>interval>AUTO_SLOW_INTERVAL).length;
+    reset();
+    if(mean>AUTO_SLOW_MEAN||slowFrames>=AUTO_SLOW_FRAMES)onAutoLow();
+   }
   }else reset();
   sync();
  }

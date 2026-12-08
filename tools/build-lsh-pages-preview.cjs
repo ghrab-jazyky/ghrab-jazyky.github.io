@@ -125,11 +125,11 @@ const cardChecks=cards.entries.map(c=>{
 assert.equal(sha(pinnedBytes(cqIntro.historicalCommit,cqIntro.files.game)),cqIntro.historicalGameSha256,'CQ R9 historical runtime');
 for(const [kind,p] of Object.entries(cqIntro.files)){
  assert.ok(tracked.includes(p),'Untracked CQ release file: '+p);
- assert.equal(sha(read(p)),kind==='version'?clashRelease.combinedVersionSha:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
+ assert.equal(sha(read(p)),kind==='version'?clashRelease.islandAutoVersionSha:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
 }
 assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.sha256.game,'CQ intro manifest mismatch');
 const d30Manifest=pinnedBytes('e826e2e69bed597f2a22f4971047d115f185882d',cqIntro.files.version).toString('utf8');
-assert.equal(clashRelease.assertD30Live(d30Manifest),true,'Exact D30 plus CL clash');
+assert.equal(clashRelease.assertIslandAutoLive(d30Manifest),true,'Exact Island Auto plus CL clash');
 const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
 const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
 assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');

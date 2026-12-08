@@ -31,7 +31,7 @@ function assertPair(html,v){
 }
 function currentVersion(r9Version){
  a.equal(sha(r9Version),VERSION,'immutable R9 manifest');
- return r9Version.replace(FORWARD,intro.sha256.game);
+ return r9Version.replace(FORWARD,D30_GAME);
 }
 
 const D05_GAME='77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f';
@@ -408,7 +408,18 @@ function assertD30Arrival(html,player,previous){
 }
 
 const clashRelease=require('../../tools/lsh-clash-release.cjs');
-function liveVersion(r9Version){return clashRelease.d30Version(currentVersion(r9Version));}
+const AUTO_GAME='ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b';
+function liveVersion(r9Version){return clashRelease.islandAutoVersion(currentVersion(r9Version));}
+function assertIslandAuto(html,player,previous){
+ const source='language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js';
+ const historical=file=>cp.execFileSync('git',['show','e826e2e69bed597f2a22f4971047d115f185882d:'+file],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+ const baseline=historical(game),live=runtime(html),currentSource=read(source);
+ a.equal(live.split(currentSource).length,2,'one exact modified Auto fragment');
+ a.equal(policy(html).split(token(live)).length,2,'live game CSP digest occurs once');
+ const restored=html.replace(live,()=>live.replace(currentSource,()=>historical(source))).replace(token(live),()=>token(runtime(baseline)));
+ a.equal(restored,baseline,'only the Island presentation controller and CSP digest differ');
+ return assertD30Arrival(restored,player,previous);
+}
 function assertLive(){
  const html=read(game),v=read(version);
  const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
@@ -419,7 +430,7 @@ function assertLive(){
   a.equal(intro.sha256.auroraI01,D27_I01_SHA);
   a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),D27_I01_SHA);
   a.ok(intro.publicPaths.includes(intro.files.auroraI01));
-  a.equal(sha(html),D30_GAME,'D30 cannot downgrade or repin the runtime');
+  a.equal(sha(html),AUTO_GAME,'Island Auto cannot downgrade or repin the runtime');
   const removed='language-skills-hub/konverzace/christmas-quest/atlas-jingle-v1.mp3';
   const arrival=intro.files.atlasArrival;
   a.ok(!intro.publicPaths.includes(removed)&&!fs.existsSync(path.join(root,removed)),'the stand-alone jingle is absent');
@@ -434,16 +445,16 @@ function assertLive(){
   a.equal(sha(fs.readFileSync(path.join(root,webm))),intro.sha256.atlasArrivalWebm);
   a.doesNotMatch(html,/atlas-jingle-v1\.mp3/);
  }else{
-  a.ok(![D25_GAME,D26_GAME,D30_GAME].includes(sha(html)),'D25/D26 require exact I01 media pins');
+  a.ok(![D25_GAME,D26_GAME,D30_GAME,AUTO_GAME].includes(sha(html)),'D25/D26 require exact I01 media pins');
  }
  if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
- a.equal(v,liveVersion(previousVersion),'exact CQ D30 plus CL clash');
- clashRelease.assertD30Live(currentVersion(previousVersion));
- if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD30Arrival(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+ a.equal(v,liveVersion(previousVersion),'exact Island Auto plus CL clash');
+ clashRelease.assertIslandAutoLive(currentVersion(previousVersion));
+ if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertIslandAuto(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
  else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;

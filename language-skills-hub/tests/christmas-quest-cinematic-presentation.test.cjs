@@ -10,6 +10,42 @@ function fixture(){
 test('mount once and exactly one frame while entered',()=>{let f=fixture();f.api.mount();f.api.mount();a.equal(f.stats().init,1);a.equal(f.queue.size,0);f.state.entered=true;f.api.sync();f.api.sync();a.equal(f.queue.size,1);f.step(16);a.equal(f.stats().ticks,1);a.equal(f.queue.size,1)});
 test('pause, hide, leave cancel all frames and renderer',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();for(const key of ['paused','hidden']){f.state[key]=true;f.api.sync();a.equal(f.queue.size,0);a.equal(f.stats().active,false);f.state[key]=false;f.api.sync();a.equal(f.queue.size,1)}f.state.entered=false;f.api.sync();a.equal(f.queue.size,0);a.equal(f.stats().mode,'idle')});
 test('reduced and performance render no frame, restore only one',()=>{let f=fixture();f.api.mount();f.state.entered=true;for(const key of ['reduced','autoLow']){f.state[key]=true;f.api.sync();a.equal(f.stats().mode,'static');a.equal(f.queue.size,0);f.state[key]=false;f.api.sync();a.equal(f.queue.size,1)}f.state.quality='performance';f.api.sync();a.equal(f.queue.size,0)});
-test('auto quality falls back after slow frame sample, no reentrant duplicate',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();for(let i=0;i<=60;i++)f.step(i*35);a.equal(f.stats().auto,1);a.equal(f.stats().mode,'static');a.equal(f.queue.size,0)});
+function playSample(f,slowIntervals,usual=16.7){
+ let ts=0;
+ f.step(ts);
+ for(let i=0;i<24;i++){
+  ts+=slowIntervals[i]??usual;
+  f.step(ts);
+ }
+}
+test('Auto falls back on repeated misses even below the mean threshold',()=>{
+ const f=fixture();
+ f.state.entered=true;
+ f.api.mount();
+ playSample(f,{1:50,7:50});
+ a.equal(f.stats().auto,1);
+ a.equal(f.stats().mode,'static');
+ a.equal(f.queue.size,0);
+ f.state.quality='balanced';
+ f.api.sync();
+ a.equal(f.stats().mode,'full');
+ a.equal(f.queue.size,1);
+});
+test('Auto ignores a single missed frame and catches sustained slower rendering',()=>{
+ const f=fixture();
+ f.state.entered=true;
+ f.api.mount();
+ playSample(f,{1:50});
+ a.equal(f.stats().auto,0);
+ a.equal(f.queue.size,1);
+ f.state.paused=true;
+ f.api.sync();
+ f.state.paused=false;
+ f.api.sync();
+ playSample(f,{},33);
+ a.equal(f.stats().auto,1);
+ a.equal(f.stats().mode,'static');
+ a.equal(f.queue.size,0);
+});
 test('renderer failure has static fallback without retry storm',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();f.fail();f.step(16);a.equal(f.stats().mode,'static');a.equal(f.queue.size,0);f.api.sync();a.equal(f.queue.size,0)});
 test('dispose idempotent and never schedules again',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();f.api.dispose();f.api.dispose();f.api.sync();f.api.mount();a.equal(f.queue.size,0);a.equal(f.stats().active,false);a.equal(f.stats().mode,'disposed')});
