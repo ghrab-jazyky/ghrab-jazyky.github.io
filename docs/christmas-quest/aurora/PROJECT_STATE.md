@@ -173,3 +173,11 @@ Tento kontrolní bod je dokumentační a předprodukční. Vývojářský zámek
 ### D30 – režim Auto začleněný do vývojového kandidáta, 8. 12. 2026
 
 Na pokyn vlastníka se pokračovalo se zkušební úpravou Auto jako vývojově dokončenou. Stav fyzického ověření zůstává NOT RUN. [Nový vývojový kandidát `52152c824e327bd395d429cb96d44258f53fd0af`](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/commit/52152c824e327bd395d429cb96d44258f53fd0af) je uložený na `cq/aurora-d30-auto-integration`. Herní HTML se shoduje se zkouškou Auto, SHA-256 `ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b`. Rozdíl herního HTML proti auditovanému D30 je omezený na skript správce animace Islandu a odpovídající digest CSP. [Integrační CI](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/48005250691) ověřilo 579/579 statických testů, osm scénářů Islandu v Chromiu, Context Guard a preflight 36 karet a 96 PDF. Nezávislá revize D30 je evidovaná pod svým původním SHA. Nový kandidát je předprodukční.
+
+### D30 – sjednocený kandidát pro fyzickou přejímku, 8. 12. 2026
+
+[Regrese `52152c824e327bd395d429cb96d44258f53fd0af`](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/actions/runs/48005837445) prošla v Chromiu, WebKitu a Firefoxu s aktivním zvukovým výstupem. V každém běhu bylo ověřeno osm odměn, jednorázové finále, obnovení rozehraného postupu a slovníčku i zimní podkres při nedostupnosti animace atlasu. Průchod kombinuje běžné ovládání Islandu a UI s přímými kroky herního enginu pro pozdější mise.
+
+[Soukromý náhled vlastníka](https://christmas-quest-d30-rolnicky.gymn-zium-os-2330.chatgpt.site/) byl aktualizován na totožných 130 herních souborů kandidáta a na vstupu zobrazuje `52152c8`. Používá původní adresu, vlastní místní rozpracovanou hru a omezení na jeden účet vlastníka. Produkční větev zůstává na `9c777efbf95d0b2b546e69a7647d915108206ef0`.
+
+Pro fyzickou přejímku použít aktuální náhled a zaznamenat plynulost Auto a ovládání na skutečném zařízení. Časovaný průchod a původ médií mají vlastní položky. Nezávislá revize dosud pokrývá původní herní D30. Pro konečné rozhodnutí potřebujeme posoudit rozdíl správce animace na Islandu. Schvalovací stav Gate A a B zůstává otevřený.
