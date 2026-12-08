@@ -71,11 +71,14 @@ function assertD30Live(cqVersion){
  a.equal(read(files.version),d30Version(cqVersion),'exact D30 and CL clash manifest bytes');
  return true;
 }
-const islandAutoVersionSha='2d09ad49fd5ffb5a8e3f797af22c54042b5fd94008082d432fc191282acf3561';
+const islandAutoOriginalVersionSha='2d09ad49fd5ffb5a8e3f797af22c54042b5fd94008082d432fc191282acf3561';
+const islandAutoVersionSha='675a9dc6881d426cb59ee463bdd0a82f2352fdb36d5d91b3fd0f04bfbdb85a6e';
 function islandAutoVersion(cqVersion){
  const result=once(d30Version(cqVersion),'c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7','ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b');
- a.equal(sha(result),islandAutoVersionSha,'exact Island Auto and CL clash manifest');
- return result;
+ a.equal(sha(result),islandAutoOriginalVersionSha,'exact original Island Auto and CL clash manifest');
+ const warmup=once(result,'ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b','a512146278da593d33dd2e2ecacbb372f1122c04f271eff05ea577776bc2b6b3');
+ a.equal(sha(warmup),islandAutoVersionSha,'exact Island Auto warm-up and CL clash manifest');
+ return warmup;
 }
 function assertIslandAutoLive(cqVersion){
  a.equal(read(files.card),expectedCard(at(files.card)),'CL clash: exact certified card');

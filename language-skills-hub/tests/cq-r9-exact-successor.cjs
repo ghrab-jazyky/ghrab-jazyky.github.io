@@ -408,7 +408,7 @@ function assertD30Arrival(html,player,previous){
 }
 
 const clashRelease=require('../../tools/lsh-clash-release.cjs');
-const AUTO_GAME='ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b';
+const AUTO_GAME='a512146278da593d33dd2e2ecacbb372f1122c04f271eff05ea577776bc2b6b3';
 function liveVersion(r9Version){return clashRelease.islandAutoVersion(currentVersion(r9Version));}
 function assertIslandAuto(html,player,previous){
  const source='language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js';
