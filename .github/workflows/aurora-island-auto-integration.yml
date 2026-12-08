@@ -1,0 +1,277 @@
+name: Aurora Island Auto integration (no deployment)
+on:
+  push:
+    branches: [cq/aurora-d05-validation]
+    paths: ['.github/workflows/aurora-island-auto-integration.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 29d7a7459b01c4a7788b433aa99a5e6189291dfe
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Apply exact source and verify the assembled package
+        run: |
+          set -euo pipefail
+          git switch -c cq/aurora-d30-auto-integration
+          cat > "$RUNNER_TEMP/aurora-auto.patch" <<'SOURCE_PATCH'
+          diff --git a/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js b/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          index 656ebd6..e994d29 100644
+          --- a/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          +++ b/language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js
+          @@ -1,10 +1,12 @@
+           /* Aurora D11: presentation lifecycle around existing motion; no game state or audio ownership. */
+           (function(root){'use strict';
+          +// React to repeated missed frames before they disappear into a long average.
+          +const AUTO_SAMPLE_SIZE=24, AUTO_SLOW_INTERVAL=34, AUTO_SLOW_FRAMES=2, AUTO_SLOW_MEAN=27;
+           function create({motion,read,onMode,onAutoLow,requestFrame,cancelFrame}){
+            let mounted=false,disposed=false,failed=false,mode=null,id=null,last=null,samples=[];
+            const reset=()=>{last=null;samples=[]};
+            function cancel(){if(id!==null)cancelFrame(id);id=null;reset()}
+          - function policy(s){return !s.entered?'idle':s.paused||s.hidden?'paused':failed||s.reduced||s.quality==='performance'||s.autoLow?'static':'full'}
+          + function policy(s){return !s.entered?'idle':s.paused||s.hidden?'paused':failed||s.reduced||s.quality==='performance'||(s.quality==='auto'&&s.autoLow)?'static':'full'}
+            function sync(){
+             if(!mounted||disposed)return;
+             const next=policy(read());
+          @@ -20,7 +22,12 @@ function create({motion,read,onMode,onAutoLow,requestFrame,cancelFrame}){
+             if(s.quality==='auto'){
+              if(last!==null&&ts-last>0&&ts-last<200)samples.push(ts-last);
+              last=ts;
+          -   if(samples.length>=60){const mean=samples.reduce((a,b)=>a+b,0)/samples.length;reset();if(mean>27&&!s.autoLow)onAutoLow();}
+          +   if(samples.length>=AUTO_SAMPLE_SIZE){
+          +    const mean=samples.reduce((total,interval)=>total+interval,0)/samples.length;
+          +    const slowFrames=samples.filter(interval=>interval>AUTO_SLOW_INTERVAL).length;
+          +    reset();
+          +    if(mean>AUTO_SLOW_MEAN||slowFrames>=AUTO_SLOW_FRAMES)onAutoLow();
+          +   }
+             }else reset();
+             sync();
+            }
+          diff --git a/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs b/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          index 5cb675f..20147c0 100644
+          --- a/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-cinematic-presentation.test.cjs
+          @@ -10,6 +10,42 @@ function fixture(){
+           test('mount once and exactly one frame while entered',()=>{let f=fixture();f.api.mount();f.api.mount();a.equal(f.stats().init,1);a.equal(f.queue.size,0);f.state.entered=true;f.api.sync();f.api.sync();a.equal(f.queue.size,1);f.step(16);a.equal(f.stats().ticks,1);a.equal(f.queue.size,1)});
+           test('pause, hide, leave cancel all frames and renderer',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();for(const key of ['paused','hidden']){f.state[key]=true;f.api.sync();a.equal(f.queue.size,0);a.equal(f.stats().active,false);f.state[key]=false;f.api.sync();a.equal(f.queue.size,1)}f.state.entered=false;f.api.sync();a.equal(f.queue.size,0);a.equal(f.stats().mode,'idle')});
+           test('reduced and performance render no frame, restore only one',()=>{let f=fixture();f.api.mount();f.state.entered=true;for(const key of ['reduced','autoLow']){f.state[key]=true;f.api.sync();a.equal(f.stats().mode,'static');a.equal(f.queue.size,0);f.state[key]=false;f.api.sync();a.equal(f.queue.size,1)}f.state.quality='performance';f.api.sync();a.equal(f.queue.size,0)});
+          -test('auto quality falls back after slow frame sample, no reentrant duplicate',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();for(let i=0;i<=60;i++)f.step(i*35);a.equal(f.stats().auto,1);a.equal(f.stats().mode,'static');a.equal(f.queue.size,0)});
+          +function playSample(f,slowIntervals,usual=16.7){
+          + let ts=0;
+          + f.step(ts);
+          + for(let i=0;i<24;i++){
+          +  ts+=slowIntervals[i]??usual;
+          +  f.step(ts);
+          + }
+          +}
+          +test('Auto falls back on repeated misses even below the mean threshold',()=>{
+          + const f=fixture();
+          + f.state.entered=true;
+          + f.api.mount();
+          + playSample(f,{1:50,7:50});
+          + a.equal(f.stats().auto,1);
+          + a.equal(f.stats().mode,'static');
+          + a.equal(f.queue.size,0);
+          + f.state.quality='balanced';
+          + f.api.sync();
+          + a.equal(f.stats().mode,'full');
+          + a.equal(f.queue.size,1);
+          +});
+          +test('Auto ignores a single missed frame and catches sustained slower rendering',()=>{
+          + const f=fixture();
+          + f.state.entered=true;
+          + f.api.mount();
+          + playSample(f,{1:50});
+          + a.equal(f.stats().auto,0);
+          + a.equal(f.queue.size,1);
+          + f.state.paused=true;
+          + f.api.sync();
+          + f.state.paused=false;
+          + f.api.sync();
+          + playSample(f,{},33);
+          + a.equal(f.stats().auto,1);
+          + a.equal(f.stats().mode,'static');
+          + a.equal(f.queue.size,0);
+          +});
+           test('renderer failure has static fallback without retry storm',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();f.fail();f.step(16);a.equal(f.stats().mode,'static');a.equal(f.queue.size,0);f.api.sync();a.equal(f.queue.size,0)});
+           test('dispose idempotent and never schedules again',()=>{let f=fixture();f.api.mount();f.state.entered=true;f.api.sync();f.api.dispose();f.api.dispose();f.api.sync();f.api.mount();a.equal(f.queue.size,0);a.equal(f.stats().active,false);a.equal(f.stats().mode,'disposed')});
+          diff --git a/language-skills-hub/tests/christmas-quest-intro.test.cjs b/language-skills-hub/tests/christmas-quest-intro.test.cjs
+          index dab55cb..d498c92 100644
+          --- a/language-skills-hub/tests/christmas-quest-intro.test.cjs
+          +++ b/language-skills-hub/tests/christmas-quest-intro.test.cjs
+          @@ -13,7 +13,7 @@ const read=file=>fs.readFileSync(path.resolve(__dirname,'../..',file));
+           
+           test('The approved cinematic and locked game have exact release hashes',()=>{
+            for(const [kind,file] of Object.entries(release.files)){
+          -  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.combinedVersionSha:release.sha256[kind],kind);
+          +  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.islandAutoVersionSha:release.sha256[kind],kind);
+            }
+            assert.equal(cq.assertLive(),true);
+            assert.equal(log.assertIntro(read(release.files.changelog).toString()),true);
+          @@ -24,7 +24,7 @@ test('The approved cinematic and locked game have exact release hashes',()=>{
+           
+           test('CL clash: only two glossary values, the CSP digest and one manifest hash may change',()=>{
+            const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=clashRelease.successorVersion(baseline.version);
+          - assert.equal(clashRelease.assertD30Live(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);
+          + assert.equal(clashRelease.assertIslandAutoLive(cq.currentVersion(cq.successorVersion(cq.historicalVersion()))),true);
+            assert.equal(clashRelease.assertPair(card,version,baseline),true);
+            assert.equal(cq.sha(baseline.version),clashRelease.prior.version,'retain the original CQ intro manifest pin');
+            const bad=card+'\n<!-- unapproved -->';
+          diff --git a/language-skills-hub/tests/cq-r9-exact-successor.cjs b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          index 3515342..029fd93 100644
+          --- a/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          +++ b/language-skills-hub/tests/cq-r9-exact-successor.cjs
+          @@ -31,7 +31,7 @@ function assertPair(html,v){
+           }
+           function currentVersion(r9Version){
+            a.equal(sha(r9Version),VERSION,'immutable R9 manifest');
+          - return r9Version.replace(FORWARD,intro.sha256.game);
+          + return r9Version.replace(FORWARD,D30_GAME);
+           }
+           
+           const D05_GAME='77f79e867330b69f8ddf6a91b109476c9d576fdeb5e8744b79599db4575e1c7f';
+          @@ -408,7 +408,18 @@ function assertD30Arrival(html,player,previous){
+           }
+           
+           const clashRelease=require('../../tools/lsh-clash-release.cjs');
+          -function liveVersion(r9Version){return clashRelease.d30Version(currentVersion(r9Version));}
+          +const AUTO_GAME='ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b';
+          +function liveVersion(r9Version){return clashRelease.islandAutoVersion(currentVersion(r9Version));}
+          +function assertIslandAuto(html,player,previous){
+          + const source='language-skills-hub/authoring/christmas-quest/runtime/14a-cinematic-presentation.js';
+          + const historical=file=>cp.execFileSync('git',['show','e826e2e69bed597f2a22f4971047d115f185882d:'+file],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+          + const baseline=historical(game),live=runtime(html),currentSource=read(source);
+          + a.equal(live.split(currentSource).length,2,'one exact modified Auto fragment');
+          + a.equal(policy(html).split(token(live)).length,2,'live game CSP digest occurs once');
+          + const restored=html.replace(live,()=>live.replace(currentSource,()=>historical(source))).replace(token(live),()=>token(runtime(baseline)));
+          + a.equal(restored,baseline,'only the Island presentation controller and CSP digest differ');
+          + return assertD30Arrival(restored,player,previous);
+          +}
+           function assertLive(){
+            const html=read(game),v=read(version);
+            const d05=D05_IDS.some(k=>Object.hasOwn(intro.files,k)||Object.hasOwn(intro.sha256,k));
+          @@ -419,7 +430,7 @@ function assertLive(){
+             a.equal(intro.sha256.auroraI01,D27_I01_SHA);
+             a.equal(sha(fs.readFileSync(path.join(root,intro.files.auroraI01))),D27_I01_SHA);
+             a.ok(intro.publicPaths.includes(intro.files.auroraI01));
+          -  a.equal(sha(html),D30_GAME,'D30 cannot downgrade or repin the runtime');
+          +  a.equal(sha(html),AUTO_GAME,'Island Auto cannot downgrade or repin the runtime');
+             const removed='language-skills-hub/konverzace/christmas-quest/atlas-jingle-v1.mp3';
+             const arrival=intro.files.atlasArrival;
+             a.ok(!intro.publicPaths.includes(removed)&&!fs.existsSync(path.join(root,removed)),'the stand-alone jingle is absent');
+          @@ -434,16 +445,16 @@ function assertLive(){
+             a.equal(sha(fs.readFileSync(path.join(root,webm))),intro.sha256.atlasArrivalWebm);
+             a.doesNotMatch(html,/atlas-jingle-v1\.mp3/);
+            }else{
+          -  a.ok(![D25_GAME,D26_GAME,D30_GAME].includes(sha(html)),'D25/D26 require exact I01 media pins');
+          +  a.ok(![D25_GAME,D26_GAME,D30_GAME,AUTO_GAME].includes(sha(html)),'D25/D26 require exact I01 media pins');
+            }
+            if(sha(html)===FORWARD){a.ok(!d05,'D05 cannot downgrade to R9');return assertPair(html,v);}
+            const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+            const previous=pinned(game),previousVersion=pinned(version);
+            assertPair(previous,previousVersion);
+            a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
+          - a.equal(v,liveVersion(previousVersion),'exact CQ D30 plus CL clash');
+          - clashRelease.assertD30Live(currentVersion(previousVersion));
+          - if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertD30Arrival(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+          + a.equal(v,liveVersion(previousVersion),'exact Island Auto plus CL clash');
+          + clashRelease.assertIslandAutoLive(currentVersion(previousVersion));
+          + if(d05){for(const id of D05_IDS){a.ok(Object.hasOwn(intro.files,id)&&Object.hasOwn(intro.sha256,id),'complete D05 media pins '+id)}if(d15)assertIslandAuto(html,read(intro.files.player),previous);else if(sha(html)===D11_GAME)assertPilot(html,previous);else assertD05Children(html,previous);}
+            else {a.notEqual(sha(html),D05_GAME,'D05 requires exact media pins');a.deepEqual(childDigests(html),childDigests(previous),'all destination documents byte-identical');}
+            for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
+            return true;
+          diff --git a/tools/build-lsh-pages-preview.cjs b/tools/build-lsh-pages-preview.cjs
+          index 27db74b..c7bf28a 100644
+          --- a/tools/build-lsh-pages-preview.cjs
+          +++ b/tools/build-lsh-pages-preview.cjs
+          @@ -125,11 +125,11 @@ const cardChecks=cards.entries.map(c=>{
+           assert.equal(sha(pinnedBytes(cqIntro.historicalCommit,cqIntro.files.game)),cqIntro.historicalGameSha256,'CQ R9 historical runtime');
+           for(const [kind,p] of Object.entries(cqIntro.files)){
+            assert.ok(tracked.includes(p),'Untracked CQ release file: '+p);
+          - assert.equal(sha(read(p)),kind==='version'?clashRelease.combinedVersionSha:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
+          + assert.equal(sha(read(p)),kind==='version'?clashRelease.islandAutoVersionSha:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
+           }
+           assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.sha256.game,'CQ intro manifest mismatch');
+           const d30Manifest=pinnedBytes('e826e2e69bed597f2a22f4971047d115f185882d',cqIntro.files.version).toString('utf8');
+          -assert.equal(clashRelease.assertD30Live(d30Manifest),true,'Exact D30 plus CL clash');
+          +assert.equal(clashRelease.assertIslandAutoLive(d30Manifest),true,'Exact Island Auto plus CL clash');
+           const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
+           const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
+           assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');
+          diff --git a/tools/lsh-clash-release.cjs b/tools/lsh-clash-release.cjs
+          index 0b7c830..315df07 100644
+          --- a/tools/lsh-clash-release.cjs
+          +++ b/tools/lsh-clash-release.cjs
+          @@ -71,4 +71,15 @@ function assertD30Live(cqVersion){
+            a.equal(read(files.version),d30Version(cqVersion),'exact D30 and CL clash manifest bytes');
+            return true;
+           }
+          -module.exports={d30Version,assertD30Live,combinedVersionSha,files,prior,sha256,baselineCommit,baselinePair,expectedCard,successorVersion,assertPair,assertLive};
+          +const islandAutoVersionSha='2d09ad49fd5ffb5a8e3f797af22c54042b5fd94008082d432fc191282acf3561';
+          +function islandAutoVersion(cqVersion){
+          + const result=once(d30Version(cqVersion),'c4bd3e4165752badf94f334b5564769a0323e26415336691fa24d8ea28027cc7','ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b');
+          + a.equal(sha(result),islandAutoVersionSha,'exact Island Auto and CL clash manifest');
+          + return result;
+          +}
+          +function assertIslandAutoLive(cqVersion){
+          + a.equal(read(files.card),expectedCard(at(files.card)),'CL clash: exact certified card');
+          + a.equal(read(files.version),islandAutoVersion(cqVersion),'exact Island Auto and CL clash manifest bytes');
+          + return true;
+          +}
+          +module.exports={islandAutoVersion,assertIslandAutoLive,islandAutoVersionSha,d30Version,assertD30Live,combinedVersionSha,files,prior,sha256,baselineCommit,baselinePair,expectedCard,successorVersion,assertPair,assertLive};
+          SOURCE_PATCH
+          git apply --check "$RUNNER_TEMP/aurora-auto.patch"
+          git apply "$RUNNER_TEMP/aurora-auto.patch"
+          node tools/build-cq-modular.cjs --write
+          git diff --check
+          node tools/cq-context-guard.cjs
+          node tools/build-lsh-pages-preview.cjs
+          sha256sum --check <<'PINNED'
+          ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b  release-preview/site/language-skills-hub/konverzace/christmas-quest/index.html
+          b8dcc4072e0451dd44cb73ab701c8da7092b2086f87b44d9b71c9d659f604a28  release-preview/site/language-skills-hub/konverzace/christmas-quest/intro-v1.2.html
+          2d09ad49fd5ffb5a8e3f797af22c54042b5fd94008082d432fc191282acf3561  release-preview/site/language-skills-hub/version.json
+          PINNED
+          status=0
+          node --test --test-reporter=tap $(git ls-files 'language-skills-hub/tests/*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs' ':!:language-skills-hub/tests/*-browser.test.cjs') > "$RUNNER_TEMP/D30-auto-static.log" 2>&1 || status=$?
+          awk 'length($0) < 550' "$RUNNER_TEMP/D30-auto-static.log" | sed -n '/^not ok/,+15p'
+          tail -10 "$RUNNER_TEMP/D30-auto-static.log"
+          test "$status" -eq 0
+      - name: Verify the Island in Chromium
+        env:
+          CQ_INTRO_ENGINE: chromium
+          GST_PLUGIN_FEATURE_RANK: openalsink:512
+          ALSOFT_DRIVERS: "null"
+        run: |
+          set -euo pipefail
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node --test language-skills-hub/tests/christmas-quest-island-r1.browser.test.cjs > "$RUNNER_TEMP/D30-auto-browser.log" 2>&1 || { tail -60 "$RUNNER_TEMP/D30-auto-browser.log" | cut -c1-425; exit 1; }
+          grep 'R1_PASS' "$RUNNER_TEMP/D30-auto-browser.log"
+      - name: Preserve the verified development candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/cq/aurora-d05-validation'
+          branch='cq/aurora-d30-auto-integration'
+          test "$(git branch --show-current)" = "$branch"
+          gh auth setup-git
+          test -z "$(git ls-remote origin "refs/heads/$branch")"
+          git config user.name "Aurora validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -u -- language-skills-hub tools
+          git diff --cached --check
+          test "$(git diff --cached --name-only | wc -l)" = 9
+          git commit -m "Integrate measured Auto fallback for the Island"
+          git push origin "HEAD:refs/heads/$branch"
+          git log -1 --format='Island Auto candidate %H, tree %T'
