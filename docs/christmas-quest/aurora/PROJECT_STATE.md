@@ -181,3 +181,7 @@ Na pokyn vlastníka se pokračovalo se zkušební úpravou Auto jako vývojově 
 [Soukromý náhled vlastníka](https://christmas-quest-d30-rolnicky.gymn-zium-os-2330.chatgpt.site/) byl aktualizován na totožných 130 herních souborů kandidáta a na vstupu zobrazuje `52152c8`. Používá původní adresu, vlastní místní rozpracovanou hru a omezení na jeden účet vlastníka. Produkční větev zůstává na `9c777efbf95d0b2b546e69a7647d915108206ef0`.
 
 Pro fyzickou přejímku použít aktuální náhled a zaznamenat plynulost Auto a ovládání na skutečném zařízení. Časovaný průchod a původ médií mají vlastní položky. Nezávislá revize dosud pokrývá původní herní D30. Pro konečné rozhodnutí potřebujeme posoudit rozdíl správce animace na Islandu. Schvalovací stav Gate A a B zůstává otevřený.
+
+### D30 – rozdělení závěrečných úkolů, 8. 12. 2026
+
+Fyzickou zkoušku a měření průchodu provede vlastník na soukromém náhledu s označením `52152c8`. Vlastník potvrdil vlastní tvorbu médií v Kling AI a ukončil další dohledávání. [Registr médií](ASSET_REGISTRY.md) obsahuje jeho prohlášení a známé samostatné zdroje externích zvuků. Pro oponenta se připravuje cílený retest úpravy Auto na Islandu. Výsledek přejímky, nezávislé stanovisko k aktuálnímu sestavení a vydání zůstávají otevřené.
