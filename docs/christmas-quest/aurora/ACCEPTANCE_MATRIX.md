@@ -137,3 +137,16 @@ Přesný herní commit `e826e2e69bed597f2a22f4971047d115f185882d`. Místní Linu
 | 390 × 844, výchozí Auto, CPU 4× pomalejší | 50,0 / 49,9 / 50,0 ms | FAIL 0/3 |
 
 Auto přešlo do statického vykreslování v jednom ze tří vzorků. Interakce fungovala v každém profilu. Ovládání v laboratorním testu používalo klávesnici i v mobilním rozměru. Na fyzickém iOS/iPadOS je třeba ověřit plynulost při dotyku a přechod režimu Auto. A7 zůstává částečně doložený. Kód hry i výchozí nastavení mají identitu D30.
+
+### D30 – zkušební úprava Auto pro Island, 8. 12. 2026
+
+[Reprodukovatelná zkušební úprava](https://github.com/ghrab-jazyky/ghrab-jazyky.github.io/blob/92239254d7ba0f4e9205977cb316f86272ee3f2c/.github/workflows/aurora-island-auto-trial.yml) vychází z herního D30. Auto na Islandu vyhodnocuje 24 intervalů. Na statické vykreslování přejde při alespoň dvou intervalech nad 34 ms nebo při průměru přes 27 ms. Při ruční volbě plných efektů se výsledek měření Auto nepoužije.
+
+Místní Chromium 158.0.8127.0 headless, Playwright 1.62.1, 390 × 844. Stejná 15s metodika aktivního ovládání klávesnicí jako u D30. Všechny pokusy změnily kameru a po měření šlo otevřít stopu na okně.
+
+| Profil Auto | D30 p95 | Zkušební úprava p95 | Výsledek úpravy |
+|---|---|---|---|
+| CPU bez zpomalení | Tento profil Auto dříve neměřený | 16,8 / 16,7 / 16,7 ms | 3/3 pod limitem 33,3 ms, plné efekty po celou dobu |
+| CPU 4× pomalejší | 50,0 / 49,9 / 50,0 ms | 16,8 / 16,7 / 33,2 ms | 3/3 pod limitem, přechod do statického vykreslování za 0,32 / 0,33 / 3,50 s od začátku měření |
+
+PASS 7/7 jednotkových testů správce animace a osm prohlížečových scénářů Islandu v Chromiu. Zkušební herní HTML má SHA-256 `ce9d23f41907e857d3a26980026be7ed0237260f81186b2e723779f7b6c56f8b`. Intro odpovídá D30 bajtově. Zkouška zůstává oddělená od prověřeného D30 a od integračního kandidáta. Před začleněním zbývá posoudit chování na fyzickém iOS/iPadOS, ověřit dotyk v Safari a znovu prověřit případný nový kandidát. Gate A otevřená.
