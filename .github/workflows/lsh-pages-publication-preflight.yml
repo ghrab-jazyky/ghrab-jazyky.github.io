@@ -6,6 +6,13 @@ on:
     paths:
       - 'tools/build-lsh-pages-preview.cjs'
       - 'tools/cq-intro-release.cjs'
+      - 'tools/lsh-crisis-release.cjs'
+      - 'language-skills-hub/konverzace/krizove-situace/**'
+      - 'language-skills-hub/data/catalog-i18n.json'
+      - 'language-skills-hub/slovnicek/vocabulary.js'
+      - 'language-skills-hub/slovnicek/index.html'
+      - 'language-skills-hub/tests/cl-crisis-release.test.cjs'
+      - 'language-skills-hub/scripts/verify-reading-print-assets.cjs'
       - 'language-skills-hub/konverzace/christmas-quest/**'
       - '.github/workflows/lsh-pages-approved-publish.yml'
       - '.github/workflows/lsh-pages-publication-preflight.yml'
@@ -48,6 +55,7 @@ jobs:
           node --test language-skills-hub/tests/ra09-catalog-capabilities.test.cjs language-skills-hub/tests/lsh-asteroids-lock-cache.test.cjs
           node --test language-skills-hub/tests/ra09-reference.test.cjs language-skills-hub/tests/ra07-runtime.test.cjs
           node --test language-skills-hub/tests/city-quest-d3-integrity.test.cjs
+          node --test language-skills-hub/tests/cl-crisis-release.test.cjs
           node tools/build-lsh-pages-preview.cjs
       - name: Verify published file inventory and excluded paths
         run: |
@@ -63,7 +71,7 @@ jobs:
           assert.equal(report.asteroids.auditRunId,46708097800);
           assert.equal(report.asteroids.assetSaveRunId,46708877679);
           assert.equal(report.asteroids.pdfSourceSha256,'24b9b6e24ed9747cb4ce6fdd2e693564b41c2b45d470ae71bc2f5fb23520850f');
-          assert.equal(report.cardChecks.length,36);assert.equal(report.pdfs,96);
+          assert.equal(report.cardChecks.length,37);assert.equal(report.pdfs,96);
           assert.equal(report.files.length,report.included);
           for(const record of report.files){
            const bytes=fs.readFileSync(path.join('release-preview/site',record.path));

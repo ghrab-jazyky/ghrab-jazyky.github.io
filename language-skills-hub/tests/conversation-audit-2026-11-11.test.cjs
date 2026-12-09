@@ -23,11 +23,12 @@ const loaded=cards.map(e=>{
  const engine=(src.slice(0,a)+src.slice(b,c)+src.slice(d)).replace(/const STORAGE = '[^']+'/,"const STORAGE = '*'");
  return {id:e.id,src,content,engine};
 });
-test('all 22 Conversation Lab cards share one engine',()=>{
- assert.equal(loaded.length,22);
- const engines=new Set(loaded.map(c=>c.engine.slice(c.engine.indexOf('<script>'))));
+test('all 22 historical Conversation Lab cards retain their shared engine',()=>{
+ const historical=loaded.filter(c=>c.id!=='cl-krizove-situace');
+ assert.equal(historical.length,22);
+ const engines=new Set(historical.map(c=>c.engine.slice(c.engine.indexOf('<script>'))));
  assert.equal(engines.size,1,'engine code differs between cards');
- for(const c of loaded)assert.doesNotMatch(c.src,/mainExplanation|mainExplainValue/,c.id);
+ for(const c of historical)assert.doesNotMatch(c.src,/mainExplanation|mainExplainValue/,c.id);
 });
 test('every card has the same UI keys and the same station shape in every language',()=>{
  const keys=part=>c=>LANGS.map(l=>Object.keys(c.content[l][part]||{}).sort().join(',')).join('|');
@@ -62,7 +63,7 @@ test('language fixes from the audit stay fixed',()=>{
  for(const bad of ['Kritisier eure','Vergleiche fiktive Situationen und begründe eure','Wärest du','"Denkrahmen: ',
   'après être resté longtemps assis','uved příklad'])
   assert.equal(all.includes(bad),false,bad);
- for(const c of loaded)assert.equal(c.content.de.ui.timerLabel,'RESTZEIT',c.id);
+ for(const c of loaded)assert.equal(c.content.de.ui.timerLabel,c.id==='cl-krizove-situace'?'FREIWILLIGER TIMER':'RESTZEIT',c.id);
  assert.match(all,/"da un ejemplo":"uveď příklad"/);
 });
 test('each card CSP allows exactly its own inline script',()=>{

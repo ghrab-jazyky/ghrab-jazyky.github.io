@@ -5,13 +5,13 @@ const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p
 const id='cl-christmas-quest',pin=require('../../tools/cq-intro-release.cjs').sha256.game;
 test('Christmas Quest registered as second isolated interactive game; existing card integrity and catalog counts',()=>{
  const cards=json('data/cards.json'),version=json('version.json'),i18n=json('data/catalog-i18n.json');const e=cards.entries.find(x=>x.id===id);
- assert.equal(cards.entries.length,36);assert.equal(new Set(cards.entries.map(x=>x.id)).size,36);
- assert.equal(cards.entries.filter(x=>x.skill==='konverzace').length,25);assert.equal(cards.entries.filter(x=>x.skill==='cteni').length,5);assert.equal(cards.entries.filter(x=>x.skill==='poslech').length,6);
- assert.equal(cards.entries.reduce((n,x)=>n+x.languages.length*x.levels.length,0),750);assert.equal(version.topicCount,36);assert.equal(version.variantCount,750);
+ assert.equal(cards.entries.length,37);assert.equal(new Set(cards.entries.map(x=>x.id)).size,37);
+ assert.equal(cards.entries.filter(x=>x.skill==='konverzace').length,26);assert.equal(cards.entries.filter(x=>x.skill==='cteni').length,5);assert.equal(cards.entries.filter(x=>x.skill==='poslech').length,6);
+ assert.equal(cards.entries.reduce((n,x)=>n+x.languages.length*x.levels.length,0),774);assert.equal(version.topicCount,37);assert.equal(version.variantCount,774);
  assert.deepEqual(cards.entries.filter(x=>x.cardType==='interactive-language-game').map(x=>x.id).sort(),[id,'cl-city-quest-f2'].sort());
  assert.equal(e.relative,'konverzace/christmas-quest/index.html');assert.equal(e.skill,'konverzace');assert.equal(e.lockSource,null);assert.deepEqual(e.languages,['en','es','de','fr']);assert.deepEqual(e.levels,['A1','A2','B1','B2','C1','C2']);
- assert.deepEqual(Object.keys(i18n.entries[id]).sort(),['cs','de','en','es','fr']);assert.equal(Object.keys(i18n.entries).length,36);
- assert.equal(Object.keys(version.contentHashes).length,36);assert.equal(version.contentHashes[id],pin);
+ assert.deepEqual(Object.keys(i18n.entries[id]).sort(),['cs','de','en','es','fr']);assert.equal(Object.keys(i18n.entries).length,37);
+ assert.equal(Object.keys(version.contentHashes).length,37);assert.equal(version.contentHashes[id],pin);
  for(const c of cards.entries)assert.equal(crypto.createHash('sha256').update(read(c.relative)).digest('hex'),version.contentHashes[c.id],c.id);
  const html=read(e.relative).toString('utf8');assert.match(html,/data-lsh-topic-id="cl-christmas-quest"/);assert.match(html,/lsh\.cq\.progress\.v2/);assert.match(html,/connect-src 'none'/);
  const hub=read('assets/hub.js').toString('utf8'),lock=read('assets/temporary-test-lock.js').toString('utf8');

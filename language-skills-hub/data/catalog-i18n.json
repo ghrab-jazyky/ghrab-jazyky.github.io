@@ -719,6 +719,28 @@
         "title": "Christmas Quest – Noël autour du monde",
         "summary": "Découvre les traditions de Noël en Islande, au Mexique, en Espagne, aux Philippines et en Colombie. Cinq missions jouables ; d’autres destinations sont en préparation. EN/ES/DE/FR, A1–C2."
       }
+    },
+    "cl-krizove-situace": {
+      "cs": {
+        "title": "Krizové situace",
+        "summary": "Konverzace o připravenosti, komunikaci a odpovědném rozhodování v modelových krizových situacích."
+      },
+      "en": {
+        "title": "Crisis Situations",
+        "summary": "Discuss preparedness, communication and responsible decisions in fictional crisis scenarios."
+      },
+      "es": {
+        "title": "Situaciones de crisis",
+        "summary": "Conversación sobre la preparación, la comunicación y las decisiones responsables en situaciones de crisis ficticias."
+      },
+      "de": {
+        "title": "Krisensituationen",
+        "summary": "Gespräche über Vorsorge, Kommunikation und verantwortungsvolle Entscheidungen in fiktiven Krisensituationen."
+      },
+      "fr": {
+        "title": "Situations de crise",
+        "summary": "Échanges sur la préparation, la communication et les décisions responsables dans des situations de crise fictives."
+      }
     }
   }
 }

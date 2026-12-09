@@ -9,12 +9,12 @@ const practice=require('../slovnicek/practice.js');
 const catalog=JSON.parse(read('data/cards.json')).entries;
 const manifest=JSON.parse(read('version.json'));
 const {integrityContent}=require('./reading-content-integrity.cjs');
-test('R40: original 34 cards retain their shared vocabulary; City Quest stays standalone',()=>{
- assert.equal(catalog.length,36);
+test('R40: 35 practice cards retain their shared vocabulary; City Quest stays standalone',()=>{
+ assert.equal(catalog.length,37);
  const regular=catalog.filter(e=>e.cardType!=='interactive-language-game');
- assert.equal(regular.length,34);
+ assert.equal(regular.length,35);
  const conv=regular.filter(x=>x.skill==='konverzace'),readers=regular.filter(x=>x.skill==='cteni'),listeners=regular.filter(x=>x.skill==='poslech');
- assert.deepEqual([conv.length,readers.length,listeners.length],[23,5,6]);
+ assert.deepEqual([conv.length,readers.length,listeners.length],[24,5,6]);
  const convBridge=read('assets/lsh/v3/card-bridge.js'),shared=read('assets/lsh/v3/card-vocabulary.js');
  assert.match(convBridge,/createStore\(\{mode:'production'\}\)/);
  assert.doesNotMatch(convBridge,/createStore\(\{mode:'staging'\}\)/);

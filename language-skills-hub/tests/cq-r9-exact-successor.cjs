@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const root=path.resolve(__dirname,'../..');
 const intro=require('../../tools/cq-intro-release.cjs');
 const clashRelease=require('../../tools/lsh-clash-release.cjs');
+const crisis=require('../../tools/lsh-crisis-release.cjs');
 const BASE='b0b5c6a2b432f4530954a660956e991a4ecf96e5',OLD='4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142',FORWARD='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939',FORWARD_BLOB='7d54215dd2cba8b723969cb33cbf34e169216724',CHILD='6a6768bd697104b0383bfec298162c48d91ab15a288875a3d50a3478a866d248',VERSION='cf85dd3b7998fcef2799fd81a35f241841107995d4fc93c4c1e54341a12d06d8',AST='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
 const game='language-skills-hub/konverzace/christmas-quest/index.html',version='language-skills-hub/version.json';
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex'),blob=x=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(x)+'\0').update(x).digest('hex'),token=x=>"'sha256-"+crypto.createHash('sha256').update(x).digest('base64')+"'";
@@ -35,7 +36,7 @@ function introVersion(r9Version){
  return r9Version.replace(FORWARD,intro.sha256.game);
 }
 function currentVersion(r9Version){return clashRelease.successorVersion(introVersion(r9Version));}
-const liveVersion=currentVersion;
+const liveVersion=r9Version=>crisis.successorVersion(currentVersion(r9Version));
 function assertLive(){
  const html=read(game),v=read(version);
  if(sha(html)===FORWARD)return assertPair(html,v);
@@ -43,8 +44,8 @@ function assertLive(){
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
- a.equal(v,liveVersion(previousVersion),'exact CQ intro manifest plus the certified CL clash hash');
- clashRelease.assertLive();
+ a.equal(v,liveVersion(previousVersion),'exact successors of CQ intro for CL clash and CL-CRISIS');
+ crisis.assertLive();
  a.deepEqual(payloads(html),payloads(previous),'all destination documents byte-identical');
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;

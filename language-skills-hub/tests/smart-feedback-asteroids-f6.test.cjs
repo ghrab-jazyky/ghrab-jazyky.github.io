@@ -1,5 +1,6 @@
 'use strict';
 const CQ9=require('./cq-r9-exact-successor.cjs');
+const crisis=require('../../tools/lsh-crisis-release.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'..'),repo=path.dirname(root),base='32857aa4b7a232788ad611d3c6064c60a6fde90b';
@@ -58,6 +59,8 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
    assert.equal(expected,'1b4be064320c96e797a3e76edcb2421b6ffdb1b5','exact historical maintenance blob');
    assert.equal(expectedBlob('0077c141e01466b5799a510c81f4a9a6c142a125',p),'1c5440c02c98866e24a126c5cb23068724a097c7','immutable lab maintenance successor');
    assert.equal(actual,'1c5440c02c98866e24a126c5cb23068724a097c7',p+' exact successor');
+  }else if(p==='data/cards.json'){
+   assert.equal(CQ9.blob(crisis.historicalCards(read(p)).toString('utf8')),expected,'historical CQ catalog bytes');
   }else assert.equal(actual,expected,p);
  }
  const manifest=JSON.parse(CQ9.historicalVersion());
@@ -71,7 +74,7 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
  assert.equal(actualPin,integration.CQ,'exact current ET6 release');
  assert.equal(integration.at('11459aa5e6c89abfe9831fed795ffd74d8f3fc14','version.json'),integration.combinedVersion());
  assert.equal(CQ9.historicalVersion(),integration.combinedVersion().replace(integration.AST,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1'),'immutable RA10 content hash proof');
- assert.equal(read('version.json'),CQ9.currentVersion(CQ9.successorVersion(CQ9.historicalVersion())));
+ assert.equal(read('version.json'),CQ9.liveVersion(CQ9.successorVersion(CQ9.historicalVersion())));
  CQ9.assertLive();
  assert.equal(manifest.contentHashes['rl-asteroids'],asteroids);
  assert.deepEqual({...manifest,contentHashes:{...manifest.contentHashes,'cl-christmas-quest':pinJP,'rl-asteroids':original.contentHashes['rl-asteroids']}},original,'only two independently certified content hashes may differ');

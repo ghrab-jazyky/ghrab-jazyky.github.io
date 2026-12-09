@@ -21,6 +21,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 PUBLIC_BASE = 'https://ghrab-jazyky.github.io'
 CARD = 'language-skills-hub/cteni/asteroids/index.html'
 VERSION = 'language-skills-hub/version.json'
+CRISIS_ID = 'cl-krizove-situace'
+CRISIS_RELATIVE = 'konverzace/krizove-situace/index.html'
+CRISIS_CARD = 'language-skills-hub/' + CRISIS_RELATIVE
 F42_COMMIT = '4d8cc333e02c65bcd83d6a5304d6d389eeccf608'
 F42_SHA = '6776eb422a143ed03a442abb057aa9e39d8175fdcbe9b01d4e126076630a8bc1'
 
@@ -39,6 +42,7 @@ class Approved:
     asteroids_sha: str
     version_sha: str
     historical_f42_sha: str
+    crisis_sha: str | None = None
 
 
 def derive_approved(root, commit):
@@ -51,13 +55,17 @@ def derive_approved(root, commit):
     card = git_bytes(root, 'show', commit+':'+CARD)
     manifest = git_bytes(root, 'show', commit+':'+VERSION)
     current = digest(card)
-    declared = json.loads(manifest)['contentHashes']['rl-asteroids']
+    content_hashes = json.loads(manifest)['contentHashes']
+    declared = content_hashes['rl-asteroids']
     if declared != current:
         raise ValueError('Approved commit manifest/card mismatch: '+str(declared)+' != '+current)
     historical = digest(git_bytes(root, 'show', F42_COMMIT+':'+CARD))
     if historical != F42_SHA:
         raise ValueError('Immutable F4.2 historical proof mismatch: '+historical)
-    return Approved(commit, current, digest(manifest), historical)
+    crisis_sha = content_hashes.get(CRISIS_ID)
+    if crisis_sha is not None and digest(git_bytes(root, 'show', commit+':'+CRISIS_CARD)) != crisis_sha:
+        raise ValueError('Approved commit manifest/CL-CRISIS card mismatch')
+    return Approved(commit, current, digest(manifest), historical, crisis_sha)
 
 
 class HttpProbe:
@@ -161,11 +169,26 @@ def check_catalog_and_hub(probe, approved, attempt):
     assert "if(localSelfCheck&&['cteni','poslech']" in hub
     catalog_i18n=json.loads(get('/language-skills-hub/data/catalog-i18n.json?verify='+str(attempt)))
     entries=data['entries']
-    assert len(entries)==36
     skills={}
     for e in entries:skills[e['skill']]=skills.get(e['skill'],0)+1
-    assert skills=={'konverzace':25,'cteni':5,'poslech':6}
-    assert release['topicCount']==36 and release['variantCount']==750
+    if approved.crisis_sha is None:
+        assert len(entries)==36
+        assert skills=={'konverzace':25,'cteni':5,'poslech':6}
+        assert release['topicCount']==36 and release['variantCount']==750
+        return
+
+    assert len(entries)==37 and len({entry['id'] for entry in entries})==37
+    assert skills=={'konverzace':26,'cteni':5,'poslech':6}
+    assert release['topicCount']==37 and release['variantCount']==774
+    assert release['contentHashes'][CRISIS_ID]==approved.crisis_sha
+    card = next(entry for entry in entries if entry['id']==CRISIS_ID)
+    assert card['relative']==CRISIS_RELATIVE and card['skill']=='konverzace'
+    assert card['languages']==['en','es','de','fr']
+    assert card['levels']==['A1','A2','B1','B2','C1','C2']
+    assert sorted(catalog_i18n['entries'][CRISIS_ID])==['cs','de','en','es','fr']
+    raw = get('/'+CRISIS_CARD+'?practice=1&verify='+str(attempt))
+    assert digest(raw)==approved.crisis_sha, 'Live CL-CRISIS differs from exact approved commit'
+    assert get('/'+CRISIS_CARD+'?practice=1&lang=en&level=B2&zamek=1')==raw
 
 
 def check_city_quest(probe, approved, attempt):
@@ -430,7 +453,7 @@ def main():
         report['updatedAtUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat()
         write_report(args.evidence,report)
         if report['status']=='PASS':
-            print('PASS LIVE HTTPS: exact approved manifest and Asteroids; every legacy check group, 36 cards, six Listening topics, CQ, teacher keys and school logo',flush=True)
+            print('PASS LIVE HTTPS: exact approved manifest and Asteroids; every legacy check group, '+str(37 if approved.crisis_sha else 36)+' cards, six Listening topics, CQ, teacher keys and school logo',flush=True)
             return 0
         if attempt<args.attempts:
             time.sleep(max(0,min(args.retry_seconds,deadline-time.monotonic())))
