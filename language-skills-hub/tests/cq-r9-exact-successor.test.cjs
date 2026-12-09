@@ -11,8 +11,8 @@ test('CQ R9: exact forward pair, unchanged historical payloads and protected cur
    const historical=cp.execFileSync('git',['show','9c777efbf95d0b2b546e69a7647d915108206ef0:'+p],{cwd:root,encoding:'utf8'});
    a.equal(historical,at(p),p+' historical proof');
    a.equal(C.blob(historical),'1b4be064320c96e797a3e76edcb2421b6ffdb1b5');
-   a.equal(C.blob(read(p)),'24180e72c1fbebd40e86584b8e43fa4939a90b82',p+' exact maintenance successor');
-   a.equal(read(p),cp.execFileSync('git',['show','9e6fb7ce688cec2a09770f37a7b9bda983785c52:'+p],{cwd:root,encoding:'utf8'}),p+' successor bytes');
+   a.equal(C.blob(read(p)),'1c5440c02c98866e24a126c5cb23068724a097c7',p+' exact maintenance successor');
+   a.equal(read(p),cp.execFileSync('git',['show','0077c141e01466b5799a510c81f4a9a6c142a125:'+p],{cwd:root,encoding:'utf8'}),p+' successor bytes');
   }else a.equal(read(p),at(p),p);
  }
 });

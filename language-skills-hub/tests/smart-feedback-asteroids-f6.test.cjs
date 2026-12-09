@@ -56,8 +56,8 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
   }else if(p==='assets/temporary-test-lock.js'){
    assert.equal(expectedBlob('9c777efbf95d0b2b546e69a7647d915108206ef0',p),expected,'historical CQ maintenance bytes');
    assert.equal(expected,'1b4be064320c96e797a3e76edcb2421b6ffdb1b5','exact historical maintenance blob');
-   assert.equal(expectedBlob('9e6fb7ce688cec2a09770f37a7b9bda983785c52',p),'24180e72c1fbebd40e86584b8e43fa4939a90b82','immutable lab maintenance successor');
-   assert.equal(actual,'24180e72c1fbebd40e86584b8e43fa4939a90b82',p+' exact successor');
+   assert.equal(expectedBlob('0077c141e01466b5799a510c81f4a9a6c142a125',p),'1c5440c02c98866e24a126c5cb23068724a097c7','immutable lab maintenance successor');
+   assert.equal(actual,'1c5440c02c98866e24a126c5cb23068724a097c7',p+' exact successor');
   }else assert.equal(actual,expected,p);
  }
  const manifest=JSON.parse(CQ9.historicalVersion());
