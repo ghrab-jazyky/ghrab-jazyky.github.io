@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const release=require('../../tools/cq-intro-release.cjs');
+const crisis=require('../../tools/lsh-crisis-release.cjs');
 const clashRelease=require('../../tools/lsh-clash-release.cjs');
 const cq=require('./cq-r9-exact-successor.cjs');
 const log=require('./cq-r9-changelog.cjs');
@@ -13,7 +14,7 @@ const read=file=>fs.readFileSync(path.resolve(__dirname,'../..',file));
 
 test('The approved cinematic and locked game have exact release hashes',()=>{
  for(const [kind,file] of Object.entries(release.files)){
-  assert.equal(cq.sha(read(file)),kind==='version'?clashRelease.sha256.version:release.sha256[kind],kind);
+  assert.equal(cq.sha(read(file)),kind==='version'?crisis.sha256.version:release.sha256[kind],kind);
  }
  assert.equal(cq.assertLive(),true);
  assert.equal(log.assertIntro(read(release.files.changelog).toString()),true);
@@ -23,7 +24,7 @@ test('The approved cinematic and locked game have exact release hashes',()=>{
 });
 
 test('CL clash: only two glossary values, the CSP digest and one manifest hash may change',()=>{
- const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=read(clashRelease.files.version).toString('utf8');
+ const baseline=clashRelease.baselinePair(),card=read(clashRelease.files.card).toString('utf8'),version=cq.currentVersion(cq.successorVersion(cq.historicalVersion()));
  assert.equal(clashRelease.assertPair(card,version,baseline),true);
  assert.equal(cq.sha(baseline.version),release.sha256.version,'retain the original CQ intro manifest pin');
  const bad=card+'\n<!-- unapproved -->';

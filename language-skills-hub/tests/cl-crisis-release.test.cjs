@@ -1,0 +1,75 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const crisis = require('../../tools/lsh-crisis-release.cjs');
+const clash = require('../../tools/lsh-clash-release.cjs');
+
+const root = path.resolve(__dirname, '../..');
+const read = file => fs.readFileSync(path.join(root, file));
+
+test('CL-CRISIS is the exact additive successor of all 36 certified cards', () => {
+  assert.equal(crisis.assertLive(), true);
+  const old = JSON.parse(crisis.historicalCards(read(crisis.files.cards)));
+  const current = JSON.parse(read(crisis.files.cards));
+  const manifest = JSON.parse(read(crisis.files.version));
+  assert.equal(new Set(current.entries.map(entry => entry.id)).size, 37);
+  assert.deepEqual(current.entries.slice(0, -1), old.entries);
+  assert.equal(current.entries.reduce((n, entry) => n + entry.languages.length * entry.levels.length, 0), 774);
+
+  for (const id of old.entries.map(entry => entry.id)) {
+    assert.throws(() => crisis.assertLive(file => {
+      if (file !== crisis.files.version) return read(file);
+      const mutated = JSON.parse(read(file));
+      mutated.contentHashes[id] = '0'.repeat(64);
+      return Buffer.from(JSON.stringify(mutated, null, 2) + '\n');
+    }), /exact version successor/, id);
+    assert.ok(Object.hasOwn(manifest.contentHashes, id), id);
+  }
+});
+
+for (const [kind, file] of Object.entries(crisis.files)) {
+  test('CL-CRISIS rejects changed ' + kind + ' bytes', () => {
+    assert.throws(() => crisis.assertLive(p => p === file
+      ? Buffer.concat([read(p), Buffer.from('\n')]) : read(p)), /exact .*successor/);
+  });
+}
+
+test('CL-CRISIS retains the independent certified CL clash card proof', () => {
+  assert.throws(() => crisis.assertLive(p => p === clash.files.card
+    ? Buffer.concat([read(p), Buffer.from('\n')]) : read(p)), /exact card SHA/);
+});
+
+test('Vocabulary reveals its return link only after resolving the destination', () => {
+  const {runInNewContext} = require('node:vm');
+  const source = read(crisis.files.vocabulary).toString('utf8');
+  assert.match(read(crisis.files.vocabularyPage).toString('utf8'), /id="backLink"[^>]* hidden>/);
+
+  const route = '/' + crisis.files.card;
+  const legacy = '/language-skills-hub/konverzace/rodina/index.html';
+  const cases = [
+    [{zpet: route, lang: 'es', level: 'A2'}, route + '?practice=1&lang=es&level=A2'],
+    [{zpet: route, lang: 'en', level: 'B2', zamek: '1'}, route + '?practice=1&lang=en&level=B2&zamek=1'],
+    [{zpet: route, lang: 'en', level: 'invalid'}, '/language-skills-hub/index.html?skill=konverzace'],
+    [{zpet: legacy}, legacy],
+    [{}, '../index.html']
+  ];
+  for (const [params, expected] of cases) {
+    const link = {href: '../index.html', set hidden(value) {
+      assert.equal(value, false);
+      assert.equal(this.href, expected);
+      this.revealed = true;
+    }};
+    const status = {};
+    runInNewContext(source, {
+      document: {getElementById: id => id === 'backLink' ? link : status},
+      window: {},
+      location: {search: new URLSearchParams(params).toString()},
+      URLSearchParams
+    });
+    assert.equal(link.revealed, true);
+    assert.match(status.textContent, /Nelze načíst moduly/);
+  }
+});

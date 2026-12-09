@@ -780,6 +780,28 @@
       "relative": "konverzace/plural/index.html",
       "lockSource": null,
       "cardType": "grammar-flashcards"
+    },
+    {
+      "id": "cl-krizove-situace",
+      "skill": "konverzace",
+      "title": "Krizové situace",
+      "summary": "Konverzace o připravenosti, komunikaci a odpovědném rozhodování v modelových krizových situacích.",
+      "languages": [
+        "en",
+        "es",
+        "de",
+        "fr"
+      ],
+      "levels": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "relative": "konverzace/krizove-situace/index.html",
+      "lockSource": null
     }
   ]
 }

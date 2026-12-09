@@ -1,5 +1,6 @@
 'use strict';
 const CQLOG=require('./cq-r9-changelog.cjs');
+const crisis=require('../../tools/lsh-crisis-release.cjs');
 const {test}=require('node:test'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),C=require('./cq-r9-exact-successor.cjs');
 const root=path.resolve(__dirname,'../..'),game='language-skills-hub/konverzace/christmas-quest/index.html',version='language-skills-hub/version.json',read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const at=p=>cp.execFileSync('git',['show',C.BASE+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
@@ -13,7 +14,9 @@ test('CQ R9: exact forward pair, unchanged historical payloads and protected cur
    a.equal(C.blob(historical),'1b4be064320c96e797a3e76edcb2421b6ffdb1b5');
    a.equal(C.blob(read(p)),'1c5440c02c98866e24a126c5cb23068724a097c7',p+' exact maintenance successor');
    a.equal(read(p),cp.execFileSync('git',['show','0077c141e01466b5799a510c81f4a9a6c142a125:'+p],{cwd:root,encoding:'utf8'}),p+' successor bytes');
-  }else a.equal(read(p),at(p),p);
+  }else if(p===crisis.files.cards)a.equal(crisis.historicalCards(read(p)).toString('utf8'),at(p),p);
+  else if(p===crisis.files.i18n)a.equal(crisis.historicalI18n(read(p)).toString('utf8'),at(p),p);
+  else a.equal(read(p),at(p),p);
  }
 });
 test('CQ R9: fail closed on historical, altered, coordinated repin and stale or unrelated manifest changes',()=>{

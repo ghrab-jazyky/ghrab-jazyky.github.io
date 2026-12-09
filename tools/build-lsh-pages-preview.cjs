@@ -5,7 +5,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const cqIntro=require('./cq-intro-release.cjs');
-const clashRelease=require('./lsh-clash-release.cjs');
+const crisis=require('./lsh-crisis-release.cjs');
 const root=path.resolve(__dirname,'..');
 const output=path.join(root,'release-preview','site'),evidence=path.join(root,'release-preview','evidence');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -27,6 +27,8 @@ const assetExtension=/\.(html|css|js|json|webmanifest|svg|png|jpe?g|webp|gif|ico
 const forbiddenPart=/(^|\/)(?:\.git(?:hub)?|docs|tests|authoring|scripts|qa|node_modules|release-preview)(\/|$)/i;
 function allowed(p){
  if(p.includes('\\')||p.startsWith('/')||p.split('/').some(x=>!x||x==='.'||x==='..')||forbiddenPart.test(p))return false;
+ if(/(^|\/)[^/]*protection[^/]*(\/|$)/i.test(p))return false;
+ if(p.startsWith('language-skills-hub/konverzace/krizove-situace/')&&p!==crisis.files.card)return false;
  if(/(^|\/)city-quest-f[01](\/|$)/.test(p))return false;
  if(p.startsWith('language-skills-hub/konverzace/christmas-quest/')&&!cqIntro.publicPaths.includes(p))return false;
  if(roots.has(p))return true;
@@ -45,13 +47,16 @@ const checked=[
  ...cqIntro.publicPaths.map(p=>[p,true]),
  ['language-skills-hub/konverzace/christmas-quest/other.mp4',false],
  ['language-skills-hub/konverzace/christmas-quest/original.html',false],
+ [crisis.files.card,true],
+ ['language-skills-hub/konverzace/krizove-situace/protection/index.html',false],
+ ['language-skills-hub/konverzace/krizove-situace-protection/index.html',false],
  ['language-skills-hub/printouts/rl-asteroids/en/A1/test-all.pdf',true],
  ['zkusebni/index.html',true]];
 for(const [p,answer] of checked)assert.equal(allowed(p),answer,p);
 if(fs.existsSync(path.dirname(output)))throw Error('release-preview already exists; remove explicitly before rebuilding');
 const src='language-skills-hub/',cards=json(src+'data/cards.json'),manifest=json(src+'version.json');
-assert.equal(cards.entries.length,36);
-assert.equal(Object.keys(manifest.contentHashes).length,36);
+assert.equal(cards.entries.length,37);
+assert.equal(Object.keys(manifest.contentHashes).length,37);
 const asteroids=src+'cteni/asteroids/index.html',ast=read(asteroids);
 const astBlob=crypto.createHash('sha1').update('blob '+ast.length+'\0').update(ast).digest('hex');
 // RA06C exact content, materialized and PDF-certified at RA08; candidate
@@ -91,7 +96,10 @@ for(const p of referenceRuntime){
  if(p==='cteni/asteroids/index.html'){
   assert.deepEqual(pinnedBytes(referenceRuntimeCommit,src+p),pinnedBytes(historicalRA09,src+p),'RA09 runtime-era historical card');
   assert.deepEqual(read(src+p),pinnedBytes(approvedAuditCommit,src+p),'RA10 exact reviewed card');
- }else assert.equal(sha(read(src+p)),sha(pinnedBytes(referenceRuntimeCommit,src+p)),'RA09 reference runtime pin mismatch: '+p);
+ }else{
+  const live=p==='data/cards.json'?crisis.historicalCards(read(src+p)):read(src+p);
+  assert.equal(sha(live),sha(pinnedBytes(referenceRuntimeCommit,src+p)),'RA09 reference runtime pin mismatch: '+p);
+ }
 }
 // F3/F4.2 was a historical additive-bank revision, not the current approved
 // content. Retain its exact proof on the immutable pre-audit commit.
@@ -125,10 +133,11 @@ const cardChecks=cards.entries.map(c=>{
 assert.equal(sha(pinnedBytes(cqIntro.historicalCommit,cqIntro.files.game)),cqIntro.historicalGameSha256,'CQ R9 historical runtime');
 for(const [kind,p] of Object.entries(cqIntro.files)){
  assert.ok(tracked.includes(p),'Untracked CQ release file: '+p);
- assert.equal(sha(read(p)),kind==='version'?clashRelease.sha256.version:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
+ assert.equal(sha(read(p)),kind==='version'?crisis.sha256.version:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
 }
 assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.sha256.game,'CQ intro manifest mismatch');
-assert.equal(clashRelease.assertLive(),true,'Exact CL clash successor of the immutable CQ intro manifest');
+for(const p of Object.values(crisis.files))assert.ok(tracked.includes(p),'Untracked CL-CRISIS release file: '+p);
+assert.equal(crisis.assertLive(),true,'Exact CL-CRISIS successor of the certified CL clash release');
 const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
 const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
 assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');
@@ -186,4 +195,4 @@ const report={schema:'lsh-pages-allowlist-v1',sha:execFileSync('git',['rev-parse
  asteroids:{sourceCommit:approvedAuditCommit,cardRevision:'RA10-C6-D2-E1',auditRunId:46708097800,assetSaveRunId:46708877679,historicalRA08AuditRunId:46591699319,referenceCertificationRunId:46624732212,referenceRuntimeCommit,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
  included:include.length,excluded:exclude.length,excludedPaths:exclude,files:include.map(p=>({path:p,sha256:sha(read(p))}))};
 fs.mkdirSync(evidence,{recursive:true});fs.writeFileSync(path.join(evidence,'publication-manifest.json'),JSON.stringify(report,null,2)+'\n');
-console.log('PASS 36/36 card hashes, '+report.pdfs+'/96 PDF hashes, '+include.length+' allowlisted files, '+exclude.length+' excluded source files.');
+console.log('PASS '+cardChecks.length+'/37 card hashes, '+report.pdfs+'/96 PDF hashes, '+include.length+' allowlisted files, '+exclude.length+' excluded source files.');

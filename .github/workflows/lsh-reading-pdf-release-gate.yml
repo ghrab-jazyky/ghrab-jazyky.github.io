@@ -110,6 +110,8 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # Preserve the certified catalog used to print the original PDFs.
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
@@ -119,6 +121,8 @@ jobs:
           apt-get update -qq
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qpdf poppler-utils
           npm install --no-save --ignore-scripts playwright@1.56.1 hyphen@1.14.1
+      - name: Trust the checked-out workspace inside the PDF container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Verify committed PDF corpus and manifest provenance
         run: |
           node language-skills-hub/scripts/verify-reading-print-assets.cjs
@@ -127,8 +131,19 @@ jobs:
           cp -a language-skills-hub/printouts/rl-asteroids /tmp/lsh-asteroids-pdfs-before
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lsh-pdf-qa-corpus.log 2>&1 &
           PID=$!
-          trap 'kill $PID' EXIT
+          current_catalog=$(mktemp)
+          cp language-skills-hub/data/cards.json "$current_catalog"
+          trap 'cp "$current_catalog" language-skills-hub/data/cards.json; rm -f "$current_catalog"; kill "$PID"' EXIT
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const release = require('./tools/lsh-crisis-release.cjs');
+          const file = release.files.cards;
+          // Reproduce the certified inputs using the independently verified,
+          // additive catalog transition. Keep the pinned generator unchanged.
+          fs.writeFileSync(file, release.historicalCards(fs.readFileSync(file)));
+          NODE
           node language-skills-hub/scripts/build-reading-print-pdfs.cjs --all
+          cp "$current_catalog" language-skills-hub/data/cards.json
           node language-skills-hub/scripts/verify-reading-print-assets.cjs --compare /tmp/lsh-asteroids-pdfs-before
       - name: Render representative PDF pages for visual review
         if: always()

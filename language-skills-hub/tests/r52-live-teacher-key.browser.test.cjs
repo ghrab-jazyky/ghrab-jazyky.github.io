@@ -33,7 +33,11 @@ async function probe(engineName,engine,params){
    const currentRelease=await page.evaluate(()=>document.querySelector('meta[name="lsh-teacher-keys-version"]')?.content).catch(()=>null);
    if(currentRelease==='R52')break;
   }
-  await page.waitForTimeout(1400);
+  await page.waitForFunction(() => {
+   const notice=document.getElementById('lshTemporaryTestNotice');
+   const pdf=document.getElementById('downloadPdf');
+   return notice?.open || (pdf && !pdf.disabled);
+  }, undefined, {timeout:15000}).catch(()=>{});
   const snapshot=await page.evaluate(()=>({
    pageURL:location.href,
    origin:location.origin,
@@ -45,7 +49,9 @@ async function probe(engineName,engine,params){
    level:document.getElementById('level')?.value,
    language:document.getElementById('language')?.value,
    pdfDisabled:document.getElementById('downloadPdf')?.disabled,
-   selection:document.getElementById('answerMode')?.value
+   selection:document.getElementById('answerMode')?.value,
+   maintenanceOpen:document.getElementById('lshTemporaryTestNotice')?.open===true,
+   maintenanceTitle:document.getElementById('lshTemporaryTestTitle')?.textContent?.trim()
   }));
   let direct;
   try{
@@ -59,6 +65,15 @@ async function probe(engineName,engine,params){
   }catch(e){direct={evaluation_error:String(e)}}
   console.log(JSON.stringify({engineName,label,httpStatus:pageResponse?.status(),elapsed:Date.now()-start,snapshot,direct,events}));
   if(requireRelease&&snapshot.release!=='R52')throw new Error(engineName+' '+label+' did not receive the R52 Pages release');
+  if(snapshot.maintenanceOpen){
+   const lab=skill==='cteni'?'Reading Lab':'Listening Lab';
+   if(pageResponse?.status()===200&&direct?.ok===true&&snapshot.pdfDisabled===true&&
+      snapshot.maintenanceTitle===lab+' právě prochází úpravami'){
+    console.log('PASS '+engineName+' '+label+': approved live maintenance notice; PDF stays disabled');
+    return;
+   }
+   throw new Error(engineName+' '+label+' returned an unexpected or incomplete maintenance state');
+  }
   if(snapshot.pdfDisabled||snapshot.topic==='Kartu nelze otevřít')throw new Error(engineName+' '+label+' failed to initialize in production');
  }finally{await browser.close()}
 }

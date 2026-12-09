@@ -9,6 +9,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {execFileSync}=require('node:child_process');
 const {pdfContentSha256}=require('./pdf-content-sha256.cjs');
+const crisis=require('../../tools/lsh-crisis-release.cjs');
 const root=path.resolve(__dirname,'..');
 const pdfRoot=path.join(root,'printouts','rl-asteroids');
 const manifest=JSON.parse(fs.readFileSync(path.join(pdfRoot,'manifest-all.json'),'utf8'));
@@ -29,7 +30,10 @@ const INPUTS=[
 function digest(){
  const h=crypto.createHash('sha256');
  for(const filename of INPUTS){
-  const bytes=fs.readFileSync(path.join(root,filename));
+  const live=fs.readFileSync(path.join(root,filename));
+  // The certified PDF corpus used the previous catalog. Prove the exact
+  // additive successor before reusing those bytes for its provenance digest.
+  const bytes=filename==='data/cards.json'?crisis.historicalCards(live):live;
   h.update(filename+'\0'+bytes.length+'\0');h.update(bytes);
  }
  return h.digest('hex');

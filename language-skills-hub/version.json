@@ -3,8 +3,8 @@
   "version": "R70-LISTENING-STUDIO-UNIFICATION",
   "mode": "public_practice_and_unverified_grade_proposals",
   "gradedTestsEnabled": false,
-  "topicCount": 36,
-  "variantCount": 750,
+  "topicCount": 37,
+  "variantCount": 774,
   "sourceSha": "f153e08074d8c83fefa211ab5ade344fc201aa7c8ca497158e0e2b195f3ce87a",
   "contentHashes": {
     "cl-city-quest-f2": "0f62b677fb3e0b29b01802acd5a762e7a12cde438d3e47e94c5a766f8f9f2e53",
@@ -42,7 +42,8 @@
     "ll-conlangs": "aa53db6ff2d4652a01d20c7a6d6f56a994338cd0beacb8e4ff2c6d85444541be",
     "ll-how-to-choose-your-news": "5bfb92d91ccdf1ba4e7903ee5e1e3e5096235397b06f60c022a7ac87ca5dffd9",
     "cl-plural": "8b92a9fe58cd87ad88128e39da18942dc95484f6982bbf095f412fe46b59fb93",
-    "cl-christmas-quest": "2f8e42bbb640e93627e0d1dbbd7e45ad4cb58130e7becfdddd1b463154e2bc0f"
+    "cl-christmas-quest": "2f8e42bbb640e93627e0d1dbbd7e45ad4cb58130e7becfdddd1b463154e2bc0f",
+    "cl-krizove-situace": "8d18c6b9ee9da95520345f863be4d5b8a4729b40aa10ddf1dc21f1e443f72d3f"
   },
   "sourceSnapshot": "R17",
   "sharedVocabularyModule": "My Vocabulary v1 (IndexedDB lsh, no backend)",

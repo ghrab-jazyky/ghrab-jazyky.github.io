@@ -1,6 +1,13 @@
 /* Unified My Vocabulary UI. Only local IndexedDB; no server, no account, no network. */
 (function(){
 'use strict';
+const backLink=document.getElementById('backLink');
+const params=new URLSearchParams(location.search),back=params.get('zpet');
+const crisisBack=crisisReturn(params);
+if(crisisBack!==null)backLink.href=crisisBack;
+else if(back&&/^\/language-skills-hub\/(?:(?:konverzace|cteni|poslech)\/[a-z0-9-]+\/index\.html|r11\/variant-copies\/(?:rl|ll)-[a-z0-9-]+\.html)$/.test(back))
+ backLink.href=back;
+backLink.hidden=false;
 const model=window.LSH_MODEL,ST=window.LSH_STORE,gameRules=window.LSH_VOCAB_PRACTICE;
 if(!model||!ST||!gameRules){document.getElementById('storageStatus').textContent='Nelze načíst moduly slovníčku.';return}
 const store=ST.createStore({mode:'production'});
@@ -358,10 +365,20 @@ async function migrateLegacyReading(){
    String(e.message||e)+'. Původní data zůstávají beze změny. Zkus znovu otevřít slovníček v běžném okně prohlížeče.';
  }
 }
+/* CL-CRISIS return adapter: exact route, no arbitrary redirects. */
+function crisisReturn(params){
+ const route='/language-skills-hub/konverzace/krizove-situace/index.html';
+ const fallback='/language-skills-hub/index.html?skill=konverzace';
+ if(!params.getAll('zpet').includes(route))return null;
+ if(params.getAll('zpet').length!==1)return fallback;
+ const lang=params.get('lang'),level=params.get('level'),locks=params.getAll('zamek');
+ if(params.getAll('lang').length!==1||params.getAll('level').length!==1||
+  !['en','es','de','fr'].includes(lang)||!['A1','A2','B1','B2','C1','C2'].includes(level)||
+  (locks.length!==0&&(locks.length!==1||locks[0]!=='1')))return fallback;
+ const q=new URLSearchParams({practice:'1',lang,level});if(locks.length===1)q.set('zamek','1');
+ return route+'?'+q.toString();
+}
 async function init(){
- const back=new URLSearchParams(location.search).get('zpet');
- if(back&&/^\/language-skills-hub\/(?:(?:konverzace|cteni|poslech)\/[a-z0-9-]+\/index\.html|r11\/variant-copies\/(?:rl|ll)-[a-z0-9-]+\.html)$/.test(back))
-  $('backLink').href=back;
  $('search').addEventListener('input',renderWords);
  $('languageFilter').addEventListener('change',renderWords);
  $('favoritesOnly').addEventListener('change',renderWords);
