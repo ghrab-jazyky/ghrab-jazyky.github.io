@@ -701,13 +701,14 @@ async function refresh(){
 async function init(){
  try{
   const entries=KEY_ENTRIES;
-  need(entries.length===11,'Neúplná metadata Reading/Listening.');
   const topicId=qs.get('topic'),requestedSkill=qs.get('skill');
-  need(topicId,'Chybí identifikátor karty v odkazu.');
   const e=entries.find(x=>x.id===topicId);
-  // Resolve the actual topic first: a different skill query cannot bypass maintenance.
+  // Apply the gate even for invalid links. Authorized users must still see
+  // the existing error messages rather than an empty, CSS-hidden page.
   const lab=e?.skill||(requestedSkill==='poslech'?'poslech':'cteni');
   if(!host.LSHTemporaryTestLock?.guardLabPage?.(lab,'../../index.html'))return;
+  need(entries.length===11,'Neúplná metadata Reading/Listening.');
+  need(topicId,'Chybí identifikátor karty v odkazu.');
   need(e,'Téma neexistuje. Otevři výsledky z konkrétní karty v katalogu.');
   need(requestedSkill===null||requestedSkill===e.skill,
    'Nesprávná laboratoř v odkazu. Reading a Listening nelze zaměnit.');

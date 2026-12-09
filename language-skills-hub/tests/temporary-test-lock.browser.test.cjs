@@ -53,6 +53,7 @@ for(const [name,engine]of[['Chromium',chromium],['WebKit',webkit]]){
     assert.equal(new URL(page.url()).searchParams.has('skill'),false);
     assert.equal(new URL(page.url()).searchParams.has('lang'),false);
     assert.equal(await page.locator('#catalog').isVisible(),false);
+    assert.equal(await page.locator('#whatsNewPrompt').isVisible(),false);
     await dialog.getByRole('button',{name:'Rozumím'}).click();
     await chooser.waitFor({state:'visible'});
    }

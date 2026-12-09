@@ -158,11 +158,15 @@
  function installCatalogMaintenance(){
   const doc=root.document;
   if(!doc.getElementById('skillChooser'))return;
-  function stripLockedRoute(){
+  function stripLockedRoute(initialStage=false){
    const url=new URL(root.location.href),skill=url.searchParams.get('skill');
    if(!isLabLocked(skill))return null;
    for(const key of ['skill','lang','level'])url.searchParams.delete(key);
-   try{root.history.replaceState({skill:null},'',url.href)}
+   // A valid, public route prevents the existing intro/news timer from racing
+   // the maintenance notice on a direct link (especially reduced motion).
+   // The staging route is removed before the chooser/notice is displayed.
+   if(initialStage)url.searchParams.set('skill','konverzace');
+   try{root.history.replaceState({skill:initialStage?'konverzace':null},'',url.href)}
    catch(_){root.location.replace(url.href);return null}
    return skill;
   }
@@ -191,9 +195,15 @@
    event.stopImmediatePropagation();
    showLabNotice(skill);
   },true);
-  const initial=stripLockedRoute();
+  const initial=stripLockedRoute(true);
   if(initial){
    const finish=()=>{
+    const url=new URL(root.location.href);
+    if(url.searchParams.get('skill')==='konverzace'){
+     url.searchParams.delete('skill');
+     try{root.history.replaceState({skill:null},'',url.href)}
+     catch(_){root.location.replace(url.href);return}
+    }
     dismissCatalogDialogs();
     restoreChooser();
     showLabNotice(initial);
