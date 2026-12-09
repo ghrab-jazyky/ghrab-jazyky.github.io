@@ -1,4 +1,4 @@
-/* E1-E6: temporary Reading/Listening TEST maintenance notice.
+/* E1-E6: temporary Reading/Listening TEST and catalog maintenance notice.
  * UI-only on public GitHub Pages. This is NOT authentication or access control.
  * Remove this module and its call sites after development is completed.
  */
@@ -6,6 +6,10 @@
  'use strict';
  const KEY='lsh:temporary-test-lock:developer:v1';
  const DIALOG_ID='lshTemporaryTestNotice';
+ // Remove a skill here to reopen its teacher catalog and practice keys.
+ // The independent pre-existing TEST lock remains.
+ const LAB_MAINTENANCE=new Set(['cteni','poslech']);
+ const LAB_NAMES=Object.freeze({cteni:'Reading Lab',poslech:'Listening Lab'});
  const PREVIEW_ON='#lsh-test-preview=on';
  const PREVIEW_OFF='#lsh-test-preview=off';
  // Optional direct link avoids F12/console. This remains a publicly inspectable
@@ -42,6 +46,8 @@
   try{return root.localStorage.getItem(KEY)==='enabled'}catch(_){return false}
  }
  function isLocked(){return !hasPreviewAccess()}
+ function isLabLocked(skill){return LAB_MAINTENANCE.has(skill)&&isLocked()}
+ function labActivity(skill){return skill==='cteni'?'reading-lab':'listening-lab'}
  function el(tag,cls,value){
   const node=root.document.createElement(tag);
   if(cls)node.className=cls;
@@ -56,8 +62,8 @@
    note.id='lshTemporaryTestPreviewStatus';
    note.setAttribute('role','status');
    note.appendChild(el('span',null,previewLinkAction==='on'
-    ?'Vývojářský přístup k testům je na tomto zařízení aktivní.'
-    :'Vývojářský přístup k testům byl na tomto zařízení vypnut.'));
+    ?'Vývojářský přístup k testům a laboratořím je na tomto zařízení aktivní.'
+    :'Vývojářský přístup k testům a laboratořím byl na tomto zařízení vypnut.'));
    const close=el('button','lsh-temporary-test-preview-dismiss','Zavřít');
    close.type='button';
    close.addEventListener('click',()=>note.remove());
@@ -73,6 +79,8 @@
   if(!isLocked())return;
   const back=options.returnToCatalog||null;
   const christmas=options.activity==='christmas-quest';
+  const lab=options.activity==='reading-lab'?LAB_NAMES.cteni:
+   options.activity==='listening-lab'?LAB_NAMES.poslech:null;
   if(!root.document.body){
    root.document.addEventListener('DOMContentLoaded',()=>showNotice(options),{once:true});
    return;
@@ -85,16 +93,17 @@
   const oldFocus=root.document.activeElement;
   dialog=el('dialog','lsh-temporary-test-dialog');
   dialog.id=DIALOG_ID;
+  dialog.dataset.lshNoticeActivity=options.activity||'test';
   dialog.setAttribute('aria-labelledby','lshTemporaryTestTitle');
   dialog.setAttribute('aria-describedby','lshTemporaryTestDescription');
-  const heading=el('h2','lsh-temporary-test-title',christmas?'Christmas Quest je zatím ve vývoji':'Testovací část se právě upravuje');
+  const heading=el('h2','lsh-temporary-test-title',lab?lab+' právě prochází úpravami':christmas?'Christmas Quest je zatím ve vývoji':'Testovací část se právě upravuje');
   heading.id='lshTemporaryTestTitle';
   const copy=el('div','lsh-temporary-test-description');
   copy.id='lshTemporaryTestDescription';
   copy.append(
-   el('p',null,'Milá kolegyně, milý kolego,'),
-   el('p',null,christmas?'hru právě dokončuji a testuji, proto zatím není dostupná k běžnému použití.':'vážím si toho, že chceš vyzkoušet testy v Reading a Listening Labs. Právě na nich provádím větší úpravy, a proto jsou dočasně nedostupné.'),
-   el('p',null,'Ostatní části LSH můžeš dál používat. Prosím tě o trpělivost a zkus to později.'),
+   el('p',null,lab?'Milé kolegyně, milí kolegové,':'Milá kolegyně, milý kolego,'),
+   el('p',null,lab?'na této laboratoři momentálně pracuji a připravuji její další vylepšení. Z tohoto důvodu je dočasně nedostupná.':christmas?'hru právě dokončuji a testuji, proto zatím není dostupná k běžnému použití.':'vážím si toho, že chceš vyzkoušet testy v Reading a Listening Labs. Právě na nich provádím větší úpravy, a proto jsou dočasně nedostupné.'),
+   el('p',null,lab?'Omlouvám se za případné komplikace a prosím vás ještě o trochu trpělivosti. Conversation Lab můžete nadále využívat.':'Ostatní části LSH můžeš dál používat. Prosím tě o trpělivost a zkus to později.'),
    el('p','lsh-temporary-test-signature','Děkuji za pochopení! Daniel')
   );
   const actions=el('div','lsh-temporary-test-actions');
@@ -119,13 +128,93 @@
   else dialog.setAttribute('open','');
   closeButton.focus();
  }
+ function showLabNotice(skill,returnToCatalog=null){
+  const activity=labActivity(skill),old=root.document.getElementById(DIALOG_ID);
+  if(old&&old.dataset.lshNoticeActivity!==activity){
+   if(old.open&&typeof old.close==='function')old.close();
+   old.remove();
+  }
+  showNotice({activity,returnToCatalog});
+ }
+ function guardLabPage(skill,returnToCatalog){
+  const permitted=!isLabLocked(skill);
+  root.document.documentElement.dataset.lshTemporaryTestAccess=permitted?'developer':'locked';
+  if(!permitted)showLabNotice(skill,returnToCatalog);
+  return permitted;
+ }
  function guardTeacherPage(returnToCatalog){
   const permitted=hasPreviewAccess();
   root.document.documentElement.dataset.lshTemporaryTestAccess=permitted?'developer':'locked';
-  if(!permitted)showNotice({returnToCatalog});
+  if(!permitted){
+   const skill=/[?&]skill=(cteni|poslech)(?:&|$)/.exec(returnToCatalog||'')?.[1];
+   if(isLabLocked(skill))showLabNotice(skill,returnToCatalog.split('?')[0]);
+   else showNotice({returnToCatalog});
+  }
   return permitted;
  }
+ // Install before deferred hub.js. Keep the certified catalog and student
+ // runtime byte-for-byte unchanged. This is a teacher-catalog UI pause,
+ // not server authorization; already shared student URLs/PDFs stay public.
+ function installCatalogMaintenance(){
+  const doc=root.document;
+  if(!doc.getElementById('skillChooser'))return;
+  function stripLockedRoute(){
+   const url=new URL(root.location.href),skill=url.searchParams.get('skill');
+   if(!isLabLocked(skill))return null;
+   for(const key of ['skill','lang','level'])url.searchParams.delete(key);
+   try{root.history.replaceState({skill:null},'',url.href)}
+   catch(_){root.location.replace(url.href);return null}
+   return skill;
+  }
+  function dismissCatalogDialogs(){
+   for(const id of ['qrDialog','materialsDialog','howto']){
+    const dialog=doc.getElementById(id);
+    if(dialog?.open&&typeof dialog.close==='function')dialog.close();
+   }
+   doc.getElementById('cards')?.replaceChildren();
+  }
+  function restoreChooser(){
+   root.dispatchEvent(new root.PopStateEvent('popstate',{state:root.history.state}));
+  }
+  function syncCatalogMaintenance(){
+   const skill=stripLockedRoute();
+   if(!skill)return;
+   dismissCatalogDialogs();
+   restoreChooser();
+   showLabNotice(skill);
+  }
+  doc.addEventListener('click',event=>{
+   const button=event.target?.closest?.('[data-choose-skill]');
+   const skill=button?.dataset.chooseSkill;
+   if(!isLabLocked(skill))return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   showLabNotice(skill);
+  },true);
+  const initial=stripLockedRoute();
+  if(initial){
+   const finish=()=>{
+    dismissCatalogDialogs();
+    restoreChooser();
+    showLabNotice(initial);
+   };
+   if(doc.readyState==='complete')finish();
+   else doc.addEventListener('DOMContentLoaded',finish,{once:true});
+  }
+  root.addEventListener('popstate',()=>{
+   const skill=stripLockedRoute();
+   if(!skill)return;
+   dismissCatalogDialogs();
+   root.setTimeout(()=>showLabNotice(skill),0);
+  },true);
+  root.addEventListener('hashchange',syncCatalogMaintenance);
+  root.addEventListener('storage',event=>{
+   if(event.key===KEY||event.key===null)syncCatalogMaintenance();
+  });
+  root.addEventListener('pageshow',syncCatalogMaintenance);
+ }
  root.LSHTemporaryTestLock=Object.freeze({
-  hasPreviewAccess,isLocked,showNotice,guardTeacherPage
+  hasPreviewAccess,isLocked,showNotice,guardTeacherPage,isLabLocked,guardLabPage
  });
+ installCatalogMaintenance();
 })(window);

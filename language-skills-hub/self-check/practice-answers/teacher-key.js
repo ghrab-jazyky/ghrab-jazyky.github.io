@@ -705,6 +705,9 @@ async function init(){
   const topicId=qs.get('topic'),requestedSkill=qs.get('skill');
   need(topicId,'Chybí identifikátor karty v odkazu.');
   const e=entries.find(x=>x.id===topicId);
+  // Resolve the actual topic first: a different skill query cannot bypass maintenance.
+  const lab=e?.skill||(requestedSkill==='poslech'?'poslech':'cteni');
+  if(!host.LSHTemporaryTestLock?.guardLabPage?.(lab,'../../index.html'))return;
   need(e,'Téma neexistuje. Otevři výsledky z konkrétní karty v katalogu.');
   need(requestedSkill===null||requestedSkill===e.skill,
    'Nesprávná laboratoř v odkazu. Reading a Listening nelze zaměnit.');
