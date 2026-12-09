@@ -5,7 +5,16 @@ const root=path.resolve(__dirname,'../..'),game='language-skills-hub/konverzace/
 const at=p=>cp.execFileSync('git',['show',C.BASE+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
 test('CQ R9: exact forward pair, unchanged historical payloads and protected current main',()=>{
  a.equal(C.assertLive(),true);a.equal(CQLOG.assertLive(),true);
- for(const p of ['language-skills-hub/cteni/asteroids/index.html','language-skills-hub/printouts/rl-asteroids/manifest-all.json','language-skills-hub/data/cards.json','language-skills-hub/data/catalog-i18n.json','language-skills-hub/assets/hub.js','language-skills-hub/assets/temporary-test-lock.js','language-skills-hub/sw.js'])a.equal(read(p),at(p),p);
+ for(const p of ['language-skills-hub/cteni/asteroids/index.html','language-skills-hub/printouts/rl-asteroids/manifest-all.json','language-skills-hub/data/cards.json','language-skills-hub/data/catalog-i18n.json','language-skills-hub/assets/hub.js','language-skills-hub/assets/temporary-test-lock.js','language-skills-hub/sw.js']){
+  if(p==='language-skills-hub/assets/temporary-test-lock.js'){
+   // Preserve the certified historical bytes; only the explicitly requested lab-maintenance successor is allowed.
+   const historical=cp.execFileSync('git',['show','9c777efbf95d0b2b546e69a7647d915108206ef0:'+p],{cwd:root,encoding:'utf8'});
+   a.equal(historical,at(p),p+' historical proof');
+   a.equal(C.blob(historical),'1b4be064320c96e797a3e76edcb2421b6ffdb1b5');
+   a.equal(C.blob(read(p)),'1c5440c02c98866e24a126c5cb23068724a097c7',p+' exact maintenance successor');
+   a.equal(read(p),cp.execFileSync('git',['show','0077c141e01466b5799a510c81f4a9a6c142a125:'+p],{cwd:root,encoding:'utf8'}),p+' successor bytes');
+  }else a.equal(read(p),at(p),p);
+ }
 });
 test('CQ R9: fail closed on historical, altered, coordinated repin and stale or unrelated manifest changes',()=>{
  const h=cp.execFileSync('git',['show',require('../../tools/cq-intro-release.cjs').historicalCommit+':'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024}),v=C.successorVersion(C.historicalVersion()),bad=h+'\n<!-- modified -->';

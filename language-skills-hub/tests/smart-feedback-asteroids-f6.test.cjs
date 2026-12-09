@@ -53,6 +53,11 @@ test('F6: exact Christmas Quest JP5b, AU5 or ET6 release and corresponding produ
   if(p==='assets/hub.js'){
    assert.equal(expectedBlob(integration.MAIN,p),expected,'historical CQ catalog bytes');
    assert.equal(actual,expectedBlob(integration.AUDIT,p),'independently certified RA09 catalog runtime');
+  }else if(p==='assets/temporary-test-lock.js'){
+   assert.equal(expectedBlob('9c777efbf95d0b2b546e69a7647d915108206ef0',p),expected,'historical CQ maintenance bytes');
+   assert.equal(expected,'1b4be064320c96e797a3e76edcb2421b6ffdb1b5','exact historical maintenance blob');
+   assert.equal(expectedBlob('0077c141e01466b5799a510c81f4a9a6c142a125',p),'1c5440c02c98866e24a126c5cb23068724a097c7','immutable lab maintenance successor');
+   assert.equal(actual,'1c5440c02c98866e24a126c5cb23068724a097c7',p+' exact successor');
   }else assert.equal(actual,expected,p);
  }
  const manifest=JSON.parse(CQ9.historicalVersion());

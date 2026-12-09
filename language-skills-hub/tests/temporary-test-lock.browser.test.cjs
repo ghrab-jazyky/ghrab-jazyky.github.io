@@ -24,22 +24,39 @@ function fakeGithubPages(page){
  });
 }
 for(const [name,engine]of[['Chromium',chromium],['WebKit',webkit]]){
- test(name+' simulated GitHub Pages: catalog TEST shows modal while practice remains available',{timeout:60000},async()=>{
+ test(name+' simulated GitHub Pages: both chooser buttons and direct catalog links locked; Conversation available',{timeout:90000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
-   const context=await browser.newContext();
+   const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});
    const page=await context.newPage();await fakeGithubPages(page);
-   await page.goto(url('index.html?skill=cteni'),{waitUntil:'load'});
+   await page.goto(url('index.html?skill=konverzace'),{waitUntil:'load'});
    await page.locator('#cards .card').first().waitFor();
-   const testButton=page.locator('.card .action.test').first();
-   assert.equal(await testButton.count(),1);
-   await testButton.click();
-   const dialog=page.locator('#lshTemporaryTestNotice');
-   await dialog.waitFor({state:'visible'});
-   assert.match(await dialog.innerText(),/Daniel/);
-   await dialog.getByRole('button',{name:'Rozumím'}).click();
-   assert.equal(await page.locator('#lshTemporaryTestNotice').count(),0);
-   assert.ok(await page.locator('.card .action.primary').count()>0);
+   await page.locator('#changeLab').click();
+   const chooser=page.locator('#skillChooser'),dialog=page.locator('#lshTemporaryTestNotice');
+   await chooser.waitFor({state:'visible'});
+   for(const [skill,title] of [['cteni','Reading Lab'],['poslech','Listening Lab']]){
+    await chooser.locator('[data-choose-skill="'+skill+'"]').click();
+    await dialog.waitFor({state:'visible'});
+    assert.match(await dialog.innerText(),new RegExp(title+' právě prochází úpravami'));
+    assert.match(await dialog.innerText(),/Omlouvám se.*trpělivosti/s);
+    assert.equal(new URL(page.url()).searchParams.get('skill'),'konverzace');
+    await dialog.getByRole('button',{name:'Rozumím'}).click();
+    assert.equal(await chooser.isVisible(),true);
+   }
+   await chooser.locator('[data-choose-skill="konverzace"]').click();
+   await page.locator('#cards .card').first().waitFor();
+   assert.equal(await page.locator('#heading').innerText(),'Conversation Lab');
+   for(const [skill,title] of [['cteni','Reading Lab'],['poslech','Listening Lab']]){
+    await page.goto(url('index.html?skill='+skill+'&lang=en&level=B2'),{waitUntil:'load'});
+    await dialog.waitFor({state:'visible'});
+    assert.match(await dialog.innerText(),new RegExp(title));
+    assert.equal(new URL(page.url()).searchParams.has('skill'),false);
+    assert.equal(new URL(page.url()).searchParams.has('lang'),false);
+    assert.equal(await page.locator('#catalog').isVisible(),false);
+    assert.equal(await page.locator('#whatsNewPrompt').isVisible(),false);
+    await dialog.getByRole('button',{name:'Rozumím'}).click();
+    await chooser.waitFor({state:'visible'});
+   }
    await context.close();
   }finally{await browser.close()}
  });
@@ -70,47 +87,50 @@ for(const [name,engine]of[['Chromium',chromium],['WebKit',webkit]]){
    await context.close();
   }finally{await browser.close()}
  });
- test(name+' simulated GitHub Pages: pasted link changes TEST behavior without reload',{timeout:70000},async()=>{
+ test(name+' simulated GitHub Pages: pasted preview link, opt-out, history and cross-tab revocation',{timeout:90000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
-   const context=await browser.newContext();
+   const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});
    const page=await context.newPage();await fakeGithubPages(page);
    await page.goto(url('index.html?skill=cteni'),{waitUntil:'load'});
-   await page.locator('#cards .card').first().waitFor();
-   const btn=page.locator('.card .action.test').first();
-   // Disable native navigation but keep the original event handler intact.
-   await btn.evaluate(el=>{
-    el.removeAttribute('href');
-    window.__lshPreviewOriginalButton=el;
-   });
-   const banner=page.locator('#lshTemporaryTestPreviewStatus');
+   const dialog=page.locator('#lshTemporaryTestNotice'),chooser=page.locator('#skillChooser');
+   await dialog.waitFor({state:'visible'});
+   await dialog.getByRole('button',{name:'Rozumím'}).click();
    await page.evaluate(()=>{location.hash='#lsh-test-preview=on'});
-   await banner.filter({hasText:/přístup k testům.*aktivní/i}).waitFor({state:'visible',timeout:10000});
-   assert.equal(await page.evaluate(()=>location.hash),'');
-   assert.equal(await page.evaluate(()=>localStorage.getItem('lsh:temporary-test-lock:developer:v1')),'enabled');
-   assert.equal(await page.evaluate(()=>window.LSHTemporaryTestLock.isLocked()),false);
-   assert.equal(await btn.evaluate(el=>el===window.__lshPreviewOriginalButton),true,'Preview must retain the original catalog button without reloading');
-   const preventedOpen=await btn.evaluate(el=>{
+   const banner=page.locator('#lshTemporaryTestPreviewStatus');
+   await banner.filter({hasText:/přístup k testům.*aktivní/i}).waitFor({state:'visible'});
+   await chooser.locator('[data-choose-skill="cteni"]').click();
+   await page.locator('#cards .card').first().waitFor();
+   assert.equal(await page.locator('#heading').innerText(),'Reading Lab');
+   const btn=page.locator('.card .action.test').first();
+   assert.equal(await btn.evaluate(el=>{
+    el.removeAttribute('href');
     const evt=new MouseEvent('click',{bubbles:true,cancelable:true});
     el.dispatchEvent(evt);return evt.defaultPrevented;
-   });
-   assert.equal(preventedOpen,false,'A newly enabled developer must not be blocked by stale catalog handlers');
+   }),false);
    await page.evaluate(()=>{location.hash='#lsh-test-preview=off'});
-   // Fragment navigation queues hashchange asynchronously. The previous
-   // "active" banner can still be visible until the new event is handled.
-   // Wait for the observable completion of this exact OFF transition, not
-   // an arbitrary sleep or a retry of the authorization assertion itself.
-   await banner.filter({hasText:/přístup k testům.*vypnut/i}).waitFor({state:'visible',timeout:10000});
-   assert.equal(await page.evaluate(()=>location.hash),'');
-   assert.equal(await page.evaluate(()=>localStorage.getItem('lsh:temporary-test-lock:developer:v1')),null);
-   assert.equal(await page.evaluate(()=>window.LSHTemporaryTestLock.isLocked()),true);
-   assert.equal(await btn.evaluate(el=>el===window.__lshPreviewOriginalButton),true,'Opt-out must retain the original catalog button without reloading');
-   const preventedGuest=await btn.evaluate(el=>{
-    const evt=new MouseEvent('click',{bubbles:true,cancelable:true});
-    el.dispatchEvent(evt);return evt.defaultPrevented;
-   });
-   assert.equal(preventedGuest,true,'Guest activation must be intercepted without reloading');
-   await page.locator('#lshTemporaryTestNotice').waitFor({state:'visible'});
+   await banner.filter({hasText:/přístup k testům.*vypnut/i}).waitFor({state:'visible'});
+   await dialog.waitFor({state:'visible'});
+   assert.equal(await page.locator('#catalog').isVisible(),false);
+   assert.equal(new URL(page.url()).searchParams.has('skill'),false);
+   await dialog.getByRole('button',{name:'Rozumím'}).click();
+   await chooser.locator('[data-choose-skill="poslech"]').click();
+   await dialog.waitFor({state:'visible'});
+   assert.match(await dialog.innerText(),/Listening Lab/);
+   await dialog.getByRole('button',{name:'Rozumím'}).click();
+   await page.evaluate(()=>{history.pushState({skill:'cteni'},'',location.pathname+'?skill=cteni');window.dispatchEvent(new PopStateEvent('popstate'));});
+   await dialog.waitFor({state:'visible'});
+   assert.match(await dialog.innerText(),/Reading Lab/);
+   assert.equal(await page.locator('#catalog').isVisible(),false);
+   await dialog.getByRole('button',{name:'Rozumím'}).click();
+   await page.goto(url('index.html?skill=poslech#lsh-test-preview=on'),{waitUntil:'load'});
+   await page.locator('#cards .card').first().waitFor();
+   assert.equal(await page.locator('#heading').innerText(),'Listening Lab');
+   const other=await context.newPage();await fakeGithubPages(other);
+   await other.goto(url('index.html?skill=konverzace#lsh-test-preview=off'),{waitUntil:'load'});
+   await dialog.waitFor({state:'visible'});
+   assert.match(await dialog.innerText(),/Listening Lab/);
+   assert.equal(await page.locator('#catalog').isVisible(),false);
    await context.close();
   }finally{await browser.close()}
  });
@@ -128,7 +148,7 @@ for(const [name,engine]of[['Chromium',chromium],['WebKit',webkit]]){
     await dialog.waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('data-lsh-temporary-test-access'),'locked');
     await dialog.getByRole('button',{name:/Rozumím/}).click();
-    await page.waitForURL('**/index.html?skill=*');
+    await page.waitForURL('**/index.html');
     await context.close();
     const dev=await browser.newContext();
     await dev.addInitScript(()=>localStorage.setItem('lsh:temporary-test-lock:developer:v1','enabled'));
@@ -141,15 +161,20 @@ for(const [name,engine]of[['Chromium',chromium],['WebKit',webkit]]){
    }
   }finally{await browser.close()}
  });
- test(name+' simulated GitHub Pages: practice keys available, test keys blocked, student pages unaffected',{timeout:80000},async()=>{
+ test(name+' simulated GitHub Pages: practice and test keys locked; previously shared student pages unaffected',{timeout:80000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
    const context=await browser.newContext(),page=await context.newPage();
    await fakeGithubPages(page);
-   await page.goto(url('self-check/practice-answers/teacher.html?topic=rl-asteroids&skill=cteni&lang=en&level=B2&mode=test'),{waitUntil:'load'});
-   await page.locator('#lshTemporaryTestNotice').waitFor({state:'visible'});
-   assert.equal(await page.locator('#answerMode').inputValue(),'practice');
-   assert.equal(await page.locator('#answerMode option[value="test"]').isDisabled(),true);
+   for(const [topic,skill,lab] of [['rl-asteroids','cteni','Reading Lab'],['ll-sad','poslech','Listening Lab']]){
+    for(const mode of ['practice','test']){
+     await page.goto(url('self-check/practice-answers/teacher.html?topic='+topic+'&skill='+skill+'&lang=en&level=B2&mode='+mode),{waitUntil:'load'});
+     const notice=page.locator('#lshTemporaryTestNotice');await notice.waitFor({state:'visible'});
+     assert.match(await notice.innerText(),new RegExp(lab));
+     assert.equal(await page.locator('#practiceKeyApp').isVisible(),false);
+     assert.equal(await page.locator('html').getAttribute('data-lsh-temporary-test-access'),'locked');
+    }
+   }
    await page.goto(url('self-check/reading/index.html?topic=rl-asteroids&lang=en&level=B2'),{waitUntil:'domcontentloaded'});
    assert.equal(await page.locator('#lshTemporaryTestNotice').count(),0);
    await page.goto(url('self-check/listening/student.html?topic=ll-sad&level=B2'),{waitUntil:'domcontentloaded'});

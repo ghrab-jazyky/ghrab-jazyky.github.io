@@ -34,6 +34,15 @@ test('public production defaults locked; local developer exception is convenienc
  assert.equal(sandbox('ghrab-jazyky.github.io','disabled').api.isLocked(),true);
  assert.equal(sandbox('ghrab-jazyky.github.io','true').api.isLocked(),true);
 });
+test('whole-lab maintenance is independent of Conversation and the legacy TEST lock',()=>{
+ for(const skill of ['cteni','poslech']){
+  assert.equal(sandbox('ghrab-jazyky.github.io').api.isLabLocked(skill),true);
+  assert.equal(sandbox('ghrab-jazyky.github.io','enabled').api.isLabLocked(skill),false);
+  assert.equal(sandbox('localhost').api.isLabLocked(skill),false);
+ }
+ assert.equal(sandbox('ghrab-jazyky.github.io').api.isLabLocked('konverzace'),false);
+ assert.equal(sandbox('ghrab-jazyky.github.io').api.isLabLocked('unknown'),false);
+});
 test('one-click preview link enables only this browser and cleans the address',()=>{
  const enabled=sandbox('ghrab-jazyky.github.io','','#lsh-test-preview=on');
  assert.equal(enabled.api.isLocked(),false);
@@ -72,7 +81,7 @@ test('direct teacher pages are guarded; local preview is allowed',()=>{
   assert.match(src,/LSHTemporaryTestLock\?\.guardTeacherPage/);
  }
 });
-test('catalog TEST stays visible but clicking locked TEST shows notice',()=>{
+test('underlying catalog TEST handler remains unchanged for subsequent reopening',()=>{
  const html=read('index.html'),hub=read('assets/hub.js');
  assert.match(html,/assets\/temporary-test-lock\.js/);
  assert.match(html,/assets\/temporary-test-lock\.css/);
@@ -82,9 +91,11 @@ test('catalog TEST stays visible but clicking locked TEST shows notice',()=>{
  assert.match(asset,/Milá kolegyně, milý kolego/);
  assert.match(asset,/Daniel/);
 });
-test('practice answers remain accessible; TEST keys disabled for normal users',()=>{
+test('teacher keys have a whole-lab gate; independent TEST-only restrictions are retained',()=>{
  const src=read('self-check/practice-answers/teacher-key.js');
  const html=read('self-check/practice-answers/teacher.html');
+ assert.match(src,/guardLabPage\?\.\(lab,/);
+ assert.match(html,/data-lsh-temporary-test-page="teacher"/);
  assert.match(src,/testOption\.disabled=true/);
  assert.match(src,/locked\?'practice'/);
  assert.match(src,/mode==='test'&&host\.LSHTemporaryTestLock\?\.isLocked\(\)/);
