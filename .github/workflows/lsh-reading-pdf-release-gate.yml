@@ -121,6 +121,8 @@ jobs:
           apt-get update -qq
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qpdf poppler-utils
           npm install --no-save --ignore-scripts playwright@1.56.1 hyphen@1.14.1
+      - name: Trust the checked-out workspace inside the PDF container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Verify committed PDF corpus and manifest provenance
         run: |
           node language-skills-hub/scripts/verify-reading-print-assets.cjs
