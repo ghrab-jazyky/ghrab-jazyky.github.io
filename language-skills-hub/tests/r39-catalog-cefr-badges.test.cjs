@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const catalog=JSON.parse(read('data/cards.json')).entries;
-test('R39: all 36 staged topic cards use one localized title and a separate visible CEFR indicator',()=>{
+test('R39: all 37 staged topic cards use one localized title and a separate visible CEFR indicator',()=>{
  const src=read('assets/hub.js'),css=read('assets/hub.css'),html=read('index.html');
  assert.equal(catalog.length,37);
  assert.deepEqual(Object.fromEntries(['konverzace','cteni','poslech'].map(skill=>[
