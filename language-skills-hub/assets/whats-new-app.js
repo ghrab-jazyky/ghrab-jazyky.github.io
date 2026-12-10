@@ -6,11 +6,123 @@
  const STORAGE_KEY='lsh:teacher-whats-new:last-offered-sequence:v1';
  const DATA_URL='data/teacher-changelog.json';
  const ENTRY_WAIT_MS=650,HTTP_TIMEOUT_MS=3500;
+ // CQ launch campaign: dormant until a separately reviewed public release.
+ // Set a canonical UTC release instant ONLY in the public-unlock release.
+ const CQ_LAUNCH_AT=null;
+ const CQ_DAY_MS=24*60*60*1000,CQ_DURATION_MS=14*CQ_DAY_MS;
+ const CQ_STORAGE_KEY='lsh:cq-launch-invitation:v1';
  const byId=id=>document.getElementById(id);
  const prompt=byId('whatsNewPrompt'),catalog=byId('whatsNewCatalog'),navButton=byId('whatsNewOpen');
  const dataApi=global.LSHWhatsNewData,view=global.LSHWhatsNewView;
  if(!prompt||!catalog||!navButton||!dataApi||!view)return;
  let pending=null,data=null,loadFailed=false,initialized=false,introFlow=false,introDone=null,manualFocus=null,transitioning=false;
+ let introChristmasPublic=false,cqCleanup=null;
+ function campaignExpiry(publicRelease,now=Date.now()){
+  if(publicRelease!==true||typeof CQ_LAUNCH_AT!=='string')return null;
+  const start=Date.parse(CQ_LAUNCH_AT);
+  if(!Number.isFinite(start)||new Date(start).toISOString()!==CQ_LAUNCH_AT)return null;
+  const expires=start+CQ_DURATION_MS;
+  return Number.isFinite(now)&&now>=start&&now<expires?expires:null;
+ }
+ function cqSuppressed(){
+  try{
+   const saved=JSON.parse(global.localStorage.getItem(CQ_STORAGE_KEY)||'null');
+   if(!saved||saved.campaign!==CQ_LAUNCH_AT)return false;
+   return saved.choice==='never'||saved.choice==='played'||
+    (saved.choice==='later'&&Number.isFinite(saved.until)&&saved.until>Date.now());
+  }catch(error){
+   // Denied storage must not cause an unavoidable invitation on every entry.
+   // Malformed JSON is only an invalid preference, not a storage failure.
+   return !(error instanceof SyntaxError);
+  }
+ }
+ function cqSave(choice){
+  if(!choice)return;
+  try{
+   global.localStorage.setItem(CQ_STORAGE_KEY,JSON.stringify({
+    campaign:CQ_LAUNCH_AT,choice,until:choice==='later'?Date.now()+CQ_DAY_MS:0
+   }));
+  }catch(_){}
+ }
+ function cqElement(tag,cls,copy){
+  const element=document.createElement(tag);
+  if(cls)element.className=cls;
+  if(copy!==undefined)element.textContent=copy;
+  return element;
+ }
+ function offerChristmas(publicRelease,done){
+  const expires=campaignExpiry(publicRelease);
+  const chooser=byId('skillChooser'),welcome=byId('welcome');
+  if(expires===null||cqSuppressed()||cqCleanup||!chooser?.hidden||!welcome||welcome.hidden||
+     inDirectLab()||document.querySelector('dialog[open]'))return false;
+  const dialog=cqElement('dialog','cq-launch-dialog');
+  dialog.id='cqLaunchInvitation';
+  dialog.setAttribute('aria-labelledby','cqLaunchTitle');
+  dialog.setAttribute('aria-describedby','cqLaunchLead');
+  if(typeof dialog.showModal!=='function')return false;
+  const inner=cqElement('div','cq-launch-inner');
+  const top=cqElement('div','cq-launch-top');
+  const kicker=cqElement('p','cq-launch-kicker','Christmas Quest · Vánoční speciál');
+  const close=cqElement('button','cq-launch-close','×');
+  close.type='button';close.id='cqLaunchClose';close.setAttribute('aria-label','Zavřít a připomenout za 24 hodin');
+  top.append(kicker,close);
+  const visual=cqElement('div','cq-launch-visual');
+  const image=cqElement('img','cq-launch-lumi');
+  image.src='assets/cq-launch-lumi.webp';image.alt='LUMI, vánoční skřítek';image.width=520;image.height=484;image.decoding='async';
+  visual.append(image,cqElement('span','cq-launch-name','LUMI'));
+  const title=cqElement('h2','cq-launch-title','Už jste zkoušeli novou vánoční hru?');title.id='cqLaunchTitle';
+  const lead=cqElement('p','cq-launch-lead','Ahoj! Jsem LUMI a zvu vás na vánoční dobrodružství kolem světa. Objevujte vánoční tradice, řešte záhady a procvičujte cizí jazyky trochu jinak!');lead.id='cqLaunchLead';
+  const facts=cqElement('p','cq-launch-facts','4 jazyky · A1–C2 · 8 destinací');
+  const actions=cqElement('div','cq-launch-actions');
+  const button=(id,cls,label)=>{
+   const b=cqElement('button',cls,label);b.type='button';b.id=id;return b;
+  };
+  const play=button('cqLaunchPlay','cq-launch-primary','Zahrát si Christmas Quest');
+  const later=button('cqLaunchLater','cq-launch-secondary','Připomenout za 24 hodin');
+  const never=button('cqLaunchNever','cq-launch-quiet','Příště již nezobrazovat');
+  actions.append(play,later,never);
+  inner.append(top,visual,title,lead,facts,actions);dialog.append(inner);
+  let finished=false,timer=null;
+  function end(choice,resume=true){
+   if(finished)return;
+   finished=true;
+   if(timer!==null)global.clearTimeout(timer);
+   global.removeEventListener('storage',recheck);
+   global.removeEventListener('pageshow',recheck);
+   document.removeEventListener('visibilitychange',recheck);
+   cqCleanup=null;
+   cqSave(choice);
+   if(dialog.open)dialog.close();
+   dialog.remove();
+   if(resume)done();
+  }
+  function recheck(){
+   if(campaignExpiry(publicRelease)===null||cqSuppressed())end(null);
+  }
+  close.addEventListener('click',()=>end('later'));
+  later.addEventListener('click',()=>end('later'));
+  never.addEventListener('click',()=>end('never'));
+  play.addEventListener('click',()=>{
+   if(campaignExpiry(publicRelease)===null){end(null);return;}
+   const url=new URL('konverzace/christmas-quest/index.html',document.baseURI);
+   url.searchParams.set('practice','1');
+   end('played');
+   global.location.assign(url.href);
+  });
+  dialog.addEventListener('cancel',event=>{event.preventDefault();end('later');});
+  dialog.addEventListener('close',()=>end(null));
+  document.body.append(dialog);
+  try{dialog.showModal();}
+  catch(_){dialog.remove();return false;}
+  cqCleanup=()=>end(null,false);
+  global.addEventListener('storage',recheck);
+  global.addEventListener('pageshow',recheck);
+  document.addEventListener('visibilitychange',recheck);
+  timer=global.setTimeout(()=>end(null),Math.max(0,expires-Date.now()));
+  // Focus the neutral choice so an accidental Enter cannot launch the game.
+  later.focus({preventScroll:true});
+  return true;
+ }
  function readLastSequence(){
   try{
    const raw=global.localStorage.getItem(STORAGE_KEY);
@@ -65,7 +177,8 @@
   if(!introFlow)return;
   introFlow=false;
   const action=introDone;introDone=null;
-  if(typeof action==='function')action();
+  const publicRelease=introChristmasPublic;introChristmasPublic=false;
+  if(typeof action==='function'&&!offerChristmas(publicRelease,action))action();
  }
  function finishPrompt(showHistory){
   if(transitioning||!prompt.open)return;
@@ -99,10 +212,13 @@
  function inDirectLab(){
   return ['konverzace','cteni','poslech'].includes(new URLSearchParams(global.location.search).get('skill'));
  }
- async function offerInitial(continueFn){
-  if(introFlow)return;
+ async function offerInitial(continueFn,options={}){
+  if(introFlow||cqCleanup)return;
   init();introFlow=true;introDone=continueFn;
-  if(inDirectLab()){introFlow=false;introDone=null;return;}
+  // The actual catalog must positively confirm public availability. Existing
+  // callers omit this capability, so the locked production game stays hidden.
+  introChristmasPublic=options?.christmasQuestPublic===true;
+  if(inDirectLab()){introFlow=false;introDone=null;introChristmasPublic=false;return;}
   if(pending)await Promise.race([pending,new Promise(resolve=>global.setTimeout(resolve,ENTRY_WAIT_MS))]);
   if(!introFlow)return;
   if(inDirectLab()||!latestUnseen()){continueFromIntro();return;}
@@ -121,6 +237,8 @@
   catalog.addEventListener('cancel',event=>{event.preventDefault();finishCatalog();});
   navButton.addEventListener('click',openManual);
   global.addEventListener('popstate',()=>{
+   if(cqCleanup)cqCleanup();
+   introChristmasPublic=false;
    if(prompt.open){prompt.close();introFlow=false;introDone=null;}
    if(catalog.open){catalog.close();introFlow=false;introDone=null;manualFocus=null;}
   });
