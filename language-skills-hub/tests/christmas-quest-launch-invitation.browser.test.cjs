@@ -13,7 +13,14 @@ const chooser=p=>p.locator('#skillChooser:not([hidden])');
 async function profile(browser,{publicRelease=true,launch=start,now=t0,seen=true,width=390,height=844,denyStorage=false}={}){
  const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});
  await context.addInitScript(({now,seen,denyStorage,NEWS})=>{
-  window.__cqTestNow=now;
+  // A single init script owns the clock, including subsequent reloads.
+  // Playwright does not guarantee relative ordering of multiple init scripts.
+  let effectiveNow=now;
+  try{
+   const stored=sessionStorage.getItem('cq-launch-qa-clock');
+   if(stored!==null&&Number.isFinite(Number(stored)))effectiveNow=Number(stored);
+  }catch(_){}
+  window.__cqTestNow=effectiveNow;
   Date.now=()=>window.__cqTestNow;
   if(seen){try{localStorage.setItem(NEWS,'2147483647')}catch(_){}}
   if(denyStorage)Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new Error('test denied storage')}});
@@ -52,13 +59,10 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
     const {context,page,errors}=await profile(browser,options);
     await go(page);await noInvite(page);assert.deepEqual(errors,[]);await context.close();
    }
-   for(const now of [t0,t0+14*day-1]){
+   // The exact expiration boundary is checked above. Keep enough wall-clock
+   // time for slow browser CI to observe the last seconds of an active campaign.
+   for(const now of [t0,t0+14*day-10000]){
     const {context,page,errors}=await profile(browser,{now});
-    // A one-millisecond remaining campaign may close before the first paint.
-    // Test the last full second in the real browser and the exact boundary above.
-    if(now===t0+14*day-1){
-     await page.addInitScript(t=>{window.__cqTestNow=t},t0+14*day-1000);
-    }
     await go(page);await invite(page).waitFor();await noOverlap(page);
     assert.deepEqual(errors,[]);await context.close();
    }
@@ -93,7 +97,7 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    assert.deepEqual(saved,{campaign:start,choice:'later',until:t0+day});
    assert.equal(await page.evaluate(k=>localStorage.getItem(k),PWA),null);
    await page.reload();await noInvite(page);
-   await page.addInitScript(t=>{window.__cqTestNow=t},t0+day);
+   await page.evaluate(t=>sessionStorage.setItem('cq-launch-qa-clock',String(t)),t0+day);
    await page.reload();await invite(page).waitFor();await noOverlap(page);
    await page.locator('#cqLaunchNever').click();await noInvite(page);
    await page.reload();await noInvite(page);
