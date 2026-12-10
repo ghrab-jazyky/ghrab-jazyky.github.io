@@ -57,7 +57,21 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
     {now:t0-1},{now:t0+14*day},{now:t0+15*day},{denyStorage:true}
    ]){
     const {context,page,errors}=await profile(browser,options);
-    await go(page);await noInvite(page);assert.deepEqual(errors,[]);await context.close();
+    try{
+     await go(page);
+     if(options.denyStorage){
+      // Denying localStorage also makes the existing changelog look unseen.
+      // Respect its independent prompt rather than waiting for the chooser
+      // while that prompt is still open; the CQ invitation must stay absent.
+      await page.locator('#whatsNewPrompt[open]').waitFor();
+      assert.equal(await invite(page).count(),0);
+      await page.locator('#wnPromptNo').click();
+     }
+     await noInvite(page);
+     assert.deepEqual(errors,[]);
+    }catch(error){
+     throw new Error('Unexpected outcome for '+JSON.stringify(options),{cause:error});
+    }finally{await context.close();}
    }
    // The exact expiration boundary is checked above. Keep enough wall-clock
    // time for slow browser CI to observe the last seconds of an active campaign.
