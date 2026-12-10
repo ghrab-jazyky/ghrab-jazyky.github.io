@@ -30,3 +30,53 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
   }finally{await browser.close();}
  });
 }
+
+for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+ test('CL-CRISIS '+name+' compact main-question typography and readable follow-ups',async()=>{
+  const browser=await engine.launch({headless:true});
+  try{
+   const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   const go=async(card,lang='en',level='B2')=>{
+    await page.goto(base+card+'/index.html?practice=1&lang='+lang+'&level='+level+'&zamek=1');
+    await page.locator('#questions .question').first().waitFor();
+   };
+   const metrics=()=>page.locator('#mainQuestion').evaluate(el=>{
+    const css=getComputedStyle(el),q=document.querySelector('#questions .question'),title=document.querySelector('#stationTitle');
+    return {size:parseFloat(css.fontSize),weight:Number(css.fontWeight),lineHeight:parseFloat(css.lineHeight),
+     overflow:el.scrollWidth-el.clientWidth,followSize:parseFloat(getComputedStyle(q).fontSize),
+     titleSize:parseFloat(getComputedStyle(title).fontSize),count:document.querySelectorAll('#questions .question').length};
+   });
+   for(const [width,height,size] of [[360,800,19.2],[390,844,20],[1366,768,22.539],[1920,1080,29.45]]){
+    await page.setViewportSize({width,height});
+    await go('human-rights');
+    const reference=await metrics();
+    await go('krizove-situace');
+    for(let n=0;n<8;n++){
+     await page.locator('#sectionNav button').nth(n).evaluate(el=>el.click());
+     const m=await metrics();
+     assert.ok(Math.abs(m.size-size)<0.15,name+' '+width+' '+n+' font-size '+m.size);
+     assert.equal(m.weight,750);
+     assert.ok(Math.abs(m.lineHeight/m.size-1.3)<0.02);
+     assert.ok(m.overflow<=1,name+' '+width+' '+n+' main question overflow '+m.overflow);
+     assert.equal(m.followSize,reference.followSize);
+     assert.equal(m.titleSize,reference.titleSize);
+     assert.equal(m.count,3);
+    }
+   }
+   await page.setViewportSize({width:390,height:844});
+   for(const lang of ['en','es','de','fr'])for(const level of ['A1','A2','B1','B2','C1','C2']){
+    await go('krizove-situace',lang,level);
+    for(let n=0;n<8;n++){
+     await page.locator('#sectionNav button').nth(n).evaluate(el=>el.click());
+     const m=await metrics();
+     assert.ok(Math.abs(m.size-20)<0.15);
+     assert.equal(m.weight,750);
+     assert.equal(m.count,3);
+     assert.ok(m.overflow<=1,lang+' '+level+' '+n+' overflow '+m.overflow);
+    }
+   }
+   assert.deepEqual(errors,[]);
+  }finally{await browser.close();}
+ });
+}

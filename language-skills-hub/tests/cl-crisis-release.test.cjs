@@ -92,3 +92,15 @@ test('CL-CRISIS typography successor preserves the certified content and script'
   assert.ok(live.includes('.main-question{font-size:1.2rem}'));
   assert.throws(() => crisis.restorePreTypography(Buffer.from(live.replace('font-weight:750;margin:9px', 'font-weight:751;margin:9px'))), /exact typography card successor/);
 });
+
+test('CL-CRISIS typography manifest extends the exact Japan successor by one card hash', () => {
+  const {japanHotfix, currentSha256} = require('../../tools/cq-intro-release.cjs');
+  const live = read(crisis.files.version).toString('utf8');
+  const previous = live.replace(crisis.typographyHotfix.card, crisis.sha256.card);
+  const digest = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+  assert.equal(digest(previous), japanHotfix.version);
+  assert.equal(crisis.typographyVersion(previous), live);
+  assert.equal(currentSha256.version, digest(live));
+  assert.throws(() => crisis.typographyVersion(previous + '\n'), /exact pre-typography version successor/);
+  assert.throws(() => crisis.typographyVersion(live), /exact pre-typography version successor/);
+});

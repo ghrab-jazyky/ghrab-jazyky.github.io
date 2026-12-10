@@ -83,6 +83,14 @@ function historicalI18n(bytes) {
   return old;
 }
 
+function typographyVersion(previous) {
+  assert.equal(sha(previous), japanHotfix.version, 'CL-CRISIS exact pre-typography version successor');
+  assert.equal(previous.split(sha256.card).length, 2, 'CL-CRISIS single manifest hash replacement');
+  const next = previous.replace(sha256.card, typographyHotfix.card);
+  assert.equal(sha(next), typographyHotfix.version, 'CL-CRISIS exact typography version successor');
+  return next;
+}
+
 function restorePreTypography(bytes) {
   assert.equal(sha(bytes), typographyHotfix.card, 'CL-CRISIS exact typography card successor');
   let previous = bytes.toString('utf8');
@@ -101,6 +109,7 @@ function assertLive(readFile = read) {
   assert.equal(sha(liveManifest), typographyHotfix.version, 'CL-CRISIS exact typography version successor');
   const preTypography = liveManifest.toString('utf8').replace(typographyHotfix.card, sha256.card);
   assert.equal(sha(preTypography), japanHotfix.version, 'CL-CRISIS exact pre-typography version successor');
+  assert.equal(typographyVersion(preTypography), liveManifest.toString('utf8'));
   const manifest = preTypography.replace(japanHotfix.game, cqIntro.game);
   assert.equal(sha(manifest), sha256.version, 'CL-CRISIS exact version successor');
   for (const kind of ['vocabulary', 'vocabularyPage']) {
@@ -113,4 +122,4 @@ function assertLive(readFile = read) {
   return true;
 }
 
-module.exports = {assertLive, files, historicalCards, historicalI18n, sha256, successorVersion, typographyHotfix, restorePreTypography};
+module.exports = {assertLive, files, historicalCards, historicalI18n, sha256, successorVersion, typographyHotfix, restorePreTypography, typographyVersion};
