@@ -25,7 +25,7 @@ test('CL-CRISIS is the exact additive successor of all 36 certified cards', () =
       const mutated = JSON.parse(read(file));
       mutated.contentHashes[id] = '0'.repeat(64);
       return Buffer.from(JSON.stringify(mutated, null, 2) + '\n');
-    }), /exact version successor/, id);
+    }), /exact typography version successor/, id);
     assert.ok(Object.hasOwn(manifest.contentHashes, id), id);
   }
 });
