@@ -32,4 +32,11 @@ const sha256=Object.freeze({
 const historicalCommit='ebc0b08961aede42133271f5d98c57cc78f1437a';
 const historicalGameSha256='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
 const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.atlasJingle,files.introAudioPrime]);
-module.exports={files,sha256,historicalCommit,historicalGameSha256,publicPaths};
+// The Japan navigation hotfix supersedes only the game and catalog manifest.
+const japanHotfix=Object.freeze({
+  game:'6215454acfa326e9d06470ec5939df335d0165de441f8d5505495478f1155b8a',
+  japanDocument:'79b05bd6ac37cdbccf688d66ff64fc367a408b5a511eb8831e9417863e212ead',
+  version:'8e296cd693794a7afb6bfe9b9e7fdfef6235d2305a499b37fe863eb38d6f66cf'
+});
+const currentSha256=Object.freeze({...sha256,game:japanHotfix.game,version:japanHotfix.version});
+module.exports={files,sha256,currentSha256,japanHotfix,historicalCommit,historicalGameSha256,publicPaths};

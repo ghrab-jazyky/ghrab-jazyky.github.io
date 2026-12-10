@@ -420,6 +420,62 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(requests.some(finaleMedia),false);
   });
 
+  for(const replay of [false,true]){
+   await scenario(replay?'Japan replay preserves the Australia checkpoint':'first Japan completion opens Australia',{
+    reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
+   },async({page,unlock})=>{
+    const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/cq-jp5b-completed-pair.json'),'utf8'));
+    fixture.checkpoints.JP.rounds.pop();
+    fixture.currentCountry='JP';
+    if(!replay){
+     fixture.completed=fixture.completed.filter(id=>id!=='JP');
+     fixture.artifacts=fixture.artifacts.filter(item=>item.countryId!=='JP');
+    }
+    await unlock();
+    const previousAU=await page.evaluate(({fixture,key,replay})=>{
+     const saved=CQ.sanitize(fixture);
+     const au=replay?{...CQ.rules('AU').initial(12345),started:true}:null;
+     if(au)saved.checkpoints.AU=au;
+     if(!CQ.save(localStorage,saved,key))throw Error('Could not write fixture');
+     return au;
+    },{fixture,key:progress,replay});
+    await page.reload();
+    await page.locator('#intro #begin').click();
+    await page.locator('.route-chapter[data-country="JP"]').first().click();
+    await page.locator('#travel').click();
+    const japan=page.frameLocator('#jpArcade');
+    await japan.locator('#go').click();
+    assert.equal(await japan.locator('#jpContinue').count(),0);
+    const child=await (await page.locator('#jpArcade').elementHandle()).contentFrame();
+    // Finish via the production completion handler using a deterministic third-round result.
+    await child.evaluate(()=>{
+     const required=rounds[ri].counts;
+     counts=[...required];
+     correct+=required.reduce((total,count)=>total+count,0);
+     score+=2400;
+     complete();
+     if(!$('jpContinue').disabled)throw Error('Continue enabled before campaign acknowledgement');
+    });
+    const onward=japan.getByRole('button',{name:'Continue to Australia',exact:true});
+    await onward.waitFor();
+    await japan.locator('#jpContinue:enabled').waitFor();
+    assert.equal(await onward.evaluate(button=>button===document.activeElement),true);
+    assert.equal(await japan.locator('#again').isVisible(),true);
+    const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+    const beforeTravel=await saved();
+    assert.equal(beforeTravel.checkpoints.JP.rounds.length,3);
+    assert.equal(beforeTravel.artifacts.filter(item=>item.countryId==='JP').length,1);
+    await onward.tap();
+    await page.frameLocator('#auArcade').locator('body:not(.au-awaiting) #game').waitFor();
+    const afterTravel=await saved();
+    assert.equal(afterTravel.currentCountry,'AU');
+    assert.deepEqual(afterTravel.checkpoints.JP,beforeTravel.checkpoints.JP);
+    if(previousAU)assert.deepEqual(afterTravel.checkpoints.AU,previousAU);
+    else assert.deepEqual(afterTravel.checkpoints.AU.rounds,[]);
+    assert.deepEqual(afterTravel.artifacts,beforeTravel.artifacts);
+   });
+  }
+
   await scenario('revocation closes player and preserves the save',{},async({context,page,unlock,open})=>{
    await unlock();
    const frame=await open();
