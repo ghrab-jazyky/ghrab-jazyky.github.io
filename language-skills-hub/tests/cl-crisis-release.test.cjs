@@ -73,3 +73,22 @@ test('Vocabulary reveals its return link only after resolving the destination', 
     assert.match(status.textContent, /Nelze načíst moduly/);
   }
 });
+
+// Only the main-question font declarations may differ from the original certified card.
+test('CL-CRISIS typography successor preserves the certified content and script', () => {
+  const {createHash} = require('node:crypto');
+  const card = read(crisis.files.card);
+  const original = crisis.restorePreTypography(card);
+  const digest = value => createHash('sha256').update(value).digest('hex');
+  const live = card.toString('utf8');
+  assert.equal(digest(original), crisis.sha256.card);
+  assert.equal(digest(card), crisis.typographyHotfix.card);
+  assert.equal(JSON.parse(read(crisis.files.version)).contentHashes['cl-krizove-situace'], digest(card));
+  const withoutStyles = html => html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '<style></style>');
+  assert.equal(withoutStyles(live), withoutStyles(original));
+  assert.ok(live.includes('.main-question{font-size:clamp(1.25rem,1.65vw,1.55rem);line-height:1.3;letter-spacing:-.023em;font-weight:750;'));
+  assert.ok(live.includes('.main-question{font-size:1.25rem}'));
+  assert.ok(live.includes('.main-question{font-size:clamp(1.25rem,1.65vw,1.55rem);margin:8px 0 12px}'));
+  assert.ok(live.includes('.main-question{font-size:1.2rem}'));
+  assert.throws(() => crisis.restorePreTypography(Buffer.from(live.replace('font-weight:750;margin:9px', 'font-weight:751;margin:9px'))), /exact typography card successor/);
+});

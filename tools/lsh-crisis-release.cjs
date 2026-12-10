@@ -28,6 +28,17 @@ const sha256 = Object.freeze({
   vocabularyPage: '316809ce2a5c0c8e6a99165bab545f7c9bd1d36c3a2bcc1d671128b21c9a71ea',
   card: '8d18c6b9ee9da95520345f863be4d5b8a4729b40aa10ddf1dc21f1e443f72d3f'
 });
+// Typography-only successor: pin the new exact bytes and independently restore the certified predecessor.
+const typographyHotfix = Object.freeze({
+  card: '766f504fb32c337b51bd0a334d61b339e5f2180f31b4751d24de04c8b83436bf',
+  version: 'e46ef2afef6b27762be19ce12b7250916f9155c6b63c833a373dd90e0539ae50'
+});
+const typographyChanges = Object.freeze([
+  Object.freeze([".main-question{font-size:clamp(1.42rem,2.35vw,2.1rem);line-height:1.18;letter-spacing:-.023em;font-weight:880;",".main-question{font-size:clamp(1.25rem,1.65vw,1.55rem);line-height:1.3;letter-spacing:-.023em;font-weight:750;"]),
+  Object.freeze([".main-question{font-size:1.5rem}",".main-question{font-size:1.25rem}"]),
+  Object.freeze([".main-question{font-size:clamp(1.35rem,2vw,1.8rem);margin:8px 0 12px}",".main-question{font-size:clamp(1.25rem,1.65vw,1.55rem);margin:8px 0 12px}"]),
+  Object.freeze([".main-question{font-size:1.42rem}",".main-question{font-size:1.2rem}"])
+]);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const at = file => execFileSync('git', ['show', baselineCommit + ':' + file], {cwd: root});
 const read = file => fs.readFileSync(path.join(root, file));
@@ -72,21 +83,34 @@ function historicalI18n(bytes) {
   return old;
 }
 
+function restorePreTypography(bytes) {
+  assert.equal(sha(bytes), typographyHotfix.card, 'CL-CRISIS exact typography card successor');
+  let previous = bytes.toString('utf8');
+  for (const [before, after] of typographyChanges) {
+    assert.equal(previous.split(after).length, 2, 'CL-CRISIS exact typography replacement');
+    previous = previous.replace(after, before);
+  }
+  assert.equal(sha(previous), sha256.card, 'CL-CRISIS original certified card bytes');
+  return previous;
+}
+
 function assertLive(readFile = read) {
   historicalCards(readFile(files.cards));
   historicalI18n(readFile(files.i18n));
   const liveManifest = readFile(files.version);
-  const manifest = sha(liveManifest) === japanHotfix.version
-    ? liveManifest.toString('utf8').replace(japanHotfix.game, cqIntro.game)
-    : liveManifest.toString('utf8');
+  assert.equal(sha(liveManifest), typographyHotfix.version, 'CL-CRISIS exact typography version successor');
+  const preTypography = liveManifest.toString('utf8').replace(typographyHotfix.card, sha256.card);
+  assert.equal(sha(preTypography), japanHotfix.version, 'CL-CRISIS exact pre-typography version successor');
+  const manifest = preTypography.replace(japanHotfix.game, cqIntro.game);
   assert.equal(sha(manifest), sha256.version, 'CL-CRISIS exact version successor');
-  for (const kind of ['vocabulary', 'vocabularyPage', 'card']) {
+  for (const kind of ['vocabulary', 'vocabularyPage']) {
     assert.equal(sha(readFile(files[kind])), sha256[kind], 'CL-CRISIS exact ' + kind + ' successor');
   }
+  restorePreTypography(readFile(files.card));
   const previous = at(files.version).toString('utf8');
   clash.assertPair(readFile(clash.files.card).toString('utf8'), previous, clash.baselinePair());
   assert.equal(manifest, successorVersion(previous));
   return true;
 }
 
-module.exports = {assertLive, files, historicalCards, historicalI18n, sha256, successorVersion};
+module.exports = {assertLive, files, historicalCards, historicalI18n, sha256, successorVersion, typographyHotfix, restorePreTypography};
