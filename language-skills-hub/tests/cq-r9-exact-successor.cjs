@@ -36,17 +36,23 @@ function introVersion(r9Version){
  return r9Version.replace(FORWARD,intro.sha256.game);
 }
 function currentVersion(r9Version){return clashRelease.successorVersion(introVersion(r9Version));}
-const liveVersion=r9Version=>crisis.successorVersion(currentVersion(r9Version));
+const liveVersion=r9Version=>crisis.successorVersion(currentVersion(r9Version)).replace(intro.sha256.game,intro.japanHotfix.game);
 function assertLive(){
  const html=read(game),v=read(version);
  if(sha(html)===FORWARD)return assertPair(html,v);
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
- a.equal(sha(html),intro.sha256.game,'exact CQ intro successor');
- a.equal(v,liveVersion(previousVersion),'exact successors of CQ intro for CL clash and CL-CRISIS');
+ a.equal(sha(html),intro.currentSha256.game,'exact CQ Japan hotfix successor');
+ a.equal(v,liveVersion(previousVersion),'only CQ hash changes after CL-CRISIS');
  crisis.assertLive();
- a.deepEqual(payloads(html),payloads(previous),'all destination documents byte-identical');
+ const current=payloads(html),legacy=payloads(previous);
+ const japan=Buffer.from(current.CQ_JP_DOCUMENT,'base64').toString('utf8');
+ a.equal(sha(japan),intro.japanHotfix.japanDocument,'exact Japan document');
+ a.deepEqual({...current,CQ_JP_DOCUMENT:legacy.CQ_JP_DOCUMENT},legacy,'all other destination documents byte-identical');
+ for(const m of japan.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g)){
+  a.ok(policy(japan).includes(token(m[1]))&&policy(html).includes(token(m[1])),'exact Japan CSP inline digest');
+ }
  for(const m of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g))a.ok(policy(html).includes(token(m[1])),'exact current CSP inline digest');
  return true;
 }

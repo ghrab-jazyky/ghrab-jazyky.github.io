@@ -6,6 +6,7 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const clash = require('./lsh-clash-release.cjs');
+const {sha256: cqIntro, japanHotfix} = require('./cq-intro-release.cjs');
 
 const root = path.resolve(__dirname, '..');
 const src = 'language-skills-hub/';
@@ -74,12 +75,17 @@ function historicalI18n(bytes) {
 function assertLive(readFile = read) {
   historicalCards(readFile(files.cards));
   historicalI18n(readFile(files.i18n));
-  for (const kind of ['version', 'vocabulary', 'vocabularyPage', 'card']) {
+  const liveManifest = readFile(files.version);
+  const manifest = sha(liveManifest) === japanHotfix.version
+    ? liveManifest.toString('utf8').replace(japanHotfix.game, cqIntro.game)
+    : liveManifest.toString('utf8');
+  assert.equal(sha(manifest), sha256.version, 'CL-CRISIS exact version successor');
+  for (const kind of ['vocabulary', 'vocabularyPage', 'card']) {
     assert.equal(sha(readFile(files[kind])), sha256[kind], 'CL-CRISIS exact ' + kind + ' successor');
   }
   const previous = at(files.version).toString('utf8');
   clash.assertPair(readFile(clash.files.card).toString('utf8'), previous, clash.baselinePair());
-  assert.equal(readFile(files.version).toString('utf8'), successorVersion(previous));
+  assert.equal(manifest, successorVersion(previous));
   return true;
 }
 

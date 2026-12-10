@@ -5,7 +5,6 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const release=require('../../tools/cq-intro-release.cjs');
-const crisis=require('../../tools/lsh-crisis-release.cjs');
 const clashRelease=require('../../tools/lsh-clash-release.cjs');
 const cq=require('./cq-r9-exact-successor.cjs');
 const log=require('./cq-r9-changelog.cjs');
@@ -14,7 +13,7 @@ const read=file=>fs.readFileSync(path.resolve(__dirname,'../..',file));
 
 test('The approved cinematic and locked game have exact release hashes',()=>{
  for(const [kind,file] of Object.entries(release.files)){
-  assert.equal(cq.sha(read(file)),kind==='version'?crisis.sha256.version:release.sha256[kind],kind);
+  assert.equal(cq.sha(read(file)),release.currentSha256[kind],kind);
  }
  assert.equal(cq.assertLive(),true);
  assert.equal(log.assertIntro(read(release.files.changelog).toString()),true);

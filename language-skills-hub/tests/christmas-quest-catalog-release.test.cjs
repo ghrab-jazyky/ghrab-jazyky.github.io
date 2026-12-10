@@ -2,7 +2,7 @@
 const CQ9=require('./cq-r9-exact-successor.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p)),json=p=>JSON.parse(read(p));
-const id='cl-christmas-quest',pin=require('../../tools/cq-intro-release.cjs').sha256.game;
+const id='cl-christmas-quest',pin=require('../../tools/cq-intro-release.cjs').currentSha256.game;
 test('Christmas Quest registered as second isolated interactive game; existing card integrity and catalog counts',()=>{
  const cards=json('data/cards.json'),version=json('version.json'),i18n=json('data/catalog-i18n.json');const e=cards.entries.find(x=>x.id===id);
  assert.equal(cards.entries.length,37);assert.equal(new Set(cards.entries.map(x=>x.id)).size,37);

@@ -133,9 +133,9 @@ const cardChecks=cards.entries.map(c=>{
 assert.equal(sha(pinnedBytes(cqIntro.historicalCommit,cqIntro.files.game)),cqIntro.historicalGameSha256,'CQ R9 historical runtime');
 for(const [kind,p] of Object.entries(cqIntro.files)){
  assert.ok(tracked.includes(p),'Untracked CQ release file: '+p);
- assert.equal(sha(read(p)),kind==='version'?crisis.sha256.version:cqIntro.sha256[kind],'CQ intro exact '+kind+' mismatch');
+ assert.equal(sha(read(p)),cqIntro.currentSha256[kind],'CQ intro exact '+kind+' mismatch');
 }
-assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.sha256.game,'CQ intro manifest mismatch');
+assert.equal(manifest.contentHashes['cl-christmas-quest'],cqIntro.currentSha256.game,'CQ manifest mismatch');
 for(const p of Object.values(crisis.files))assert.ok(tracked.includes(p),'Untracked CL-CRISIS release file: '+p);
 assert.equal(crisis.assertLive(),true,'Exact CL-CRISIS successor of the certified CL clash release');
 const pdfManifestPath=src+'printouts/rl-asteroids/manifest-all.json',pdfManifest=json(pdfManifestPath);
