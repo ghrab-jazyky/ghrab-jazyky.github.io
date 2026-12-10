@@ -16,7 +16,7 @@ test('The approved cinematic and locked game have exact release hashes',()=>{
   assert.equal(cq.sha(read(file)),release.currentSha256[kind],kind);
  }
  assert.equal(cq.assertLive(),true);
- assert.equal(log.assertIntro(read(release.files.changelog).toString()),true);
+ assert.equal(log.assertLive(),true);
  const clip=read(release.files.mp4);
  assert.equal(clip.toString('ascii',4,8),'ftyp');
  assert.equal(read(release.files.webm).readUInt32BE(),0x1a45dfa3);
