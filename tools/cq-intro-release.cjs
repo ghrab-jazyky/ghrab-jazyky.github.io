@@ -43,5 +43,6 @@ const sceneViewRelease=Object.freeze({
   game:'c03da68af5de1d38d9aa70ff80465867aca97d0f99bc3be34691baa9ae52f0d3',
   version:'bcc65364b5d4d07ec23833dec2ac81a704864763bbcf6026f81ebc4d588399dc'
 });
-const currentSha256=Object.freeze({...sha256,...sceneViewRelease});
+// The teacher changelog has its own additive successor; retain the immutable intro pin.
+const currentSha256=Object.freeze({...sha256,...sceneViewRelease,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
 module.exports={files,sha256,currentSha256,japanHotfix,sceneViewRelease,historicalCommit,historicalGameSha256,publicPaths};

@@ -33,14 +33,31 @@ function assertIntro(raw){
  a.deepEqual(data.releases.slice(1),old.releases,'prior announcements preserved');
  return true;
 }
+function assertCrisis(raw){
+ const previous=at('7a41db2b4e24d3b72ba865f5e71ccf1239601e54',rel);
+ assertIntro(previous);
+ a.equal(crypto.createHash('sha256').update(raw).digest('hex'),intro.currentSha256.changelog,'exact Crisis Situations announcement');
+ const data=JSON.parse(raw),old=JSON.parse(previous);
+ a.equal(valid(data),true);
+ a.equal(data.latestAnnouncementSequence,19);a.equal(data.contentRevision,15);
+ a.equal(data.latestAnnouncementSequence,old.latestAnnouncementSequence+1);
+ a.equal(data.contentRevision,old.contentRevision+1);
+ a.equal(data.releases.length,old.releases.length+1);
+ a.equal(data.releases[0].id,'lsh-2026-12-10-crisis-situations');
+ a.equal(data.releases[0].changes.length,2);
+ a.deepEqual(data.releases.slice(1),old.releases,'all eighteen prior announcements preserved');
+ return true;
+}
 function assertLive(){
  const raw=read(rel);
- return JSON.parse(raw).latestAnnouncementSequence===18?assertIntro(raw):assertExact(raw);
+ const sequence=JSON.parse(raw).latestAnnouncementSequence;
+ return sequence===19?assertCrisis(raw):sequence===18?assertIntro(raw):assertExact(raw);
 }
 function acceptPublished(data,permitted){
  const raw=JSON.stringify(data,null,2)+'\n';
+ if(data.latestAnnouncementSequence===19)return assertCrisis(raw);
  if(data.latestAnnouncementSequence===18)return assertIntro(raw);
  if(data.latestAnnouncementSequence===17)return assertExact(raw);
  a.ok(permitted.includes(data.latestAnnouncementSequence),'unexpected release sequence');
 }
-module.exports={BASE,DATE,historical,expected,assertExact,assertIntro,assertLive,acceptPublished};
+module.exports={BASE,DATE,historical,expected,assertExact,assertIntro,assertCrisis,assertLive,acceptPublished};

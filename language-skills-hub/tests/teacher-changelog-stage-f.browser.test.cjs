@@ -7,8 +7,8 @@ const STORAGE_KEY='lsh:teacher-whats-new:last-offered-sequence:v1';
 // Only the explicitly selected historical baseline replay expects sequence 9.
 const historic=process.env.LSH_TEACHER_CHANGELOG_BASELINE==='1';
 const latest=historic?9:JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/teacher-changelog.json'),'utf8')).latestAnnouncementSequence;
-assert.ok([9,10,11,12,13,14,15,16,17,18].includes(latest),'Unexpected teacher changelog release');
-const expectedChanges=latest===18?28:latest===17?27:latest===16?24:latest===15?22:latest+4;
+assert.ok([9,10,11,12,13,14,15,16,17,18,19].includes(latest),'Unexpected teacher changelog release');
+const expectedChanges=latest===19?30:latest===18?28:latest===17?27:latest===16?24:latest===15?22:latest+4;
 async function withPage(engine,run,{width=390,height=844}={}) {
  const browser=await engine.launch({headless:true});
  try {
@@ -31,6 +31,13 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
    await page.locator('#whatsNewCatalog[open]').waitFor();
    assert.deepEqual(await page.locator('.wn-release').evaluateAll(els=>els.map(el=>Number(el.dataset.wnSequence))),Array.from({length:latest},(_,i)=>latest-i));
    assert.equal(await page.locator('.wn-change').count(),expectedChanges);
+   if(latest>=19){
+    const note=page.locator('.wn-release').nth(latest-19),body=await note.innerText();
+    assert.match(body,/Conversation Lab: Krizové situace/);
+    assert.match(body,/A1–C2/);assert.match(body,/24 variant/);
+    assert.match(body,/Kompaktnější zobrazení hlavních otázek/);
+    assert.equal(await note.locator('.wn-change').count(),2);
+   }
    if(latest>=12){
     const practice=page.locator('.wn-release').nth(latest-12);
     assert.match(await practice.innerText(),/Smart Feedback také při procvičování Asteroids/);

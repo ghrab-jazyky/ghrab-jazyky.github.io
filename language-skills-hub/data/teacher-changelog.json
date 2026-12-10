@@ -1,9 +1,33 @@
 {
   "kind": "LSH_TEACHER_CHANGELOG_V1",
   "schemaVersion": 1,
-  "latestAnnouncementSequence": 18,
-  "contentRevision": 14,
+  "latestAnnouncementSequence": 19,
+  "contentRevision": 15,
   "releases": [
+    {
+      "id": "lsh-2026-12-10-crisis-situations",
+      "sequence": 19,
+      "publishedAt": "2026-12-10",
+      "title": "Conversation Lab: Krizové situace",
+      "changes": [
+        {
+          "id": "conversation-crisis-situations",
+          "area": "conversation",
+          "category": "content",
+          "title": "Nová konverzační karta ve čtyřech jazycích",
+          "description": "Nová karta Krizové situace je od 9. prosince dostupná v angličtině, španělštině, němčině a francouzštině na úrovních A1–C2 (24 variant). Žáci pracují s modelovými situacemi, hlavními a navazujícími otázkami, slovní zásobou a jazykovou podporou. Témata rozvíjejí připravenost, komunikaci a odpovědné rozhodování. Karta slouží k jazykové výuce, nikoli jako návod pro skutečnou krizovou situaci.",
+          "teacherBenefit": "Učitel může diferencovat diskusi podle jazykové úrovně a rozvíjet argumentaci, spolupráci a praktickou slovní zásobu."
+        },
+        {
+          "id": "conversation-crisis-question-typography",
+          "area": "conversation",
+          "category": "interface",
+          "title": "Kompaktnější zobrazení hlavních otázek",
+          "description": "Hlavní konverzační otázky mají upravenou velikost písma a řádkování na počítačích i malých displejích. Znění otázek, navazující otázky a obsah karty zůstávají beze změny.",
+          "teacherBenefit": "Přehlednější zobrazení usnadňuje čtení zadání a práci se společně promítanou kartou."
+        }
+      ]
+    },
     {
       "id": "lsh-2026-12-02-christmas-quest-cinematic-intro",
       "sequence": 18,
