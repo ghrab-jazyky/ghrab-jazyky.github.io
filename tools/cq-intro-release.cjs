@@ -38,5 +38,7 @@ const japanHotfix=Object.freeze({
   japanDocument:'79b05bd6ac37cdbccf688d66ff64fc367a408b5a511eb8831e9417863e212ead',
   version:'8e296cd693794a7afb6bfe9b9e7fdfef6235d2305a499b37fe863eb38d6f66cf'
 });
-const currentSha256=Object.freeze({...sha256,game:japanHotfix.game,version:japanHotfix.version});
+// Current global manifest also includes the separately pinned CL-CRISIS typography-only successor.
+// Keep japanHotfix.version immutable as its exact historical predecessor.
+const currentSha256=Object.freeze({...sha256,game:japanHotfix.game,version:'e46ef2afef6b27762be19ce12b7250916f9155c6b63c833a373dd90e0539ae50'});
 module.exports={files,sha256,currentSha256,japanHotfix,historicalCommit,historicalGameSha256,publicPaths};

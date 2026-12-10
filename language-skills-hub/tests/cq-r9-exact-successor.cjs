@@ -36,7 +36,7 @@ function introVersion(r9Version){
  return r9Version.replace(FORWARD,intro.sha256.game);
 }
 function currentVersion(r9Version){return clashRelease.successorVersion(introVersion(r9Version));}
-const liveVersion=r9Version=>crisis.successorVersion(currentVersion(r9Version)).replace(intro.sha256.game,intro.japanHotfix.game);
+const liveVersion=r9Version=>crisis.typographyVersion(crisis.successorVersion(currentVersion(r9Version)).replace(intro.sha256.game,intro.japanHotfix.game));
 function assertLive(){
  const html=read(game),v=read(version);
  if(sha(html)===FORWARD)return assertPair(html,v);
@@ -44,7 +44,7 @@ function assertLive(){
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
  a.equal(sha(html),intro.currentSha256.game,'exact CQ Japan hotfix successor');
- a.equal(v,liveVersion(previousVersion),'only CQ hash changes after CL-CRISIS');
+ a.equal(v,liveVersion(previousVersion),'exact CQ Japan and CL-CRISIS typography successors');
  crisis.assertLive();
  const current=payloads(html),legacy=payloads(previous);
  const japan=Buffer.from(current.CQ_JP_DOCUMENT,'base64').toString('utf8');
