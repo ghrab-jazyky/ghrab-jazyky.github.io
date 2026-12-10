@@ -6,7 +6,7 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const clash = require('./lsh-clash-release.cjs');
-const {sha256: cqIntro, japanHotfix} = require('./cq-intro-release.cjs');
+const {sha256: cqIntro, japanHotfix, sceneViewRelease} = require('./cq-intro-release.cjs');
 
 const root = path.resolve(__dirname, '..');
 const src = 'language-skills-hub/';
@@ -102,10 +102,17 @@ function restorePreTypography(bytes) {
   return previous;
 }
 
+function beforeSceneViewVersion(bytes) {
+  const text = bytes.toString('utf8');
+  return sha(bytes) === sceneViewRelease.version
+    ? text.replace(sceneViewRelease.game, japanHotfix.game)
+    : text;
+}
+
 function assertLive(readFile = read) {
   historicalCards(readFile(files.cards));
   historicalI18n(readFile(files.i18n));
-  const liveManifest = readFile(files.version);
+  const liveManifest = beforeSceneViewVersion(readFile(files.version));
   assert.equal(sha(liveManifest), typographyHotfix.version, 'CL-CRISIS exact typography version successor');
   const preTypography = liveManifest.toString('utf8').replace(typographyHotfix.card, sha256.card);
   assert.equal(sha(preTypography), japanHotfix.version, 'CL-CRISIS exact pre-typography version successor');
@@ -122,4 +129,4 @@ function assertLive(readFile = read) {
   return true;
 }
 
-module.exports = {assertLive, files, historicalCards, historicalI18n, sha256, successorVersion, typographyHotfix, restorePreTypography, typographyVersion};
+module.exports = {assertLive, beforeSceneViewVersion, files, historicalCards, historicalI18n, sha256, successorVersion, typographyHotfix, restorePreTypography, typographyVersion};

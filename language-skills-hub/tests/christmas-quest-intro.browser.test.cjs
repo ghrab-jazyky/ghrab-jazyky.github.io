@@ -266,6 +266,91 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
+  // Reuse the production gate and real chapter mounts so camera, pixel hit areas,
+  // focus and the saved campaign are exercised together.
+  for(const [width,height,touch] of [[1440,900,false],[390,844,true],[844,390,true]]){
+   await scenario('scene view at '+width+'×'+height,{viewport:{width,height},hasTouch:touch,reducedMotion:'reduce'},async({page,unlock})=>{
+    await unlock();
+    const chapters=[
+     {id:'IS',frame:'#sceneFrame',button:'#sceneExpand',clues:'#sceneToolsToggle',hint:'.investigation'},
+     {id:'MX',frame:'#mxScene',button:'#mxFocus',clues:'#mxClues',hint:'#mxSide'},
+     {id:'ES',frame:'#esMap',button:'#esFocus'},
+     {id:'PH',frame:'#phScene',button:'#phFocus'}
+    ];
+    const saved=()=>page.evaluate(key=>localStorage.getItem(key),progress);
+    const press=locator=>touch?locator.tap():locator.click();
+    for(const {id,frame,button,clues,hint} of chapters){
+     const pairMode=id==='ES'&&touch;
+     await page.evaluate(({key,id,pairMode})=>{
+      const core=window.CQ,state=core.fresh(42);
+      if(pairMode)state.mode='pair';
+      state.visitedIntro=true;
+      state.currentCountry=id;
+      state.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf(id));
+      state.artifacts=state.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));
+      state.checkpoints[id]=core.rules(id).initial(777);
+      if(!core.save(localStorage,state,key))throw Error('Could not write chapter fixture');
+     },{key:progress,id,pairMode});
+     await page.reload({waitUntil:'domcontentloaded'});
+     await press(page.locator('#intro #resume'));
+     const icon=page.locator(frame+' > '+button),gameFullscreen=page.locator('#fullscreenToggle');
+     await icon.waitFor();
+     assert.equal(await icon.getAttribute('aria-label'),'Expand scene',id);
+     const bounds=await icon.boundingBox();
+     assert.ok(bounds.width>=44&&bounds.height>=44,id+' usable tap target');
+
+     const nativeAvailable=await page.evaluate(()=>document.fullscreenEnabled);
+     const nativeTrial=!touch&&id==='IS'&&nativeAvailable&&name==='chromium';
+     if(nativeTrial){
+      await gameFullscreen.click();
+      await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+     }
+     const before=await saved();
+     await press(icon);
+     assert.equal(await icon.getAttribute('aria-pressed'),'true',id);
+     assert.equal(await icon.getAttribute('aria-label'),'Exit scene view',id);
+     assert.equal(await page.evaluate(()=>!!document.fullscreenElement),nativeTrial,id+' native fullscreen independent');
+     if(clues){
+      const toggle=page.locator(clues),panel=page.locator(hint);
+      if(await toggle.getAttribute('aria-pressed')==='true'||await toggle.innerText()==='Hide clues')await press(toggle);
+      assert.equal(await toggle.innerText(),'Show clues',id);
+      assert.equal(await panel.isVisible(),false,id);
+      await press(toggle);
+      await panel.waitFor();
+     }
+     if(!touch&&id==='IS'){
+      await press(icon);
+     }else if(!touch){
+      await page.keyboard.press('Escape');
+      assert.equal(await icon.evaluate(el=>document.activeElement===el),true,id+' focus after Escape');
+     }else{
+      await press(icon);
+     }
+     assert.equal(await icon.getAttribute('aria-pressed'),'false',id);
+     assert.equal(await page.evaluate(()=>!!document.fullscreenElement),nativeTrial,id+' native fullscreen preserved');
+     assert.equal(await page.locator('header.top').evaluate(el=>el.inert),false,id);
+     assert.equal(await saved(),before,id+' save unchanged by view changes');
+     if(nativeTrial){
+      await gameFullscreen.click();
+      await page.waitForFunction(()=>!document.fullscreenElement);
+     }
+     if(pairMode){
+      await press(icon);
+      await press(page.locator('#esSeal'));
+      await press(page.locator('#esBegin'));
+      const handoffView=page.locator('.es-top > '+button);
+      await handoffView.waitFor();
+      assert.equal(await page.locator(frame).isVisible(),false);
+      await press(handoffView);
+      assert.equal(await handoffView.getAttribute('aria-pressed'),'false');
+      await press(page.locator('#esHandoff'));
+      await press(page.locator('#esHandoff'));
+      await icon.waitFor();
+     }
+    }
+   });
+  }
+
   async function seedParol(page){
    const design=await page.evaluate(key=>{
     const core=window.CQ,save=core.fresh(42),rules=core.rules('PH');
