@@ -178,6 +178,53 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
+  await scenario('Mexico stamp plays once when the new passport entry opens',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+   await page.addInitScript(()=>{
+    window.mexicoRewardSounds=[];
+    document.addEventListener('playing',event=>{
+     if(event.target instanceof HTMLAudioElement)window.mexicoRewardSounds.push({
+      src:event.target.currentSrc,
+      stampVisible:document.querySelector('#passport:not([hidden]) #stampArt')?.hidden===false
+     });
+    },true);
+   });
+   await unlock();
+   await page.evaluate(key=>{
+    const core=window.CQ,save=core.fresh(42),rules=core.rules('MX');
+    const checkpoint=rules.initial(777);
+    const band='mid';
+    Object.assign(checkpoint.payload,{band,found:rules.puzzle(777,band).targets,prepared:3,hits:5});
+    save.currentCountry='MX';
+    save.visitedIntro=true;
+    save.settings.effects=true;
+    save.completed=['IS'];
+    save.artifacts=[{countryId:'IS',artifactId:core.rules('IS').artifactId}];
+    save.checkpoints.MX=checkpoint;
+    if(!core.save(localStorage,save,key))throw Error('Could not write Mexico reward fixture');
+   },progress);
+   const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+   const stampRequests=()=>requests.filter(url=>url.endsWith(auroraAudio.auroraS05)).length;
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('#intro #resume').click();
+   await page.locator('#mxClaim').click();
+   await page.waitForFunction(path=>window.mexicoRewardSounds.some(sound=>sound.src.endsWith(path)),auroraAudio.auroraS04);
+   assert.equal(stampRequests(),0);
+   assert.deepEqual((await saved()).passportStampsPending,['MX']);
+   assert.ok((await saved()).completed.includes('MX'));
+
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('nav [data-go="passport"]').click();
+   await page.locator('#passport[data-chapter="MX"] #stampArt').waitFor();
+   await page.waitForFunction(path=>window.mexicoRewardSounds.some(sound=>sound.src.endsWith(path)&&sound.stampVisible),auroraAudio.auroraS05);
+   assert.equal((await saved()).passportStampsPending,undefined);
+   const count=stampRequests();
+   await page.locator('nav [data-go="atlas"]').click();
+   await page.locator('nav [data-go="passport"]').click();
+   await page.locator('#passport[data-chapter="MX"] #stampArt').waitFor();
+   assert.equal(stampRequests(),count);
+   assert.equal(await page.locator('audio[src$="S05_razitko.mp3"]').count(),0);
+  });
+
   async function checkLayout(frame){
    const controls=await frame.locator('#cinematic-controls button').evaluateAll(buttons=>
     buttons.filter(button=>!button.hidden&&button.getClientRects().length).map(button=>{
@@ -526,10 +573,10 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
-  async function seedParol(page){
-   const design=await page.evaluate(key=>{
+  async function seedParol(page,effects=false){
+   const design=await page.evaluate(({key,effects})=>{
     const core=window.CQ,save=core.fresh(42),rules=core.rules('PH');
-    save.visitedIntro=true;save.currentCountry='PH';
+    save.visitedIntro=true;save.currentCountry='PH';save.settings.effects=effects;
     save.completed=core.CHAPTERS.slice(0,3);
     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));
     let checkpoint=rules.reduce(rules.initial(777),{type:'begin',band:'mid',level:'B1'}).checkpoint;
@@ -546,7 +593,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     save.checkpoints.PH=checkpoint;
     if(!core.save(localStorage,save,key))throw Error('Could not write parol fixture');
     return checkpoint.payload.design;
-   },progress);
+   },{key:progress,effects});
    await page.reload();
    await page.locator('#intro #resume').click();
    return design;
@@ -561,22 +608,46 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(state.artifacts.length,4);
    assert.deepEqual(state.artifacts.find(artifact=>artifact.countryId==='PH').data.design,design);
   }
-  await scenario('the third lamp saves the parol, plays the film, and selects Colombia',{},async({page,requests,unlock})=>{
+  async function finishPhilippines(page){
+   await page.locator('[data-ph-lamp-button="2"]').click();
+   await page.locator('#passport[data-chapter="PH"] #stampArt').waitFor();
+   await page.locator('#earned').waitFor();
+   assert.equal(await page.locator('#cultureDetails').getAttribute('open'),'');
+   assert.ok((await page.locator('#cultureBody').innerText()).trim().length>0);
+   assert.equal(await page.locator('#cqParolAtlas').isVisible(),false);
+  }
+  await scenario('the third lamp opens the Philippines journal and its stamp before the film',{},async({page,requests,unlock})=>{
+   await page.addInitScript(()=>{
+    window.parolStampPlayed=[];
+    document.addEventListener('playing',event=>{
+     if(event.target instanceof HTMLAudioElement&&event.target.currentSrc.endsWith('/S05_razitko.mp3')){
+      window.parolStampPlayed.push(document.querySelector('#passport[data-chapter="PH"]:not([hidden]) #stampArt')?.hidden===false);
+     }
+    },true);
+   });
    await unlock();
-   const design=await seedParol(page);
-   const lamp=page.locator('[data-ph-lamp-button="2"]');
-   await lamp.waitFor();
+   const design=await seedParol(page,true);
+   await finishPhilippines(page);
    assert.equal(requests.some(parolMedia),false);
-   await lamp.click();
-   await page.locator('#cqParolAtlas[data-stage="playing"]').waitFor();
+   await page.waitForFunction(()=>window.parolStampPlayed.length===1);
+   assert.deepEqual(await page.evaluate(()=>window.parolStampPlayed),[true]);
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).artifacts.length,progress),4);
+
+   await page.locator('#passTravel').click();
+   await page.locator('#cqParolAtlas[data-stage="playing"]').waitFor();
    await assertColombia(page,design);
    assert.ok(requests.some(parolMedia));
+
+   await page.locator('nav [data-go="passport"]').click();
+   await page.locator('#passport[data-chapter="PH"] #stampArt').waitFor();
+   assert.equal(await page.locator('audio[src$="S05_razitko.mp3"]').count(),0);
+   assert.deepEqual(await page.evaluate(()=>window.parolStampPlayed),[true]);
   });
   await scenario('the parol transition skips media under reduced motion',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
    await unlock();
    const design=await seedParol(page);
-   await page.locator('[data-ph-lamp-button="2"]').click();
+   await finishPhilippines(page);
+   await page.locator('#passTravel').press('Enter');
    await assertColombia(page,design);
    assert.equal(requests.some(parolMedia),false);
   });
@@ -584,7 +655,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await context.route(/parol-atlas-v1\.(mp4|webm)$/,route=>route.fulfill({status:404}));
    await unlock();
    const design=await seedParol(page);
-   await page.locator('[data-ph-lamp-button="2"]').click();
+   await finishPhilippines(page);
+   await page.locator('#passTravel').press('Enter');
    await assertColombia(page,design);
   });
 
