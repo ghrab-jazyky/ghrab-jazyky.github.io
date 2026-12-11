@@ -693,23 +693,27 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await assertColombia(page,design);
   });
 
+  async function seedColombia(page,mode,round,lit){
+   const checkpoint=await page.evaluate(({key,mode,round,lit})=>{
+    const save=CQ.fresh(42);
+    save.currentCountry='CO';
+    save.visitedIntro=true;
+    save.mode=mode;
+    save.completed=CQ.CHAPTERS.slice(0,4);
+    save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId,
+     ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+    save.checkpoints.CO={seed:777,round,lit,started:true,pace:'step',discoveries:round+1};
+    if(!CQ.save(localStorage,save,key))throw Error('Could not write Colombia fixture');
+    return save.checkpoints.CO;
+   },{key:progress,mode,round,lit});
+   await page.reload();
+   await page.locator('#intro #resume').click();
+   return checkpoint;
+  }
   for(const mode of ['solo','pair']){
    await scenario('Colombia keeps the route and restarts the district in '+mode,{reducedMotion:'reduce'},async({page,unlock})=>{
     await unlock();
-    const checkpoint=await page.evaluate(({key,mode})=>{
-     const save=CQ.fresh(42);
-     save.currentCountry='CO';
-     save.visitedIntro=true;
-     save.mode=mode;
-     save.completed=CQ.CHAPTERS.slice(0,4);
-     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId,
-      ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
-     save.checkpoints.CO={seed:777,round:1,lit:1,started:true,pace:'step',discoveries:2};
-     if(!CQ.save(localStorage,save,key))throw Error('Could not write Colombia fixture');
-     return save.checkpoints.CO;
-    },{key:progress,mode});
-    await page.reload();
-    await page.locator('#intro #resume').click();
+    const checkpoint=await seedColombia(page,mode,1,1);
 
     const game=page.frameLocator('#coArcade');
     const activeFrame=async()=>(await page.locator('#coArcade').elementHandle()).contentFrame();
@@ -770,6 +774,42 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
+  for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
+   await scenario('Colombia centers the completion dialog at '+viewport.width+'×'+viewport.height,{
+    reducedMotion:'reduce',viewport
+   },async({page,unlock})=>{
+    await unlock();
+    await seedColombia(page,'solo',2,2);
+    const game=page.frameLocator('#coArcade');
+    const child=await (await page.locator('#coArcade').elementHandle()).contentFrame();
+    await game.locator('#modalRoute').waitFor();
+    if(viewport.width===1920){
+     // WebKit rejects native fullscreen for this sandboxed document in CI.
+     if(name==='webkit')await child.evaluate(()=>displayMode(true));
+     else await game.locator('#fullscreen').click();
+    }
+    await child.waitForFunction(()=>document.body.classList.contains('immersive')&&performance.now()>=gate);
+    await game.locator('#advance').click();
+    await child.evaluate(()=>{
+     const target=sites[order[2]];
+     player.x=target.x;
+     player.y=target.y;
+     collect();
+    });
+    const modal=game.locator('#veil.ending #modal');
+    await modal.getByRole('heading',{name:'The city is glowing.'}).waitFor();
+    const rect=await modal.evaluate(el=>{
+     const {x,y,width,height}=el.getBoundingClientRect();
+     return {x:x+width/2,y:y+height/2,expectedX:innerWidth/2,expectedY:innerHeight/2};
+    });
+    assert.ok(Math.abs(rect.x-rect.expectedX)<2,JSON.stringify(rect));
+    assert.ok(Math.abs(rect.y-rect.expectedY)<2,JSON.stringify(rect));
+    await child.waitForFunction(()=>performance.now()>=gate);
+    await game.getByRole('button',{name:'Passport',exact:true}).click();
+    await page.locator('#passport[data-chapter="CO"] #earned').waitFor();
+   });
+  }
+
   async function seedCompletedFinale(page, seen=false, beforeLastRound=false){
    const lastRound=await page.evaluate(({key,seen,beforeLastRound})=>{
     const core=window.CQ;
@@ -802,6 +842,33 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').click();
    await page.locator('#atlasFinale').click();
   }
+  await scenario('Ethiopia explains the fragment order and opens the maze after checking',{
+   reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
+  },async({page,unlock})=>{
+   await unlock();
+   const lastRound=await seedCompletedFinale(page,false,true);
+   await page.locator('#intro #resume').click();
+   const game=page.frameLocator('#etArcade');
+   await game.getByRole('button',{name:'Read the briefing',exact:true}).tap();
+   await game.getByRole('button',{name:'Choose fragment order',exact:true}).tap();
+   await game.getByRole('heading',{name:'Choose fragment order',exact:true}).waitFor();
+   assert.match(await game.locator('#dlgBody .r9-instructions').innerText(),/first symbol in box 1.*questions below the boxes/);
+   await game.getByText('Show the clues',{exact:true}).tap();
+   await game.locator('.r9-reference[open] [data-r9-notes="solo"]').waitFor();
+   await game.getByText('Show the clues',{exact:true}).tap();
+   const child=await (await page.locator('#etArcade').elementHandle()).contentFrame();
+   const task=await child.evaluate(({round,stats})=>CQ_ET_R9.create(777,round,stats.fragments,'en','B1','solo'),lastRound);
+   for(const [index,symbol] of task.sequence.entries()){
+    const field=game.locator('.r9-position').nth(index);
+    assert.equal(await field.locator('span').innerText(),(index+1)+'. Fragment');
+    await field.locator('select').selectOption(symbol);
+   }
+   for(const q of task.questions){
+    await game.locator('input[name="r9-q-'+q.id+'"][value="'+q.answer+'"]').check();
+   }
+   await game.getByRole('button',{name:'Check and enter the maze',exact:true}).tap();
+   await game.locator('body[data-phase="play"] #board').waitFor();
+  });
   const finaleMedia=url=>/finale-v1\.(?:mp4|webm)$/.test(url);
   await scenario('the eighth artifact opens the film without a second navigation click',{},async({page,requests,unlock})=>{
    await unlock();
