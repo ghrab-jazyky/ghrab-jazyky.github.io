@@ -93,6 +93,17 @@ const passportRelease=Object.freeze({
   game:'32b8ca5d14678e410b3f991cc4ca186fd1237d0f6108a55ce336d405fa09ea2c',
   version:'4c139ca5f32ea8953d30250facd8acf1e1a21fe2bed3469cfc8bb984dc3d5387'
 });
+const mexicoSceneRelease=Object.freeze({
+  game:'dcad37fcbe35285219de0a48a1b9980dcd8ef9bcc324fc2543a2e62e01aa7eed',
+  version:'09f8d10906c4ec883de97592caf0ea7ba9ed59de3de585242359e32ba3d20670'
+});
+const chapterPlayRelease=Object.freeze({
+  game:'50b21f22c5bb26d255b90ec10db5694dafd1abc120b7beac258291e47e54f160',
+  version:'002d443beccfef07e55233041e7cc51faea7f4a7110823ab5c33ddac0c5cace3',
+  colombiaDocument:'11012687905ee4b7c4e09dfb05f266095dec9a4fba16be6d6899ddd5edd8cfd7',
+  japanDocument:'cbfdfd98223530fcd752212224684431d13e368fa7f8107b89bbe28214774f6c',
+  australiaDocument:'f2bd16e6aea861a292a2bdb43d73029d81b1ccc5bb2d6d7b717271e31339ed1b'
+});
 // Preserve the independently released teacher changelog.
-const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:passportRelease.game,version:passportRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
-module.exports={files,auroraAudio,audioRelease,passportRelease,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
+const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:chapterPlayRelease.game,version:chapterPlayRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
+module.exports={files,auroraAudio,audioRelease,passportRelease,mexicoSceneRelease,chapterPlayRelease,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
