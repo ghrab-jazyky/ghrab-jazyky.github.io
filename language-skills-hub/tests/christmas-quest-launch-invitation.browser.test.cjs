@@ -5,12 +5,17 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {chromium,webkit}=require('playwright');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const base='http://127.0.0.1:8765/language-skills-hub/';
+const PREVIEW_KEY='lsh:cq-launch-preview:v1',HTTPS_BASE='https://lsh-preview.example.test/language-skills-hub/';
 const KEY='lsh:cq-launch-invitation:v1',NEWS='lsh:teacher-whats-new:last-offered-sequence:v1',PWA='lsh:pwa-install-choice:v1';
 const start='2026-12-10T12:00:00.000Z',t0=Date.parse(start),day=86400000;
 const originalApp=read('assets/whats-new-app.js'),originalHub=read('assets/hub.js'),news=read('data/teacher-changelog.json');
+// The original gate is loaded unchanged. Use its existing local preference
+// only inside an isolated synthetic HTTPS browser profile; never ship a bypass.
+const gateKey=read('assets/temporary-test-lock.js').match(/const KEY='([^']+)'/)?.[1];
+assert.ok(gateKey,'Existing development gate storage contract');
 const invite=p=>p.locator('#cqLaunchInvitation[open]');
 const chooser=p=>p.locator('#skillChooser:not([hidden])');
-async function profile(browser,{publicRelease=true,launch=start,now=t0,seen=true,width=390,height=844,denyStorage=false}={}){
+async function profile(browser,{publicRelease=true,launch=start,now=t0,seen=true,width=390,height=844,denyStorage=false,httpsPreview=false}={}){
  const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});
  await context.addInitScript(({now,seen,denyStorage,NEWS})=>{
   // A single init script owns the clock, including subsequent reloads.
@@ -25,6 +30,14 @@ async function profile(browser,{publicRelease=true,launch=start,now=t0,seen=true
   if(seen){try{localStorage.setItem(NEWS,'2147483647')}catch(_){}}
   if(denyStorage)Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new Error('test denied storage')}});
  },{now,seen,denyStorage,NEWS});
+ if(httpsPreview){
+  await context.route('https://lsh-preview.example.test/**',async route=>{
+   const incoming=new URL(route.request().url());
+   const local=new URL(incoming.pathname+incoming.search,'http://127.0.0.1:8765');
+   const response=await route.fetch({url:local.href});
+   await route.fulfill({response});
+  });
+ }
  const app=originalApp.replace('const CQ_LAUNCH_AT=null;','const CQ_LAUNCH_AT='+JSON.stringify(launch)+';');
  const hub=publicRelease?originalHub.replace('LSHWhatsNew.offerInitial(goToChooser)','LSHWhatsNew.offerInitial(goToChooser,{christmasQuestPublic:true})'):originalHub;
  assert.ok(originalApp.includes('const CQ_LAUNCH_AT=null;'));
@@ -49,6 +62,39 @@ async function noInvite(p){
  assert.equal(await invite(p).count(),0);
 }
 for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
+ test(name+' CQ developer preview: real HTTPS gate, isolated choices, repeat link and actual game navigation',{timeout:120000},async()=>{
+  const browser=await engine.launch({headless:true});
+  try{
+   const {context,page,errors}=await profile(browser,{publicRelease:false,launch:null,httpsPreview:true});
+   const forced=HTTPS_BASE+'?lumi=preview';
+   // A normal guest cannot activate this preview even with its repeat link.
+   await page.goto(forced);await noInvite(page);
+   assert.equal(await page.evaluate(()=>window.LSHTemporaryTestLock.hasPreviewAccess()),false);
+   await page.evaluate(k=>localStorage.setItem(k,'enabled'),gateKey);
+   await page.goto(HTTPS_BASE);await invite(page).waitFor();await noOverlap(page);
+   // innerText includes CSS text-transform: uppercase; assert the actual visible label.
+   assert.match(await invite(page).innerText(),/Vývojářský náhled/i);
+   assert.equal(await page.evaluate(()=>window.LSHTemporaryTestLock.hasPreviewAccess()),true);
+   await page.locator('#cqLaunchNever').click();await noInvite(page);
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).choice,PREVIEW_KEY),'never');
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),KEY),null);
+   await page.reload();await noInvite(page);
+   await page.goto(forced);await invite(page).waitFor();await noOverlap(page);
+   // Revocation in another tab must close the preview without enabling the game.
+   const other=await context.newPage();await other.goto(HTTPS_BASE+'?skill=konverzace');
+   await other.evaluate(k=>localStorage.removeItem(k),gateKey);
+   await noInvite(page);await other.close();
+   await page.goto(forced);await noInvite(page);
+   await page.evaluate(k=>localStorage.setItem(k,'enabled'),gateKey);
+   await page.goto(forced);await invite(page).waitFor();
+   await Promise.all([page.waitForURL('**/konverzace/christmas-quest/index.html?practice=1'),page.locator('#cqLaunchPlay').click()]);
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).choice,PREVIEW_KEY),'played');
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),KEY),null);
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),gateKey),'enabled');
+   assert.deepEqual(errors,[]);
+   await context.close();
+  }finally{await browser.close()}
+ });
  test(name+' CQ launch: lock, missing/invalid/future date, exact start and expiry', {timeout:120000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
