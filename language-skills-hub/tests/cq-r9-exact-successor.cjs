@@ -46,10 +46,29 @@ function assertLive(){
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
- a.ok([intro.japanHotfix.game,intro.sceneViewRelease.game,intro.instructionsRelease.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
+ a.ok([intro.japanHotfix.game,intro.sceneViewRelease.game,intro.instructionsRelease.game,intro.localeRelease.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
  a.equal(v,liveVersion(previousVersion,gamePin),'exact CQ and CL-CRISIS typography successors');
  crisis.assertLive();
  const current=payloads(html),legacy=payloads(previous);
+ if(gamePin===intro.audioRelease.game){
+  const predecessor=cp.execFileSync('git',['show','8903b35829bdd102fc7d01ed7a525355deb8f09d:'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
+  a.equal(sha(predecessor),intro.localeRelease.game,'exact pre-Aurora localization release');
+  const predecessorPolicy=policy(predecessor);
+  const omitScriptHashes=csp=>csp.replace(/script-src [^;]+/,'script-src [hashes]');
+  a.equal(omitScriptHashes(policy(html)),omitScriptHashes(predecessorPolicy),'unchanged application CSP directives');
+  a.deepEqual(Object.keys(current).sort(),Object.keys(intro.audioRelease.childDocuments).sort());
+  for(const [key,encoded] of Object.entries(current)){
+   const child=Buffer.from(encoded,'base64').toString('utf8');
+   a.equal(sha(child),intro.audioRelease.childDocuments[key],key+' exact audio bridge successor');
+   for(const [,body] of child.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g)){
+    a.ok(policy(child).includes(token(body))&&policy(html).includes(token(body)),key+' CSP inline digest');
+   }
+  }
+  for(const [,body] of html.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g)){
+   a.ok(policy(html).includes(token(body)),'exact current CSP inline digest');
+  }
+  return true;
+ }
  const japan=Buffer.from(current.CQ_JP_DOCUMENT,'base64').toString('utf8');
  a.equal(sha(japan),intro.japanHotfix.japanDocument,'exact Japan document');
  const preserved={...current,CQ_JP_DOCUMENT:legacy.CQ_JP_DOCUMENT};
