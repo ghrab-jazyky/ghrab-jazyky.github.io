@@ -72,7 +72,8 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    assert.equal(await page.evaluate(()=>window.LSHTemporaryTestLock.hasPreviewAccess()),false);
    await page.evaluate(k=>localStorage.setItem(k,'enabled'),gateKey);
    await page.goto(HTTPS_BASE);await invite(page).waitFor();await noOverlap(page);
-   assert.match(await invite(page).innerText(),/Vývojářský náhled/);
+   // innerText includes CSS text-transform: uppercase; assert the actual visible label.
+   assert.match(await invite(page).innerText(),/Vývojářský náhled/i);
    assert.equal(await page.evaluate(()=>window.LSHTemporaryTestLock.hasPreviewAccess()),true);
    await page.locator('#cqLaunchNever').click();await noInvite(page);
    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).choice,PREVIEW_KEY),'never');
