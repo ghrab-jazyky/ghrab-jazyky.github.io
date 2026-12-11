@@ -783,7 +783,11 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     const game=page.frameLocator('#coArcade');
     const child=await (await page.locator('#coArcade').elementHandle()).contentFrame();
     await game.locator('#modalRoute').waitFor();
-    if(viewport.width===1920)await game.locator('#fullscreen').click();
+    if(viewport.width===1920){
+     // WebKit rejects native fullscreen for this sandboxed document in CI.
+     if(name==='webkit')await child.evaluate(()=>displayMode(true));
+     else await game.locator('#fullscreen').click();
+    }
     await child.waitForFunction(()=>document.body.classList.contains('immersive')&&performance.now()>=gate);
     await game.locator('#advance').click();
     await child.evaluate(()=>{
