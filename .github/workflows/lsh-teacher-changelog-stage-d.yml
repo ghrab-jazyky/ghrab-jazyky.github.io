@@ -29,6 +29,7 @@ jobs:
           node --check language-skills-hub/assets/whats-new-app.js
           node --test language-skills-hub/tests/teacher-changelog-integration.test.cjs
           node --test language-skills-hub/tests/teacher-changelog-stage-f.test.cjs
+          node --test language-skills-hub/tests/christmas-quest-launch-invitation.test.cjs
           node --test language-skills-hub/tests/hub-audit-2026-11-11.test.cjs
   browser:
     runs-on: ubuntu-24.04
@@ -54,5 +55,13 @@ jobs:
           done
           node --test language-skills-hub/tests/teacher-changelog-integration.browser.test.cjs
           node --test language-skills-hub/tests/teacher-changelog-stage-f.browser.test.cjs
+          mkdir -p /tmp/cq-launch-screenshots
+          CQ_LAUNCH_SCREENSHOTS=/tmp/cq-launch-screenshots node --test language-skills-hub/tests/christmas-quest-launch-invitation.browser.test.cjs
           node --test language-skills-hub/tests/hub-audit-2026-11-11.browser.test.cjs
           node --test language-skills-hub/tests/r61-school-logo-header.browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cq-launch-invitation-screenshots
+          path: /tmp/cq-launch-screenshots/
+          if-no-files-found: warn
