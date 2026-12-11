@@ -89,10 +89,10 @@ const audioRelease=Object.freeze({
     auroraS07: 'feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b',
   })
 });
-const mexicoStampRelease=Object.freeze({
-  game:'278594bd1a4aa4eddbea795c0f3915ecbb6178c515d8bbec04905edccad12d2f',
-  version:'c2947ac0f4be0a25d2b0ad044c83d21305ce05e09ef60040b5ecd9920baafc46'
+const passportRelease=Object.freeze({
+  game:'4f7b067b0d97790e5aef750a3edce10b4aeb3291b12051886ffcd8aef89340f1',
+  version:'8c8811621fdb7b3dfa5b63e507aa1466be818ca548ebc0b855c7c90de7a3a1e0'
 });
 // Preserve the independently released teacher changelog.
-const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:mexicoStampRelease.game,version:mexicoStampRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
-module.exports={files,auroraAudio,audioRelease,mexicoStampRelease,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
+const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:passportRelease.game,version:passportRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
+module.exports={files,auroraAudio,audioRelease,passportRelease,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};

@@ -50,7 +50,7 @@ function assertLive(){
  a.equal(v,liveVersion(previousVersion,gamePin),'exact CQ and CL-CRISIS typography successors');
  crisis.assertLive();
  const current=payloads(html),legacy=payloads(previous);
- if([intro.audioRelease.game,intro.mexicoStampRelease.game].includes(gamePin)){
+ if([intro.audioRelease.game,intro.passportRelease.game].includes(gamePin)){
   const predecessor=cp.execFileSync('git',['show','8903b35829bdd102fc7d01ed7a525355deb8f09d:'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
   a.equal(sha(predecessor),intro.localeRelease.game,'exact pre-Aurora localization release');
   const predecessorPolicy=policy(predecessor);
