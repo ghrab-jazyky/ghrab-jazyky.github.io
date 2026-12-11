@@ -1,4 +1,4 @@
-# Christmas Quest — LUMI launch invitation / dormant candidate
+# Christmas Quest — LUMI launch invitation / developer preview
 
 ## Owner intent
 Advertise the publicly released Christmas Quest in LSH for exactly 14 × 24 hours after the shared release instant. The game remains developer-locked until its separate public release is authorized. This change does not unlock or publish the game, change the PWA choice, or alter the existing changelog.
@@ -6,7 +6,10 @@ Advertise the publicly released Christmas Quest in LSH for exactly 14 × 24 hour
 ## Entry order
 Existing welcome and unseen release notes → optional seasonal invitation → existing chooser, with its independent PWA banner. A direct lab URL bypasses this entire launch invitation. No overlapping modal, extra welcome timer, audio, analytics, backend or external request. The original LUMI artwork is extracted unchanged from the current certified game; only the active dialog requests the local portrait. The campaign preference uses a dedicated localStorage key. Storage denial suppresses the invitation; later/close/Escape delay for 24 hours, play and never suppress the same campaign. Preferences are per browser profile, not per teacher account. The client clock is used for the time window.
 
-## Activation checklist (NOT authorized by this candidate)
+## Developer preview (owner-approved)
+On HTTPS only, the existing `LSHTemporaryTestLock.hasPreviewAccess()` UI gate can show the same invitation while the public campaign remains dormant. This is a convenience preview, not authentication. Guest browsers remain unaffected, and no new preview credential is created or transmitted. The preview has its own localStorage key (`lsh:cq-launch-preview:v1`); the public 14-day campaign clock and choices remain untouched. Authorized developer profiles can repeat the preview using `?lumi=preview` on the LSH home URL, regardless of earlier preview-only dismissal. The repeat link alone grants no access. Revocation of the existing gate closes the preview at recheck; play revalidates the gate. Ordinary HTTP loopback QA retains its historical behavior. Once the public capability is true, the preview path yields to the normal public campaign and expiry.
+
+## Activation checklist (public release NOT authorized by this preview)
 1. Finish and certify removal of the Christmas Quest guest/developer lock in both the game and catalog, including public sharing. Verify direct guest access on actual production-like HTTPS, with no developer flag.
 2. In the actual public-release commit, set CQ_LAUNCH_AT in assets/whats-new-app.js to the canonical UTC ISO 8601 release instant (e.g. YYYY-MM-DDTHH:mm:ss.sssZ). Do not use the candidate creation time; choose a coordinated publication instant.
 3. In the existing hub.js initial-entry call, pass the explicit capability derived from the actual public availability check: LSHWhatsNew.offerInitial(goToChooser,{christmasQuestPublic: !isChristmasPreview({id:'cl-christmas-quest'})}). Adapt to the final unlock architecture if that predicate is removed. Never pass true while locked. The absent capability and null date both independently suppress the campaign.
@@ -17,4 +20,4 @@ Existing welcome and unseen release notes → optional seasonal invitation → e
 The campaign ends automatically at launch + 14 days; no daily cron or manual cleanup is required. If the exact UTC instant must correspond to the completed Pages deployment, coordinate the timestamp and approval at release time; do not activate against an unknown future deployment.
 
 ## Candidate QA
-Chromium and WebKit cover dormant/locked/invalid/future/expired state, real changelog sequencing, PWA coexistence, small and landscape viewports, keyboard dismissal, local preferences, expiry and direct navigation. Active mode is simulated only through Playwright routing; production bytes retain the null launch timestamp and absent public capability. No global access flag or preview URL is exposed.
+Chromium and WebKit cover dormant/locked/invalid/future/expired state, real changelog sequencing, PWA coexistence, small and landscape viewports, keyboard dismissal, local preferences, expiry and direct navigation. Public active mode is simulated only through Playwright routing; production bytes retain the null launch timestamp and absent public capability. Developer preview regression uses the unchanged existing gate on a synthetic HTTPS origin, covering guest denial, separate preferences, repeat access, revocation and direct game navigation. No new access credential or global access flag is exposed.
