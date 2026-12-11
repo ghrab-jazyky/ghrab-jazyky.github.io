@@ -838,6 +838,33 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').click();
    await page.locator('#atlasFinale').click();
   }
+  await scenario('Ethiopia explains the fragment order and opens the maze after checking',{
+   reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
+  },async({page,unlock})=>{
+   await unlock();
+   const lastRound=await seedCompletedFinale(page,false,true);
+   await page.locator('#intro #resume').click();
+   const game=page.frameLocator('#etArcade');
+   await game.getByRole('button',{name:'Read the briefing',exact:true}).tap();
+   await game.getByRole('button',{name:'Choose fragment order',exact:true}).tap();
+   await game.getByRole('heading',{name:'Choose fragment order',exact:true}).waitFor();
+   assert.match(await game.locator('#dlgBody .r9-instructions').innerText(),/first symbol in box 1.*questions below the boxes/);
+   await game.getByText('Show the clues',{exact:true}).tap();
+   await game.locator('.r9-reference[open] [data-r9-notes="solo"]').waitFor();
+   await game.getByText('Show the clues',{exact:true}).tap();
+   const child=await (await page.locator('#etArcade').elementHandle()).contentFrame();
+   const task=await child.evaluate(({round,stats})=>CQ_ET_R9.create(777,round,stats.fragments,'en','B1','solo'),lastRound);
+   for(const [index,symbol] of task.sequence.entries()){
+    const field=game.locator('.r9-position').nth(index);
+    assert.equal(await field.locator('span').innerText(),(index+1)+'. Fragment');
+    await field.locator('select').selectOption(symbol);
+   }
+   for(const q of task.questions){
+    await game.locator('input[name="r9-q-'+q.id+'"][value="'+q.answer+'"]').check();
+   }
+   await game.getByRole('button',{name:'Check and enter the maze',exact:true}).tap();
+   await game.locator('body[data-phase="play"] #board').waitFor();
+  });
   const finaleMedia=url=>/finale-v1\.(?:mp4|webm)$/.test(url);
   await scenario('the eighth artifact opens the film without a second navigation click',{},async({page,requests,unlock})=>{
    await unlock();
