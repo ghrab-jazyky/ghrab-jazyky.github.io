@@ -11,8 +11,8 @@ const livePin=crypto.createHash('sha256').update(live).digest('hex');
 // Reproduce AU6 only against exact historical AU bytes, not a later campaign.
 // The independently certified R9 successor is admitted only after exact live pair verification.
 const r9Pin='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
-const {sha256, currentSha256, japanHotfix}=require('../../tools/cq-intro-release.cjs');
-const successorPins=[sha256.game,japanHotfix.game,currentSha256.game,r9Pin];
+const {sha256, currentSha256, japanHotfix, sceneViewRelease, instructionsRelease}=require('../../tools/cq-intro-release.cjs');
+const successorPins=[sha256.game,japanHotfix.game,sceneViewRelease.game,instructionsRelease.game,currentSha256.game,r9Pin];
 if(successorPins.includes(livePin))require('./cq-r9-exact-successor.cjs').assertLive();
 const bytes=[...successorPins,'4e33b4db6b4cc5923bae7ad772ffaca487b3ef465fa8fc0abb9fe2ec725f5142'].includes(livePin)?cp.execFileSync('git',['show','4f2b25863632216e1d215bc09f71753429146e4f:'+rel],{cwd:root,maxBuffer:40*1024*1024}):live,oldBytes=cp.execFileSync('git',['show',base+':'+rel],{cwd:root,maxBuffer:40*1024*1024});
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');

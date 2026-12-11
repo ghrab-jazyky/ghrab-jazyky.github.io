@@ -351,6 +351,126 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
+  for(const [width,height,touch] of [[1440,900,false],[390,844,true]]){
+   await scenario('current instructions at '+width+'×'+height,{viewport:{width,height},hasTouch:touch,reducedMotion:'reduce'},async({page,unlock})=>{
+    await unlock();
+    const press=locator=>touch?locator.tap():locator.click();
+    async function enter(id,pair=false,trailCount=3){
+     const expected=await page.evaluate(({key,id,pair,trailCount})=>{
+      const core=window.CQ,state=core.fresh(42),rules=core.rules(id);
+      state.currentCountry=id;
+      state.visitedIntro=true;
+      state.mode=pair?'pair':'solo';
+      state.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf(id));
+      state.artifacts=state.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));
+      let checkpoint=rules.initial(777);
+      const apply=action=>{
+       const next=rules.reduce(checkpoint,action);
+       if(next.result==='stale')throw Error('Invalid guidance fixture for '+id);
+       checkpoint=next.checkpoint;
+      };
+      if(id==='IS'){
+       for(let cell=0;cell<12;cell++)apply({type:'wipe',cell});
+       for(let round=0;round<trailCount;round++)apply({type:'track',mark:'match',round});
+       if(checkpoint.stage!==(trailCount===3?'sled':'tracks'))throw Error('Expected the selected Iceland stage');
+      }
+      if(id==='PH'){
+       apply({type:'begin',band:'mid',level:'B1'});
+       for(let slot=0;slot<5;slot++)apply({type:'frame',slot});
+      }
+      state.checkpoints[id]=checkpoint;
+      if(!core.save(localStorage,state,key))throw Error('Could not write guidance fixture');
+      if(id==='IS')return (rules.puzzle(checkpoint.seed).dial-checkpoint.payload.dial+4)%4;
+     },{key:progress,id,pair,trailCount});
+     await page.reload({waitUntil:'domcontentloaded'});
+     await press(page.locator('#intro #resume'));
+     await page.locator('#scene').waitFor();
+     return expected;
+    }
+    const field=page.locator('.field-task');
+    const turns=await enter('IS',false,0);
+    const sample=page.locator('#sampleDialog');
+    const trackClue=field.locator('#trackEvidenceClue');
+    for(let round=0;round<3;round++){
+     const expected=await trackClue.innerText();
+     assert.match(expected,/At this fork, identify/);
+     await press(page.locator('#trailLayer [data-track="match"]'));
+     const sampleClue=sample.locator('#trackSampleClue');
+     await sampleClue.waitFor();
+     assert.equal(await sampleClue.innerText(),expected);
+     await press(sample.locator('#sampleConfirm'));
+    }
+    await sample.waitFor({state:'hidden'});
+    assert.match(await field.innerText(),/03\/05 · Hidden symbol\s+Inspect the sled\./i);
+    const openSled=()=>press(page.locator('.hotspot[data-area="sled"]'));
+    await openSled();
+    const dialog=page.locator('#detailDialog');
+    const instructions=dialog.locator('#detailInstruction');
+    const clue=dialog.locator('#dialNote');
+    await clue.waitFor();
+    assert.match(await instructions.innerText(),/Slide the ribbon aside/);
+    assert.match(await clue.innerText(),/The note asks you to align .+ with the golden marker\./);
+    assert.equal(await clue.evaluate(node=>node.previousElementSibling.id),'detailInstruction');
+    for(let i=0;i<3;i++)await press(dialog.locator('#ribbonAction'));
+    for(let i=0;i<turns;i++)await press(dialog.locator('#turnAction'));
+    await press(dialog.locator('#alignAction'));
+    await clue.waitFor({state:'hidden'});
+    await press(dialog.locator('#detailContinue'));
+    await field.locator('#hideoutEvidence').waitFor();
+    assert.match(await field.innerText(),/bands?/i);
+    await page.locator('#caseNotes #noteA').waitFor();
+
+    const role=page.locator('.scene-grid #rolePanel'),handoff=role.locator('#roleAction');
+    await enter('IS',true,0);
+    await handoff.waitFor();
+    await press(handoff);
+    const privateTrack=await role.locator('#roleText').innerText();
+    assert.match(privateTrack,/At this fork, identify/);
+    await press(handoff);
+    await press(handoff);
+    await press(page.locator('#trailLayer [data-track="match"]'));
+    assert.equal(await sample.locator('#trackSampleClue').innerText(),'Ask your partner to describe the clue.');
+    assert.equal((await sample.innerText()).includes(privateTrack.match(/At this fork, identify.+/)[0]),false);
+
+    await enter('IS',true);
+    await handoff.waitFor();
+    await press(handoff);
+    const privateText=await role.locator('#roleText').innerText();
+    const privateClue=privateText.match(/align .+ with the golden marker\./)?.[0];
+    assert.ok(privateClue);
+    await press(handoff);
+    await press(handoff);
+    assert.equal(await role.locator('#roleText').textContent(),'');
+    await openSled();
+    await clue.waitFor();
+    assert.equal(await clue.innerText(),'Ask your partner to describe the clue.');
+    assert.equal(await dialog.innerText().then(text=>text.includes(privateClue)),false);
+
+    await enter('MX');
+    await press(page.locator('#mxJoin'));
+    const targets=page.locator('#mxInline #mxTargets');
+    await targets.waitFor();
+    assert.match(await targets.locator('.mx-current-task').innerText(),/Find the objects on your list/);
+    assert.ok(await targets.locator('#mxList > *').count()>0);
+
+    await enter('ES');
+    await press(page.locator('#esSeal'));
+    await press(page.locator('#esBegin'));
+    const dispatch=page.locator('.es-current-task #esPlanDispatch');
+    await dispatch.waitFor();
+    await press(dispatch);
+    const royal=page.locator('#esDispatchDialog[open]');
+    await royal.locator('#esDialogList').waitFor();
+    assert.ok(await royal.locator('#esDialogList > *').count()>0);
+
+    await enter('PH');
+    const workshop=page.locator('.ph-current-task');
+    await workshop.locator('#phOrder').waitFor();
+    assert.match(await workshop.locator('#phTask').innerText(),/Follow the workshop order/);
+    assert.ok(await workshop.locator('#phOrderClues > li').count()>0);
+   });
+  }
+
   async function seedParol(page){
    const design=await page.evaluate(key=>{
     const core=window.CQ,save=core.fresh(42),rules=core.rules('PH');
