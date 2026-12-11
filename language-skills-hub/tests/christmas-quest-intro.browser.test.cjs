@@ -178,6 +178,53 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
+  await scenario('Mexico stamp plays once when the new passport entry opens',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+   await page.addInitScript(()=>{
+    window.mexicoRewardSounds=[];
+    document.addEventListener('playing',event=>{
+     if(event.target instanceof HTMLAudioElement)window.mexicoRewardSounds.push({
+      src:event.target.currentSrc,
+      stampVisible:document.querySelector('#passport:not([hidden]) #stampArt')?.hidden===false
+     });
+    },true);
+   });
+   await unlock();
+   await page.evaluate(key=>{
+    const core=window.CQ,save=core.fresh(42),rules=core.rules('MX');
+    const checkpoint=rules.initial(777);
+    const band='mid';
+    Object.assign(checkpoint.payload,{band,found:rules.puzzle(777,band).targets,prepared:3,hits:5});
+    save.currentCountry='MX';
+    save.visitedIntro=true;
+    save.settings.effects=true;
+    save.completed=['IS'];
+    save.artifacts=[{countryId:'IS',artifactId:core.rules('IS').artifactId}];
+    save.checkpoints.MX=checkpoint;
+    if(!core.save(localStorage,save,key))throw Error('Could not write Mexico reward fixture');
+   },progress);
+   const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+   const stampRequests=()=>requests.filter(url=>url.endsWith(auroraAudio.auroraS05)).length;
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('#intro #resume').click();
+   await page.locator('#mxClaim').click();
+   await page.waitForFunction(path=>window.mexicoRewardSounds.some(sound=>sound.src.endsWith(path)),auroraAudio.auroraS04);
+   assert.equal(stampRequests(),0);
+   assert.equal((await saved()).mexicoStampPending,true);
+   assert.ok((await saved()).completed.includes('MX'));
+
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('nav [data-go="passport"]').click();
+   await page.locator('#passport[data-chapter="MX"] #stampArt').waitFor();
+   await page.waitForFunction(path=>window.mexicoRewardSounds.some(sound=>sound.src.endsWith(path)&&sound.stampVisible),auroraAudio.auroraS05);
+   assert.equal((await saved()).mexicoStampPending,undefined);
+   const count=stampRequests();
+   await page.locator('nav [data-go="atlas"]').click();
+   await page.locator('nav [data-go="passport"]').click();
+   await page.locator('#passport[data-chapter="MX"] #stampArt').waitFor();
+   assert.equal(stampRequests(),count);
+   assert.equal(await page.locator('audio[src$="S05_razitko.mp3"]').count(),0);
+  });
+
   async function checkLayout(frame){
    const controls=await frame.locator('#cinematic-controls button').evaluateAll(buttons=>
     buttons.filter(button=>!button.hidden&&button.getClientRects().length).map(button=>{
