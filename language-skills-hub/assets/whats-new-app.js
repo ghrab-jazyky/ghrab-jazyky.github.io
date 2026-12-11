@@ -11,6 +11,7 @@
  const CQ_LAUNCH_AT=null;
  const CQ_DAY_MS=24*60*60*1000,CQ_DURATION_MS=14*CQ_DAY_MS;
  const CQ_STORAGE_KEY='lsh:cq-launch-invitation:v1';
+ const CQ_PREVIEW_KEY='lsh:cq-launch-preview:v1',CQ_PREVIEW_CAMPAIGN='preview-v1';
  const byId=id=>document.getElementById(id);
  const prompt=byId('whatsNewPrompt'),catalog=byId('whatsNewCatalog'),navButton=byId('whatsNewOpen');
  const dataApi=global.LSHWhatsNewData,view=global.LSHWhatsNewView;
@@ -24,10 +25,21 @@
   const expires=start+CQ_DURATION_MS;
   return Number.isFinite(now)&&now>=start&&now<expires?expires:null;
  }
- function cqSuppressed(){
+ // Use the existing UI-only development gate, not a second access mechanism.
+ // Loopback is intentionally excluded: the historical automated suites use
+ // implicit developer access on localhost and must not acquire an extra modal.
+ function developerPreview(publicRelease){
   try{
-   const saved=JSON.parse(global.localStorage.getItem(CQ_STORAGE_KEY)||'null');
-   if(!saved||saved.campaign!==CQ_LAUNCH_AT)return false;
+   return publicRelease!==true&&global.location.protocol==='https:'&&
+    global.LSHTemporaryTestLock?.hasPreviewAccess()===true;
+  }catch(_){return false;}
+ }
+ function cqSuppressed(preview){
+  try{
+   const saved=JSON.parse(global.localStorage.getItem(preview?CQ_PREVIEW_KEY:CQ_STORAGE_KEY)||'null');
+   // Explicit repeat-preview link is only useful after developerPreview passed.
+   if(preview&&new URLSearchParams(global.location.search).get('lumi')==='preview')return false;
+   if(!saved||saved.campaign!==(preview?CQ_PREVIEW_CAMPAIGN:CQ_LAUNCH_AT))return false;
    return saved.choice==='never'||saved.choice==='played'||
     (saved.choice==='later'&&Number.isFinite(saved.until)&&saved.until>Date.now());
   }catch(error){
@@ -36,11 +48,11 @@
    return !(error instanceof SyntaxError);
   }
  }
- function cqSave(choice){
+ function cqSave(choice,preview){
   if(!choice)return;
   try{
-   global.localStorage.setItem(CQ_STORAGE_KEY,JSON.stringify({
-    campaign:CQ_LAUNCH_AT,choice,until:choice==='later'?Date.now()+CQ_DAY_MS:0
+   global.localStorage.setItem(preview?CQ_PREVIEW_KEY:CQ_STORAGE_KEY,JSON.stringify({
+    campaign:preview?CQ_PREVIEW_CAMPAIGN:CQ_LAUNCH_AT,choice,until:choice==='later'?Date.now()+CQ_DAY_MS:0
    }));
   }catch(_){}
  }
@@ -51,9 +63,9 @@
   return element;
  }
  function offerChristmas(publicRelease,done){
-  const expires=campaignExpiry(publicRelease);
+  const preview=developerPreview(publicRelease),expires=campaignExpiry(publicRelease);
   const chooser=byId('skillChooser'),welcome=byId('welcome');
-  if(expires===null||cqSuppressed()||cqCleanup||!chooser?.hidden||!welcome||welcome.hidden||
+  if((!preview&&expires===null)||cqSuppressed(preview)||cqCleanup||!chooser?.hidden||!welcome||welcome.hidden||
      inDirectLab()||document.querySelector('dialog[open]'))return false;
   const dialog=cqElement('dialog','cq-launch-dialog');
   dialog.id='cqLaunchInvitation';
@@ -62,7 +74,7 @@
   if(typeof dialog.showModal!=='function')return false;
   const inner=cqElement('div','cq-launch-inner');
   const top=cqElement('div','cq-launch-top');
-  const kicker=cqElement('p','cq-launch-kicker','Christmas Quest · Vánoční speciál');
+  const kicker=cqElement('p','cq-launch-kicker',preview?'Christmas Quest · Vývojářský náhled':'Christmas Quest · Vánoční speciál');
   const close=cqElement('button','cq-launch-close','×');
   close.type='button';close.id='cqLaunchClose';close.setAttribute('aria-label','Zavřít a připomenout za 24 hodin');
   top.append(kicker,close);
@@ -91,19 +103,19 @@
    global.removeEventListener('pageshow',recheck);
    document.removeEventListener('visibilitychange',recheck);
    cqCleanup=null;
-   cqSave(choice);
+   cqSave(choice,preview);
    if(dialog.open)dialog.close();
    dialog.remove();
    if(resume)done();
   }
   function recheck(){
-   if(campaignExpiry(publicRelease)===null||cqSuppressed())end(null);
+   if((preview?!developerPreview(publicRelease):campaignExpiry(publicRelease)===null)||cqSuppressed(preview))end(null);
   }
   close.addEventListener('click',()=>end('later'));
   later.addEventListener('click',()=>end('later'));
   never.addEventListener('click',()=>end('never'));
   play.addEventListener('click',()=>{
-   if(campaignExpiry(publicRelease)===null){end(null);return;}
+   if(preview?!developerPreview(publicRelease):campaignExpiry(publicRelease)===null){end(null);return;}
    const url=new URL('konverzace/christmas-quest/index.html',document.baseURI);
    url.searchParams.set('practice','1');
    end('played');
@@ -118,7 +130,7 @@
   global.addEventListener('storage',recheck);
   global.addEventListener('pageshow',recheck);
   document.addEventListener('visibilitychange',recheck);
-  timer=global.setTimeout(()=>end(null),Math.max(0,expires-Date.now()));
+  if(!preview)timer=global.setTimeout(()=>end(null),Math.max(0,expires-Date.now()));
   // Focus the neutral choice so an accidental Enter cannot launch the game.
   later.focus({preventScroll:true});
   return true;
@@ -216,7 +228,8 @@
   if(introFlow||cqCleanup)return;
   init();introFlow=true;introDone=continueFn;
   // The actual catalog must positively confirm public availability. Existing
-  // callers omit this capability, so the locked production game stays hidden.
+  // callers omit this capability, so the public campaign remains dormant;
+  // the existing HTTPS developer gate can independently offer a private preview.
   introChristmasPublic=options?.christmasQuestPublic===true;
   if(inDirectLab()){introFlow=false;introDone=null;introChristmasPublic=false;return;}
   if(pending)await Promise.race([pending,new Promise(resolve=>global.setTimeout(resolve,ENTRY_WAIT_MS))]);
