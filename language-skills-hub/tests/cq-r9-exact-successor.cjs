@@ -46,13 +46,27 @@ function assertLive(){
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
- a.ok([intro.japanHotfix.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
+ a.ok([intro.japanHotfix.game,intro.sceneViewRelease.game,intro.instructionsRelease.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
  a.equal(v,liveVersion(previousVersion,gamePin),'exact CQ and CL-CRISIS typography successors');
  crisis.assertLive();
  const current=payloads(html),legacy=payloads(previous);
  const japan=Buffer.from(current.CQ_JP_DOCUMENT,'base64').toString('utf8');
  a.equal(sha(japan),intro.japanHotfix.japanDocument,'exact Japan document');
- a.deepEqual({...current,CQ_JP_DOCUMENT:legacy.CQ_JP_DOCUMENT},legacy,'all other destination documents byte-identical');
+ const preserved={...current,CQ_JP_DOCUMENT:legacy.CQ_JP_DOCUMENT};
+ if(gamePin===intro.localeRelease.game){
+  const australia=Buffer.from(current.CQ_AU_DOCUMENT,'base64').toString('utf8');
+  a.equal(sha(australia),intro.localeRelease.australiaDocument,'exact Australia localization successor');
+  const historicalAustralia=Buffer.from(legacy.CQ_AU_DOCUMENT,'base64').toString('utf8');
+  for(const key of ['BANKS','QUIZ_TEXT']){
+   const definition=new RegExp('^const '+key+'=(.+);$','m');
+   a.equal(australia.match(definition)[1],historicalAustralia.match(definition)[1],'Australia retains the complete certified '+key);
+  }
+  for(const m of australia.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g)){
+   a.ok(policy(australia).includes(token(m[1]))&&policy(html).includes(token(m[1])),'exact Australia CSP inline digest');
+  }
+  preserved.CQ_AU_DOCUMENT=legacy.CQ_AU_DOCUMENT;
+ }
+ a.deepEqual(preserved,legacy,'all other destination documents byte-identical');
  for(const m of japan.matchAll(/<(?:script|style)\b[^>]*>([\s\S]*?)<\/(?:script|style)>/g)){
   a.ok(policy(japan).includes(token(m[1]))&&policy(html).includes(token(m[1])),'exact Japan CSP inline digest');
  }

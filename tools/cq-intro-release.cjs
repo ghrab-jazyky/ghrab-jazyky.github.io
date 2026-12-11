@@ -43,6 +43,15 @@ const sceneViewRelease=Object.freeze({
   game:'c03da68af5de1d38d9aa70ff80465867aca97d0f99bc3be34691baa9ae52f0d3',
   version:'bcc65364b5d4d07ec23833dec2ac81a704864763bbcf6026f81ebc4d588399dc'
 });
-// The teacher changelog has its own additive successor; retain the immutable intro pin.
-const currentSha256=Object.freeze({...sha256,...sceneViewRelease,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
-module.exports={files,sha256,currentSha256,japanHotfix,sceneViewRelease,historicalCommit,historicalGameSha256,publicPaths};
+const instructionsRelease=Object.freeze({
+  game:'eed0b56d3c47b6bffdb1d91dd6ea0cf3d7bef7cd8051cd1d833e7ca6db273ed6',
+  version:'63fd9933b09714927e404f1d4493514a4da8a87e7260f7a6f39e78940d660faa'
+});
+const localeRelease=Object.freeze({
+  game:'dbcd994d7d0003ca83a17302cde54e414026bac76b615b3fc146c0952a4d56ac',
+  version:'53619dc0bec4ef02f1242377f2c499b5a25ca161e2b519ef38d5805b4d59b772',
+  australiaDocument:'710093b553bc10825d9a9bc9ad0a9694c461f208895cff178d660f5ec13d66ca'
+});
+// Preserve the independently released teacher changelog.
+const currentSha256=Object.freeze({...sha256,game:localeRelease.game,version:localeRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
+module.exports={files,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
