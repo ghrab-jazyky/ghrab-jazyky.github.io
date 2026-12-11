@@ -693,6 +693,83 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await assertColombia(page,design);
   });
 
+  for(const mode of ['solo','pair']){
+   await scenario('Colombia keeps the route and restarts the district in '+mode,{reducedMotion:'reduce'},async({page,unlock})=>{
+    await unlock();
+    const checkpoint=await page.evaluate(({key,mode})=>{
+     const save=CQ.fresh(42);
+     save.currentCountry='CO';
+     save.visitedIntro=true;
+     save.mode=mode;
+     save.completed=CQ.CHAPTERS.slice(0,4);
+     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId,
+      ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+     save.checkpoints.CO={seed:777,round:1,lit:1,started:true,pace:'step',discoveries:2};
+     if(!CQ.save(localStorage,save,key))throw Error('Could not write Colombia fixture');
+     return save.checkpoints.CO;
+    },{key:progress,mode});
+    await page.reload();
+    await page.locator('#intro #resume').click();
+
+    const game=page.frameLocator('#coArcade');
+    const activeFrame=async()=>(await page.locator('#coArcade').elementHandle()).contentFrame();
+    const child=await activeFrame();
+    const advance=async()=>{
+     await (await activeFrame()).waitForFunction(()=>typeof gate==='number'&&performance.now()>=gate);
+     await game.locator('#advance').click();
+    };
+    if(mode==='pair'){
+     await game.getByRole('heading',{name:'Pass to Player B'}).waitFor();
+     assert.deepEqual(await game.locator('#modalRoute li').allTextContents(),[]);
+     await advance();
+    }
+    await game.locator('#modalRoute').waitFor();
+    const route=await game.locator('#modalRoute li').allTextContents();
+    assert.equal(new Set(route).size,3);
+    await advance();
+    if(mode==='pair'){
+     assert.deepEqual(await game.locator('#modalRoute li').allTextContents(),[]);
+     await advance();
+    }
+    const current=game.locator('#liveRoute li[aria-current="step"]');
+    assert.equal(await game.locator('#count').textContent(),'1 / 3');
+    if(mode==='solo'){
+     assert.deepEqual(await game.locator('#liveRoute li').allTextContents(),route);
+     assert.equal(await current.textContent(),route[1]);
+    }else{
+     assert.deepEqual(await game.locator('#liveRoute li').allTextContents(),[]);
+    }
+
+    // Put the shadow one legal move away, then trigger a collision using game input.
+    const key=await child.evaluate(()=>{
+     const d=neighbors(player.x,player.y)[0];
+     enemies[0]=newActor(player.x+DX[d],player.y+DY[d]);
+     charge=7;
+     return ['', 'ArrowUp','ArrowLeft','ArrowRight','ArrowDown'][d];
+    });
+    await child.waitForFunction(()=>performance.now()>=gate);
+    await game.locator('#city').press(key);
+    await game.getByText('A shadow caught you. Light all three faroles again.',{exact:true}).first().waitFor();
+    assert.equal(await game.locator('#count').textContent(),'0 / 3');
+    assert.equal(await game.locator('#chargeCount').textContent(),'0/8');
+    assert.equal(await child.evaluate(()=>player.x===spawn.x&&player.y===spawn.y),true);
+    if(mode==='solo')assert.equal(await current.textContent(),route[0]);
+    else assert.deepEqual(await game.locator('#liveRoute li').allTextContents(),[]);
+    await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).checkpoints.CO.lit===0,progress);
+    assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.CO,progress),
+     {...checkpoint,lit:0});
+    await page.reload();
+    await page.locator('#intro #resume').click();
+    if(mode==='pair'){
+     await game.getByRole('heading',{name:'Pass to Player B'}).waitFor();
+     await advance();
+    }
+    await game.locator('#modalRoute').waitFor();
+    assert.deepEqual(await game.locator('#modalRoute li').allTextContents(),route);
+    assert.equal(await game.locator('#count').textContent(),'0 / 3');
+   });
+  }
+
   async function seedCompletedFinale(page, seen=false, beforeLastRound=false){
    const lastRound=await page.evaluate(({key,seen,beforeLastRound})=>{
     const core=window.CQ;
@@ -785,6 +862,69 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(requests.some(finaleMedia),false);
   });
 
+  for(const passport of [false,true]){
+   await scenario('Australia completion opens Ethiopia '+(passport?'from the passport':'directly'),{
+    reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
+   },async({page,unlock})=>{
+    await unlock();
+    await page.evaluate(key=>{
+     const save=CQ.fresh(42);
+     save.currentCountry='AU';
+     save.visitedIntro=true;
+     save.completed=CQ.CHAPTERS.slice(0,6);
+     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId,
+      ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+     const rules=CQ.rules('AU');
+     let checkpoint=rules.initial(777);
+     for(const [round,hits] of [6,8].entries()){
+      checkpoint=rules.reduce(checkpoint,{type:'start',round}).checkpoint;
+      checkpoint=rules.reduce(checkpoint,{type:'finishRound',round,lang:'en',level:'B1',mode:'solo',
+       stats:{score:1000*(round+1),hits,shots:hits,quizCorrect:0,powerUsed:0,emptyBoard:false}}).checkpoint;
+     }
+     save.checkpoints.AU=checkpoint;
+     if(!CQ.save(localStorage,save,key))throw Error('Could not write Australia fixture');
+    },progress);
+    await page.reload();
+    await page.locator('#intro #resume').click();
+
+    const game=page.frameLocator('#auArcade');
+    const onward=game.getByRole('button',{name:'Continue to Ethiopia',exact:true});
+    await game.locator('#action').tap();
+    const child=await (await page.locator('#auArcade').elementHandle()).contentFrame();
+    await child.waitForFunction(()=>phase==='play'&&AU_BRIDGE.canStart());
+    assert.equal(await onward.isVisible(),false);
+    // Finish the last round through the normal shot and completion handlers.
+    await child.evaluate(()=>{
+     hits=9;
+     turn=9;
+     board.clear();
+     put(0,4,current);
+     put(0,5,current);
+     shot={t:current,special:false};
+     settle(null,xy(0,6).x,TOP);
+     if(!$('auContinue').disabled)throw Error('Continue enabled before campaign acknowledgement');
+    });
+    await onward.waitFor();
+    assert.equal(await onward.evaluate(button=>button===document.activeElement),true);
+    const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
+    const finished=await saved();
+    assert.equal(finished.checkpoints.AU.rounds.length,3);
+    assert.equal(finished.artifacts.filter(item=>item.countryId==='AU').length,1);
+    if(passport){
+     await game.locator('#auPassport').tap();
+     await page.locator('#passport[data-chapter="AU"]').getByText('Summer lantern',{exact:true}).first().waitFor();
+     await page.locator('#passTravel').tap();
+    }else{
+     await onward.tap();
+    }
+    await page.frameLocator('#etArcade').locator('body:not(.et-awaiting)').waitFor();
+    const after=await saved();
+    assert.equal(after.currentCountry,'ET');
+    assert.deepEqual(after.checkpoints.AU,finished.checkpoints.AU);
+    assert.deepEqual(after.artifacts,finished.artifacts);
+   });
+  }
+
   for(const replay of [false,true]){
    await scenario(replay?'Japan replay preserves the Australia checkpoint':'first Japan completion opens Australia',{
     reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
@@ -809,6 +949,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await page.locator('.route-chapter[data-country="JP"]').first().click();
     await page.locator('#travel').click();
     const japan=page.frameLocator('#jpArcade');
+    await japan.locator('#go').waitFor();
+    assert.equal(await japan.locator('.pair-phrases').count(),0);
+    assert.doesNotMatch(await japan.locator('.pair-prep').innerText(),/aloud|repeat|listen|spoken/i);
     await japan.locator('#go').click();
     assert.equal(await japan.locator('#jpContinue').count(),0);
     const child=await (await page.locator('#jpArcade').elementHandle()).contentFrame();
@@ -826,6 +969,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await japan.locator('#jpContinue:enabled').waitFor();
     assert.equal(await onward.evaluate(button=>button===document.activeElement),true);
     assert.equal(await japan.locator('#again').isVisible(),true);
+    assert.equal(await japan.locator('.speak').count(),0);
+    assert.doesNotMatch(await japan.locator('.cover-panel').innerText(),/optional|not scored/i);
     const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),progress);
     const beforeTravel=await saved();
     assert.equal(beforeTravel.checkpoints.JP.rounds.length,3);
