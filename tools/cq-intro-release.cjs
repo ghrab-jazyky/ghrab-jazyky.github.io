@@ -1,7 +1,21 @@
 'use strict';
 
 // Christmas Quest intro v1.2 candidate identities for Pages and regression checks.
+const auroraAudio=Object.freeze({
+  auroraA1: 'language-skills-hub/konverzace/christmas-quest/audio/A1_zimni_prostredi.mp3',
+  auroraA2: 'language-skills-hub/konverzace/christmas-quest/audio/A2_teple_prostredi.mp3',
+  auroraI01: 'language-skills-hub/konverzace/christmas-quest/audio/I01_zvonek.mp3',
+  auroraI02: 'language-skills-hub/konverzace/christmas-quest/audio/I02_kroky_snih.mp3',
+  auroraS01: 'language-skills-hub/konverzace/christmas-quest/audio/S01_nalez.mp3',
+  auroraS02: 'language-skills-hub/konverzace/christmas-quest/audio/S02_splneno.mp3',
+  auroraS03: 'language-skills-hub/konverzace/christmas-quest/audio/S03_chyba.mp3',
+  auroraS04: 'language-skills-hub/konverzace/christmas-quest/audio/S04_artefakt.mp3',
+  auroraS05: 'language-skills-hub/konverzace/christmas-quest/audio/S05_razitko.mp3',
+  auroraS06: 'language-skills-hub/konverzace/christmas-quest/audio/S06_tajemstvi.mp3',
+  auroraS07: 'language-skills-hub/konverzace/christmas-quest/audio/S07_dopis.mp3',
+});
 const files=Object.freeze({
+  ...auroraAudio,
   "game": "language-skills-hub/konverzace/christmas-quest/index.html",
   "player": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.html",
   "mp4": "language-skills-hub/konverzace/christmas-quest/intro-v1.2.mp4",
@@ -31,7 +45,7 @@ const sha256=Object.freeze({
 });
 const historicalCommit='ebc0b08961aede42133271f5d98c57cc78f1437a';
 const historicalGameSha256='0ff699ed43cef8d93f319c21031b671fcaea91811bbd8f718251fb3a0dc52939';
-const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.atlasJingle,files.introAudioPrime]);
+const publicPaths=Object.freeze([files.game,files.player,files.mp4,files.webm,files.finaleMp4,files.finaleWebm,files.parolAtlasMp4,files.parolAtlasWebm,files.atlasJingle,files.introAudioPrime,...Object.values(auroraAudio)]);
 // The Japan navigation hotfix supersedes only the game and catalog manifest.
 const japanHotfix=Object.freeze({
   game:'6215454acfa326e9d06470ec5939df335d0165de441f8d5505495478f1155b8a',
@@ -52,6 +66,29 @@ const localeRelease=Object.freeze({
   version:'53619dc0bec4ef02f1242377f2c499b5a25ca161e2b519ef38d5805b4d59b772',
   australiaDocument:'710093b553bc10825d9a9bc9ad0a9694c461f208895cff178d660f5ec13d66ca'
 });
+const audioRelease=Object.freeze({
+  game: '63a796470923547aa567d77c35d3840ad4e01136a453a3542c41addaf6798e08',
+  version: 'd5c2a365b0eb156d0e97af4c0e70c0c8150c211ab64447f3919886e5ed87fcc4',
+  childDocuments: Object.freeze({
+    CQ_CO_DOCUMENT: '8979f5c3a15c5c00f1fc306965227885603f4b8522b01d8413a6a23ba971cf00',
+    CQ_JP_DOCUMENT: '093436c54a82f65e34775bb87efe09a5288fb63ced83fcc9d2efcf239c7ccefe',
+    CQ_AU_DOCUMENT: '59d6921c94f9aa7d879a5241e6179958b833a87826cde65f698ee22f4cb1fb6f',
+    CQ_ET_DOCUMENT: '927ca20871f76636572ec238bd83d6d1611655ef159aab0439e6e2db4b1cd4ca',
+  }),
+  audio: Object.freeze({
+    auroraA1: 'a37e49d4bb8d83fede0000c084ae38c9da390ee204c0a66f7897fa5fe95a2e89',
+    auroraA2: '49aeeee10acbff0b746725518f31039b9ba8a9d06be0b87ed7e3823b293e363a',
+    auroraI01: 'c4dc0f3c3614367a8bcd457459da1ede4c5df290d0ddc055bd9eddb9be0759b6',
+    auroraI02: '7338fe22a45b0c141c3a38320c9b481cadcae269f9d8a22323246a6e0e4da5cb',
+    auroraS01: '3e71d9217fa2822fb78853dad486b8d5a4a5c05a501dbbc6fbde60c1bbf1345c',
+    auroraS02: 'aa74e2c20595a5f5ab717eb6403d6e1ee6885db4166286f89b1b8655bda0a6df',
+    auroraS03: 'c1daf58eb52af75c739e64a2b5d9caac0753688b8ed69e045f6ee7ec6447d895',
+    auroraS04: '3c03557098e93e667f67af07efab257e18251f1b1641e920eb3ab637925d778c',
+    auroraS05: 'cfa30a0bce7f553bb7cd28e4332ec3e31ef800c6f536b8e8a3102c3b18c2935a',
+    auroraS06: 'd087b23489905ad4ab9aebbe480b98d2fad58b0158e46008f76a61d668e7572e',
+    auroraS07: 'feae3757949f4f722901b3f21f19b4fbe31362abc4e42dd28e06223198dbe89b',
+  })
+});
 // Preserve the independently released teacher changelog.
-const currentSha256=Object.freeze({...sha256,game:localeRelease.game,version:localeRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
-module.exports={files,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
+const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:audioRelease.game,version:audioRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
+module.exports={files,auroraAudio,audioRelease,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
