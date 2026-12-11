@@ -693,23 +693,27 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await assertColombia(page,design);
   });
 
+  async function seedColombia(page,mode,round,lit){
+   const checkpoint=await page.evaluate(({key,mode,round,lit})=>{
+    const save=CQ.fresh(42);
+    save.currentCountry='CO';
+    save.visitedIntro=true;
+    save.mode=mode;
+    save.completed=CQ.CHAPTERS.slice(0,4);
+    save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId,
+     ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+    save.checkpoints.CO={seed:777,round,lit,started:true,pace:'step',discoveries:round+1};
+    if(!CQ.save(localStorage,save,key))throw Error('Could not write Colombia fixture');
+    return save.checkpoints.CO;
+   },{key:progress,mode,round,lit});
+   await page.reload();
+   await page.locator('#intro #resume').click();
+   return checkpoint;
+  }
   for(const mode of ['solo','pair']){
    await scenario('Colombia keeps the route and restarts the district in '+mode,{reducedMotion:'reduce'},async({page,unlock})=>{
     await unlock();
-    const checkpoint=await page.evaluate(({key,mode})=>{
-     const save=CQ.fresh(42);
-     save.currentCountry='CO';
-     save.visitedIntro=true;
-     save.mode=mode;
-     save.completed=CQ.CHAPTERS.slice(0,4);
-     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId,
-      ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
-     save.checkpoints.CO={seed:777,round:1,lit:1,started:true,pace:'step',discoveries:2};
-     if(!CQ.save(localStorage,save,key))throw Error('Could not write Colombia fixture');
-     return save.checkpoints.CO;
-    },{key:progress,mode});
-    await page.reload();
-    await page.locator('#intro #resume').click();
+    const checkpoint=await seedColombia(page,mode,1,1);
 
     const game=page.frameLocator('#coArcade');
     const activeFrame=async()=>(await page.locator('#coArcade').elementHandle()).contentFrame();
@@ -767,6 +771,38 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await game.locator('#modalRoute').waitFor();
     assert.deepEqual(await game.locator('#modalRoute li').allTextContents(),route);
     assert.equal(await game.locator('#count').textContent(),'0 / 3');
+   });
+  }
+
+  for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
+   await scenario('Colombia centers the completion dialog at '+viewport.width+'×'+viewport.height,{
+    reducedMotion:'reduce',viewport
+   },async({page,unlock})=>{
+    await unlock();
+    await seedColombia(page,'solo',2,2);
+    const game=page.frameLocator('#coArcade');
+    const child=await (await page.locator('#coArcade').elementHandle()).contentFrame();
+    await game.locator('#modalRoute').waitFor();
+    if(viewport.width===1920)await game.locator('#fullscreen').click();
+    await child.waitForFunction(()=>document.body.classList.contains('immersive')&&performance.now()>=gate);
+    await game.locator('#advance').click();
+    await child.evaluate(()=>{
+     const target=sites[order[2]];
+     player.x=target.x;
+     player.y=target.y;
+     collect();
+    });
+    const modal=game.locator('#veil.ending #modal');
+    await modal.getByRole('heading',{name:'The city is glowing.'}).waitFor();
+    const rect=await modal.evaluate(el=>{
+     const {x,y,width,height}=el.getBoundingClientRect();
+     return {x:x+width/2,y:y+height/2,expectedX:innerWidth/2,expectedY:innerHeight/2};
+    });
+    assert.ok(Math.abs(rect.x-rect.expectedX)<2,JSON.stringify(rect));
+    assert.ok(Math.abs(rect.y-rect.expectedY)<2,JSON.stringify(rect));
+    await child.waitForFunction(()=>performance.now()>=gate);
+    await game.getByRole('button',{name:'Passport',exact:true}).click();
+    await page.locator('#passport[data-chapter="CO"] #earned').waitFor();
    });
   }
 

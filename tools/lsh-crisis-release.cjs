@@ -6,7 +6,7 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const clash = require('./lsh-clash-release.cjs');
-const {sha256: cqIntro, japanHotfix, sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease} = require('./cq-intro-release.cjs');
+const {sha256: cqIntro, japanHotfix, sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease, colombiaCompletionRelease} = require('./cq-intro-release.cjs');
 
 const root = path.resolve(__dirname, '..');
 const src = 'language-skills-hub/';
@@ -105,7 +105,7 @@ function restorePreTypography(bytes) {
 function beforeSceneViewVersion(bytes) {
   const text = bytes.toString('utf8');
   const digest = sha(bytes);
-  const release = [sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease].find(({version}) => version === digest);
+  const release = [sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease, colombiaCompletionRelease].find(({version}) => version === digest);
   return release ? text.replace(release.game, japanHotfix.game) : text;
 }
 
