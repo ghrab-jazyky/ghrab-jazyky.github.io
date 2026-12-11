@@ -368,6 +368,39 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
+  await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,unlock})=>{
+   await unlock();
+   await page.evaluate(key=>{
+    const core=window.CQ,save=core.fresh(42);
+    save.currentCountry='MX';
+    save.visitedIntro=true;
+    save.completed=['IS'];
+    save.artifacts=[{countryId:'IS',artifactId:core.rules('IS').artifactId}];
+    save.checkpoints.MX=core.rules('MX').initial(777);
+    if(!core.save(localStorage,save,key))throw Error('Could not write Mexico layout fixture');
+   },progress);
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('#intro #resume').click();
+   await page.locator('#mxJoin').click();
+   await page.locator('#mxFocus').click();
+   const targets=page.locator('#mxSideClues #mxTargets');
+   await targets.waitFor();
+   assert.equal(await targets.locator('#mxList > *').count(),8);
+   await page.waitForFunction(()=>{
+    const scene=document.getElementById('mxScene').getBoundingClientRect();
+    const available=document.querySelector('.mx-main').clientWidth;
+    return scene.width>=1000&&scene.width/available>=.8&&scene.bottom<=innerHeight;
+   });
+   await page.locator('#mxZoomIn').click();
+   assert.notEqual(await page.locator('#mxZoom').innerText(),'100%');
+   await page.locator('#mxResetView').click();
+   assert.equal(await page.locator('#mxZoom').innerText(),'100%');
+   await page.locator('#mxClues').click();
+   assert.equal(await targets.isVisible(),false);
+   await page.locator('#mxClues').click();
+   await targets.waitFor();
+  });
+
   // Reuse the production gate and real chapter mounts so camera, pixel hit areas,
   // focus and the saved campaign are exercised together.
   for(const [width,height,touch] of [[1440,900,false],[390,844,true],[844,390,true]]){
@@ -550,7 +583,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
 
     await enter('MX');
     await press(page.locator('#mxJoin'));
-    const targets=page.locator('#mxInline #mxTargets');
+    const targets=page.locator((width>1000?'#mxSideClues':'#mxInline')+' #mxTargets');
     await targets.waitFor();
     assert.match(await targets.locator('.mx-current-task').innerText(),/Find the objects on your list/);
     assert.ok(await targets.locator('#mxList > *').count()>0);

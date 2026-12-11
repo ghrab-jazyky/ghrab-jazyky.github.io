@@ -46,11 +46,11 @@ function assertLive(){
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
- a.ok([intro.japanHotfix.game,intro.sceneViewRelease.game,intro.instructionsRelease.game,intro.localeRelease.game,intro.audioRelease.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
+ a.ok([intro.japanHotfix.game,intro.sceneViewRelease.game,intro.instructionsRelease.game,intro.localeRelease.game,intro.audioRelease.game,intro.passportRelease.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
  a.equal(v,liveVersion(previousVersion,gamePin),'exact CQ and CL-CRISIS typography successors');
  crisis.assertLive();
  const current=payloads(html),legacy=payloads(previous);
- if([intro.audioRelease.game,intro.passportRelease.game].includes(gamePin)){
+ if([intro.audioRelease.game,intro.passportRelease.game,intro.mexicoSceneRelease.game].includes(gamePin)){
   const predecessor=cp.execFileSync('git',['show','8903b35829bdd102fc7d01ed7a525355deb8f09d:'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
   a.equal(sha(predecessor),intro.localeRelease.game,'exact pre-Aurora localization release');
   const predecessorPolicy=policy(predecessor);
