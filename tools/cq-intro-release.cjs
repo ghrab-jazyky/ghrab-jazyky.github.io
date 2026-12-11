@@ -90,8 +90,8 @@ const audioRelease=Object.freeze({
   })
 });
 const passportRelease=Object.freeze({
-  game:'4f7b067b0d97790e5aef750a3edce10b4aeb3291b12051886ffcd8aef89340f1',
-  version:'8c8811621fdb7b3dfa5b63e507aa1466be818ca548ebc0b855c7c90de7a3a1e0'
+  game:'32b8ca5d14678e410b3f991cc4ca186fd1237d0f6108a55ce336d405fa09ea2c',
+  version:'4c139ca5f32ea8953d30250facd8acf1e1a21fe2bed3469cfc8bb984dc3d5387'
 });
 // Preserve the independently released teacher changelog.
 const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:passportRelease.game,version:passportRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});

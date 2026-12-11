@@ -647,7 +647,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await unlock();
    const design=await seedParol(page);
    await finishPhilippines(page);
-   await page.locator('#passTravel').click();
+   await page.locator('#passTravel').press('Enter');
    await assertColombia(page,design);
    assert.equal(requests.some(parolMedia),false);
   });
@@ -656,7 +656,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await unlock();
    const design=await seedParol(page);
    await finishPhilippines(page);
-   await page.locator('#passTravel').click();
+   await page.locator('#passTravel').press('Enter');
    await assertColombia(page,design);
   });
 
