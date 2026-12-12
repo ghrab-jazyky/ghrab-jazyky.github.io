@@ -46,18 +46,18 @@ function assertLive(){
  const pinned=(p)=>cp.execFileSync('git',['show',intro.historicalCommit+':'+p],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
  const previous=pinned(game),previousVersion=pinned(version);
  assertPair(previous,previousVersion);
- a.ok([intro.japanHotfix.game,intro.sceneViewRelease.game,intro.instructionsRelease.game,intro.localeRelease.game,intro.audioRelease.game,intro.passportRelease.game,intro.mexicoSceneRelease.game,intro.chapterPlayRelease.game,intro.colombiaCompletionRelease.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
+ a.ok([intro.japanHotfix.game,intro.sceneViewRelease.game,intro.instructionsRelease.game,intro.localeRelease.game,intro.audioRelease.game,intro.passportRelease.game,intro.mexicoSceneRelease.game,intro.chapterPlayRelease.game,intro.colombiaCompletionRelease.game,intro.ethiopiaRouteRelease.game,intro.currentSha256.game].includes(gamePin),'exact CQ release successor');
  a.equal(v,liveVersion(previousVersion,gamePin),'exact CQ and CL-CRISIS typography successors');
  crisis.assertLive();
  const current=payloads(html),legacy=payloads(previous);
- if([intro.audioRelease.game,intro.passportRelease.game,intro.mexicoSceneRelease.game,intro.chapterPlayRelease.game,intro.colombiaCompletionRelease.game,intro.ethiopiaRouteRelease.game].includes(gamePin)){
+ if([intro.audioRelease.game,intro.passportRelease.game,intro.mexicoSceneRelease.game,intro.chapterPlayRelease.game,intro.colombiaCompletionRelease.game,intro.ethiopiaRouteRelease.game,intro.ethiopiaDirectPlayRelease.game].includes(gamePin)){
   const predecessor=cp.execFileSync('git',['show','8903b35829bdd102fc7d01ed7a525355deb8f09d:'+game],{cwd:root,encoding:'utf8',maxBuffer:40*1024*1024});
   a.equal(sha(predecessor),intro.localeRelease.game,'exact pre-Aurora localization release');
   const predecessorPolicy=policy(predecessor);
   const omitInlineHashes=csp=>csp.replace(/((?:script|style)-src) [^;]+/g,'$1 [hashes]');
   a.equal(omitInlineHashes(policy(html)),omitInlineHashes(predecessorPolicy),'unchanged application CSP directives');
   a.deepEqual(Object.keys(current).sort(),Object.keys(intro.audioRelease.childDocuments).sort());
-  const chapterRelease=[intro.chapterPlayRelease,intro.colombiaCompletionRelease,intro.ethiopiaRouteRelease].find(({game})=>game===gamePin);
+  const chapterRelease=[intro.chapterPlayRelease,intro.colombiaCompletionRelease,intro.ethiopiaRouteRelease,intro.ethiopiaDirectPlayRelease].find(({game})=>game===gamePin);
   const updatedDocuments=chapterRelease
    ?{CQ_CO_DOCUMENT:chapterRelease.colombiaDocument,CQ_JP_DOCUMENT:chapterRelease.japanDocument,
     CQ_AU_DOCUMENT:chapterRelease.australiaDocument,CQ_ET_DOCUMENT:chapterRelease.ethiopiaDocument}:{};

@@ -827,7 +827,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      for(const [round,score] of [700,1500,2300].entries()){
       const stats={score,hearts:3,fragments:window.CQ_ET_R2.orderFor(777,round),mistakes:0};
       checkpoint=rules.reduce(checkpoint,{type:'start',round}).checkpoint;
-      if(round===2){lastRound={type:'finishRound',round,stats};break}
+      if(round===2){lastRound={type:'finishRound',round,stats:{...stats,fragments:[...stats.fragments].reverse()}};break}
       const result=rules.reduce(checkpoint,{type:'finishRound',round,stats,...action});
       if(result.result!=='ok')throw Error('Invalid finale setup');
       checkpoint=result.checkpoint;
@@ -842,32 +842,44 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').click();
    await page.locator('#atlasFinale').click();
   }
-  await scenario('Ethiopia explains the fragment order and opens the maze after checking',{
+  await scenario('Ethiopia opens the maze from its intro and accepts an out-of-order fragment',{
    reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
   },async({page,unlock})=>{
    await unlock();
-   const lastRound=await seedCompletedFinale(page,false,true);
+   await page.evaluate(key=>{
+    const save=CQ.fresh(42);
+    save.visitedIntro=true;
+    save.mode='pair';
+    save.currentCountry='ET';
+    save.completed=CQ.CHAPTERS.slice(0,7);
+    save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId,
+     ...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+    save.checkpoints.ET=CQ.rules('ET').initial(777);
+    if(!CQ.save(localStorage,save,key))throw Error('Could not write Ethiopia fixture');
+   },progress);
+   await page.reload();
    await page.locator('#intro #resume').click();
    const game=page.frameLocator('#etArcade');
-   await game.getByRole('button',{name:'Read the briefing',exact:true}).tap();
-   await game.getByRole('button',{name:'Choose fragment order',exact:true}).tap();
-   await game.getByRole('heading',{name:'Choose fragment order',exact:true}).waitFor();
-   assert.match(await game.locator('#dlgBody .r9-instructions').innerText(),/first symbol in box 1.*questions below the boxes/);
-   await game.getByText('Show the clues',{exact:true}).tap();
-   await game.locator('.r9-reference[open] [data-r9-notes="solo"]').waitFor();
-   await game.getByText('Show the clues',{exact:true}).tap();
-   const child=await (await page.locator('#etArcade').elementHandle()).contentFrame();
-   const task=await child.evaluate(({round,stats})=>CQ_ET_R9.create(777,round,stats.fragments,'en','B1','solo'),lastRound);
-   for(const [index,symbol] of task.sequence.entries()){
-    const field=game.locator('.r9-position').nth(index);
-    assert.equal(await field.locator('span').innerText(),(index+1)+'. Fragment');
-    await field.locator('select').selectOption(symbol);
-   }
-   for(const q of task.questions){
-    await game.locator('input[name="r9-q-'+q.id+'"][value="'+q.answer+'"]').check();
-   }
-   await game.getByRole('button',{name:'Check and enter the maze',exact:true}).tap();
-   await game.locator('body[data-phase="play"] #board').waitFor();
+   assert.match(await game.locator('#dlgBody').innerText(),/collect every fragment in any order/);
+   await game.locator('#stepChoice').check();
+   await game.getByRole('button',{name:'Start the maze',exact:true}).tap();
+   const board=game.locator('body[data-phase="play"] #board');
+   await board.waitFor();
+   // Seed 777 places the Star here. The old route required the Moon first.
+   for(let move=0;move<6;move++)await board.press('ArrowUp');
+   assert.equal(await board.getAttribute('data-player'),'1,3');
+   await board.press('Space');
+   for(let step=0;step<3;step++)await game.locator('#wait').tap();
+   await board.press('ArrowRight');
+   await board.press('ArrowRight');
+   assert.equal(await game.locator('#count').innerText(),'1 / 3');
+   await game.locator('#frag-star.found').waitFor();
+   assert.equal(await board.getAttribute('data-mistakes'),'0');
+
+   await game.locator('#pause').tap();
+   await game.getByRole('button',{name:'Resume',exact:true}).tap();
+   await board.waitFor();
+   assert.equal(await game.locator('#count').innerText(),'1 / 3');
   });
   const finaleMedia=url=>/finale-v1\.(?:mp4|webm)$/.test(url);
   await scenario('the eighth artifact opens the film without a second navigation click',{},async({page,requests,unlock})=>{
