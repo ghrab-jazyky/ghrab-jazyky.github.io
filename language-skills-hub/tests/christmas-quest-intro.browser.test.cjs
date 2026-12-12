@@ -400,6 +400,82 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').waitFor();
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),false);
   });
+  for(const [lang,width,height] of [['en',844,390],['de',844,390],['de',667,375]]){
+   await scenario('landscape camera and Lumi at '+width+'×'+height+' in '+lang,{
+    viewport:{width,height},hasTouch:true,reducedMotion:'reduce'
+   },async({page})=>{
+    const url=new URL(gameUrl);
+    url.searchParams.set('lang',lang);
+    const launch=async()=>{
+     await page.goto(url.href,{waitUntil:'domcontentloaded'});
+     await page.locator('#intro #begin').waitFor();
+    };
+    await launch();
+    for(const id of ['IS','MX']){
+     await page.evaluate(({key,id,lang})=>{
+      const save=CQ.fresh(42);
+      save.language=lang;
+      save.visitedIntro=true;
+      save.currentCountry=id;
+      save.completed=id==='MX'?['IS']:[];
+      save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId}));
+      save.checkpoints[id]=CQ.rules(id).initial(777);
+      if(!CQ.save(localStorage,save,key))throw Error('Could not write landscape fixture');
+     },{key:progress,id,lang});
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.locator('#intro #resume').tap();
+     if(id==='MX')await page.locator('#mxJoin').tap();
+     const selectors=id==='IS'?{
+      controls:'.camera-controls',zoom:'#zoomStatus',steps:'.case-progress .chapter b',
+      hint:'#hint',panel:'.investigation',zoomIn:'#zoomIn',feedback:'#lumiText'
+     }:{
+      controls:'.mx-tools',zoom:'#mxZoom',steps:'.mx-progress small',
+      hint:'#mxHint',panel:'#mxSide',zoomIn:'#mxZoomIn',feedback:'#mxLumi'
+     };
+     await page.locator(selectors.controls).waitFor();
+     const checks=await page.evaluate(keys=>{
+      const select=selector=>document.querySelector(selector);
+      const buttons=[...select(keys.controls).querySelectorAll('button:not([hidden])')];
+      const zoom=select(keys.zoom).getBoundingClientRect();
+      const bounds=select(keys.controls).getBoundingClientRect();
+      const hint=select(keys.hint).getBoundingClientRect();
+      const panel=select(keys.panel).getBoundingClientRect();
+      const inside=(inner,outer)=>inner.left>=outer.left-1&&inner.right<=outer.right+1&&inner.top>=outer.top-1&&inner.bottom<=outer.bottom+1;
+      const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+      const clippedOrSplit=[];
+      for(const element of [...buttons,...document.querySelectorAll(keys.steps)]){
+       const box=element.getBoundingClientRect();
+       const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+       for(let node=walker.nextNode();node;node=walker.nextNode()){
+        for(const word of node.data.matchAll(/\S+/gu)){
+         const range=new Range();
+         range.setStart(node,word.index);
+         range.setEnd(node,word.index+word[0].length);
+         const fragments=[...range.getClientRects()];
+         if(fragments.length!==1||fragments[0].left<box.left-1||fragments[0].right>box.right+1)clippedOrSplit.push(word[0]);
+        }
+       }
+      }
+      return {
+       clippedOrSplit,
+       crowdedControls:buttons.map(button=>button.getBoundingClientRect())
+        .some(box=>box.width<43||box.height<43||!inside(box,bounds)||overlaps(box,zoom)),
+       hintVisible:inside(hint,panel)&&inside(hint,{left:0,top:0,right:innerWidth,bottom:innerHeight})
+        &&select(keys.hint)===document.elementFromPoint(hint.x+hint.width/2,hint.y+hint.height/2)
+      };
+     },selectors);
+     assert.deepEqual(checks,{clippedOrSplit:[],crowdedControls:false,hintVisible:true},id+' '+lang);
+     if(width===844&&id==='IS')
+      assert.ok(await page.locator(selectors.controls).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+     const initialHint=await page.locator(selectors.feedback).textContent();
+     await page.locator(selectors.hint).tap();
+     assert.notEqual(await page.locator(selectors.feedback).textContent(),initialHint);
+     const beforeZoom=await page.locator(selectors.zoom).textContent();
+     await page.locator(selectors.zoomIn).tap();
+     assert.notEqual(await page.locator(selectors.zoom).textContent(),beforeZoom);
+    }
+   });
+  }
   await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,loadGame})=>{
    await loadGame();
    await page.evaluate(key=>{
