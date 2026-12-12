@@ -701,23 +701,23 @@
     "cl-christmas-quest": {
       "cs": {
         "title": "Christmas Quest – Vánoce kolem světa",
-        "summary": "Interaktivní jazyková hra. Poznej vánoční tradice Islandu, Mexika, Španělska, Filipín a Kolumbie. Pět hratelných misí; další destinace jsou v přípravě. EN/ES/DE/FR, A1–C2."
+        "summary": "Interaktivní jazyková hra. Poznej vánoční tradice v osmi destinacích: Island, Mexiko, Španělsko, Filipíny, Kolumbie, Japonsko, Austrálie a Etiopie. EN/ES/DE/FR, A1–C2."
       },
       "en": {
         "title": "Christmas Quest – Christmas Around the World",
-        "summary": "Discover Christmas traditions in Iceland, Mexico, Spain, the Philippines and Colombia. Five playable missions; more destinations are in development. EN/ES/DE/FR, A1–C2."
+        "summary": "Discover Christmas traditions in eight destinations: Iceland, Mexico, Spain, the Philippines, Colombia, Japan, Australia and Ethiopia. EN/ES/DE/FR, A1–C2."
       },
       "es": {
         "title": "Christmas Quest – Navidad alrededor del mundo",
-        "summary": "Descubre las tradiciones navideñas de Islandia, México, España, Filipinas y Colombia. Cinco misiones disponibles; se están preparando nuevos destinos. EN/ES/DE/FR, A1–C2."
+        "summary": "Descubre las tradiciones navideñas de ocho destinos: Islandia, México, España, Filipinas, Colombia, Japón, Australia y Etiopía. EN/ES/DE/FR, A1–C2."
       },
       "de": {
         "title": "Christmas Quest – Weihnachten rund um die Welt",
-        "summary": "Entdecke Weihnachtstraditionen in Island, Mexiko, Spanien, auf den Philippinen und in Kolumbien. Fünf spielbare Missionen; weitere Reiseziele sind in Vorbereitung. EN/ES/DE/FR, A1–C2."
+        "summary": "Entdecke Weihnachtstraditionen in acht Ländern: Island, Mexiko, Spanien, die Philippinen, Kolumbien, Japan, Australien und Äthiopien. EN/ES/DE/FR, A1–C2."
       },
       "fr": {
         "title": "Christmas Quest – Noël autour du monde",
-        "summary": "Découvre les traditions de Noël en Islande, au Mexique, en Espagne, aux Philippines et en Colombie. Cinq missions jouables ; d’autres destinations sont en préparation. EN/ES/DE/FR, A1–C2."
+        "summary": "Découvre les traditions de Noël dans huit pays : l’Islande, le Mexique, l’Espagne, les Philippines, la Colombie, le Japon, l’Australie et l’Éthiopie. EN/ES/DE/FR, A1–C2."
       }
     },
     "cl-krizove-situace": {

@@ -50,9 +50,9 @@ function serve(req,res){
 
 const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
- // WebKit can take longer when media scenarios share a runner with another browser suite.
+ // The full WebKit matrix can exceed eight minutes on CI.
  // Per-action and per-navigation deadlines still apply to every scenario.
- const suiteTimeout=name==='webkit'?480000:240000;
+ const suiteTimeout=name==='webkit'?12*60_000:4*60_000;
  test('CQ cinematic intro through the real developer gate in '+name,{timeout:suiteTimeout},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -368,6 +368,39 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
+  await scenario('vocabulary stays readable without shared storage',{reducedMotion:'reduce'},async({page,unlock,pass})=>{
+   await unlock();
+   await page.locator('#intro #begin').click();
+   await pass();
+   assert.equal(await page.locator('.statusbar [data-t="edition"]').textContent(),'Christmas Quest');
+   assert.equal(await page.locator('footer span').textContent(),'LSH · Christmas Quest');
+   await page.locator('header [data-go="passport"]:visible').first().click();
+   await page.locator('#passport [data-go="vocab"]').click();
+   await page.locator('#vocabList .vocab-row').first().waitFor();
+   assert.ok(await page.locator('#vocabList .vocab-row b').first().textContent());
+   assert.ok(await page.locator('#vocabList .vocab-row small[lang="cs"]').first().textContent());
+   assert.equal(await page.locator('#vocabList button').count(),0);
+   assert.equal(await page.locator('#vocabMsg').isVisible(),false);
+   assert.equal(await page.locator('#vocabLink').isVisible(),false);
+  });
+  await scenario('reset stays in settings and unsupported fullscreen stays hidden',{
+   viewport:{width:360,height:780},reducedMotion:'reduce'
+  },async({page,unlock,pass})=>{
+   await page.addInitScript(()=>{
+    Object.defineProperty(Element.prototype,'requestFullscreen',{value:undefined});
+    Object.defineProperty(Element.prototype,'webkitRequestFullscreen',{value:undefined});
+   });
+   await unlock();
+   await page.locator('#intro #begin').click();
+   await pass();
+   assert.equal(await page.locator('#fullscreenToggle').isVisible(),false);
+   assert.equal(await page.locator('header [data-t="resetProgress"]').count(),0);
+   await page.locator('nav [data-go="settings"]').click();
+   await page.locator('#settings #resetAll').click();
+   await page.locator('#confirmYes').click();
+   await page.locator('#intro #begin').waitFor();
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),false);
+  });
   await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,unlock})=>{
    await unlock();
    await page.evaluate(key=>{
@@ -433,6 +466,11 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      assert.equal(await icon.getAttribute('aria-label'),'Expand scene',id);
      const bounds=await icon.boundingBox();
      assert.ok(bounds.width>=44&&bounds.height>=44,id+' usable tap target');
+     if(height===390){
+      const scene=await page.locator(frame).boundingBox();
+      assert.ok(scene.y>=0&&scene.y+scene.height<=height+1,id+' scene fits before expanding');
+      if(id==='IS')assert.ok(await page.locator('.camera-controls').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+     }
 
      const nativeAvailable=await page.evaluate(()=>document.fullscreenEnabled);
      const nativeTrial=!touch&&id==='IS'&&nativeAvailable&&name==='chromium';
@@ -583,6 +621,10 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
 
     await enter('MX');
     await press(page.locator('#mxJoin'));
+    if(touch){
+     const pause=page.locator('#mxPause');
+     assert.ok(await pause.evaluate(button=>button.offsetHeight>=44&&button.offsetWidth<button.parentElement.offsetWidth),'Pause fits its label and remains touch-sized');
+    }
     const targets=page.locator((width>1000?'#mxSideClues':'#mxInline')+' #mxTargets');
     await targets.waitFor();
     assert.match(await targets.locator('.mx-current-task').innerText(),/Find the objects on your list/);
@@ -943,7 +985,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
 
   for(const passport of [false,true]){
    await scenario('Australia completion opens Ethiopia '+(passport?'from the passport':'directly'),{
-    reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
+    reducedMotion:'reduce',viewport:passport?{width:360,height:780}:{width:844,height:390},hasTouch:true
    },async({page,unlock})=>{
     await unlock();
     await page.evaluate(key=>{
@@ -971,6 +1013,20 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await game.locator('#action').tap();
     const child=await (await page.locator('#auArcade').elementHandle()).contentFrame();
     await child.waitForFunction(()=>phase==='play'&&AU_BRIDGE.canStart());
+    if(!passport){
+     for(const selector of ['#game','#pause','#swap']){
+      assert.ok(await game.locator(selector).evaluate(el=>{
+       const {top,bottom}=el.getBoundingClientRect();
+       return top>=0&&bottom<=innerHeight+1;
+      }),selector+' fits landscape');
+     }
+    }else{
+     assert.ok(await game.locator('#game').evaluate(canvas=>{
+      const field=canvas.getBoundingClientRect();
+      const stage=canvas.closest('.stage').getBoundingClientRect();
+      return field.left>=stage.left&&field.right<=stage.right;
+     }),'the whole field fits narrow portrait');
+    }
     assert.equal(await onward.isVisible(),false);
     // Finish the last round through the normal shot and completion handlers.
     await child.evaluate(()=>{
