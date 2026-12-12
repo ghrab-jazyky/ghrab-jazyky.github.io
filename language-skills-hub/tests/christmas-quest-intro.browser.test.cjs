@@ -1019,13 +1019,41 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#cqFinaleContinue').click();
    assert.equal(await page.locator('#grandArtifacts li').count(),8);
   });
-  await scenario('finale autoplays, ends at the collection and can replay without rewriting the save',{},async({page,requests,loadGame})=>{
+  async function checkFinaleScreen(page){
+   const film=page.locator('#cqFinaleVideo');
+   await page.waitForFunction(()=>document.querySelector('#cqFinaleVideo')?.currentTime>0.15);
+   const layout=await page.locator('#cqFinaleFilm').evaluate(dialog=>{
+    const rect=element=>element.getBoundingClientRect();
+    const video=dialog.querySelector('video');
+    const skip=dialog.querySelector('#cqFinaleContinue');
+    const {x,y,width,height}=rect(video);
+    const button=rect(skip);
+    const frameScale=Math.min(width/video.videoWidth,height/video.videoHeight);
+    return {
+     screen:[innerWidth,innerHeight],video:[x,y,width,height],
+     picture:[video.videoWidth*frameScale,video.videoHeight*frameScale],
+     fit:getComputedStyle(video).objectFit,
+     scrolls:dialog.scrollHeight>dialog.clientHeight||dialog.scrollWidth>dialog.clientWidth,
+     skipReachable:button.height>=44&&button.top>=0&&button.left>=0
+      &&button.right<=innerWidth&&button.bottom<=innerHeight
+      &&document.elementFromPoint(button.x+button.width/2,button.y+button.height/2)===skip
+    };
+   });
+   assert.deepEqual(layout.video,[0,0,...layout.screen]);
+   assert.equal(layout.fit,'contain');
+   assert.ok(layout.picture[0]===layout.screen[0]||layout.picture[1]===layout.screen[1]);
+   assert.equal(layout.scrolls,false);
+   assert.equal(layout.skipReachable,true);
+   return film;
+  }
+  await scenario('finale fills the desktop, returns to the collection and can replay without rewriting the save',{
+   viewport:{width:1920,height:1080}
+  },async({page,requests,loadGame})=>{
    await loadGame();
    assert.equal(requests.some(finaleMedia),false);
    await seedCompletedFinale(page);
-   const modal=page.locator('#cqFinaleFilm'),film=page.locator('#cqFinaleVideo');
-   await modal.waitFor();
-   await page.waitForFunction(()=>document.querySelector('#cqFinaleVideo').currentTime>0.15);
+   const modal=page.locator('#cqFinaleFilm');
+   const film=await checkFinaleScreen(page);
    assert.equal(await film.evaluate(video=>video.muted),true);
    assert.ok(Math.abs(await film.evaluate(video=>video.duration)-9)<0.05);
    assert.ok(requests.some(finaleMedia));
@@ -1039,6 +1067,18 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await modal.waitFor({state:'hidden'});
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
   });
+  for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+   await scenario('finale fills the '+viewport.width+'×'+viewport.height+' phone viewport',{
+    viewport,hasTouch:true
+   },async({page,loadGame})=>{
+    await loadGame();
+    await seedCompletedFinale(page);
+    await checkFinaleScreen(page);
+    await page.locator('#cqFinaleContinue').tap();
+    await page.locator('#cqFinaleFilm').waitFor({state:'hidden'});
+    assert.equal(await page.locator('#grandArtifacts li').count(),8);
+   });
+  }
   await scenario('mobile finale skip and missing media preserve the collection',{
    viewport:{width:390,height:844},hasTouch:true
   },async({context,page,loadGame})=>{
