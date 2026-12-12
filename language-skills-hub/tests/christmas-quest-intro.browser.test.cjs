@@ -368,6 +368,21 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
+  await scenario('vocabulary stays readable without shared storage',{reducedMotion:'reduce'},async({page,unlock,pass})=>{
+   await unlock();
+   await page.locator('#intro #begin').click();
+   await pass();
+   assert.equal(await page.locator('.statusbar [data-t="edition"]').textContent(),'Christmas Quest');
+   assert.equal(await page.locator('footer span').textContent(),'LSH · Christmas Quest');
+   await page.locator('header [data-go="passport"]:visible').first().click();
+   await page.locator('#passport [data-go="vocab"]').click();
+   await page.locator('#vocabList .vocab-row').first().waitFor();
+   assert.ok(await page.locator('#vocabList .vocab-row b').first().textContent());
+   assert.ok(await page.locator('#vocabList .vocab-row small[lang="cs"]').first().textContent());
+   assert.equal(await page.locator('#vocabList button').count(),0);
+   assert.equal(await page.locator('#vocabMsg').isVisible(),false);
+   assert.equal(await page.locator('#vocabLink').isVisible(),false);
+  });
   await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,unlock})=>{
    await unlock();
    await page.evaluate(key=>{

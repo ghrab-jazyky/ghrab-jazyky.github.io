@@ -6,7 +6,7 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const clash = require('./lsh-clash-release.cjs');
-const {sha256: cqIntro, japanHotfix, sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease, colombiaCompletionRelease, ethiopiaRouteRelease, ethiopiaDirectPlayRelease, deviceLayoutRelease} = require('./cq-intro-release.cjs');
+const {sha256: cqIntro, japanHotfix, sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease, colombiaCompletionRelease, ethiopiaRouteRelease, ethiopiaDirectPlayRelease, deviceLayoutRelease, playerCopyRelease} = require('./cq-intro-release.cjs');
 
 const root = path.resolve(__dirname, '..');
 const src = 'language-skills-hub/';
@@ -58,7 +58,8 @@ function successorVersion(previous) {
 }
 
 function historicalCards(bytes) {
-  assert.equal(sha(bytes), sha256.cards, 'CL-CRISIS exact catalog successor');
+  const digest = sha(bytes);
+  assert.ok([sha256.cards, playerCopyRelease.cards].includes(digest), 'CL-CRISIS exact catalog successor');
   const old = at(files.cards);
   assert.equal(sha(old), 'a59529530a3e9b707d757447608f7f5b063a31bb94f27f8121c5602d36f1438a');
   const current = JSON.parse(bytes);
@@ -68,17 +69,30 @@ function historicalCards(bytes) {
   assert.deepEqual(added.languages, ['en', 'es', 'de', 'fr']);
   assert.deepEqual(added.levels, ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
   assert.equal(current.entries.length, 36);
+  if (digest === playerCopyRelease.cards) {
+    const baseline = JSON.parse(old);
+    const quest = current.entries.find(({id}) => id === 'cl-christmas-quest');
+    quest.summary = baseline.entries.find(({id}) => id === quest.id).summary;
+  }
   assert.deepEqual(current, JSON.parse(old), 'CL-CRISIS retains every historical catalog entry');
   return old;
 }
 
 function historicalI18n(bytes) {
-  assert.equal(sha(bytes), sha256.i18n, 'CL-CRISIS exact i18n successor');
+  const digest = sha(bytes);
+  assert.ok([sha256.i18n, playerCopyRelease.i18n].includes(digest), 'CL-CRISIS exact i18n successor');
   const current = JSON.parse(bytes);
   const added = current.entries[id];
   assert.deepEqual(Object.keys(added).sort(), ['cs', 'de', 'en', 'es', 'fr']);
   delete current.entries[id];
   const old = at(files.i18n);
+  if (digest === playerCopyRelease.i18n) {
+    const baseline = JSON.parse(old);
+    const quest = current.entries['cl-christmas-quest'];
+    for (const locale of Object.keys(quest)) {
+      quest[locale].summary = baseline.entries['cl-christmas-quest'][locale].summary;
+    }
+  }
   assert.deepEqual(current, JSON.parse(old), 'CL-CRISIS retains every historical translation');
   return old;
 }
@@ -105,7 +119,7 @@ function restorePreTypography(bytes) {
 function beforeSceneViewVersion(bytes) {
   const text = bytes.toString('utf8');
   const digest = sha(bytes);
-  const release = [sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease, colombiaCompletionRelease, ethiopiaRouteRelease, ethiopiaDirectPlayRelease, deviceLayoutRelease].find(({version}) => version === digest);
+  const release = [sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease, colombiaCompletionRelease, ethiopiaRouteRelease, ethiopiaDirectPlayRelease, deviceLayoutRelease, playerCopyRelease].find(({version}) => version === digest);
   return release ? text.replace(release.game, japanHotfix.game) : text;
 }
 
