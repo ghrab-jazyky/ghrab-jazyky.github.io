@@ -50,9 +50,9 @@ function serve(req,res){
 
 const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
- // WebKit can take longer when media scenarios share a runner with another browser suite.
+ // The full WebKit matrix can exceed eight minutes on CI.
  // Per-action and per-navigation deadlines still apply to every scenario.
- const suiteTimeout=name==='webkit'?480000:240000;
+ const suiteTimeout=name==='webkit'?12*60_000:4*60_000;
  test('CQ cinematic intro through the real developer gate in '+name,{timeout:suiteTimeout},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
