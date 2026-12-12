@@ -383,6 +383,24 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await page.locator('#vocabMsg').isVisible(),false);
    assert.equal(await page.locator('#vocabLink').isVisible(),false);
   });
+  await scenario('reset stays in settings and unsupported fullscreen stays hidden',{
+   viewport:{width:360,height:780},reducedMotion:'reduce'
+  },async({page,unlock,pass})=>{
+   await page.addInitScript(()=>{
+    Object.defineProperty(Element.prototype,'requestFullscreen',{value:undefined});
+    Object.defineProperty(Element.prototype,'webkitRequestFullscreen',{value:undefined});
+   });
+   await unlock();
+   await page.locator('#intro #begin').click();
+   await pass();
+   assert.equal(await page.locator('#fullscreenToggle').isVisible(),false);
+   assert.equal(await page.locator('header [data-t="resetProgress"]').count(),0);
+   await page.locator('nav [data-go="settings"]').click();
+   await page.locator('#settings #resetAll').click();
+   await page.locator('#confirmYes').click();
+   await page.locator('#intro #begin').waitFor();
+   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),false);
+  });
   await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,unlock})=>{
    await unlock();
    await page.evaluate(key=>{
@@ -603,6 +621,10 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
 
     await enter('MX');
     await press(page.locator('#mxJoin'));
+    if(touch){
+     const pause=page.locator('#mxPause');
+     assert.ok(await pause.evaluate(button=>button.offsetHeight>=44&&button.offsetWidth<button.parentElement.offsetWidth),'Pause fits its label and remains touch-sized');
+    }
     const targets=page.locator((width>1000?'#mxSideClues':'#mxInline')+' #mxTargets');
     await targets.waitFor();
     assert.match(await targets.locator('.mx-current-task').innerText(),/Find the objects on your list/);

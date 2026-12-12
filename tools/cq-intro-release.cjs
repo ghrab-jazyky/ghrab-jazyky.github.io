@@ -133,8 +133,8 @@ const deviceLayoutRelease=Object.freeze({
 const playerCopyRelease=Object.freeze({
   ...deviceLayoutRelease,
   australiaDocument:'b4744982aa5f351a879de28196d57086baa6d5108b353891a9f39aed33c7a518',
-  game:'18e9bb5c54aba9854f063407de82564bc7cf5368a512d6a0df5e7a6a17747a46',
-  version:'9011c73abc99607ec9143f0d1fb9b65c8a980c97e14314743aa611e51626ea3b',
+  game:'aa32c1d5787777571d49b593b88e3ec20b5d2a91ffdde1ef7651f1282c1cd53e',
+  version:'6243ffe646046b40a9daf2c14190298afb61c841b9bda2b405ec1d0094cd83f4',
   cards:'f82fe887a83c95eda693b94be44ce11a70332874f027b0828d8490e6881d106b',
   i18n:'268ccce14f97d2a031c428bcf74e89000ea87a47cfc8c3ebeb032f70b91a560d'
 });
