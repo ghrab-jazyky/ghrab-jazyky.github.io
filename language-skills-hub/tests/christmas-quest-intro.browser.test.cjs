@@ -124,6 +124,11 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.ok(await page.locator('#travel').evaluate(onScreen));
    await page.locator('#travel').tap();
    await page.locator('#scene').waitFor();
+   const german=new URL(gameUrl);
+   german.searchParams.set('lang','de');
+   await page.goto(german.href,{waitUntil:'domcontentloaded'});
+   await page.locator('#begin').waitFor();
+   assert.ok(await page.locator('#begin').evaluate(onScreen));
   });
 
   await scenario('guest, direct player URL, no video requests',{},async({page,requests})=>{
