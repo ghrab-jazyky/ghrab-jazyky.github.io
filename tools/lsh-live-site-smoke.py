@@ -224,6 +224,7 @@ def check_christmas_quest(probe, approved, attempt):
     cq_bytes=get('/language-skills-hub/'+cq['relative']+'?verify='+str(attempt))
     assert hashlib.sha256(cq_bytes).hexdigest()==release['contentHashes']['cl-christmas-quest']
     assert b'data-cq-access="locked"' in cq_bytes and b'cqGatedRuntime' in cq_bytes
+    assert b'id="cqSessionBootstrap"' in cq_bytes or b'id="cqDeveloperGate"' in cq_bytes
     assert 'cl-christmas-quest' in catalog_i18n['entries']
 
 

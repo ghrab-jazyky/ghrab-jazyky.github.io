@@ -98,7 +98,9 @@ for(const p of referenceRuntime){
   assert.deepEqual(read(src+p),pinnedBytes(approvedAuditCommit,src+p),'RA10 exact reviewed card');
  }else{
   const live=p==='data/cards.json'?crisis.historicalCards(read(src+p)):read(src+p);
-  assert.equal(sha(live),sha(pinnedBytes(referenceRuntimeCommit,src+p)),'RA09 reference runtime pin mismatch: '+p);
+  const historical=sha(pinnedBytes(referenceRuntimeCommit,src+p));
+  const publicPin={'assets/hub.js':cqIntro.publicRelease.hub,'index.html':cqIntro.publicRelease.catalog}[p];
+  assert.ok([historical,publicPin].includes(sha(live)),'RA09 reference runtime pin mismatch: '+p);
  }
 }
 // F3/F4.2 was a historical additive-bank revision, not the current approved

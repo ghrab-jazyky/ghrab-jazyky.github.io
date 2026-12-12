@@ -16,7 +16,10 @@ test('CQ R9: exact forward pair, unchanged historical payloads and protected cur
    a.equal(read(p),cp.execFileSync('git',['show','0077c141e01466b5799a510c81f4a9a6c142a125:'+p],{cwd:root,encoding:'utf8'}),p+' successor bytes');
   }else if(p===crisis.files.cards)a.equal(crisis.historicalCards(read(p)).toString('utf8'),at(p),p);
   else if(p===crisis.files.i18n)a.equal(crisis.historicalI18n(read(p)).toString('utf8'),at(p),p);
-  else a.equal(read(p),at(p),p);
+  else if(p==='language-skills-hub/assets/hub.js'){
+   const publicPin=require('../../tools/cq-intro-release.cjs').publicRelease.hub;
+   a.ok([C.sha(at(p)),publicPin].includes(C.sha(read(p))),p+' exact historical or public catalog');
+  }else a.equal(read(p),at(p),p);
  }
 });
 test('CQ R9: fail closed on historical, altered, coordinated repin and stale or unrelated manifest changes',()=>{
