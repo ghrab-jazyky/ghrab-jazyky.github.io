@@ -963,7 +963,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
 
   for(const passport of [false,true]){
    await scenario('Australia completion opens Ethiopia '+(passport?'from the passport':'directly'),{
-    reducedMotion:'reduce',viewport:passport?{width:390,height:844}:{width:844,height:390},hasTouch:true
+    reducedMotion:'reduce',viewport:passport?{width:360,height:780}:{width:844,height:390},hasTouch:true
    },async({page,unlock})=>{
     await unlock();
     await page.evaluate(key=>{
@@ -998,6 +998,12 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
        return top>=0&&bottom<=innerHeight+1;
       }),selector+' fits landscape');
      }
+    }else{
+     assert.ok(await game.locator('#game').evaluate(canvas=>{
+      const field=canvas.getBoundingClientRect();
+      const stage=canvas.closest('.stage').getBoundingClientRect();
+      return field.left>=stage.left&&field.right<=stage.right;
+     }),'the whole field fits narrow portrait');
     }
     assert.equal(await onward.isVisible(),false);
     // Finish the last round through the normal shot and completion handlers.
