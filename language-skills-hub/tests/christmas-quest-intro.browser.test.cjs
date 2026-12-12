@@ -433,6 +433,11 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      assert.equal(await icon.getAttribute('aria-label'),'Expand scene',id);
      const bounds=await icon.boundingBox();
      assert.ok(bounds.width>=44&&bounds.height>=44,id+' usable tap target');
+     if(height===390){
+      const scene=await page.locator(frame).boundingBox();
+      assert.ok(scene.y>=0&&scene.y+scene.height<=height+1,id+' scene fits before expanding');
+      if(id==='IS')assert.ok(await page.locator('.camera-controls').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+     }
 
      const nativeAvailable=await page.evaluate(()=>document.fullscreenEnabled);
      const nativeTrial=!touch&&id==='IS'&&nativeAvailable&&name==='chromium';
@@ -943,7 +948,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
 
   for(const passport of [false,true]){
    await scenario('Australia completion opens Ethiopia '+(passport?'from the passport':'directly'),{
-    reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
+    reducedMotion:'reduce',viewport:passport?{width:390,height:844}:{width:844,height:390},hasTouch:true
    },async({page,unlock})=>{
     await unlock();
     await page.evaluate(key=>{
@@ -971,6 +976,14 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await game.locator('#action').tap();
     const child=await (await page.locator('#auArcade').elementHandle()).contentFrame();
     await child.waitForFunction(()=>phase==='play'&&AU_BRIDGE.canStart());
+    if(!passport){
+     for(const selector of ['#game','#pause','#swap']){
+      assert.ok(await game.locator(selector).evaluate(el=>{
+       const {top,bottom}=el.getBoundingClientRect();
+       return top>=0&&bottom<=innerHeight+1;
+      }),selector+' fits landscape');
+     }
+    }
     assert.equal(await onward.isVisible(),false);
     // Finish the last round through the normal shot and completion handlers.
     await child.evaluate(()=>{
