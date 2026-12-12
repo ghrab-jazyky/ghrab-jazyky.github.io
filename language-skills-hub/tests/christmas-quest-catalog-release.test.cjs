@@ -16,7 +16,7 @@ test('Christmas Quest registered as second isolated interactive game; existing c
  const html=read(e.relative).toString('utf8');assert.match(html,/data-lsh-topic-id="cl-christmas-quest"/);assert.match(html,/lsh\.cq\.progress\.v2/);assert.match(html,/connect-src 'none'/);
  const hub=read('assets/hub.js').toString('utf8'),lock=read('assets/temporary-test-lock.js').toString('utf8');
  assert.match(hub,/cs:'Interaktivní hra'/);
- assert.match(hub,/isChristmasPreview/);assert.match(hub,/share\.disabled=true/);
+ assert.doesNotMatch(hub,/isChristmasPreview/);assert.match(hub,/share\.addEventListener/);
  assert.match(lock,/christmas\?'Christmas Quest je zatím ve vývoji'/);
  assert.match(html,/data-cq-access="locked"/);assert.match(html,/type="application\/x-cq-gated" id="cqGatedRuntime"/);
  const script=html.match(/<script type="application\/x-cq-gated" id="cqGatedRuntime">([\s\S]*?)<\/script>/)[1];
@@ -25,6 +25,6 @@ test('Christmas Quest registered as second isolated interactive game; existing c
  CQ9.assertLive();
  assert.match(html,/lsh\.cq\.progress\.v3/);
  assert.ok(CQ9.policy(html).includes(CQ9.token(script)));
- assert.match(html,/lsh:temporary-test-lock:developer:v1/);assert.doesNotMatch(html.slice(0,html.indexOf('<title>')),/unsafe-inline|unsafe-eval/);
+ assert.doesNotMatch(html,/lsh:temporary-test-lock:developer:v1/);assert.match(html,/id="cqSessionBootstrap"/);assert.doesNotMatch(html.slice(0,html.indexOf('<title>')),/unsafe-inline|unsafe-eval/);
  assert.equal(cards.gradedTestsEnabled,false);assert.equal(version.gradedTestsEnabled,false);assert.equal(version.officialGradesEnabled,false);
 });

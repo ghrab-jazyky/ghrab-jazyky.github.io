@@ -13,8 +13,7 @@ test('Launch candidate is dormant, independently gated and uses exact original L
  a.match(app,/CQ_PREVIEW_KEY='lsh:cq-launch-preview:v1'/);
  a.match(app,/preview\?CQ_PREVIEW_KEY:CQ_STORAGE_KEY/);
  a.match(app,/if\(!preview\)timer=global\.setTimeout/);
- a.match(hub,/function isChristmasPreview\(e\)\{return e\.id==='cl-christmas-quest'\}/,'Developer lock remains active');
- a.match(hub,/LSHWhatsNew\.offerInitial\(goToChooser\)/,'No public-release capability supplied by locked catalog');
+ a.match(hub,/LSHWhatsNew\.offerInitial\(goToChooser\)/,'No seasonal invitation capability supplied by the catalog');
  const original=game.match(/"assets\/lumi-elf\.webp":"data:image\/webp;base64,([A-Za-z0-9+/=]+)"/);
  a.ok(original);a.deepEqual(fs.readFileSync(path.join(root,'assets/cq-launch-lumi.webp')),Buffer.from(original[1],'base64'));
  a.match(read('assets/whats-new.css'),/dialog\.cq-launch-dialog/);

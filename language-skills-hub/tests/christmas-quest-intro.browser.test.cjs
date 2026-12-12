@@ -53,7 +53,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
  // The full WebKit matrix can exceed eight minutes on CI.
  // Per-action and per-navigation deadlines still apply to every scenario.
  const suiteTimeout=name==='webkit'?12*60_000:4*60_000;
- test('CQ cinematic intro through the real developer gate in '+name,{timeout:suiteTimeout},async t=>{
+ test('CQ cinematic intro through the real session bootstrap in '+name,{timeout:suiteTimeout},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
   const key=path.join(dir,'key.pem'),cert=path.join(dir,'cert.pem');
@@ -80,9 +80,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      if(/content security policy|violates the following/i.test(message.text()))errors.push(message.text());
     });
     const pass=()=>page.locator('#atlas').waitFor();
-    const unlock=async()=>{
-     await page.goto(origin+'/control');
-     await page.evaluate(key=>localStorage.setItem(key,'enabled'),gate);
+    const loadGame=async()=>{
      await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
      await page.locator('#intro #begin').waitFor();
     };
@@ -92,7 +90,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      await frame.locator('#start-sound').waitFor();
      return frame;
     };
-    await exercise({context,page,requests,unlock,open,pass});
+    await exercise({context,page,requests,loadGame,open,pass});
     assert.deepEqual(errors,[],label+' browser errors');
     // WebKit reports media-control resources as same-origin blob URLs.
     const external=requests.filter(url=>!url.startsWith(origin+'/')&&!url.startsWith('blob:'+origin+'/')&&!/^(about|data):/.test(url));
@@ -103,8 +101,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
 
   await scenario('guest, direct player URL, no video requests',{},async({page,requests})=>{
    await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
-   await page.locator('#cqDeveloperNotice').waitFor();
-   assert.equal(await page.evaluate(()=>typeof window.CQ),'undefined');
+   await page.locator('#intro #begin').waitFor();
+   assert.equal(await page.locator('html').getAttribute('data-cq-access'),'public');
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),gate),null);
    assert.equal(await page.locator(frameSelector).count(),0);
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
    await page.goto(origin+'/'+files.player);
@@ -113,26 +112,26 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   });
   await scenario('JavaScript disabled', {javaScriptEnabled:false},async({page,requests})=>{
    await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
-   await page.locator('#cqDeveloperNotice').waitFor();
+   await page.locator('#cqSessionNotice').waitFor();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
   await scenario('storage unavailable',{},async({context,page,requests})=>{
    await context.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('Storage disabled')}})});
    await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
-   await page.locator('#cqDeveloperNotice').waitFor();
-   assert.equal(await page.evaluate(()=>typeof window.CQ),'undefined');
+   await page.locator('html[data-cq-session="storage"] #cqSessionNotice').waitFor();
+   assert.equal(await page.locator('#main').isVisible(),false);
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
 
   for(const enabled of [true,false]){
-   await scenario('Aurora Iceland music and effects '+(enabled?'on':'off'),{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+   await scenario('Aurora Iceland music and effects '+(enabled?'on':'off'),{reducedMotion:'reduce'},async({page,requests,loadGame})=>{
     await page.addInitScript(()=>{
      window.auroraPlayed=[];
      document.addEventListener('playing',event=>{
       if(event.target instanceof HTMLAudioElement)window.auroraPlayed.push(event.target.currentSrc.split('/').at(-1));
      },true);
     });
-    await unlock();
+    await loadGame();
     await page.evaluate(({key,enabled})=>{
      const core=window.CQ,save=core.fresh(42);
      save.currentCountry='IS';
@@ -178,7 +177,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
-  await scenario('Mexico stamp plays once when the new passport entry opens',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
+  await scenario('Mexico stamp plays once when the new passport entry opens',{reducedMotion:'reduce'},async({page,requests,loadGame})=>{
    await page.addInitScript(()=>{
     window.mexicoRewardSounds=[];
     document.addEventListener('playing',event=>{
@@ -188,7 +187,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      });
     },true);
    });
-   await unlock();
+   await loadGame();
    await page.evaluate(key=>{
     const core=window.CQ,save=core.fresh(42),rules=core.rules('MX');
     const checkpoint=rules.initial(777);
@@ -258,8 +257,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.reload();
   }
 
-  await scenario('1280×500 audible, keyboard, atlas and replay without changing progress',{viewport:{width:1280,height:500}},async({page,requests,unlock,open,pass})=>{
-   await unlock();
+  await scenario('1280×500 audible, keyboard, atlas and replay without changing progress',{viewport:{width:1280,height:500}},async({page,requests,loadGame,open,pass})=>{
+   await loadGame();
    const frame=await open();
    const film=frame.locator('#film'),playWithSound=frame.locator('#start-sound');
    assert.equal(await film.evaluate(video=>video.paused&&video.muted),true);
@@ -318,8 +317,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   });
 
   for(const [label,width,height] of [['phone portrait',390,844],['phone landscape',844,390],['tablet portrait',768,1024]]){
-   await scenario(label+' muted, pause, resume and skip',{viewport:{width,height},hasTouch:true},async({page,requests,unlock,open,pass})=>{
-    await unlock();
+   await scenario(label+' muted, pause, resume and skip',{viewport:{width,height},hasTouch:true},async({page,requests,loadGame,open,pass})=>{
+    await loadGame();
     if(label==='phone portrait')await seedGameSound(page,true,true);
     const frame=await open(),film=frame.locator('#film');
     await frame.locator('#start-muted').tap();
@@ -338,8 +337,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
-  await scenario('preflight skip preserves sound settings without downloading video',{},async({page,requests,unlock,open,pass})=>{
-   await unlock();
+  await scenario('preflight skip preserves sound settings without downloading video',{},async({page,requests,loadGame,open,pass})=>{
+   await loadGame();
    await seedGameSound(page,true,false);
    const frame=await open();
    await frame.locator('#gate-skip').click();
@@ -347,29 +346,29 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await checkGameSound(page,true,false);
    assert.ok(requests.every(url=>!/\.(mp4|webm)$/.test(url)));
   });
-  await scenario('missing media falls back while retaining the sound choice',{},async({context,page,unlock,open,pass})=>{
+  await scenario('missing media falls back while retaining the sound choice',{},async({context,page,loadGame,open,pass})=>{
    await context.route(/intro-v1\.2\.(mp4|webm)(\?|$)/,route=>route.fulfill({status:404}));
-   await unlock();
+   await loadGame();
    const frame=await open();
    await frame.locator('#start-sound').click();
    await pass();
    await checkGameSound(page,true,true);
    assert.equal(await page.locator('#cqAtlasJingle').count(),0);
   });
-  await scenario('missing player fallback',{},async({context,page,unlock,pass})=>{
+  await scenario('missing player fallback',{},async({context,page,loadGame,pass})=>{
    await context.route(/intro-v1\.2\.html(\?|$)/,route=>route.fulfill({status:404}));
-   await unlock();
+   await loadGame();
    await page.locator('#intro #begin').click();
    await pass();
   });
-  await scenario('reduced motion goes directly to the atlas',{reducedMotion:'reduce'},async({page,requests,unlock,pass})=>{
-   await unlock();
+  await scenario('reduced motion goes directly to the atlas',{reducedMotion:'reduce'},async({page,requests,loadGame,pass})=>{
+   await loadGame();
    await page.locator('#intro #begin').click();
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
-  await scenario('vocabulary stays readable without shared storage',{reducedMotion:'reduce'},async({page,unlock,pass})=>{
-   await unlock();
+  await scenario('vocabulary stays readable without shared storage',{reducedMotion:'reduce'},async({page,loadGame,pass})=>{
+   await loadGame();
    await page.locator('#intro #begin').click();
    await pass();
    assert.equal(await page.locator('.statusbar [data-t="edition"]').textContent(),'Christmas Quest');
@@ -385,12 +384,12 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   });
   await scenario('reset stays in settings and unsupported fullscreen stays hidden',{
    viewport:{width:360,height:780},reducedMotion:'reduce'
-  },async({page,unlock,pass})=>{
+  },async({page,loadGame,pass})=>{
    await page.addInitScript(()=>{
     Object.defineProperty(Element.prototype,'requestFullscreen',{value:undefined});
     Object.defineProperty(Element.prototype,'webkitRequestFullscreen',{value:undefined});
    });
-   await unlock();
+   await loadGame();
    await page.locator('#intro #begin').click();
    await pass();
    assert.equal(await page.locator('#fullscreenToggle').isVisible(),false);
@@ -401,8 +400,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#intro #begin').waitFor();
    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).visitedIntro,progress),false);
   });
-  await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,unlock})=>{
-   await unlock();
+  await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,loadGame})=>{
+   await loadGame();
    await page.evaluate(key=>{
     const core=window.CQ,save=core.fresh(42);
     save.currentCountry='MX';
@@ -437,8 +436,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   // Reuse the production gate and real chapter mounts so camera, pixel hit areas,
   // focus and the saved campaign are exercised together.
   for(const [width,height,touch] of [[1440,900,false],[390,844,true],[844,390,true]]){
-   await scenario('scene view at '+width+'×'+height,{viewport:{width,height},hasTouch:touch,reducedMotion:'reduce'},async({page,unlock})=>{
-    await unlock();
+   await scenario('scene view at '+width+'×'+height,{viewport:{width,height},hasTouch:touch,reducedMotion:'reduce'},async({page,loadGame})=>{
+    await loadGame();
     const chapters=[
      {id:'IS',frame:'#sceneFrame',button:'#sceneExpand',clues:'#sceneToolsToggle',hint:'.investigation'},
      {id:'MX',frame:'#mxScene',button:'#mxFocus',clues:'#mxClues',hint:'#mxSide'},
@@ -525,8 +524,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   }
 
   for(const [width,height,touch] of [[1440,900,false],[390,844,true]]){
-   await scenario('current instructions at '+width+'×'+height,{viewport:{width,height},hasTouch:touch,reducedMotion:'reduce'},async({page,unlock})=>{
-    await unlock();
+   await scenario('current instructions at '+width+'×'+height,{viewport:{width,height},hasTouch:touch,reducedMotion:'reduce'},async({page,loadGame})=>{
+    await loadGame();
     const press=locator=>touch?locator.tap():locator.click();
     async function enter(id,pair=false,trailCount=3){
      const expected=await page.evaluate(({key,id,pair,trailCount})=>{
@@ -691,7 +690,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.ok((await page.locator('#cultureBody').innerText()).trim().length>0);
    assert.equal(await page.locator('#cqParolAtlas').isVisible(),false);
   }
-  await scenario('the third lamp opens the Philippines journal and its stamp before the film',{},async({page,requests,unlock})=>{
+  await scenario('the third lamp opens the Philippines journal and its stamp before the film',{},async({page,requests,loadGame})=>{
    await page.addInitScript(()=>{
     window.parolStampPlayed=[];
     document.addEventListener('playing',event=>{
@@ -700,7 +699,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      }
     },true);
    });
-   await unlock();
+   await loadGame();
    const design=await seedParol(page,true);
    await finishPhilippines(page);
    assert.equal(requests.some(parolMedia),false);
@@ -718,17 +717,17 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await page.locator('audio[src$="S05_razitko.mp3"]').count(),0);
    assert.deepEqual(await page.evaluate(()=>window.parolStampPlayed),[true]);
   });
-  await scenario('the parol transition skips media under reduced motion',{reducedMotion:'reduce'},async({page,requests,unlock})=>{
-   await unlock();
+  await scenario('the parol transition skips media under reduced motion',{reducedMotion:'reduce'},async({page,requests,loadGame})=>{
+   await loadGame();
    const design=await seedParol(page);
    await finishPhilippines(page);
    await page.locator('#passTravel').press('Enter');
    await assertColombia(page,design);
    assert.equal(requests.some(parolMedia),false);
   });
-  await scenario('unavailable parol media still selects Colombia',{},async({context,page,unlock})=>{
+  await scenario('unavailable parol media still selects Colombia',{},async({context,page,loadGame})=>{
    await context.route(/parol-atlas-v1\.(mp4|webm)$/,route=>route.fulfill({status:404}));
-   await unlock();
+   await loadGame();
    const design=await seedParol(page);
    await finishPhilippines(page);
    await page.locator('#passTravel').press('Enter');
@@ -753,8 +752,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    return checkpoint;
   }
   for(const mode of ['solo','pair']){
-   await scenario('Colombia keeps the route and restarts the district in '+mode,{reducedMotion:'reduce'},async({page,unlock})=>{
-    await unlock();
+   await scenario('Colombia keeps the route and restarts the district in '+mode,{reducedMotion:'reduce'},async({page,loadGame})=>{
+    await loadGame();
     const checkpoint=await seedColombia(page,mode,1,1);
 
     const game=page.frameLocator('#coArcade');
@@ -819,8 +818,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
    await scenario('Colombia centers the completion dialog at '+viewport.width+'×'+viewport.height,{
     reducedMotion:'reduce',viewport
-   },async({page,unlock})=>{
-    await unlock();
+   },async({page,loadGame})=>{
+    await loadGame();
     await seedColombia(page,'solo',2,2);
     const game=page.frameLocator('#coArcade');
     const child=await (await page.locator('#coArcade').elementHandle()).contentFrame();
@@ -886,8 +885,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   }
   await scenario('Ethiopia opens the maze from its intro and accepts an out-of-order fragment',{
    reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
-  },async({page,unlock})=>{
-   await unlock();
+  },async({page,loadGame})=>{
+   await loadGame();
    await page.evaluate(key=>{
     const save=CQ.fresh(42);
     save.visitedIntro=true;
@@ -924,8 +923,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await game.locator('#count').innerText(),'1 / 3');
   });
   const finaleMedia=url=>/finale-v1\.(?:mp4|webm)$/.test(url);
-  await scenario('the eighth artifact opens the film without a second navigation click',{},async({page,requests,unlock})=>{
-   await unlock();
+  await scenario('the eighth artifact opens the film without a second navigation click',{},async({page,requests,loadGame})=>{
+   await loadGame();
    const lastRound=await seedCompletedFinale(page,false,true);
    await page.evaluate(()=>window.addEventListener('message',event=>{
     const child=document.querySelector('#etArcade');
@@ -944,8 +943,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#cqFinaleContinue').click();
    assert.equal(await page.locator('#grandArtifacts li').count(),8);
   });
-  await scenario('finale autoplays, ends at the collection and can replay without rewriting the save',{},async({page,requests,unlock})=>{
-   await unlock();
+  await scenario('finale autoplays, ends at the collection and can replay without rewriting the save',{},async({page,requests,loadGame})=>{
+   await loadGame();
    assert.equal(requests.some(finaleMedia),false);
    await seedCompletedFinale(page);
    const modal=page.locator('#cqFinaleFilm'),film=page.locator('#cqFinaleVideo');
@@ -966,17 +965,17 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   });
   await scenario('mobile finale skip and missing media preserve the collection',{
    viewport:{width:390,height:844},hasTouch:true
-  },async({context,page,unlock})=>{
+  },async({context,page,loadGame})=>{
    await context.route(/finale-v1\.(mp4|webm)$/,route=>route.fulfill({status:404}));
-   await unlock();
+   await loadGame();
    await seedCompletedFinale(page);
    await page.getByText('The closing film is unavailable.',{exact:false}).waitFor();
    await page.locator('#cqFinaleContinue').tap();
    await page.locator('#cqFinaleFilm').waitFor({state:'hidden'});
    assert.equal(await page.locator('#grandArtifacts li').count(),8);
   });
-  await scenario('previously completed expedition goes directly to keepsakes',{},async({page,requests,unlock})=>{
-   await unlock();
+  await scenario('previously completed expedition goes directly to keepsakes',{},async({page,requests,loadGame})=>{
+   await loadGame();
    await seedCompletedFinale(page,true);
    await page.locator('#grandArtifacts li').first().waitFor();
    assert.equal(await page.locator('#cqFinaleFilm').isVisible(),false);
@@ -986,8 +985,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   for(const passport of [false,true]){
    await scenario('Australia completion opens Ethiopia '+(passport?'from the passport':'directly'),{
     reducedMotion:'reduce',viewport:passport?{width:360,height:780}:{width:844,height:390},hasTouch:true
-   },async({page,unlock})=>{
-    await unlock();
+   },async({page,loadGame})=>{
+    await loadGame();
     await page.evaluate(key=>{
      const save=CQ.fresh(42);
      save.currentCountry='AU';
@@ -1063,7 +1062,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
   for(const replay of [false,true]){
    await scenario(replay?'Japan replay preserves the Australia checkpoint':'first Japan completion opens Australia',{
     reducedMotion:'reduce',viewport:{width:390,height:844},hasTouch:true
-   },async({page,unlock})=>{
+   },async({page,loadGame})=>{
     const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/cq-jp5b-completed-pair.json'),'utf8'));
     fixture.checkpoints.JP.rounds.pop();
     fixture.currentCountry='JP';
@@ -1071,7 +1070,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      fixture.completed=fixture.completed.filter(id=>id!=='JP');
      fixture.artifacts=fixture.artifacts.filter(item=>item.countryId!=='JP');
     }
-    await unlock();
+    await loadGame();
     const previousAU=await page.evaluate(({fixture,key,replay})=>{
      const saved=CQ.sanitize(fixture);
      const au=replay?{...CQ.rules('AU').initial(12345),started:true}:null;
@@ -1121,20 +1120,18 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
-  await scenario('revocation closes player and preserves the save',{},async({context,page,unlock,open})=>{
-   await unlock();
+  await scenario('developer preview opt-out leaves public playback and save intact',{},async({context,page,loadGame,open})=>{
+   await loadGame();
    const frame=await open();
    await frame.locator('#start-muted').click();
    await frame.locator('main[data-state=playing]').waitFor();
    const saved=await page.evaluate(key=>localStorage.getItem(key),progress);
    const other=await context.newPage();
    await other.goto(origin+'/control');
-   await Promise.all([
-    page.waitForEvent('domcontentloaded',{timeout:30000}),
-    other.evaluate(key=>localStorage.removeItem(key),gate)
-   ]);
-   await page.locator('#cqDeveloperNotice').waitFor();
-   assert.equal(await page.locator(frameSelector).count(),0);
+   await other.evaluate(key=>localStorage.setItem(key,'enabled'),gate);
+   await other.evaluate(key=>localStorage.removeItem(key),gate);
+   await frame.locator('main[data-state=playing]').waitFor();
+   assert.equal(await page.locator('html').getAttribute('data-cq-access'),'public');
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),progress),saved);
   });
  });

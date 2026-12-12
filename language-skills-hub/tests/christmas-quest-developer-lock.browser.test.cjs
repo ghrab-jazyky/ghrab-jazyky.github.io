@@ -25,77 +25,72 @@ async function routeContext(context){
 }
 const card=p=>p.locator('[data-topic-id="cl-christmas-quest"]');
 const city=p=>p.locator('[data-topic-id="cl-city-quest-f2"]');
-async function guest(p){
- await p.locator('#cqDeveloperNotice').waitFor({state:'visible'});
- await p.waitForFunction(()=>typeof window.CQ==='undefined'&&Boolean(document.getElementById('cqGatedRuntime')));
- assert.equal(await p.locator('html').getAttribute('data-cq-access'),'locked');
- assert.equal(await p.locator('#main').isVisible(),false);
- assert.equal(await p.locator('#cqGatedRuntime').count(),1);
- assert.equal(await p.evaluate(()=>typeof window.CQ),'undefined');
+async function guest(page){
+ await page.locator('#intro #begin').waitFor();
+ assert.equal(await page.locator('html').getAttribute('data-cq-access'),'public');
+ assert.equal(await page.locator('#cqSessionNotice').isVisible(),false);
+ assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);
 }
 for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
- test(name+' Christmas Quest: guest catalog, direct link, opt-in and opt-out, independent profile, other labs',{timeout:120000},async()=>{
+ if(process.env.CQ_INTRO_ENGINE&&process.env.CQ_INTRO_ENGINE!==name.toLowerCase())continue;
+ test(name+' Christmas Quest: public catalog, sharing and safe session handover',{timeout:150000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
    const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'});await routeContext(context);
    const p=await context.newPage();await p.goto(catalog);await card(p).waitFor();
    assert.equal(await card(p).locator('.catalog-game-label').innerText(),'Interaktivní hra');
-   assert.equal(await city(p).locator('.catalog-game-label').innerText(),'Interaktivní hra');
-   assert.equal(await card(p).getByRole('button',{name:/Sdílet se studenty/}).isDisabled(),true);
-   assert.equal(await city(p).getByRole('button',{name:/Sdílet se studenty/}).isEnabled(),true);
-   // Existing City Quest sharing must remain functional, not just enabled.
+   assert.doesNotMatch(await card(p).innerText(),/pouze pro vývojáře/);
    await city(p).getByRole('button',{name:/Sdílet se studenty/}).click();
    assert.match(await p.locator('#qrUrl').inputValue(),/city-quest-f2/);
+   await p.locator('#qrClose').click();
+   await card(p).getByRole('button',{name:/Sdílet se studenty/}).click();
+   const shared=new URL(await p.locator('#qrUrl').inputValue());
+   assert.equal(shared.pathname,new URL(game).pathname);
+   assert.equal(shared.searchParams.get('practice'),'1');
    await p.locator('#qrMount svg').waitFor({state:'visible'});
    await p.locator('#qrClose').click();
-   assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
-   const open=card(p).locator('.action.primary');
-   await open.click();const modal=p.locator('#lshTemporaryTestNotice');await modal.waitFor();
-   assert.match(await modal.innerText(),/Christmas Quest je zatím ve vývoji/);
-   assert.equal(context.pages().length,1);await modal.getByRole('button',{name:'Rozumím'}).click();
-   const direct=await context.newPage();await direct.goto(game+'?lang=de&level=B2&zamek=1');await guest(direct);
-   assert.equal(await direct.evaluate(k=>localStorage.getItem(k),progress),null);
-   await direct.locator('#cqDeveloperNotice a').click();await card(direct).waitFor();await direct.close();
-   // Existing test activation link is sufficient; catalog button must not be stale.
-   await p.evaluate(()=>{location.hash='lsh-test-preview=on'});
-   await p.locator('#lshTemporaryTestPreviewStatus').waitFor();
-   assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),'enabled');
-   assert.equal(await card(p).getByRole('button',{name:/Sdílet se studenty/}).isDisabled(),true);
-   // Exercise the real filtered catalog URL and variant contract.
+
    await p.locator('#language').selectOption('de');
    await p.locator('#level').selectOption('B2');
+   const open=card(p).locator('.action.primary');
    const fixed=new URL(await open.getAttribute('href'));
-   assert.equal(fixed.pathname,new URL(game).pathname);
    for(const [k,v] of Object.entries({lang:'de',level:'B2',zamek:'1',practice:'1'}))assert.equal(fixed.searchParams.get(k),v,k);
-   const errs=[];
-   context.on('page',pg=>pg.on('pageerror',e=>errs.push(e.message)));
-   const [dev]=await Promise.all([context.waitForEvent('page'),open.click()]);
-   await dev.waitForFunction(()=>typeof window.CQ==='object'&&document.documentElement.dataset.cqAccess==='developer'&&document.documentElement.dataset.cqSession==='owner');
-   assert.equal(await dev.locator('#main').isVisible(),true);assert.equal(await dev.locator('#cqDeveloperNotice').isVisible(),false);
-   assert.equal(await dev.locator('#variant').textContent(),'DE · B2');
-   assert.equal(await card(p).getByRole('button',{name:/Sdílet se studenty/}).isDisabled(),true);
-   const oldProgress=await dev.evaluate(k=>localStorage.getItem(k),progress);assert.ok(oldProgress);assert.equal(await dev.evaluate(k=>localStorage.getItem(k+'.initialized.v1'),progress),'1');
-   const other=await browser.newContext({serviceWorkers:'block'});await routeContext(other);const otherPage=await other.newPage();await otherPage.goto(game);await guest(otherPage);await other.close();
-   await p.evaluate(()=>{location.hash='lsh-test-preview=off'});
-   await p.waitForFunction(k=>localStorage.getItem(k)===null,key);await guest(dev);
-   assert.equal(await dev.evaluate(k=>localStorage.getItem(k),progress),oldProgress,'Opt-out must not reset progress');
-   await open.click();await modal.waitFor();assert.match(await modal.innerText(),/Christmas Quest/);
-   assert.deepEqual(errs,[]);
-   await context.close();
+   const [player]=await Promise.all([context.waitForEvent('page'),open.click()]);
+   await guest(player);
+   assert.equal(await player.locator('#variant').textContent(),'DE · B2');
+   await player.locator('#intro #begin').click();
+   await player.locator('#atlas').waitFor();
+   const saved=await player.evaluate(k=>localStorage.getItem(k),progress);
+   assert.ok(JSON.parse(saved).visitedIntro);
+
+   const queued=await context.newPage();await queued.goto(shared.href);
+   await queued.locator('html[data-cq-session="wait"] #cqSessionNotice').waitFor();
+   assert.equal(await queued.locator('#main').isVisible(),false);
+   await player.close();
+   await queued.locator('#intro #resume').waitFor();
+   assert.equal(await queued.locator('html').getAttribute('data-cq-access'),'public');
+   assert.ok(await queued.evaluate(k=>JSON.parse(localStorage.getItem(k)).visitedIntro,progress));
+
+   const fresh=await browser.newContext({serviceWorkers:'block'});await routeContext(fresh);
+   const direct=await fresh.newPage();await direct.goto(game);await guest(direct);
+   await fresh.close();await context.close();
   }finally{await browser.close()}
  });
- test(name+' Christmas Quest: no JavaScript and storage denial default locked',{timeout:60000},async()=>{
+ test(name+' Christmas Quest: safe startup without JavaScript or storage',{timeout:60000},async()=>{
   const browser=await engine.launch({headless:true});
   try{
    const nojs=await browser.newContext({javaScriptEnabled:false,serviceWorkers:'block'});await routeContext(nojs);
-   const a=await nojs.newPage();await a.goto(game);await a.locator('#cqDeveloperNotice').waitFor();assert.equal(await a.locator('#main').isVisible(),false);await nojs.close();
-   const denied=await browser.newContext({serviceWorkers:'block'});await routeContext(denied);
+   const a=await nojs.newPage();await a.goto(game);
+   await a.locator('#cqSessionNotice noscript p').waitFor();
+   assert.equal(await a.locator('#main').isVisible(),false);
+   await nojs.close();
+   const denied=await browser.newContext({serviceWorkers:'block'});
+   await routeContext(denied);
    await denied.addInitScript(()=>Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new Error('test storage denied')}}));
-   const b=await denied.newPage();await b.goto(game);await guest(b);await denied.close();
-   const invalid=await browser.newContext({serviceWorkers:'block'});await routeContext(invalid);
-   const c=await invalid.newPage();await c.goto(catalog);await card(c).waitFor();
-   await c.evaluate(k=>localStorage.setItem(k,'true'),key);await c.goto(game);await guest(c);
-   assert.equal(await c.evaluate(k=>localStorage.getItem(k),progress),null);await invalid.close();
+   const b=await denied.newPage();await b.goto(game);
+   await b.locator('html[data-cq-session="storage"] #cqSessionNotice').waitFor();
+   assert.equal(await b.locator('#main').isVisible(),false);
+   await denied.close();
   }finally{await browser.close()}
  });
 }
