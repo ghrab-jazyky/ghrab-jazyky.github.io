@@ -80,9 +80,11 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      if(/content security policy|violates the following/i.test(message.text()))errors.push(message.text());
     });
     const pass=()=>page.locator('#atlas').waitFor();
-    const loadGame=async()=>{
+    const loadGame=async({keepRotationPrompt=false}={})=>{
      await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
      await page.locator('#intro #begin').waitFor();
+     const rotation=page.locator('#phoneRotation[open] button');
+     if(!keepRotationPrompt&&await rotation.isVisible())await rotation.click();
     };
     const open=async()=>{
      await page.locator('#intro #begin').click();
@@ -99,34 +101,39 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    }finally{await context.close()}
   }
 
-  await scenario('phone rotation hint disappears on rotation and the atlas travel button fits', {
+  await scenario('the rotation dialog fills the phone and closes after rotating', {
    viewport:{width:375,height:667},hasTouch:true,reducedMotion:'no-preference'
   },async({page,loadGame})=>{
-   await loadGame();
-   const hint=page.locator('.phone-rotation');
+   await loadGame({keepRotationPrompt:true});
+   const hint=page.locator('#phoneRotation');
    const icon=hint.locator('.phone-rotation-icon');
    const animation=()=>icon.evaluate(el=>getComputedStyle(el,'::before').animationName);
    const onScreen=el=>el.getBoundingClientRect().bottom<=innerHeight+1;
-   assert.equal(await hint.textContent(),'Rotate your phone to landscape for more room.');
-   const coarse=await page.evaluate(()=>matchMedia('(any-pointer:coarse)').matches);
-   assert.equal(await hint.isVisible(),coarse);
-   if(coarse){
-    assert.ok(await hint.evaluate(onScreen));
+   assert.equal(await hint.locator('h2').textContent(),'Turn your phone sideways');
+   const touch=await page.evaluate(()=>navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches);
+   if(touch){
+    assert.ok(await hint.evaluate(el=>{
+     const r=el.getBoundingClientRect();
+     const title=el.querySelector('h2').getBoundingClientRect();
+     return el.matches(':modal')&&r.top===0&&r.left===0&&r.width>=innerWidth&&r.height>=innerHeight
+      &&Math.abs(title.left+title.width/2-innerWidth/2)<2;
+    }));
     assert.equal(await animation(),'cq-turn-phone');
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.equal(await animation(),'none');
    }
    await page.setViewportSize({width:667,height:375});
-   // Wait for WebKit to apply all landscape media rules after resizing.
+   await hint.waitFor({state:'hidden'});
    await page.waitForFunction(()=>{
     const start=document.querySelector('#begin');
     return matchMedia('(orientation:landscape)').matches
      &&start.getBoundingClientRect().bottom<=innerHeight+1;
    });
-   assert.equal(await hint.isVisible(),false);
    await page.locator('header.top [data-go="atlas"]').tap();
    await page.locator('#travel').waitFor();
    assert.ok(await page.locator('#travel').evaluate(onScreen));
+   assert.ok(await page.locator('#chapterList').evaluate(onScreen));
+   await page.waitForFunction(()=>document.scrollingElement.scrollHeight<=innerHeight+1);
    await page.locator('#travel').tap();
    await page.locator('#scene').waitFor();
    const german=new URL(gameUrl);
@@ -134,6 +141,22 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.goto(german.href,{waitUntil:'domcontentloaded'});
    await page.locator('#begin').waitFor();
    assert.ok(await page.locator('#begin').evaluate(onScreen));
+  });
+
+  await scenario('players can dismiss the portrait prompt and retain their choice on reload', {
+   viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'
+  },async({page,loadGame})=>{
+   await loadGame({keepRotationPrompt:true});
+   const hint=page.locator('#phoneRotation');
+   if(await hint.isVisible()){
+    await hint.getByRole('button',{name:'Continue in portrait'}).tap();
+    await hint.waitFor({state:'hidden'});
+   }
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('#begin').waitFor();
+   assert.equal(await hint.isVisible(),false);
+   await page.locator('header.top [data-go="atlas"]').tap();
+   await page.locator('#travel').waitFor();
   });
 
   await scenario('guest, direct player URL, no video requests',{},async({page,requests})=>{
@@ -503,8 +526,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
       };
      },selectors);
      assert.deepEqual(checks,{clippedOrSplit:[],crowdedControls:false,hintVisible:true},id+' '+lang);
-     if(id==='IS')
-      assert.ok(await page.locator(selectors.controls).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+     assert.ok(await page.locator(selectors.controls).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1),id+' camera should fit without scrolling');
+     if(id==='MX')assert.ok(await page.locator('#mxSide #mxAccess').count(), 'alternative controls stay in the scrollable side panel');
      const initialHint=await page.locator(selectors.feedback).textContent();
      await page.locator(selectors.hint).tap();
      assert.notEqual(await page.locator(selectors.feedback).textContent(),initialHint);
