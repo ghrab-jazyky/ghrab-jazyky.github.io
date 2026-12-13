@@ -50,9 +50,9 @@ function serve(req,res){
 
 const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
- // The full WebKit matrix can exceed eight minutes on CI.
- // Per-action and per-navigation deadlines still apply to every scenario.
- const suiteTimeout=name==='webkit'?12*60_000:4*60_000;
+ // The shared regression shard runs other browser files concurrently.
+ // Keep the dedicated workflow within its own job timeout.
+ const suiteTimeout=(name==='webkit'?(process.env.CQ_INTRO_ENGINE?12:18):4)*60_000;
  test('CQ cinematic intro through the real session bootstrap in '+name,{timeout:suiteTimeout},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -562,6 +562,97 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     }
    });
   }
+  const cameraCopy={
+   en:['Pinch with two fingers to zoom, then drag to look around.','Hold Ctrl and use the mouse wheel to zoom, then drag to look around.','Zoom buttons:','Alternative controls'],
+   es:['Pellizca con dos dedos para ampliar y arrastra para explorar.','Mantén Ctrl y usa la rueda del ratón para ampliar; arrastra para explorar.','Botones de zoom:','Controles alternativos'],
+   de:['Mit zwei Fingern zoomen, dann ziehen, um dich umzusehen.','Strg gedrückt halten und mit dem Mausrad zoomen, dann ziehen, um dich umzusehen.','Zoomtasten:','Alternative Bedienung'],
+   fr:['Écarte deux doigts pour zoomer, puis fais glisser l’image.','Maintiens Ctrl et utilise la molette pour zoomer, puis fais glisser l’image.','Boutons de zoom :','Commandes alternatives']
+  };
+  const zoomDevices=[
+   ['notebook',1366,768,false],
+   ['phone portrait',390,844,true],
+   ['phone landscape',844,390,true],
+   ['touch board',1920,1080,true]
+  ];
+  for(const [index,[device,width,height,hasTouch]] of zoomDevices.entries()){
+   const languages=hasTouch?[Object.keys(cameraCopy)[index], 'en']:Object.keys(cameraCopy);
+   await scenario('scene zoom on '+device,{viewport:{width,height},hasTouch,reducedMotion:'reduce'},async({context,page,loadGame})=>{
+    await loadGame();
+    const press=locator=>hasTouch?locator.tap():locator.click();
+    assert.equal(await page.evaluate(()=>matchMedia('(pointer: coarse)').matches),hasTouch);
+    for(const lang of languages){
+     const url=new URL(gameUrl);
+     url.searchParams.set('lang',lang);
+     for(const id of ['IS','MX']){
+      await page.evaluate(({key,id,lang})=>{
+       const save=CQ.fresh(42);
+       save.language=lang;
+       save.visitedIntro=true;
+       save.currentCountry=id;
+       save.completed=id==='MX'?['IS']:[];
+       save.artifacts=save.completed.map(countryId=>({countryId,artifactId:CQ.rules(countryId).artifactId}));
+       save.checkpoints[id]=CQ.rules(id).initial(777);
+       if(!CQ.save(localStorage,save,key))throw Error('Could not write camera fixture');
+      },{key:progress,id,lang});
+      await page.goto(url.href,{waitUntil:'domcontentloaded'});
+      const rotation=page.locator('#phoneRotation[open] button');
+      if(await rotation.isVisible())await press(rotation);
+      await press(page.locator('#intro #resume'));
+      if(id==='MX')await press(page.locator('#mxJoin'));
+      const [scene,tip,zoom,details]=(id==='IS'?
+       ['#sceneFrame','#isCameraTip','#zoomStatus','#accessAreas']:
+       ['#mxCanvas','#mxCameraTip','#mxZoom','#mxAccess']).map(selector=>page.locator(selector));
+      await tip.waitFor();
+      const [touch,mouse,buttons,section]=cameraCopy[lang];
+      assert.equal(await tip.textContent(),(hasTouch?touch:mouse)+' '+buttons+' '+section+'.');
+      assert.equal(await details.locator('summary').textContent(),section);
+      assert.equal(await details.getAttribute('open'),null);
+      const zoomLevel=async()=>parseInt(await zoom.textContent(),10);
+      assert.equal(await zoomLevel(),100);
+      if(!hasTouch){
+       const wheel=(deltaY,modifiers={})=>scene.evaluate((el,options)=>{
+        const {left,top,width,height}=el.getBoundingClientRect();
+        const event=new WheelEvent('wheel',{...options,clientX:left+width/2,clientY:top+height/2,bubbles:true,cancelable:true});
+        el.dispatchEvent(event);
+        return event.defaultPrevented;
+       },{deltaY,...modifiers});
+       assert.equal(await wheel(-120),false);
+       assert.equal(await wheel(120),false);
+       assert.equal(await wheel(-120,{shiftKey:true}),false);
+       assert.equal(await zoomLevel(),100);
+       if(lang==='en'){
+        await scene.hover();
+        const scroll=()=>window.scrollY+document.getElementById('main').scrollTop;
+        const before=await page.evaluate(scroll);
+        await page.mouse.wheel(0,120);
+        await page.waitForFunction(value=>window.scrollY+document.getElementById('main').scrollTop>value,before);
+        assert.equal(await zoomLevel(),100);
+       }
+       assert.equal(await wheel(-120,{ctrlKey:true}),true);
+       const first=await zoomLevel();
+       assert.ok(first>100);
+       assert.equal(await wheel(-120),true);
+       assert.ok(await zoomLevel()>first);
+       assert.equal(await wheel(120),true);
+       assert.equal(await zoomLevel(),first);
+      }else if(name==='chromium'&&lang==='en'){
+       await scene.scrollIntoViewIfNeeded();
+       const {x,y,width,height}=await scene.boundingBox();
+       const session=await context.newCDPSession(page);
+       const touches=spread=>[-spread,spread].map((offset,id)=>({x:Math.round(x+width/2+offset),y:Math.round(y+height/2),id}));
+       try{
+        await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:touches(25)});
+        await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:touches(70)});
+        assert.ok(await zoomLevel()>100);
+       }finally{
+        await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        await session.detach();
+       }
+      }
+     }
+    }
+   });
+  }
   await scenario('Mexico find-and-seek gives the wide scene priority',{viewport:{width:1920,height:1080},reducedMotion:'reduce'},async({page,loadGame})=>{
    await loadGame();
    await page.evaluate(key=>{
@@ -1059,7 +1150,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      else await game.locator('#fullscreen').click();
     }
     await child.waitForFunction(()=>document.body.classList.contains('immersive')&&performance.now()>=gate);
-    await game.locator('#advance').click();
+    // WebKit can stall scrolling a button into view inside this immersive iframe.
+    const activate=button=>name==='webkit'?button.press('Enter'):button.click();
+    await activate(game.locator('#advance'));
     await child.evaluate(()=>{
      const target=sites[order[2]];
      player.x=target.x;
@@ -1075,7 +1168,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     assert.ok(Math.abs(rect.x-rect.expectedX)<2,JSON.stringify(rect));
     assert.ok(Math.abs(rect.y-rect.expectedY)<2,JSON.stringify(rect));
     await child.waitForFunction(()=>performance.now()>=gate);
-    await game.getByRole('button',{name:'Passport',exact:true}).click();
+    await activate(game.getByRole('button',{name:'Passport',exact:true}));
     await page.locator('#passport[data-chapter="CO"] #earned').waitFor();
    });
   }
