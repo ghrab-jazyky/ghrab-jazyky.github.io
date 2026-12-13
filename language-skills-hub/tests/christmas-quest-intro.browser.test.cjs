@@ -947,7 +947,14 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      assert.equal(await current.textContent(),route[1]);
      const panel=game.locator('.objective');
      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-     assert.ok(await game.locator('.mapFoot').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+     assert.ok(await game.locator('#burst').evaluate(el=>{
+      const burst=el.getBoundingClientRect();
+      const board=document.getElementById('board').getBoundingClientRect();
+      const pad=document.getElementById('directionPad').getBoundingClientRect();
+      return burst.left>=0&&burst.right<=board.left&&board.right<=pad.left
+       &&burst.width>=44&&burst.height>=44&&burst.bottom<=innerHeight
+       &&Math.abs(burst.bottom-pad.bottom)<=8;
+     }), 'Glow burst and the joystick sit at opposite bottom corners without covering the maze');
      if(name==='chromium'){
       const pad=game.locator('#directionPad');
       const move=await child.evaluate(()=>{
@@ -1003,6 +1010,13 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).checkpoints.CO.lit===0,progress);
     assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).checkpoints.CO,progress),
      {...checkpoint,lit:0});
+    if(mode==='solo'){
+     await child.waitForFunction(()=>performance.now()>=gate);
+     await child.evaluate(()=>{charge=8;updateHUD()});
+     await game.locator('#burst').tap();
+     assert.equal(await game.locator('#chargeCount').textContent(),'0/8');
+     assert.ok(await child.evaluate(()=>protectUntil>worldTime));
+    }
     await page.reload();
     await page.locator('#intro #resume').click();
     if(mode==='pair'){
