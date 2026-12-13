@@ -153,11 +153,11 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.locator('#travel').tap();
    await page.locator('#scene').waitFor();
    if(nativeTrial){
-    assert.ok(await page.locator('.camera-controls').evaluate(onScreen));
+    assert.ok(await page.locator('#sceneFrame').evaluate(onScreen));
     await fullscreen.tap();
     await page.waitForFunction(()=>!document.fullscreenElement);
     assert.equal(await fullscreen.getAttribute('aria-pressed'),'false');
-    assert.ok(await page.locator('.camera-controls').evaluate(onScreen));
+    assert.ok(await page.locator('#sceneFrame').evaluate(onScreen));
    }
    const german=new URL(gameUrl);
    german.searchParams.set('lang','de');
@@ -518,23 +518,19 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      if(id==='MX')await page.locator('#mxJoin').tap();
      const selectors=id==='IS'?{
       controls:'.camera-controls',zoom:'#zoomStatus',steps:'.case-progress .chapter b',
-      hint:'#hint',panel:'.investigation',zoomIn:'#zoomIn',feedback:'#lumiText'
+      hint:'#hint',panel:'.investigation',picture:'#sceneFrame',alternatives:'#accessAreas',feedback:'#lumiText'
      }:{
-      controls:'.mx-tools',zoom:'#mxZoom',steps:'.mx-progress small',
-      hint:'#mxHint',panel:'#mxSide',zoomIn:'#mxZoomIn',feedback:'#mxLumi'
+      controls:'.mx-camera-controls',zoom:'#mxZoom',steps:'.mx-progress small',
+      hint:'#mxHint',panel:'#mxSide',picture:'#mxCanvas',alternatives:'#mxAccess',feedback:'#mxLumi'
      };
-     await page.locator(selectors.controls).waitFor();
+     assert.equal(await page.locator(selectors.controls).isVisible(),false);
      const checks=await page.evaluate(keys=>{
       const select=selector=>document.querySelector(selector);
-      const buttons=[...select(keys.controls).querySelectorAll('button:not([hidden])')];
-      const zoom=select(keys.zoom).getBoundingClientRect();
-      const bounds=select(keys.controls).getBoundingClientRect();
       const hint=select(keys.hint).getBoundingClientRect();
       const panel=select(keys.panel).getBoundingClientRect();
       const inside=(inner,outer)=>inner.left>=outer.left-1&&inner.right<=outer.right+1&&inner.top>=outer.top-1&&inner.bottom<=outer.bottom+1;
-      const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
       const clippedOrSplit=[];
-      for(const element of [...buttons,...document.querySelectorAll(keys.steps)]){
+      for(const element of document.querySelectorAll(keys.steps)){
        const box=element.getBoundingClientRect();
        const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
        for(let node=walker.nextNode();node;node=walker.nextNode()){
@@ -549,21 +545,20 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
       }
       return {
        clippedOrSplit,
-       crowdedControls:buttons.map(button=>button.getBoundingClientRect())
-        .some(box=>box.width<43||box.height<43||!inside(box,bounds)||overlaps(box,zoom)),
        hintVisible:inside(hint,panel)&&inside(hint,{left:0,top:0,right:innerWidth,bottom:innerHeight})
         &&select(keys.hint)===document.elementFromPoint(hint.x+hint.width/2,hint.y+hint.height/2)
       };
      },selectors);
-     assert.deepEqual(checks,{clippedOrSplit:[],crowdedControls:false,hintVisible:true},id+' '+lang);
-     assert.ok(await page.locator(selectors.controls).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1),id+' camera should fit without scrolling');
+     assert.deepEqual(checks,{clippedOrSplit:[],hintVisible:true},id+' '+lang);
      if(id==='MX')assert.ok(await page.locator('#mxSide #mxAccess').count(), 'alternative controls stay in the scrollable side panel');
      const initialHint=await page.locator(selectors.feedback).textContent();
      await page.locator(selectors.hint).tap();
      assert.notEqual(await page.locator(selectors.feedback).textContent(),initialHint);
      const beforeZoom=await page.locator(selectors.zoom).textContent();
-     await page.locator(selectors.zoomIn).tap();
+     await page.locator(selectors.picture).press('+');
      assert.notEqual(await page.locator(selectors.zoom).textContent(),beforeZoom);
+     await page.locator(selectors.alternatives+' summary').tap();
+     assert.equal(await page.locator(selectors.controls).isVisible(),true);
     }
    });
   }
@@ -590,10 +585,10 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     const available=document.querySelector('.mx-main').clientWidth;
     return scene.width>=1000&&scene.width/available>=.8&&scene.bottom<=innerHeight;
    });
-   await page.locator('#mxZoomIn').click();
-   assert.notEqual(await page.locator('#mxZoom').innerText(),'100%');
-   await page.locator('#mxResetView').click();
-   assert.equal(await page.locator('#mxZoom').innerText(),'100%');
+   await page.locator('#mxCanvas').press('+');
+   assert.notEqual(await page.locator('#mxZoom').textContent(),'100%');
+   await page.locator('#mxCanvas').press('0');
+   assert.equal(await page.locator('#mxZoom').textContent(),'100%');
    await page.locator('#mxClues').click();
    assert.equal(await targets.isVisible(),false);
    await page.locator('#mxClues').click();
@@ -635,7 +630,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      if(height===390){
       const scene=await page.locator(frame).boundingBox();
       assert.ok(scene.y>=0&&scene.y+scene.height<=height+1,id+' scene fits before expanding');
-      if(id==='IS')assert.ok(await page.locator('.camera-controls').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+      if(id==='IS')assert.equal(await page.locator('.camera-controls').isVisible(),false);
      }
 
      const nativeAvailable=await page.evaluate(()=>document.fullscreenEnabled);
@@ -953,19 +948,52 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      const panel=game.locator('.objective');
      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
      assert.ok(await game.locator('.mapFoot').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+     if(name==='chromium'){
+      const pad=game.locator('#directionPad');
+      const move=await child.evaluate(()=>{
+       const dir=neighbors(player.x,player.y)[0];
+       return {dir,x:player.x+DX[dir],y:player.y+DY[dir]};
+      });
+      const base=await pad.boundingBox();
+      const arrow=await pad.locator('[data-dir="'+move.dir+'"]').boundingBox();
+      const touch=await page.context().newCDPSession(page);
+      await child.waitForFunction(()=>performance.now()>=gate);
+      await touch.send('Input.dispatchTouchEvent',{
+       type:'touchStart',touchPoints:[{x:base.x+base.width/2,y:base.y+base.height/2}]
+      });
+      await touch.send('Input.dispatchTouchEvent',{
+       type:'touchMove',touchPoints:[{x:arrow.x+arrow.width/2,y:arrow.y+arrow.height/2}]
+      });
+      await pad.locator('.is-active').waitFor();
+      await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      assert.equal(await pad.locator('.is-active').count(),0);
+      assert.deepEqual(await child.evaluate(()=>({x:player.x,y:player.y})),{x:move.x,y:move.y});
+      await touch.detach();
+     }
     }else{
      assert.deepEqual(await game.locator('#liveRoute li').allTextContents(),[]);
     }
 
     // Put the shadow one legal move away, then trigger a collision using game input.
-    const key=await child.evaluate(()=>{
+    const direction=await child.evaluate(()=>{
      const d=neighbors(player.x,player.y)[0];
      enemies[0]=newActor(player.x+DX[d],player.y+DY[d]);
      charge=7;
-     return ['', 'ArrowUp','ArrowLeft','ArrowRight','ArrowDown'][d];
+     return d;
     });
     await child.waitForFunction(()=>performance.now()>=gate);
-    await game.locator('#city').press(key);
+    if(mode==='solo'){
+     const pad=game.locator('#directionPad');
+     assert.ok(await pad.evaluate(el=>{
+      const padBounds=el.getBoundingClientRect();
+      const board=document.getElementById('board').getBoundingClientRect();
+      return board.right<=padBounds.left&&padBounds.bottom<=innerHeight+1;
+     }), 'the joystick fits beside the board');
+     await pad.locator('[data-dir="'+direction+'"]').tap();
+     assert.equal(await pad.locator('.is-active').count(),0);
+    }else{
+     await game.locator('#city').press(['','ArrowUp','ArrowLeft','ArrowRight','ArrowDown'][direction]);
+    }
     await game.getByText('A shadow caught you. Light all three faroles again.',{exact:true}).first().waitFor();
     assert.equal(await game.locator('#count').textContent(),'0 / 3');
     assert.equal(await game.locator('#chargeCount').textContent(),'0/8');

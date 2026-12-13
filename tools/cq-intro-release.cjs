@@ -172,5 +172,11 @@ const mobileFullscreenRelease=Object.freeze({
   version:'d8791962ee2fabe62e598ddc1f81fc089a0381961b2d4594a4974fc5d8e9472b'
 });
 // Preserve the independently released teacher changelog.
-const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:mobileFullscreenRelease.game,version:mobileFullscreenRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
-module.exports={files,auroraAudio,audioRelease,passportRelease,mexicoSceneRelease,chapterPlayRelease,colombiaCompletionRelease,ethiopiaRouteRelease,ethiopiaDirectPlayRelease,deviceLayoutRelease,playerCopyRelease,publicRelease,landscapeControlsRelease,finaleScreenRelease,phoneLandscapeRelease,mobileStageRelease,mobileFullscreenRelease,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
+const pictureAndJoystickRelease=Object.freeze({
+  ...mobileFullscreenRelease,
+  game:'c07bc3813975d1aee5539e6e33528e831863488a1df34139db34a1717fbc5f4c',
+  version:'4de9562769930d0238706c6fe8f05551c753664a3e2b57a507fbaac92c9b6ed3',
+  colombiaDocument:'4f51fb5e720798df36104dd162c5439707cca1ca10cba3b1c37c241cf4ce7f02'
+});
+const currentSha256=Object.freeze({...sha256,...audioRelease.audio,game:pictureAndJoystickRelease.game,version:pictureAndJoystickRelease.version,changelog:'284450b929190ae64bb95a1f9b8019fc1deb8401d104e355284db7572442f2cd'});
+module.exports={files,auroraAudio,audioRelease,passportRelease,mexicoSceneRelease,chapterPlayRelease,colombiaCompletionRelease,ethiopiaRouteRelease,ethiopiaDirectPlayRelease,deviceLayoutRelease,playerCopyRelease,publicRelease,landscapeControlsRelease,finaleScreenRelease,phoneLandscapeRelease,mobileStageRelease,mobileFullscreenRelease,pictureAndJoystickRelease,sha256,currentSha256,japanHotfix,sceneViewRelease,instructionsRelease,localeRelease,historicalCommit,historicalGameSha256,publicPaths};
