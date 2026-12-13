@@ -117,8 +117,13 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     assert.equal(await animation(),'none');
    }
    await page.setViewportSize({width:667,height:375});
+   // Wait for WebKit to apply all landscape media rules after resizing.
+   await page.waitForFunction(()=>{
+    const start=document.querySelector('#begin');
+    return matchMedia('(orientation:landscape)').matches
+     &&start.getBoundingClientRect().bottom<=innerHeight+1;
+   });
    assert.equal(await hint.isVisible(),false);
-   assert.ok(await page.locator('#begin').evaluate(onScreen));
    await page.locator('header.top [data-go="atlas"]').tap();
    await page.locator('#travel').waitFor();
    assert.ok(await page.locator('#travel').evaluate(onScreen));
