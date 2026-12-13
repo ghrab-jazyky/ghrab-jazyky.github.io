@@ -99,9 +99,47 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    }finally{await context.close()}
   }
 
+  await scenario('phone rotation hint disappears on rotation and the atlas travel button fits', {
+   viewport:{width:375,height:667},hasTouch:true,reducedMotion:'no-preference'
+  },async({page,loadGame})=>{
+   await loadGame();
+   const hint=page.locator('.phone-rotation');
+   const icon=hint.locator('.phone-rotation-icon');
+   const animation=()=>icon.evaluate(el=>getComputedStyle(el,'::before').animationName);
+   const onScreen=el=>el.getBoundingClientRect().bottom<=innerHeight+1;
+   assert.equal(await hint.textContent(),'Rotate your phone to landscape for more room.');
+   const coarse=await page.evaluate(()=>matchMedia('(any-pointer:coarse)').matches);
+   assert.equal(await hint.isVisible(),coarse);
+   if(coarse){
+    assert.ok(await hint.evaluate(onScreen));
+    assert.equal(await animation(),'cq-turn-phone');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await animation(),'none');
+   }
+   await page.setViewportSize({width:667,height:375});
+   // Wait for WebKit to apply all landscape media rules after resizing.
+   await page.waitForFunction(()=>{
+    const start=document.querySelector('#begin');
+    return matchMedia('(orientation:landscape)').matches
+     &&start.getBoundingClientRect().bottom<=innerHeight+1;
+   });
+   assert.equal(await hint.isVisible(),false);
+   await page.locator('header.top [data-go="atlas"]').tap();
+   await page.locator('#travel').waitFor();
+   assert.ok(await page.locator('#travel').evaluate(onScreen));
+   await page.locator('#travel').tap();
+   await page.locator('#scene').waitFor();
+   const german=new URL(gameUrl);
+   german.searchParams.set('lang','de');
+   await page.goto(german.href,{waitUntil:'domcontentloaded'});
+   await page.locator('#begin').waitFor();
+   assert.ok(await page.locator('#begin').evaluate(onScreen));
+  });
+
   await scenario('guest, direct player URL, no video requests',{},async({page,requests})=>{
    await page.goto(gameUrl,{waitUntil:'domcontentloaded'});
    await page.locator('#intro #begin').waitFor();
+   assert.equal(await page.locator('.phone-rotation').isVisible(),false);
    assert.equal(await page.locator('html').getAttribute('data-cq-access'),'public');
    assert.equal(await page.evaluate(key=>localStorage.getItem(key),gate),null);
    assert.equal(await page.locator(frameSelector).count(),0);
@@ -465,7 +503,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
       };
      },selectors);
      assert.deepEqual(checks,{clippedOrSplit:[],crowdedControls:false,hintVisible:true},id+' '+lang);
-     if(width===844&&id==='IS')
+     if(id==='IS')
       assert.ok(await page.locator(selectors.controls).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
      const initialHint=await page.locator(selectors.feedback).textContent();
      await page.locator(selectors.hint).tap();
@@ -828,7 +866,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    return checkpoint;
   }
   for(const mode of ['solo','pair']){
-   await scenario('Colombia keeps the route and restarts the district in '+mode,{reducedMotion:'reduce'},async({page,loadGame})=>{
+   await scenario('Colombia keeps the route and restarts the district in '+mode,{
+    reducedMotion:'reduce',...(mode==='solo'?{viewport:{width:667,height:375},hasTouch:true}:{})
+   },async({page,loadGame})=>{
     await loadGame();
     const checkpoint=await seedColombia(page,mode,1,1);
 
@@ -857,6 +897,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     if(mode==='solo'){
      assert.deepEqual(await game.locator('#liveRoute li').allTextContents(),route);
      assert.equal(await current.textContent(),route[1]);
+     const panel=game.locator('.objective');
+     assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+     assert.ok(await game.locator('.mapFoot').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
     }else{
      assert.deepEqual(await game.locator('#liveRoute li').allTextContents(),[]);
     }
