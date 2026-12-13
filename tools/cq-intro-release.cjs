@@ -157,8 +157,8 @@ const finaleScreenRelease=Object.freeze({
 });
 const phoneLandscapeRelease=Object.freeze({
   ...finaleScreenRelease,
-  game:'a27d43d0ea11b55dce12b4cb0f52767ea3df3d35d4ca7288aad33d319fa305e6',
-  version:'69643b5f9de6091a77ae25000ba38b08fde24221d28ab53e2b50275fcff198af',
+  game:'8f9b817c7683db5e655aba2df420e064d3b5fd0a932c49a625567af18f9dab2f',
+  version:'2d60c9849d2ccbad483e2aaffd865feb3313e4a439dd3842c57e02d4bdd76221',
   colombiaDocument:'9f403c5983d4adec49d9b2b5896bcd5a7168ff79f3a53d21bca1ac9e89df051e'
 });
 // Preserve the independently released teacher changelog.
