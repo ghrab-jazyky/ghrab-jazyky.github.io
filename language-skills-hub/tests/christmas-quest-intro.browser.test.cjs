@@ -955,6 +955,21 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
        &&burst.width>=44&&burst.height>=44&&burst.bottom<=innerHeight
        &&Math.abs(burst.bottom-pad.bottom)<=8;
      }), 'Glow burst and the joystick sit at opposite bottom corners without covering the maze');
+     assert.ok(await game.locator('#directionPad').evaluate(el=>{
+      const pad=el.getBoundingClientRect();
+      const bounds=dir=>el.querySelector('[data-dir="'+dir+'"]').getBoundingClientRect();
+      const x=rect=>rect.left+rect.width/2;
+      const y=rect=>rect.top+rect.height/2;
+      return Math.abs(pad.width-pad.height)<1
+       &&[1,4].every(dir=>Math.abs(x(bounds(dir))-x(pad))<1)
+       &&[2,3].every(dir=>Math.abs(y(bounds(dir))-y(pad))<1);
+     }), 'the joystick stays round and all four arrows align with its centre');
+     assert.ok(await game.locator('#liveGoal').evaluate(el=>{
+      const goal=el.getBoundingClientRect();
+      const panel=el.closest('.objective').getBoundingClientRect();
+      return goal.top>=panel.top&&goal.bottom<=panel.bottom;
+     }), 'the full current clue fits in the short landscape route panel');
+     assert.equal(await current.evaluate(el=>getComputedStyle(el.parentElement).display),'flex');
      if(name==='chromium'){
       const pad=game.locator('#directionPad');
       const move=await child.evaluate(()=>{
