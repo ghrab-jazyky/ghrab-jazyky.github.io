@@ -1135,8 +1135,46 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await game.getByRole('button',{name:'Start the maze',exact:true}).tap();
    const board=game.locator('body[data-phase="play"] #board');
    await board.waitFor();
+   const pad=game.locator('#directionPad');
+   const up=pad.getByRole('button',{name:'Move up'});
+   await up.tap();
+   assert.equal(await board.getAttribute('data-player'),'1,8');
+   await page.setViewportSize({width:667,height:375});
+   const child=await (await page.locator('#etArcade').elementHandle()).contentFrame();
+   // WebKit can deliver the new viewport to the embedded game on a later frame.
+   await child.waitForFunction(()=>{
+    if(!matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:480px)').matches)return false;
+    const el=document.getElementById('directionPad');
+    const pad=el.getBoundingClientRect();
+    const board=document.getElementById('board').getBoundingClientRect();
+    const pulse=document.getElementById('pulse').getBoundingClientRect();
+    const arrows=[...el.querySelectorAll('button')].map(button=>button.getBoundingClientRect());
+    return Math.abs(pad.width-pad.height)<1&&board.right<=pad.left
+     &&pulse.right<=pad.left&&pad.right<=innerWidth&&pad.bottom<=innerHeight
+     &&arrows.every(rect=>rect.width>=44&&rect.height>=44);
+   },null,{timeout:5000});
+   if(name==='chromium'){
+    const base=await pad.boundingBox();
+    const arrow=await up.boundingBox();
+    const touch=await page.context().newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent',{
+     type:'touchStart',touchPoints:[{x:base.x+base.width/2,y:base.y+base.height/2}]
+    });
+    assert.equal(await board.getAttribute('data-player'),'1,8','neutral centre does not move Lumi');
+    await touch.send('Input.dispatchTouchEvent',{
+     type:'touchMove',touchPoints:[{x:arrow.x+arrow.width/2,y:arrow.y+arrow.height/2}]
+    });
+    await pad.locator('.is-active').waitFor();
+    assert.equal(await board.getAttribute('data-player'),'1,7');
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    assert.equal(await pad.locator('.is-active').count(),0);
+    await touch.detach();
+   }else{
+    await up.tap();
+    assert.equal(await board.getAttribute('data-player'),'1,7');
+   }
    // Seed 777 places the Star here. The old route required the Moon first.
-   for(let move=0;move<6;move++)await board.press('ArrowUp');
+   for(let move=0;move<4;move++)await board.press('ArrowUp');
    assert.equal(await board.getAttribute('data-player'),'1,3');
    await board.press('Space');
    for(let step=0;step<3;step++)await game.locator('#wait').tap();
