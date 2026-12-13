@@ -1140,7 +1140,11 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await up.tap();
    assert.equal(await board.getAttribute('data-player'),'1,8');
    await page.setViewportSize({width:667,height:375});
-   assert.ok(await pad.evaluate(el=>{
+   const child=await (await page.locator('#etArcade').elementHandle()).contentFrame();
+   // WebKit can deliver the new viewport to the embedded game on a later frame.
+   await child.waitForFunction(()=>{
+    if(!matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:480px)').matches)return false;
+    const el=document.getElementById('directionPad');
     const pad=el.getBoundingClientRect();
     const board=document.getElementById('board').getBoundingClientRect();
     const pulse=document.getElementById('pulse').getBoundingClientRect();
@@ -1148,7 +1152,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     return Math.abs(pad.width-pad.height)<1&&board.right<=pad.left
      &&pulse.right<=pad.left&&pad.right<=innerWidth&&pad.bottom<=innerHeight
      &&arrows.every(rect=>rect.width>=44&&rect.height>=44);
-   }), 'the round joystick sits to the right of the maze and Light pulse');
+   },null,{timeout:5000});
    if(name==='chromium'){
     const base=await pad.boundingBox();
     const arrow=await up.boundingBox();
