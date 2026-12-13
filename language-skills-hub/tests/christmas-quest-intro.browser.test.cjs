@@ -1150,7 +1150,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      else await game.locator('#fullscreen').click();
     }
     await child.waitForFunction(()=>document.body.classList.contains('immersive')&&performance.now()>=gate);
-    await game.locator('#advance').click({timeout:30_000});
+    // WebKit can stall scrolling a button into view inside this immersive iframe.
+    const activate=button=>name==='webkit'?button.press('Enter'):button.click();
+    await activate(game.locator('#advance'));
     await child.evaluate(()=>{
      const target=sites[order[2]];
      player.x=target.x;
@@ -1166,7 +1168,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     assert.ok(Math.abs(rect.x-rect.expectedX)<2,JSON.stringify(rect));
     assert.ok(Math.abs(rect.y-rect.expectedY)<2,JSON.stringify(rect));
     await child.waitForFunction(()=>performance.now()>=gate);
-    await game.getByRole('button',{name:'Passport',exact:true}).click();
+    await activate(game.getByRole('button',{name:'Passport',exact:true}));
     await page.locator('#passport[data-chapter="CO"] #earned').waitFor();
    });
   }
