@@ -129,6 +129,22 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     return matchMedia('(orientation:landscape)').matches
      &&start.getBoundingClientRect().bottom<=innerHeight+1;
    });
+   // Exercise the real mobile Full screen button after the portrait prompt.
+   const fullscreen=page.locator('#fullscreenToggle');
+   const nativeTrial=name==='chromium';
+   if(nativeTrial){
+    await fullscreen.tap();
+    await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+    assert.equal(await fullscreen.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#intro .hero-art').isVisible(),false);
+    assert.ok(await page.locator('#begin').evaluate(onScreen));
+    assert.ok(await page.locator('#introConfig').evaluate(onScreen));
+    assert.ok(await fullscreen.evaluate(button=>{
+     const nav=document.querySelector('header.top nav').getBoundingClientRect();
+     const bounds=button.getBoundingClientRect();
+     return bounds.top>=nav.top-1&&bounds.bottom<=nav.bottom+1;
+    }));
+   }
    await page.locator('header.top [data-go="atlas"]').tap();
    await page.locator('#travel').waitFor();
    assert.ok(await page.locator('#travel').evaluate(onScreen));
@@ -136,11 +152,25 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.waitForFunction(()=>document.scrollingElement.scrollHeight<=innerHeight+1);
    await page.locator('#travel').tap();
    await page.locator('#scene').waitFor();
+   if(nativeTrial){
+    assert.ok(await page.locator('.camera-controls').evaluate(onScreen));
+    await fullscreen.tap();
+    await page.waitForFunction(()=>!document.fullscreenElement);
+    assert.equal(await fullscreen.getAttribute('aria-pressed'),'false');
+    assert.ok(await page.locator('.camera-controls').evaluate(onScreen));
+   }
    const german=new URL(gameUrl);
    german.searchParams.set('lang','de');
    await page.goto(german.href,{waitUntil:'domcontentloaded'});
    await page.locator('#begin').waitFor();
    assert.ok(await page.locator('#begin').evaluate(onScreen));
+   if(nativeTrial){
+    await page.setViewportSize({width:768,height:346});
+    await fullscreen.tap();
+    await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+    assert.ok(await page.locator('#begin').evaluate(onScreen));
+    assert.ok(await page.locator('#introConfig').evaluate(onScreen));
+   }
   });
 
   await scenario('players can dismiss the portrait prompt and retain their choice on reload', {
