@@ -50,9 +50,9 @@ function serve(req,res){
 
 const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
- // The full WebKit matrix can exceed eight minutes on CI.
- // Per-action and per-navigation deadlines still apply to every scenario.
- const suiteTimeout=name==='webkit'?12*60_000:4*60_000;
+ // The shared regression shard runs other browser files concurrently.
+ // Keep the dedicated workflow within its own job timeout.
+ const suiteTimeout=(name==='webkit'?(process.env.CQ_INTRO_ENGINE?12:18):4)*60_000;
  test('CQ cinematic intro through the real session bootstrap in '+name,{timeout:suiteTimeout},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -1150,7 +1150,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      else await game.locator('#fullscreen').click();
     }
     await child.waitForFunction(()=>document.body.classList.contains('immersive')&&performance.now()>=gate);
-    await game.locator('#advance').click();
+    await game.locator('#advance').click({timeout:30_000});
     await child.evaluate(()=>{
      const target=sites[order[2]];
      player.x=target.x;
