@@ -1150,7 +1150,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     const pulse=document.getElementById('pulse').getBoundingClientRect();
     const arrows=[...el.querySelectorAll('button')].map(button=>button.getBoundingClientRect());
     return Math.abs(pad.width-pad.height)<1&&board.right<=pad.left
-     &&pulse.right<=pad.left&&pad.right<=innerWidth&&pad.bottom<=innerHeight
+     &&pulse.left>=0&&pulse.right<=board.left&&Math.abs(board.bottom-pulse.bottom)<=12
+     &&pulse.width>=44&&pulse.height>=44&&pad.right<=innerWidth&&pad.bottom<=innerHeight
      &&arrows.every(rect=>rect.width>=44&&rect.height>=44);
    },null,{timeout:5000});
    if(name==='chromium'){
@@ -1176,7 +1177,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    // Seed 777 places the Star here. The old route required the Moon first.
    for(let move=0;move<4;move++)await board.press('ArrowUp');
    assert.equal(await board.getAttribute('data-player'),'1,3');
-   await board.press('Space');
+   assert.equal(await game.getByRole('button',{name:'Restart',exact:true}).count(),0);
+   await game.locator('#pulse').tap();
+   await game.locator('#pulse:disabled').waitFor();
    for(let step=0;step<3;step++)await game.locator('#wait').tap();
    await board.press('ArrowRight');
    await board.press('ArrowRight');
@@ -1185,6 +1188,9 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    assert.equal(await board.getAttribute('data-mistakes'),'0');
 
    await game.locator('#pause').tap();
+   await game.getByRole('button',{name:'Restart area',exact:true}).tap();
+   await game.getByRole('heading',{name:'Start this area again?'}).waitFor();
+   await game.getByRole('button',{name:'Cancel',exact:true}).tap();
    await game.getByRole('button',{name:'Resume',exact:true}).tap();
    await board.waitFor();
    assert.equal(await game.locator('#count').innerText(),'1 / 3');
