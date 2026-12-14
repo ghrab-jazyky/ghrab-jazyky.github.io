@@ -85,12 +85,12 @@ CSS=r"""
  /* Mexico */
  MX:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,44vw,340px);
   grid-template-rows:auto minmax(0,auto) minmax(0,auto) minmax(48px,1fr) auto;grid-template-areas:"pic head" "pic prompt" "pic ctrl" "pic side" "pic tools";gap:5px 8px;align-items:stretch}
- MX[data-stage=prepare]:not([hidden]),MX[data-stage=swing]:not([hidden]){container-type:size;grid-template-rows:auto auto minmax(0,1fr) minmax(48px,auto);grid-template-areas:"pic head" "pic ctrl" "below ctrl" "below side"}
+ MX[data-stage=prepare]:not([hidden]),MX[data-stage=swing]:not([hidden]){grid-template-rows:auto auto minmax(0,1fr) minmax(48px,auto);grid-template-areas:"pic head" "pic ctrl" "below ctrl" "below side"}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage{container-type:normal;display:block;align-self:start}
- MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100cqh - 110px) * 16 / 9)))}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100dvh - 165px) * 16 / 9)))}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSwingPrompt{grid-area:below;align-self:start}
  MX[data-stage=prepare] :is(#mxControl,#mxPrepare){display:contents}
- MX[data-stage=prepare] #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100cqh - 150px) * 16 / 9)))}
+ MX[data-stage=prepare] #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100dvh - 205px) * 16 / 9)))}
  MX[data-stage=prepare] .mx-prep-top{grid-area:below;align-self:stretch;min-height:0;overflow-y:auto;padding:4px 8px;border:1px solid #bda36b55;border-radius:10px;background:#123236}
  MX[data-stage=prepare] .mx-prep-top p{font-size:.76rem;line-height:1.3;margin:2px 0}
  MX[data-stage=prepare] #mxPrepChoices{grid-area:ctrl;align-self:stretch;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
@@ -209,7 +209,7 @@ CSS=r"""
  ES .es-side .es-side-actions{display:flex;gap:5px;padding:4px 8px;order:-1}
  ES .es-side .es-side-actions button{flex:1 1 0;min-height:40px;padding:3px 6px;font-size:.72rem;line-height:1.15}
  /* Philippines: picture top-left, the task and workshop order under it; controls, LUMI and buttons on the right. */
- PH:not([hidden]){container-type:size;display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,47vw,360px);
+ PH:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,47vw,360px);
   grid-template-rows:auto auto minmax(0,1fr) minmax(0,auto) auto;grid-template-areas:"pic head" "pic ctrl" "task ctrl" "task lumi" "task act";gap:5px 8px;align-items:start}
  PH :is(.ph-grid,.ph-aside){display:contents}
  PH>.ph-heading{grid-area:head;min-height:0;margin:0;justify-content:flex-end;flex-wrap:nowrap}
@@ -217,7 +217,7 @@ CSS=r"""
  PH>.ph-heading .ph-top-actions{width:100%;min-width:0;gap:5px;justify-content:flex-end;flex-wrap:nowrap}
  PH>.ph-heading #phStageTag{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:38px;padding:0 8px;font-size:.74rem}
  PH>.ph-heading #phPause{min-height:40px;flex:0 0 auto;padding:4px 10px}
- PH #phScene{grid-area:pic;justify-self:center;align-self:start;width:max(160px,min(100%,calc((100cqh - 96px) * 16 / 9)));max-height:none;margin:0}
+ PH #phScene{grid-area:pic;justify-self:center;align-self:start;width:max(160px,min(100%,calc((100dvh - 151px) * 16 / 9)));max-height:none;margin:0}
  PH>.ph-task{grid-area:task;align-self:stretch;margin:0;padding:4px 8px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
  PH>.ph-task #phTask{font-size:.74rem;line-height:1.3;margin:0}
  PH>.ph-task .ph-order{margin:4px 0 0;padding:4px 8px}
@@ -226,7 +226,7 @@ CSS=r"""
  PH>.ph-task .ph-order li{margin:0}
  PH #phSteps{display:none}
  PH>.ph-task:has(#phOrder:not([hidden])) #phTask{display:none}
- PH:has(#phOrder:not([hidden])) #phScene{width:max(160px,min(100%,calc((100cqh - 150px) * 16 / 9)))}
+ PH:has(#phOrder:not([hidden])) #phScene{width:max(160px,min(100%,calc((100dvh - 205px) * 16 / 9)))}
  PH>.ph-task .ph-order{margin-top:0}
  PH #phDecorControls{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
  PH #phDecorControls>*{flex:1 1 100%;min-width:0;margin:0}
