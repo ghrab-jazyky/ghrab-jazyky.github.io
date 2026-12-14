@@ -69,3 +69,32 @@ def patch(s,once):
     i=s.rfind('</style>');s=s[:i]+JOY_CSS+s[i:]
     j=s.rfind('</script>');s=s[:j]+FIT_JS+s[j:]
     return s
+
+MODAL_CSS="""
+/* Landscape phones: the start, discovery and completion card uses the full width in two columns (story left, actions right) so nothing scrolls. */
+@media (orientation:landscape) and (max-height:500px) and (min-width:480px){
+html body .veil:not([hidden]) #modal{width:min(calc(100vw - 16px),820px);max-height:calc(100dvh - 12px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:14px;row-gap:0;align-content:start;align-items:start}
+html body .veil:not([hidden]) #modal>*{grid-column:1;min-width:0}
+html body .veil:not([hidden]) #modalKicker{grid-row:1}
+html body .veil:not([hidden]) #modalTitle{grid-row:2;margin:2px 0 6px}
+html body .veil:not([hidden]) #modalBody{grid-row:3;margin:0 0 6px}
+html body .veil:not([hidden]) #souvenir{grid-row:4;margin:0}
+html body .veil:not([hidden]) #modal>:is(#advance,.modalOptions){grid-column:2;grid-row:1/3;margin:0;align-self:start}
+html body .veil:not([hidden]) #modalPace{grid-column:2;grid-row:3;margin:6px 0 0}
+html body .veil:not([hidden]) #modalUtilities{grid-column:2;grid-row:4;margin:6px 0 0}
+html body .veil:not([hidden]) #modalUtilities button{flex:1 1 43%}
+}
+@media (orientation:landscape) and (max-height:340px) and (min-width:480px){
+html body .veil:not([hidden]) #modal{padding:8px 10px}
+html body .veil:not([hidden]) #modalTitle{font-size:19px;margin:1px 0 4px}
+html body .veil:not([hidden]) #modalBody{font-size:11.5px;line-height:1.3}
+html body .veil:not([hidden]) #souvenir{padding:6px 8px}
+html body .veil:not([hidden]) #souvenir svg{width:44px;height:auto}
+html body .veil:not([hidden]) #modalUtilities{gap:3px}
+html body .veil:not([hidden]) #modalUtilities button{min-height:40px}
+}
+"""
+_fit_patch=patch
+def patch(s,once):
+    s=_fit_patch(s,once)
+    i=s.rfind('</style>');return s[:i]+MODAL_CSS+s[i:]
