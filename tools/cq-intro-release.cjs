@@ -227,8 +227,8 @@ const mobileInstructionsRelease=Object.freeze({
 });
 const icelandDialogsRelease=Object.freeze({
   ...mobileInstructionsRelease,
-  game:'90c8120f69ed787bef461c82ae571efe3083bf71dd8bb9c02901bb6a9fd341d1',
-  version:'db91ef2dbd8c88c2e717c9fabad6095bd89cd18186768a90020e59f78cd7c3d1',
+  game:'e9861b2c5a512b79bd7d87f18d7df7d6d3641bceae60907882ccf15960f986b5',
+  version:'a4d6eb41fe4cec371658d2857b8ff9123aa7f186e427ebf4c302708caef93e40',
   colombiaDocument:'e2070173f6ab1ab0891adbb38049a1575e055c503495c77bfa556c011b248d33',
   japanDocument:'8e8fc39e62e02ffa51dea3e5dc172cd64e2a82d34476a287023e8740faee6efe',
   australiaDocument:'dcf779d9d533c85c225e5d85e47e994871c6c5d2677d4f7aad16093e54e66743',

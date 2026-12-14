@@ -22,13 +22,13 @@ CSS=r"""
  html #sampleDialog[open] .sample-actions{grid-row:4}
  html #sampleDialog[open] #sampleImage{grid-column:1;grid-row:1/-1;width:100%;height:100%;max-width:none;max-height:none;min-height:0;object-fit:contain;margin:0}
  /* Frozen window and hidden symbol */
- html #detailDialog[open]{grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+ html #detailDialog[open]{grid-template-rows:auto minmax(0,1fr) auto auto auto}
  html #detailDialog[open] .detail-head{grid-row:1}
- html #detailDialog[open] #detailInstruction{grid-row:2}
+ html #detailDialog[open] #detailInstruction{grid-row:2;align-self:start;max-height:100%;overflow-y:auto}
  html #detailDialog[open] #dialNote{grid-row:3}
  html #detailDialog[open] :is(#frostGame,#sledGame):not([hidden]){display:contents}
  html #detailDialog[open] :is(.manip-actions,.detail-meter){grid-column:2;grid-row:4;margin:0}
- html #detailDialog[open] .detail-actions{grid-row:6}
+ html #detailDialog[open] .detail-actions{grid-row:5}
  html #detailDialog[open] :is(.sled-detail,.frost-window){grid-column:1;grid-row:1/-1;align-self:center;justify-self:center;min-height:0;margin:0}
  html #detailDialog[open] .sled-detail{width:100%;height:100%;container-type:size}
  html #detailDialog[open] .sled-detail .dial-assembly{width:min(64cqh,56cqw)}
