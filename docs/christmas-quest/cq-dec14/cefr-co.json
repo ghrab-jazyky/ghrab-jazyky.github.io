@@ -1,0 +1,152 @@
+{
+ "Light the first faroles of the festival.": {
+  "en": "Light the first faroles.",
+  "es": "Enciende los primeros faroles.",
+  "de": "Zünde die ersten Laternen an.",
+  "fr": "Allume les premiers faroles."
+ },
+ "The streets grow busier. Watch for a second shadow.": {
+  "en": "There are more people now. Look out: there are two shadows.",
+  "es": "Ahora hay más gente. Cuidado: hay dos sombras.",
+  "de": "Jetzt sind mehr Leute da. Pass auf: Es gibt zwei Schatten.",
+  "fr": "Il y a plus de monde. Attention : il y a deux ombres."
+ },
+ "Light the final quarter with three shadows on the streets.": {
+  "en": "This is the last part of the town. There are three shadows. Light the faroles.",
+  "es": "Es la última parte del pueblo. Hay tres sombras. Enciende los faroles.",
+  "de": "Das ist der letzte Teil der Stadt. Es gibt drei Schatten. Zünde die Laternen an.",
+  "fr": "C’est la dernière partie de la ville. Il y a trois ombres. Allume les faroles."
+ },
+ "Light three faroles in order. Choose a mode to begin.": {
+  "en": "Light three faroles. Follow the order. First choose how you play.",
+  "es": "Enciende tres faroles. Sigue el orden. Primero elige cómo juegas.",
+  "de": "Zünde drei Laternen an. Achte auf die Reihenfolge. Wähle zuerst, wie du spielst.",
+  "fr": "Allume trois faroles. Suis l’ordre. Choisis d’abord comment tu joues."
+ },
+ "Next ({n}/3): ask your Navigator which farol to light.": {
+  "en": "Farol {n} of 3: ask your Navigator. Which farol now?",
+  "es": "Farol {n} de 3: pregunta a tu guía. ¿Qué farol ahora?",
+  "de": "Laterne {n} von 3: Frag deinen Navigator. Welche Laterne jetzt?",
+  "fr": "Farol {n} sur 3 : demande à ton guide. Quel farol maintenant ?"
+ },
+ "Light three faroles in the correct order.": {
+  "en": "Light three faroles. Follow the right order.",
+  "es": "Enciende tres faroles. Sigue el orden correcto.",
+  "de": "Zünde drei Laternen an. Achte auf die richtige Reihenfolge.",
+  "fr": "Allume trois faroles. Suis le bon ordre."
+ },
+ "Begin a new journey to receive your route.": {
+  "en": "Start a new trip. Then you get your route.",
+  "es": "Empieza un viaje nuevo. Después recibes tu ruta.",
+  "de": "Starte eine neue Reise. Dann bekommst du deine Route.",
+  "fr": "Commence un nouveau voyage. Ensuite, tu reçois ton parcours."
+ },
+ "Choose solo or pair to begin.": {
+  "en": "Do you play alone or with a partner? Choose.",
+  "es": "¿Juegas solo o en pareja? Elige.",
+  "de": "Spielst du allein oder zu zweit? Wähle.",
+  "fr": "Tu joues seul ou à deux ? Choisis."
+ },
+ "Pass the device only when instructed.": {
+  "en": "Give the device to your partner only when the game says so.",
+  "es": "Pasa el dispositivo solo cuando el juego lo dice.",
+  "de": "Gib das Gerät nur weiter, wenn das Spiel es sagt.",
+  "fr": "Donne l’appareil seulement quand le jeu le dit."
+ },
+ "Press a direction for each step.": {
+  "en": "Press an arrow for each step.",
+  "es": "Pulsa una flecha para cada paso.",
+  "de": "Drück für jeden Schritt einen Pfeil.",
+  "fr": "Appuie sur une flèche pour chaque pas."
+ },
+ "Press a direction once: Lumi continues until a wall or a turn.": {
+  "en": "Press an arrow one time. Lumi walks to a wall or a turn.",
+  "es": "Pulsa una flecha una vez. Lumi camina hasta un muro o un giro.",
+  "de": "Drück einmal einen Pfeil. Lumi läuft bis zur Wand oder bis zur Kurve.",
+  "fr": "Appuie une fois sur une flèche. Lumi marche jusqu’à un mur ou un virage."
+ },
+ "Collect eight sparks for a glow burst (G).": {
+  "en": "Get eight sparks. Then you can use a glow burst (G).",
+  "es": "Recoge ocho chispas. Después puedes usar un destello (G).",
+  "de": "Sammle acht Funken. Dann kannst du einen Lichtimpuls (G) benutzen.",
+  "fr": "Ramasse huit étincelles. Ensuite, tu peux utiliser un éclat (G)."
+ },
+ "Player {n} is the Navigator for this round. Player {r}, look away. Read the route alone.": {
+  "en": "Player {n} is the Navigator now. Player {r}, do not look. Navigator, read the route alone.",
+  "es": "El jugador {n} es el guía ahora. Jugador {r}, no mires. Guía, lee la ruta solo.",
+  "de": "Spieler {n} ist jetzt der Navigator. Spieler {r}, schau nicht hin. Navigator, lies die Route allein.",
+  "fr": "Le joueur {n} est le guide maintenant. Joueur {r}, ne regarde pas. Guide, lis le parcours seul."
+ },
+ "Remember or explain these clues to the Runner.": {
+  "en": "Remember the clues. Tell them to the Runner.",
+  "es": "Recuerda las pistas. Díselas al corredor.",
+  "de": "Merk dir die Hinweise. Sag sie dem Läufer.",
+  "fr": "Retiens les indices. Dis-les au coureur."
+ },
+ "Player {p} is the Runner. The private route is hidden. Ask your partner where to go.": {
+  "en": "Player {p} is the Runner. The route is hidden. Ask your partner: Where do I go?",
+  "es": "El jugador {p} es el corredor. La ruta está oculta. Pregunta a tu compañero: ¿Adónde voy?",
+  "de": "Spieler {p} ist der Läufer. Die Route ist versteckt. Frag deinen Partner: Wohin gehe ich?",
+  "fr": "Le joueur {p} est le coureur. Le parcours est caché. Demande à ton partenaire : Où je vais ?"
+ },
+ "Your Navigator knows which faroles to light. Use the map and ask for the next destination.": {
+  "en": "Your Navigator knows the faroles. Look at the map. Ask: Where do I go now?",
+  "es": "Tu guía conoce los faroles. Mira el mapa. Pregunta: ¿Adónde voy ahora?",
+  "de": "Dein Navigator kennt die Laternen. Schau auf die Karte. Frag: Wohin gehe ich jetzt?",
+  "fr": "Ton guide connaît les faroles. Regarde la carte. Demande : Où je vais maintenant ?"
+ },
+ "Step by step: press a direction for each move.": {
+  "en": "Step by step: press an arrow for each step.",
+  "es": "Paso a paso: pulsa una flecha para cada paso.",
+  "de": "Schritt für Schritt: Drück für jeden Schritt einen Pfeil.",
+  "fr": "Pas à pas : appuie sur une flèche pour chaque pas."
+ },
+ "Press a direction once. Lumi keeps moving; turn before a junction.": {
+  "en": "Press an arrow one time. Lumi keeps walking. Choose the turn before the crossing.",
+  "es": "Pulsa una flecha una vez. Lumi sigue caminando. Elige el giro antes del cruce.",
+  "de": "Drück einmal einen Pfeil. Lumi läuft weiter. Wähl die Kurve vor der Kreuzung.",
+  "fr": "Appuie une fois sur une flèche. Lumi continue. Choisis le virage avant le carrefour."
+ },
+ "A shadow caught you. Light all three faroles again.": {
+  "en": "A shadow got you. Light the three faroles again.",
+  "es": "Una sombra te atrapó. Enciende otra vez los tres faroles.",
+  "de": "Ein Schatten hat dich gefangen. Zünde die drei Laternen noch mal an.",
+  "fr": "Une ombre t’a attrapé. Rallume les trois faroles."
+ },
+ "Glow burst charged. Press G or tap Glow burst.": {
+  "en": "The glow burst is ready. Press G or tap Glow burst.",
+  "es": "El destello está listo. Pulsa G o toca Destello.",
+  "de": "Der Lichtimpuls ist bereit. Drück G oder tippe auf Lichtimpuls.",
+  "fr": "L’éclat est prêt. Appuie sur G ou touche Éclat."
+ },
+ "Protective light! Shadows cannot catch you for a short while.": {
+  "en": "Safe light! The shadows cannot catch you for a short time.",
+  "es": "¡Luz protectora! Las sombras no te pueden atrapar durante un rato.",
+  "de": "Schutzlicht! Die Schatten können dich kurz nicht fangen.",
+  "fr": "Lumière protectrice ! Les ombres ne peuvent pas t’attraper pendant un moment."
+ },
+ "Not the next farol. Check the route or ask your partner.": {
+  "en": "Not this farol. Read the route again or ask your partner.",
+  "es": "Este farol no. Lee otra vez la ruta o pregunta a tu compañero.",
+  "de": "Nicht diese Laterne. Lies die Route noch mal oder frag deinen Partner.",
+  "fr": "Pas ce farol. Relis le parcours ou demande à ton partenaire."
+ },
+ "Farol {n}/3 lit. Keep moving to the next one!": {
+  "en": "Farol {n} of 3 is lit. Go to the next one!",
+  "es": "El farol {n} de 3 está encendido. ¡Ve al siguiente!",
+  "de": "Laterne {n} von 3 leuchtet. Geh zur nächsten!",
+  "fr": "Le farol {n} sur 3 est allumé. Va au suivant !"
+ },
+ "Press a direction once to move until a wall or turn. Collect 8 sparks for Glow burst (G). Use the mint protective light to repel shadows.": {
+  "en": "Press an arrow one time. Lumi walks to a wall or a turn. Get 8 sparks for a glow burst (G). The mint-green light keeps the shadows away.",
+  "es": "Pulsa una flecha una vez. Lumi camina hasta un muro o un giro. Recoge 8 chispas para un destello (G). La luz verde menta aleja las sombras.",
+  "de": "Drück einmal einen Pfeil. Lumi läuft bis zur Wand oder zur Kurve. Sammle 8 Funken für einen Lichtimpuls (G). Das mintgrüne Licht hält die Schatten weg.",
+  "fr": "Appuie une fois sur une flèche. Lumi marche jusqu’à un mur ou un virage. Ramasse 8 étincelles pour un éclat (G). La lumière vert menthe éloigne les ombres."
+ },
+ "Illustrated maze. Use arrow keys or direction controls.": {
+  "en": "A picture maze. Use the arrow keys or the arrow buttons.",
+  "es": "Un laberinto con dibujos. Usa las flechas del teclado o los botones de flecha.",
+  "de": "Ein Bild-Labyrinth. Nutze die Pfeiltasten oder die Pfeil-Knöpfe.",
+  "fr": "Un labyrinthe en images. Utilise les flèches du clavier ou les boutons flèches."
+ }
+}

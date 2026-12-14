@@ -1,0 +1,160 @@
+{
+ "t4": {
+  "Archive maze. Move with arrow keys or WASD, press Space to place a light pulse. F freezes shades. The compass points north.": {
+   "en": "A maze. Move with the arrow keys or WASD. Space puts down a light pulse. F stops the shadows. The compass shows north.",
+   "es": "Un laberinto. Muévete con las flechas o WASD. Espacio pone un pulso de luz. F para las sombras. La brújula indica el norte.",
+   "de": "Ein Labyrinth. Beweg dich mit den Pfeiltasten oder WASD. Die Leertaste setzt einen Lichtimpuls. F stoppt die Schatten. Der Kompass zeigt nach Norden.",
+   "fr": "Un labyrinthe. Avance avec les flèches ou WASD. Espace pose une impulsion lumineuse. F arrête les ombres. La boussole montre le nord."
+  },
+  "Three ancient rooms. Twelve missing fragments. One final calendar. Guide Lumi through the archive, the echo labyrinth and the celestial vault.": {
+   "en": "Three old rooms. Twelve lost fragments. One calendar. Help Lumi through the archive, the echo maze and the sky room.",
+   "es": "Tres salas antiguas. Doce fragmentos perdidos. Un calendario. Ayuda a Lumi en el archivo, el laberinto de ecos y la sala del cielo.",
+   "de": "Drei alte Räume. Zwölf verlorene Fragmente. Ein Kalender. Hilf Lumi durch das Archiv, das Echo-Labyrinth und den Himmelsraum.",
+   "fr": "Trois vieilles salles. Douze fragments perdus. Un calendrier. Aide Lumi dans l’archive, le labyrinthe des échos et la salle du ciel."
+  },
+  "Each room is larger and more dangerous. Light opens mist seals, stuns shadows and reveals fragments. Keep collected fragments even if caught.": {
+   "en": "Each room is bigger and more dangerous. Light opens the mist seals. Light stops the shadows for a moment. Light shows the fragments. A shadow catches you? You keep your fragments.",
+   "es": "Cada sala es más grande y más peligrosa. La luz abre los sellos de niebla. La luz para las sombras un momento. La luz muestra los fragmentos. ¿Te atrapa una sombra? Guardas tus fragmentos.",
+   "de": "Jeder Raum ist größer und gefährlicher. Licht öffnet die Nebelsiegel. Licht stoppt die Schatten kurz. Licht zeigt die Fragmente. Ein Schatten fängt dich? Du behältst deine Fragmente.",
+   "fr": "Chaque salle est plus grande et plus dangereuse. La lumière ouvre les sceaux de brume. La lumière arrête un moment les ombres. La lumière montre les fragments. Une ombre t’attrape ? Tu gardes tes fragments."
+  },
+  "Arm light on a clear tile. It travels two tiles in four directions, stopping at stone or the first seal. Escape around a corner. Shield absorbs a hit; surge extends your next pulse to three tiles; freeze stops the shades.": {
+   "en": "Put a light on a free tile. The light goes two tiles in four directions. It stops at stone or at the first seal. Then go around a corner. Shield: one hit does not hurt you. Surge: your next pulse goes three tiles. Freeze: the shadows stop.",
+   "es": "Pon una luz en una casilla libre. La luz va dos casillas en cuatro direcciones. Se para en la piedra o en el primer sello. Después ve detrás de una esquina. Escudo: un golpe no te hace daño. Alcance: tu próximo pulso llega a tres casillas. Hielo: las sombras se paran.",
+   "de": "Setz ein Licht auf ein freies Feld. Das Licht geht zwei Felder in vier Richtungen. Es stoppt am Stein oder am ersten Siegel. Dann geh um eine Ecke. Schild: Ein Treffer tut dir nicht weh. Reichweite: Dein nächster Impuls geht drei Felder weit. Frost: Die Schatten bleiben stehen.",
+   "fr": "Pose une lumière sur une case libre. La lumière va à deux cases dans quatre directions. Elle s’arrête à la pierre ou au premier sceau. Ensuite, va derrière un angle. Bouclier : un coup ne te fait pas mal. Portée : ta prochaine impulsion va à trois cases. Gel : les ombres s’arrêtent."
+  },
+  "Read silently. Describe the route without showing this screen. The explorer can request the briefing again from pause.": {
+   "en": "Read it alone. Tell your partner the way. Do not show the screen. The explorer can see the plan again in the pause menu.",
+   "es": "Léelo tú solo. Explica el camino a tu compañero. No enseñes la pantalla. Quien explora puede ver otra vez el plan en la pausa.",
+   "de": "Lies es allein. Erklär deinem Partner den Weg. Zeig den Bildschirm nicht. Die erkundende Person kann den Plan in der Pause noch mal sehen.",
+   "fr": "Lis-le seul. Explique le chemin à ton partenaire. Ne montre pas l’écran. La personne qui explore peut revoir le plan dans la pause."
+  },
+  "The private briefing is hidden. Ask your archivist for the order of the seals.": {
+   "en": "The secret plan is hidden. Ask your archivist: Which seal is first?",
+   "es": "El plan secreto está oculto. Pregunta a quien te guía: ¿Qué sello va primero?",
+   "de": "Der geheime Plan ist versteckt. Frag die Person mit der Archivrolle: Welches Siegel zuerst?",
+   "fr": "Le plan secret est caché. Demande à l’archiviste : Quel sceau d’abord ?"
+  },
+  "Position, fragments, hearts and timers are preserved. Nothing advances while paused.": {
+   "en": "Pause. Your place, fragments, hearts and time are saved. Nothing moves now.",
+   "es": "Pausa. Tu lugar, tus fragmentos, tus corazones y el tiempo están guardados. Ahora nada se mueve.",
+   "de": "Pause. Dein Platz, deine Fragmente, Herzen und die Zeit sind gespeichert. Jetzt bewegt sich nichts.",
+   "fr": "Pause. Ta place, tes fragments, tes cœurs et le temps sont gardés. Rien ne bouge maintenant."
+  },
+  "Only this room resets. Earlier completed pages and their scores are retained.": {
+   "en": "Only this room starts again. Your finished pages and points stay.",
+   "es": "Solo esta sala empieza otra vez. Tus páginas terminadas y tus puntos se quedan.",
+   "de": "Nur dieser Raum beginnt neu. Deine fertigen Seiten und Punkte bleiben.",
+   "fr": "Seule cette salle recommence. Tes pages finies et tes points restent."
+  },
+  "Follow your briefing. Recover the sealed fragments in order.": {
+   "en": "Read your plan. Get the fragments in the right order.",
+   "es": "Lee tu plan. Recoge los fragmentos en el orden correcto.",
+   "de": "Lies deinen Plan. Hol die Fragmente in der richtigen Reihenfolge.",
+   "fr": "Lis ton plan. Prends les fragments dans le bon ordre."
+  },
+  "Reach the north-eastern arch. Avoid echo traps.": {
+   "en": "Go to the arch in the north-east. Do not touch the echo traps.",
+   "es": "Ve al arco del noreste. No toques las trampas de eco.",
+   "de": "Geh zum Torbogen im Nordosten. Berühr die Echofallen nicht.",
+   "fr": "Va à l’arche au nord-est. Ne touche pas les pièges d’écho."
+  },
+  "This fragment comes later in the archivist’s sequence.": {
+   "en": "Not this fragment yet. It comes later.",
+   "es": "Este fragmento todavía no. Va más tarde.",
+   "de": "Dieses Fragment noch nicht. Es kommt später.",
+   "fr": "Pas encore ce fragment. Il vient plus tard."
+  },
+  "Light pulse armed! Move around a corner.": {
+   "en": "The light pulse is ready! Go around a corner.",
+   "es": "¡El pulso de luz está listo! Ve detrás de una esquina.",
+   "de": "Der Lichtimpuls ist bereit! Geh um eine Ecke.",
+   "fr": "L’impulsion est prête ! Va derrière un angle."
+  },
+  "Wait for the pulse, or keep moving.": {
+   "en": "Wait for the light, or keep moving.",
+   "es": "Espera la luz o sigue moviéndote.",
+   "de": "Warte auf das Licht oder lauf weiter.",
+   "fr": "Attends la lumière ou continue à bouger."
+  },
+  "Lumi recovered at the entrance. Fragments kept.": {
+   "en": "Lumi is back at the entrance. You keep your fragments.",
+   "es": "Lumi vuelve a la entrada. Guardas tus fragmentos.",
+   "de": "Lumi ist wieder am Eingang. Du behältst deine Fragmente.",
+   "fr": "Lumi est de retour à l’entrée. Tu gardes tes fragments."
+  },
+  "All fragments restored! Reach the arch.": {
+   "en": "You have all the fragments! Go to the arch.",
+   "es": "¡Tienes todos los fragmentos! Ve al arco.",
+   "de": "Du hast alle Fragmente! Geh zum Torbogen.",
+   "fr": "Tu as tous les fragments ! Va à l’arche."
+  },
+  "Discuss or write your response. This does not affect your score.": {
+   "en": "Talk about it or write your answer. It does not change your points.",
+   "es": "Habla o escribe tu respuesta. No cambia tus puntos.",
+   "de": "Sprich darüber oder schreib deine Antwort. Das ändert deine Punkte nicht.",
+   "fr": "Parle ou écris ta réponse. Ça ne change pas tes points."
+  },
+  "Use light pulses to open seals and find fragments.": {
+   "en": "Use light pulses. They open the seals. Find the fragments.",
+   "es": "Usa pulsos de luz. Abren los sellos. Busca los fragmentos.",
+   "de": "Nutze Lichtimpulse. Sie öffnen die Siegel. Finde die Fragmente.",
+   "fr": "Utilise les impulsions lumineuses. Elles ouvrent les sceaux. Trouve les fragments."
+  }
+ },
+ "touch": {
+  "en": "Touch: tap a free tile next to you to move. Tap your own tile to put down a light pulse. You can also use the joystick or the light-pulse button.",
+  "es": "Pantalla táctil: toca una casilla libre a tu lado para moverte. Toca tu casilla para poner un pulso de luz. También puedes usar el joystick o el botón de pulso de luz.",
+  "de": "Touch: Tippe auf ein freies Feld neben dir, um zu gehen. Tippe auf dein Feld, um einen Lichtimpuls zu setzen. Du kannst auch den Joystick oder die Lichtimpuls-Taste nutzen.",
+  "fr": "Écran tactile : touche une case libre à côté de toi pour avancer. Touche ta case pour poser une impulsion lumineuse. Tu peux aussi utiliser le joystick ou le bouton d’impulsion."
+ },
+ "briefing": {
+  "en": {
+   "title": "Get the fragments in this order.",
+   "relations": "The clues are not in the order of the way. Find the right order first. Then go in.",
+   "wrong": "Not yet. This fragment comes later. Its seal closes again.",
+   "hidden": "A light pulse shows the hidden sign. A wrong choice costs points. The seal closes again. The same seal gives no extra points.",
+   "pair": "Archivist: find the order. Then tell the explorer the way in English. Explorer: say the next clue again before you move. Ask if something is not clear."
+  },
+  "es": {
+   "title": "Recoge los fragmentos en este orden.",
+   "relations": "Las pistas no están en el orden del camino. Primero busca el orden correcto. Después entra.",
+   "wrong": "Todavía no. Este fragmento va más tarde. Su sello se cierra otra vez.",
+   "hidden": "Un pulso de luz muestra el símbolo oculto. Una elección incorrecta cuesta puntos. El sello se cierra otra vez. El mismo sello no da más puntos.",
+   "pair": "Guía del archivo: busca el orden. Después explica el camino en español a quien explora. Si exploras, repite la siguiente pista antes de moverte. Pregunta si algo no está claro."
+  },
+  "de": {
+   "title": "Hol die Fragmente in dieser Reihenfolge.",
+   "relations": "Die Hinweise stehen nicht in der Reihenfolge des Weges. Finde zuerst die richtige Reihenfolge. Dann geh hinein.",
+   "wrong": "Noch nicht. Dieses Fragment kommt später. Sein Siegel geht wieder zu.",
+   "hidden": "Ein Lichtimpuls zeigt das versteckte Zeichen. Eine falsche Wahl kostet Punkte. Das Siegel geht wieder zu. Dasselbe Siegel gibt keine Extrapunkte.",
+   "pair": "Archivrolle: Finde die Reihenfolge. Dann erklär der erkundenden Person den Weg auf Deutsch. Beim Erkunden: Sag den nächsten Hinweis noch mal, bevor du gehst. Frag, wenn etwas nicht klar ist."
+  },
+  "fr": {
+   "title": "Prends les fragments dans cet ordre.",
+   "relations": "Les indices ne sont pas dans l’ordre du chemin. Trouve d’abord le bon ordre. Ensuite, entre.",
+   "wrong": "Pas encore. Ce fragment vient plus tard. Son sceau se ferme encore.",
+   "hidden": "Une impulsion montre le symbole caché. Un mauvais choix coûte des points. Le sceau se ferme encore. Le même sceau ne donne pas de points en plus.",
+   "pair": "Archiviste : trouve l’ordre. Ensuite, explique le chemin en français à la personne qui explore. Si tu explores, répète le prochain indice avant d’avancer. Demande si ce n’est pas clair."
+  }
+ },
+ "intro": {
+  "en": {
+   "goal": "Help Lumi. Make the calendar whole again. There are 12 fragments in three rooms. In each room, get all the fragments. The order is not important. Then go to the arch.",
+   "controls": "Tap or move the joystick. Or use the arrow keys or WASD. Press Space or tap Light pulse. The light opens the mist seals. Go around a corner before the light comes. Stay away from the shades."
+  },
+  "es": {
+   "goal": "Ayuda a Lumi. Arregla el calendario. Hay 12 fragmentos en tres salas. En cada sala, recoge todos los fragmentos. El orden no importa. Después ve al arco.",
+   "controls": "Toca o mueve el joystick. O usa las flechas o WASD. Pulsa Espacio o toca Pulso de luz. La luz abre los sellos de niebla. Ve detrás de una esquina antes de la luz. No toques las sombras."
+  },
+  "de": {
+   "goal": "Hilf Lumi. Mach den Kalender wieder ganz. Es gibt 12 Fragmente in drei Räumen. Hol in jedem Raum alle Fragmente. Die Reihenfolge ist egal. Dann geh zum Torbogen.",
+   "controls": "Tippe auf den Joystick oder beweg ihn. Oder nutze die Pfeiltasten oder WASD. Drück die Leertaste oder tippe auf Lichtimpuls. Das Licht öffnet die Nebelsiegel. Geh vor dem Licht um eine Ecke. Bleib weg von den Schatten."
+  },
+  "fr": {
+   "goal": "Aide Lumi. Répare le calendrier. Il y a 12 fragments dans trois salles. Dans chaque salle, prends tous les fragments. L’ordre n’est pas important. Ensuite, va à l’arche.",
+   "controls": "Touche ou bouge le joystick. Ou utilise les flèches ou WASD. Appuie sur Espace ou touche Impulsion lumineuse. La lumière ouvre les sceaux de brume. Va derrière un angle avant la lumière. Reste loin des ombres."
+  }
+ }
+}

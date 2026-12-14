@@ -1,0 +1,97 @@
+CHRISTMAS QUEST – VÝVOJOVÁ VERZE K SCHVÁLENÍ (14. 12. 2026)
+Výsledek: GO k předání do schvalovacího kola (NE produkce). Produkce (main) nezměněna.
+
+1) STAV
+Repo: ghrab-jazyky/ghrab-jazyky.github.io · větev cq/mobile-map-gestures-dec14
+Základ main: 06a3ae12882e1582af5656e528e99c5b84dbc3a0 (beze změny)
+Výchozí HEAD větve: 1eda4b5d9e6f3379a846377f641f17f0cce2054d (ověřeno: ahead 1 / behind 0)
+Nová hra (index.html) SHA-256: 6cb4a07e48c533181b16541067ff3cd4833ca2120021cd51b0933f1f8405f4f8
+Release v tools/cq-intro-release.cjs: mobileInstructionsRelease (navazuje na classroomRelease)
+
+Nalezené problémy výchozí větve 1eda4b5 (před mou prací):
+- nezaregistrovaný hash hry → 15/520 statických testů FAIL (main 520/520),
+- prohlížečový test FAIL hned v 1. scénáři: automatický režim „jen obraz“ zakrýval tlačítko Celá obrazovka,
+- dále skrytí zadání, kroků, nápovědy a tipu kamery na telefonech na šířku (porušení 3 schválených scénářů),
+- ukazatel zoomu se během pinch neaktualizoval.
+
+2) CO BYLO UDĚLÁNO
+A. CEFR instrukce (P0)
+ - Zmapováno: jazyky en/es/de/fr, úrovně A1–C2 = 3 pásma hry (A1–A2 / B1–B2 / C1–C2), 8 kapitol.
+ - Prokázaná příčina hlášení: slovní zásoba a indicie měly pásma, instrukce MX/ES/PH vůbec, IS jen zčásti,
+   CO/JP/AU/ET jen zadání trasy/kola. Na DE byl text zadání u A1 a C2 shodný.
+ - Centrální resolver window.CQ_CEFR (IS, MX, ES, PH): schválené texty, žádné zkracování ani překlad za běhu.
+   B1–B2 = původní autorský text; A1–A2 povinné pro 105 instrukčních klíčů × 4 jazyky;
+   C1–C2 pro hlavní zadání (24 klíčů × 4 jazyky). Fallback: stejný jazyk, nikdy angličtina;
+   chybějící text je zalogován (CQ_CEFR.missing) a test pak selže – build s chybějícím textem neprojde.
+ - CO 25, JP 9 (+ existující *Easy), AU 17, ET 17 + dotyk + úvod + briefing: A1–A2 texty ve 4 jazycích.
+ - Zachováno: pořadí kroků, počty (3 místa, 5 bambusů, 5 úderů, 12 fragmentů, 8 jisker…), časové limity,
+   penalizace, výjimky. Test hlídá čísla a zástupné symboly. Řešení se neprozrazuje.
+ - Změna úrovně během mise (Nastavení → Zpět, resp. Atlas → kapitola) se projeví okamžitě ve všech 8 kapitolách.
+   Zamčená varianta (zamek=1) se neobchází – resolver jen čte úroveň, kterou hra povolila.
+ - Matice a příklady před/po: CEFR_MATICE.txt.
+
+B. Mobilní UX (P1)
+ - Španělsko: výchozí pohled se vejde celý na displej (844×390: mapa 389×218, dříve 363×203);
+   „Rozbalit scénu“ nově: mapa vlevo přes celou výšku, zadání/ovládání ve štíhlém sloupci
+   (667×375: 440×247 místo 376×212; 844×390: 562×315; 568×320: mapa poprvé v zorném poli),
+   sticky Pauza, volby objížďky pod sebou, dopis se posouvá uvnitř. Prošly všechny fáze (dopis, plán,
+   objížďka, doručení) na 568/667/844 px.
+ - Záhlaví na 568×320: 51 px místo 163 px; atlas dvousloupcový.
+ - Island: výchozí scéna na 844×390 356×200 (main 267×150), celá viditelná se zadáním i nápovědou.
+ - Mexiko/Island: automatický „jen obraz“ z 1eda4b5 jsem vypnul (skrýval zadání a porušoval schválené testy).
+   Zvětšené rozvržení z 1eda4b5 zůstává po klepnutí na „Rozbalit scénu“, pinch 1–5× a plynulá gesta zůstávají.
+   POZOR: na 667×375 je proto výchozí obrázek IS/MX menší než ve větvi 1eda4b5 (stejný jako v main).
+   Pokud chceš auto-zvětšení, je to tvé rozhodnutí – vyžaduje změnu 3 schválených testů.
+ - Kolumbie 568×320: dříve herní plocha výšky 0 a joystick mimo obrazovku → nyní hratelné (mapa 276×216).
+ - Joysticky (CO, ET): adaptivní velikost clamp(108 px; 30 vh / 24 vw; 160 px), nikdy menší než dosud.
+   Telefon 108–117 px, ET PC/tabule 160 px, CO PC 108 px (větší by zasahoval do mapy). Tablet na výšku:
+   joystick nově celý na obrazovce. Bez překryvu se scénou a texty (změřeno). Restart daleko od joysticku
+   (≥ 237 px). Glow burst/Light pulse vlevo dole. Pointer capture/cancel byl v pořádku; CO doplněn blur.
+   V CO režimu Arcade Lumi po puštění prstu pokračuje do zdi – je to herní pravidlo kapitoly, neměnil jsem.
+ - Odezva Kolumbie (prokázaná příčina): první krok čekal na tik kroku (160–270 ms). Nyní ze stoje okamžitě;
+   rytmus dalších kroků, rychlost stínů a „zatoč před křižovatkou“ beze změny.
+   Měření (Chrome 158 headless, 844×390, 40 pokusů/kombinace, vstup → začátek pohybu):
+     PŘED: Normal p50 85–91 ms, p95 162–168 ms; Relaxed p50 ~180 ms, p95 250–260 ms, max 284 ms
+     PO:   p50 10–18 ms, p95 16–21 ms ve všech režimech (klávesnice i joystick). Data: latency-*.json.
+
+3) TESTY (skutečně spuštěné)
+ Statické (CI krok 1): node --test <všechny *.test.cjs mimo browser> → 525 PASS / 0 FAIL / 0 SKIP
+   (520 původních + 5 nových: christmas-quest-cefr-instructions.test.cjs; mutační kontrola ověřena)
+ Artefakt (CI krok 2): node tools/build-lsh-pages-preview.cjs → PASS 37/37 karet, 96/96 PDF
+ Prohlížeč (CI krok 3): christmas-quest-intro.browser.test.cjs, Chromium 158 → 52/52 scénářů PASS
+ christmas-quest-developer-lock.browser.test.cjs (Chromium) → 2/2 PASS
+ christmas-quest-au6-gameplay.e2e.cjs → PASS
+ Výchozí problémy (stejný výsledek na main, mimo CI): launch-invitation.browser 0/8,
+   jp5b-gameplay.e2e (připnut na historický hash JP5b).
+ NEOVĚŘENO: WebKit (prohlížeč nelze v tomto prostředí stáhnout – síťová politika). CI workflow
+   cq-intro-v12.yml ho spustí pro chromium+webkit při otevření PR. Fyzické zařízení (iPhone/Android/tabule)
+   netestováno – vše výše je emulace v Chromiu.
+ Vlastní sondy: viditelné texty A1/B1/C2 ve všech 8 kapitolách, změna úrovně za běhu, rozměry map,
+   joysticků a překryvy na 568×320, 667×375, 844×390, 915×412, 390×844, 768×1024, 1366×768, 1920×1080.
+
+4) BEZPEČNOST
+ - CSP: direktivy beze změny (ověřuje i stávající test), jen přepočtené sha256 změněných bloků
+   v rodiči i ve 4 vnořených dokumentech (srcdoc dědí CSP rodiče – nový test to hlídá).
+   Žádné unsafe-inline/eval, wildcard, connect-src zůstává 'none'.
+ - Sandbox iframů, session guard, zámek varianty, checkpointy – nedotčeny. Žádné nové síťové požadavky
+   (prohlížečový test hlídá externí požadavky). Žádná osobní data.
+ - main ani produkce nezměněny; žádný merge, release, PWA/cache manifest.
+
+5) SOUBORY
+ language-skills-hub/konverzace/christmas-quest/index.html – hra (generováno)
+ language-skills-hub/tests/christmas-quest-cefr-instructions.test.cjs – nový test
+ language-skills-hub/tests/cq-r9-exact-successor.cjs, tools/cq-intro-release.cjs, tools/lsh-crisis-release.cjs,
+ language-skills-hub/version.json – registrace release (stejný vzor jako #242–#244)
+ docs/christmas-quest/cq-dec14/ – zdroje: build.py, patches/, cefr-*.json (schválené texty), keys.json,
+   register.py, měřicí skripty, tento report, CEFR_MATICE.txt
+ Reprodukce: git show 1eda4b5:language-skills-hub/konverzace/christmas-quest/index.html > docs/christmas-quest/cq-dec14/base-index.html
+   && python3 docs/christmas-quest/cq-dec14/build.py && python3 docs/christmas-quest/cq-dec14/register.py
+   (bajtově shodný výsledek ověřen). Lokální spuštění: python3 -m http.server nestačí (HTTPS kvůli Web Locks)
+   – použij prohlížečový test nebo GitHub Pages náhled větve.
+
+6) ZBÝVAJÍCÍ RIZIKA / K ROZHODNUTÍ
+ - Jazyková korektura rodilými mluvčími (DE/ES/FR) – texty jsem psal a kontroloval sám, kolegyně by měla
+   projít hlavně DE A1 (CEFR_MATICE.txt).
+ - WebKit a fyzický iPhone (Safari, safe-area, fullscreen) neověřeny.
+ - Auto-zvětšení scény IS/MX na telefonu (viz bod 2B) – rozhodnutí vlastníka.
+ - Nepokryto: host texty úvodu/atlasu/nastavení pro A1 (mimo herní zadání).
