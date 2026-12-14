@@ -12,9 +12,9 @@ PH=P+'.ph-view:not(.ph-focus)'
 MX=P+'.mx-view:not(.mx-focus,[data-stage=reveal],[data-stage=complete])'
 CSS=r"""
 @media (orientation:landscape) and (max-height:500px){
- FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))){height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))){height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;margin:0}
  FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>footer,FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main>.statusbar{display:none}
- FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main{flex:1 1 auto;min-height:0;padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main{flex:1 1 auto;min-height:0;overflow:hidden;padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
  P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])){height:100%;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;margin:0}
  P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading){flex:0 0 auto;margin:0;min-height:40px}
  P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading) h1{font-size:1rem;line-height:1.15}
