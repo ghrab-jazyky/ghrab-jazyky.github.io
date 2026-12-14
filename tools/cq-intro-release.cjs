@@ -218,9 +218,9 @@ const classroomRelease=Object.freeze({
 });
 const mobileInstructionsRelease=Object.freeze({
   ...classroomRelease,
-  game:'6cb4a07e48c533181b16541067ff3cd4833ca2120021cd51b0933f1f8405f4f8',
-  version:'b76ffc5859ff4002544c9c89ebd7cf844b5f462349fc23e9449d31679e9439a5',
-  colombiaDocument:'e88a48bb9ae7f073914c9bda0729c96bd10d7a5f0cc8da2dc2ddd919409c4538',
+  game:'c65ea56ee6c4e82b5a1969072d0bc8fa103153833ec107e4b69a523658889726',
+  version:'c78db55c51d032c32377e47713cc93134273cfbb4b0b44b4991d04f8cf955e4d',
+  colombiaDocument:'99fc73d025e4b785711b6758600574a2dcb00ff64adf23834f4e67ed6004eea2',
   japanDocument:'8e8fc39e62e02ffa51dea3e5dc172cd64e2a82d34476a287023e8740faee6efe',
   australiaDocument:'dcf779d9d533c85c225e5d85e47e994871c6c5d2677d4f7aad16093e54e66743',
   ethiopiaDocument:'3928420595e52d21614686a343bcafe2686901833635dafe2e6a230a8480425e'

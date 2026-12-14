@@ -23,10 +23,10 @@ def patch(s,once):
 _media_patch=patch
 JOY_CSS=r"""
 /* Adaptive joystick: never below the approved 108 px; grows with free space on tablets, desktops and boards. */
-:root{--cq-joy:clamp(108px,min(30vh,24vw),160px)}
+:root{--cq-joy:clamp(112px,min(32vh,26vw),150px)}
 @media (orientation:portrait){:root{--cq-joy:clamp(108px,14vw,112px)}}
-/* Desktop and board layouts size the map row from the remaining height; a larger pad would push into the map. */
-@media (min-width:1001px){:root{--cq-joy:108px}}
+/* Desktop and board: the footer grows with the joystick and the town canvas follows its row (object-fit keeps the drawing whole). */
+@media (min-width:1001px){:root{--cq-joy:clamp(120px,min(17vh,11vw),156px)}body:not(.immersive) .mapCard>#board{height:100%;min-height:0;max-height:100%;aspect-ratio:auto}#board #city{aspect-ratio:auto;height:100%;width:100%}}
 .mapFoot .directions,body.immersive .mapFoot .directions{width:var(--cq-joy);height:var(--cq-joy)}
 .mapFoot .directions button{width:max(44px,calc(var(--cq-joy) * .4));height:max(44px,calc(var(--cq-joy) * .4))}
 /* Tablet portrait: burst left, legend centre, joystick right in one row, so the joystick stays on screen. */

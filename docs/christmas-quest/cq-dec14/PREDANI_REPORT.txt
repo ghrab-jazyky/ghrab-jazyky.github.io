@@ -5,7 +5,7 @@ Výsledek: GO k předání do schvalovacího kola (NE produkce). Produkce (main)
 Repo: ghrab-jazyky/ghrab-jazyky.github.io · větev cq/mobile-map-gestures-dec14
 Základ main: 06a3ae12882e1582af5656e528e99c5b84dbc3a0 (beze změny)
 Výchozí HEAD větve: 1eda4b5d9e6f3379a846377f641f17f0cce2054d (ověřeno: ahead 1 / behind 0)
-Nová hra (index.html) SHA-256: 6cb4a07e48c533181b16541067ff3cd4833ca2120021cd51b0933f1f8405f4f8
+Nová hra (index.html) SHA-256: c65ea56ee6c4e82b5a1969072d0bc8fa103153833ec107e4b69a523658889726
 Release v tools/cq-intro-release.cjs: mobileInstructionsRelease (navazuje na classroomRelease)
 
 Nalezené problémy výchozí větve 1eda4b5 (před mou prací):
@@ -41,12 +41,16 @@ B. Mobilní UX (P1)
  - Mexiko/Island: automatický „jen obraz“ z 1eda4b5 jsem vypnul (skrýval zadání a porušoval schválené testy).
    Zvětšené rozvržení z 1eda4b5 zůstává po klepnutí na „Rozbalit scénu“, pinch 1–5× a plynulá gesta zůstávají.
    POZOR: na 667×375 je proto výchozí obrázek IS/MX menší než ve větvi 1eda4b5 (stejný jako v main).
-   Pokud chceš auto-zvětšení, je to tvé rozhodnutí – vyžaduje změnu 3 schválených testů.
+   Vlastník 14. 12. rozhodl: ponechat takto.
  - Kolumbie 568×320: dříve herní plocha výšky 0 a joystick mimo obrazovku → nyní hratelné (mapa 276×216).
- - Joysticky (CO, ET): adaptivní velikost clamp(108 px; 30 vh / 24 vw; 160 px), nikdy menší než dosud.
-   Telefon 108–117 px, ET PC/tabule 160 px, CO PC 108 px (větší by zasahoval do mapy). Tablet na výšku:
-   joystick nově celý na obrazovce. Bez překryvu se scénou a texty (změřeno). Restart daleko od joysticku
-   (≥ 237 px). Glow burst/Light pulse vlevo dole. Pointer capture/cancel byl v pořádku; CO doplněn blur.
+ - Joysticky (CO, ET): nikdy menší než dosavadních 108 px.
+   Kolumbie (doplněno 14. 12. odpoledne): 568×320 112 px, 667×375 120 px, 844×390 125 px,
+   1366×768 131 px, 1920×1080 (tabule) 156 px. Na PC patička mapy roste s joystickem a plátno města
+   se přizpůsobí řádku (kresba se zmenší, nic se neořízne). Na telefonu víc než ~120 px nejde:
+   joystick by zakryl text trasy v pravém sloupci. Tablet na výšku: 108 px, nově celý na obrazovce.
+   Etiopie: telefon 108–117 px, PC/tabule 160 px. Bez překryvu se scénou a texty (změřeno na 6 velikostech).
+   Restart daleko od joysticku. Glow burst/Light pulse vlevo dole. Pointer capture/cancel byl v pořádku;
+   CO doplněn blur.
    V CO režimu Arcade Lumi po puštění prstu pokračuje do zdi – je to herní pravidlo kapitoly, neměnil jsem.
  - Odezva Kolumbie (prokázaná příčina): první krok čekal na tik kroku (160–270 ms). Nyní ze stoje okamžitě;
    rytmus dalších kroků, rychlost stínů a „zatoč před křižovatkou“ beze změny.
@@ -93,5 +97,5 @@ B. Mobilní UX (P1)
  - Jazyková korektura rodilými mluvčími (DE/ES/FR) – texty jsem psal a kontroloval sám, kolegyně by měla
    projít hlavně DE A1 (CEFR_MATICE.txt).
  - WebKit a fyzický iPhone (Safari, safe-area, fullscreen) neověřeny.
- - Auto-zvětšení scény IS/MX na telefonu (viz bod 2B) – rozhodnutí vlastníka.
+ - Auto-zvětšení scény IS/MX: vlastník rozhodl ponechat vypnuté (zvětšení na klepnutí).
  - Nepokryto: host texty úvodu/atlasu/nastavení pro A1 (mimo herní zadání).
