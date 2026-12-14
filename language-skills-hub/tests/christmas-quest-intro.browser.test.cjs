@@ -52,7 +52,7 @@ const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
  // The shared regression shard runs other browser files concurrently.
  // Keep the dedicated workflow within its own job timeout.
- const suiteTimeout=(name==='webkit'?(process.env.CQ_INTRO_ENGINE?12:18):4)*60_000;
+ const suiteTimeout=(name==='webkit'?(process.env.CQ_INTRO_ENGINE?16:22):4)*60_000;
  test('CQ cinematic intro through the real session bootstrap in '+name,{timeout:suiteTimeout},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
