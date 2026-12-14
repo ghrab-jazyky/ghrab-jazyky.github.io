@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U7VW56hQ7RdGvnG6a4YHMM5VKYA8ku5Lr7FwUlYo118='; style-src 'sha256-fZKFlt4n+lSNsguLyDfFpv69zVs8mr9QRTp6aqylXBw='; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SJ/CRQESZFy9KgKrfe4Blu7BVesWV9N+HC1flUIUoa0='; style-src 'sha256-fZKFlt4n+lSNsguLyDfFpv69zVs8mr9QRTp6aqylXBw='; img-src data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b12">
@@ -147,7 +147,27 @@ const root=document.getElementById('cq-intro'),$=id=>document.getElementById(id)
 if(window.parent===window)return;
 root.hidden=false;
 const replay=new URLSearchParams(location.search).has('replay');
-if(replay)$('gate-copy').textContent='Choose whether to hear this replay of the intro.';
+const labels={
+ en:['A festive world adventure','Cinematic prologue','Before the journey begins','Choose whether to hear the intro and the game. You can change music and sound effects in Settings.','Choose whether to hear this replay of the intro.','Continue with sound','Continue without sound',"10-second intro · Starts when you're ready",'Skip intro','The journey begins','One world. Many traditions. Your adventure begins.','Resume','Pause','Play','Turn sound off','Turn sound on','Sound on','Sound off','Intro paused.','Intro progress'],
+ es:['Una aventura navideña por el mundo','Prólogo cinematográfico','Antes de empezar el viaje','Elige si quieres escuchar la introducción y el juego. Puedes cambiar la música y los efectos de sonido en Ajustes.','Elige si quieres volver a ver la introducción con sonido.','Continuar con sonido','Continuar sin sonido','10 segundos · Tú decides cuándo empezar','Saltar introducción','Comienza el viaje','Un mundo. Muchas tradiciones. Comienza tu aventura.','Reanudar','Pausar','Reproducir','Desactivar sonido','Activar sonido','Sonido activado','Sonido desactivado','Introducción en pausa.','Progreso de la introducción'],
+ de:['Eine Weihnachtsreise um die Welt','Filmischer Prolog','Bevor die Reise beginnt','Möchtest du das Intro und das Spiel mit Ton erleben? Musik und Soundeffekte kannst du in den Einstellungen ändern.','Möchtest du das Intro noch einmal mit Ton ansehen?','Mit Ton fortfahren','Ohne Ton fortfahren','10 Sekunden · Du bestimmst den Start','Intro überspringen','Die Reise beginnt','Eine Welt. Viele Traditionen. Dein Abenteuer beginnt.','Fortsetzen','Pause','Abspielen','Ton ausschalten','Ton einschalten','Ton an','Ton aus','Intro pausiert.','Fortschritt des Intros'],
+ fr:['Un voyage de Noël autour du monde','Prologue cinématographique','Avant le départ','Veux-tu activer le son de l’introduction et du jeu ? Tu peux régler la musique et les effets sonores dans les paramètres.','Veux-tu revoir l’introduction avec le son ?','Continuer avec le son','Continuer sans le son','10 secondes · À toi de lancer la vidéo','Passer l’introduction','Le voyage commence','Un monde. Mille traditions. Ton aventure commence.','Reprendre','Pause','Lire','Couper le son','Activer le son','Son activé','Son désactivé','Introduction en pause.','Progression de l’introduction']
+};
+const chosen=new URLSearchParams(location.search).get('lang');
+const locale=Object.hasOwn(labels,chosen)?chosen:'en',l=labels[locale];
+document.documentElement.lang=locale;
+root.setAttribute('aria-label','Christmas Quest · '+l[1]);
+root.querySelector('.scene').setAttribute('aria-label',l[1]);
+root.querySelector('.edition').textContent=l[0];
+$('preflight').querySelector('.eyebrow').textContent='Christmas Quest · '+l[1];
+$('gate-title').textContent=l[2];
+if(replay||locale!=='en')$('gate-copy').textContent=l[replay?4:3];
+$('start-sound').lastChild.textContent=l[5];$('start-muted').lastChild.textContent=l[6];
+root.querySelector('.gate-meta span').textContent=l[7];
+$('gate-skip').textContent=l[8];$('skip').firstChild.textContent=l[8]+' ';
+root.querySelector('.title-kicker').textContent=l[9];root.querySelector('.tagline').textContent=l[10];
+$('status').textContent=l[1];$('progress').setAttribute('aria-label',l[19]);
+
 let state='preflight',sound=false,soundChosen=false,played=false,run=0,raf=0,watchdog=0,lastPct=-1;
 function tell(type,smooth=false){
  window.parent.postMessage({cqIntro:'1.2',type,smooth,withSound:type==='complete'&&sound&&played,
@@ -165,12 +185,12 @@ function stateUI(next){
  state=next;root.dataset.state=next;
  const preflight=next==='preflight',paused=next==='paused',playing=next==='playing',leaving=next==='handoff';
  $('preflight').hidden=!preflight;$('cinematic-screen').hidden=preflight;$('cinematic-controls').hidden=preflight;
- $('play-label').textContent=paused?'Resume':playing?'Pause':'Play';
- $('play').setAttribute('aria-label',`${$('play-label').textContent} intro`);
+ $('play-label').textContent=l[paused?11:playing?12:13];
+ $('play').setAttribute('aria-label',$('play-label').textContent);
  $('play-icon').innerHTML=playing?'<path d="M9 5V19M15 5V19Z"/>':'<path d="M7 5L19 12L7 19Z"/>';
  $('cinematic-controls').inert=leaving;
 }
-function updateSound(){film.muted=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',sound?'Turn sound off':'Turn sound on');$('sound-label').textContent=sound?'Sound on':'Sound off'}
+function updateSound(){film.muted=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',l[sound?14:15]);$('sound-label').textContent=l[sound?16:17]}
 function finish(reason){
  if(state==='handoff')return;
  run++;stopTimers();film.pause();setProgress(100);
@@ -186,7 +206,7 @@ function tick(id){
 }
 function armWatchdog(id){clearTimeout(watchdog);let t=film.currentTime;watchdog=setTimeout(()=>{if(id===run&&(state==='playing'||state==='loading')){if(film.currentTime<=t+.03)finish('error');else armWatchdog(id)}},4500)}
 async function start(reset=true){const id=++run;stopTimers();$('notice').textContent='';if(reset){try{film.currentTime=0}catch{}setProgress(0);reveal(0)}updateSound();stateUI('loading');loadClip();armWatchdog(id);try{await film.play();if(id!==run)return;played=true;stateUI('playing');tick(id);armWatchdog(id)}catch(e){if(id===run)finish(film.error?'error':'blocked')}}
-function pause(){if(state!=='playing')return;run++;stopTimers();film.pause();stateUI('paused');$('notice').textContent='Intro paused.'}
+function pause(){if(state!=='playing')return;run++;stopTimers();film.pause();stateUI('paused');$('notice').textContent=l[18]}
 function launch(withSound){if(state!=='preflight')return;soundChosen=true;sound=withSound;start(true);$('play').focus({preventScroll:true})}
 $('start-sound').addEventListener('click',()=>launch(true));
 $('start-muted').addEventListener('click',()=>launch(false));

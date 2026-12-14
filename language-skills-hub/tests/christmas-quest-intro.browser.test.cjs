@@ -515,7 +515,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      },{key:progress,id,lang});
      await page.reload({waitUntil:'domcontentloaded'});
      await page.locator('#intro #resume').tap();
-     if(id==='MX')await page.locator('#mxJoin').tap();
+     if(id==='MX'){await page.locator('#mxJoin').tap();assert.ok(await page.locator('#mxPreview .mx-word').count()>0);await page.locator('#mxReady').tap();}
      const selectors=id==='IS'?{
       controls:'.camera-controls',zoom:'#zoomStatus',steps:'.case-progress .chapter b',
       hint:'#hint',panel:'.investigation',picture:'#sceneFrame',alternatives:'#accessAreas',feedback:'#lumiText'
@@ -598,7 +598,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
       const rotation=page.locator('#phoneRotation[open] button');
       if(await rotation.isVisible())await press(rotation);
       await press(page.locator('#intro #resume'));
-      if(id==='MX')await press(page.locator('#mxJoin'));
+      if(id==='MX'){await press(page.locator('#mxJoin'));assert.ok(await page.locator('#mxPreview .mx-word').count()>0);await press(page.locator('#mxReady'));}
       const [scene,tip,zoom,details]=(id==='IS'?
        ['#sceneFrame','#isCameraTip','#zoomStatus','#accessAreas']:
        ['#mxCanvas','#mxCameraTip','#mxZoom','#mxAccess']).map(selector=>page.locator(selector));
@@ -666,7 +666,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    },progress);
    await page.reload({waitUntil:'domcontentloaded'});
    await page.locator('#intro #resume').click();
-   await page.locator('#mxJoin').click();
+   {await page.locator('#mxJoin').click();assert.ok(await page.locator('#mxPreview .mx-word').count()>0);await page.locator('#mxReady').click();}
    await page.locator('#mxFocus').click();
    const targets=page.locator('#mxSideClues #mxTargets');
    await targets.waitFor();
@@ -872,7 +872,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     assert.equal(await dialog.innerText().then(text=>text.includes(privateClue)),false);
 
     await enter('MX');
-    await press(page.locator('#mxJoin'));
+    {await press(page.locator('#mxJoin'));assert.ok(await page.locator('#mxPreview .mx-word').count()>0);await press(page.locator('#mxReady'));}
     if(touch){
      const pause=page.locator('#mxPause');
      assert.ok(await pause.evaluate(button=>button.offsetHeight>=44&&button.offsetWidth<button.parentElement.offsetWidth),'Pause fits its label and remains touch-sized');
@@ -1003,6 +1003,25 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await page.reload();
    await page.locator('#intro #resume').click();
    return checkpoint;
+  }
+  for(const viewport of [{width:1366,height:768},{width:1920,height:1080}]){
+   await scenario('Colombia touch board controls fit at '+viewport.width,{
+    viewport,hasTouch:true,reducedMotion:'reduce'
+   },async({page,loadGame})=>{
+    await loadGame();
+    await seedColombia(page,'solo',1,1);
+    const child=await (await page.locator('#coArcade').elementHandle()).contentFrame();
+    await child.locator('#modalRoute').waitFor();
+    await child.waitForFunction(()=>performance.now()>=gate);
+    await child.locator('#advance').press('Enter');
+    await child.locator('#liveRoute').waitFor();
+    for(const selector of ['#directionPad','#burst']){
+     assert.ok(await child.locator(selector).evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return r.width>=44&&r.height>=44&&r.top>=0&&r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;
+     }),selector+' entirely visible');
+    }
+   });
   }
   for(const mode of ['solo','pair']){
    await scenario('Colombia keeps the route and restarts the district in '+mode,{
@@ -1419,7 +1438,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     const child=await (await page.locator('#auArcade').elementHandle()).contentFrame();
     await child.waitForFunction(()=>phase==='play'&&AU_BRIDGE.canStart());
     if(!passport){
-     for(const selector of ['#game','#pause','#swap']){
+     for(const selector of ['#game','#pause','#swap','#answers button:first-child','#answers button:last-child']){
       assert.ok(await game.locator(selector).evaluate(el=>{
        const {top,bottom}=el.getBoundingClientRect();
        return top>=0&&bottom<=innerHeight+1;
