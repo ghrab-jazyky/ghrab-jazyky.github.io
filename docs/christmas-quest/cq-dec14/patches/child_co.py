@@ -32,7 +32,7 @@ JOY_CSS=r"""
 /* Landscape phones: all three route clues fit above the joystick. */
 @media (orientation:landscape) and (max-height:500px) and (min-width:560px){
  html body section.objective{padding-top:3px;padding-bottom:3px}
- html body section.objective #roundText,html body section.objective #goalCount{font-size:8px;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+ html body section.objective #roundText,html body section.objective #goalCount{font-size:8px;line-height:1.25;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
  html body section.objective #liveGoal#liveGoal{font-size:10.5px;line-height:1.18;margin:1px 0}
  html body section.objective #liveRoute{margin:1px 0;padding-inline-start:14px}
  html body section.objective #liveRoute li{font-size:10px;line-height:1.18;margin:0;padding:0}
@@ -58,7 +58,7 @@ FIT_JS=r"""
  const over=()=>list.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom+1;
  const fit=()=>{if(busy)return;busy=true;box.classList.remove('cq-tight','cq-tighter','cq-tightest');
   if(narrow.matches&&list.offsetParent){if(over())box.classList.add('cq-tight');if(over())box.classList.add('cq-tighter');if(over())box.classList.add('cq-tightest')}busy=false};
- new ResizeObserver(fit).observe(box);new MutationObserver(fit).observe(list,{childList:true,subtree:true,characterData:true});narrow.addEventListener('change',fit);fit();})();
+ const ro=new ResizeObserver(fit);ro.observe(box);box.querySelectorAll('*').forEach(el=>{if(el.children.length===0||el===list)ro.observe(el)});if(document.fonts)document.fonts.addEventListener('loadingdone',fit);new MutationObserver(fit).observe(list,{childList:true,subtree:true,characterData:true});narrow.addEventListener('change',fit);fit();})();
 """
 def patch(s,once):
     s=_media_patch(s,once)
