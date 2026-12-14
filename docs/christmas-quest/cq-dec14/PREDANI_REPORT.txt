@@ -5,7 +5,7 @@ Výsledek: GO k předání do schvalovacího kola (NE produkce). Produkce (main)
 Repo: ghrab-jazyky/ghrab-jazyky.github.io · větev cq/mobile-map-gestures-dec14
 Základ main: 06a3ae12882e1582af5656e528e99c5b84dbc3a0 (beze změny)
 Výchozí HEAD větve: 1eda4b5d9e6f3379a846377f641f17f0cce2054d (ověřeno: ahead 1 / behind 0)
-Nová hra (index.html) SHA-256: c65ea56ee6c4e82b5a1969072d0bc8fa103153833ec107e4b69a523658889726
+Nová hra (index.html) SHA-256: b6ff2b0a71549afadabc2763db41d3974e1189adfe3b9994217e8f554559e563
 Release v tools/cq-intro-release.cjs: mobileInstructionsRelease (navazuje na classroomRelease)
 
 Nalezené problémy výchozí větve 1eda4b5 (před mou prací):
@@ -44,10 +44,15 @@ B. Mobilní UX (P1)
    Vlastník 14. 12. rozhodl: ponechat takto.
  - Kolumbie 568×320: dříve herní plocha výšky 0 a joystick mimo obrazovku → nyní hratelné (mapa 276×216).
  - Joysticky (CO, ET): nikdy menší než dosavadních 108 px.
-   Kolumbie (doplněno 14. 12. odpoledne): 568×320 112 px, 667×375 120 px, 844×390 125 px,
+   Kolumbie (doplněno 14. 12. odpoledne): 568×320 108 px, 667×375 120 px, 844×390 125 px,
    1366×768 131 px, 1920×1080 (tabule) 156 px. Na PC patička mapy roste s joystickem a plátno města
    se přizpůsobí řádku (kresba se zmenší, nic se neořízne). Na telefonu víc než ~120 px nejde:
    joystick by zakryl text trasy v pravém sloupci. Tablet na výšku: 108 px, nově celý na obrazovce.
+   Indicie trasy (doplněno 14. 12.): na telefonu na šířku jsou vidět všechny 3 indicie ve všech 4 jazycích
+   a úrovních A1–C2 (ověřeno 568×320, 667×375, 844×390). Menší písmo (zadání 10,5 px, indicie 10 px).
+   Když se indicie nevejdou (delší texty C1–C2, 568×320), ustoupí nejdřív duplicitní řádek aktuálního
+   zadání (aktuální indicie je v seznamu tučně, čtečky ho dál přečtou), pak písmo indicií až na 8,5 px.
+   Na 568×320 je skrytý řádek „Kolo/počet lamp“ a joystick má 108 px.
    Etiopie: telefon 108–117 px, PC/tabule 160 px. Bez překryvu se scénou a texty (změřeno na 6 velikostech).
    Restart daleko od joysticku. Glow burst/Light pulse vlevo dole. Pointer capture/cancel byl v pořádku;
    CO doplněn blur.

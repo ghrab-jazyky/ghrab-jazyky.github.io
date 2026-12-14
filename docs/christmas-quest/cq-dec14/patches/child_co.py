@@ -29,8 +29,36 @@ JOY_CSS=r"""
 @media (min-width:1001px){:root{--cq-joy:clamp(120px,min(17vh,11vw),156px)}body:not(.immersive) .mapCard>#board{height:100%;min-height:0;max-height:100%;aspect-ratio:auto}#board #city{aspect-ratio:auto;height:100%;width:100%}}
 .mapFoot .directions,body.immersive .mapFoot .directions{width:var(--cq-joy);height:var(--cq-joy)}
 .mapFoot .directions button{width:max(44px,calc(var(--cq-joy) * .4));height:max(44px,calc(var(--cq-joy) * .4))}
+/* Landscape phones: all three route clues fit above the joystick. */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+ html body section.objective{padding-top:3px;padding-bottom:3px}
+ html body section.objective #roundText,html body section.objective #goalCount{font-size:8px;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+ html body section.objective #liveGoal#liveGoal{font-size:10.5px;line-height:1.18;margin:1px 0}
+ html body section.objective #liveRoute{margin:1px 0;padding-inline-start:14px}
+ html body section.objective #liveRoute li{font-size:10px;line-height:1.18;margin:0;padding:0}
+}
+@media (orientation:landscape) and (max-height:340px) and (min-width:560px){
+ html body section.objective{padding-top:1px;padding-bottom:1px}
+ html body section.objective #roundText,html body section.objective #goalCount{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ html body section.objective #liveRoute li{font-size:9.5px;line-height:1.1}
+ :root{--cq-joy:108px}
+}
+/* Set by fitObjective(): the clue list would not fit, so the duplicate goal sentence gives way (it stays readable to screen readers). */
+@media (orientation:landscape) and (max-height:500px){html body section.objective.cq-tight #liveGoal#liveGoal{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+ html body section.objective.cq-tighter #liveRoute li{font-size:9px;line-height:1.08}
+ html body section.objective.cq-tightest #liveRoute{padding-inline-start:11px}
+ html body section.objective.cq-tightest #liveRoute li{font-size:8.5px;line-height:1.05;letter-spacing:-.01em}}
 /* Tablet portrait: burst left, legend centre, joystick right in one row, so the joystick stays on screen. */
 @media (orientation:portrait) and (min-width:600px){body:not(.immersive) .mapFoot{flex-wrap:nowrap;justify-content:space-between;align-items:center;padding-block:3px}body:not(.immersive) .mapFoot .legend{flex:1 1 auto;justify-content:center}body:not(.immersive) .mapFoot #burst{width:auto;flex:0 0 auto}}
+"""
+FIT_JS=r"""
+/* Landscape phones: keep all three route clues visible above the joystick. */
+(()=>{const box=document.querySelector('section.objective'),list=document.getElementById('liveRoute');if(!box||!list||typeof ResizeObserver!=='function')return;
+ const narrow=matchMedia('(orientation:landscape) and (max-height:500px)');let busy=false;
+ const over=()=>list.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom+1;
+ const fit=()=>{if(busy)return;busy=true;box.classList.remove('cq-tight','cq-tighter','cq-tightest');
+  if(narrow.matches&&list.offsetParent){if(over())box.classList.add('cq-tight');if(over())box.classList.add('cq-tighter');if(over())box.classList.add('cq-tightest')}busy=false};
+ new ResizeObserver(fit).observe(box);new MutationObserver(fit).observe(list,{childList:true,subtree:true,characterData:true});narrow.addEventListener('change',fit);fit();})();
 """
 def patch(s,once):
     s=_media_patch(s,once)
@@ -39,4 +67,5 @@ def patch(s,once):
              "if($('pace').value==='step'){worldTime+=220;if(playerStep(d)&&phase==='run'&&++stepCount%4===0)enemyStep();}else{desired=d;if(!moveDir&&can(player.x,player.y,d)){moveDir=d;pAcc=0;if(!playerStep(d))moveDir=0;}}}",'CO immediate first step')
     s=once(s,"directionPad.addEventListener('pointermove',steerPad);","directionPad.addEventListener('pointermove',steerPad);\naddEventListener('blur',()=>releaseDirectionPad());",'CO blur release')
     i=s.rfind('</style>');s=s[:i]+JOY_CSS+s[i:]
+    j=s.rfind('</script>');s=s[:j]+FIT_JS+s[j:]
     return s
