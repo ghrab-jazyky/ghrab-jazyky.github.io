@@ -47,32 +47,34 @@ CSS=r"""
  IS #accessAreas>summary{min-height:36px;font-size:.74rem}
  IS #accessAreas[open]{position:fixed;left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));z-index:30;background:#102a2f;box-shadow:0 -6px 24px #0008;padding:0 10px 8px}
  IS #accessAreas[open] .camera-controls{flex-wrap:wrap;gap:4px}
- IS .investigation{grid-area:inv;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;contain:none;margin:0;display:flex;flex-direction:column}
- IS .investigation>*{flex:0 0 auto}
+ IS .investigation{grid-area:inv;min-height:0;max-height:none;overflow:hidden;contain:none;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,auto) minmax(40px,1fr) auto auto;grid-template-areas:"notes notes" "north north" "prog prog" "hint vocab";align-content:startcolumn-gap:6px}
+ IS .investigation>*,IS .investigation #investigationMain>*{min-width:0;min-height:0;margin:0}
  IS .investigation #investigationMain{display:contents}
- IS .investigation #caseNotes{order:-2}
- IS .investigation{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
- IS .investigation>*,IS .investigation #investigationMain>*{flex:1 1 100%;min-width:0}
- IS .investigation #isLandscapeHint:not(:empty),IS .investigation #investigationMain>.actions.stack{order:5;flex:1 1 calc(50% - 4px);position:sticky;bottom:0;z-index:2;background:#123236;margin:0;padding:4px 6px;align-self:flex-end}
- IS .investigation #investigationMain>.actions.stack{order:6}
+ IS .investigation :is(#caseNotes,#inspection){grid-area:notes;overflow-y:auto;overscroll-behavior:contain}
+ IS .investigation .north{grid-area:north;overflow-y:auto}
+ IS .investigation #caseProgress{grid-area:prog;overflow-y:auto}
+ IS .investigation #desktopEvidenceSlot:empty{display:none}
+ IS .investigation:has(#caseNotes:not([hidden]),#inspection:not([hidden])) #caseProgress{display:none}
+ IS .investigation #isLandscapeHint{grid-area:hint;padding:4px 0 4px 6px;align-self:end}
+ IS .investigation #investigationMain>.actions.stack{grid-area:vocab;padding:4px 6px 4px 0;align-self:end}
+ IS .investigation:has(#isLandscapeHint:empty) #investigationMain>.actions.stack{grid-area:auto;grid-row:4;grid-column:1/-1;padding-left:6px}
+ IS .investigation #isLandscapeHint:empty{display:none}
  IS .investigation #isLandscapeHint #hint,IS .investigation #investigationMain>.actions.stack button{width:100%;min-height:40px;font-size:.72rem;padding:3px 6px;line-height:1.15}
- IS .investigation:has(#isLandscapeHint:empty) .actions.stack{flex-basis:100%}
- IS .investigation #inspection{order:-1}
- IS .investigation .north{padding:4px 8px;gap:8px}
+ IS .investigation .north{padding:0 8px;gap:8px}
+ IS .investigation #lumiText{margin:4px 0}
  IS .investigation .north .lumi-portrait,IS .investigation .north b{display:none}
  IS .investigation #lumiText{font-size:.76rem;line-height:1.3}
- IS .investigation #isLandscapeHint{padding:0 8px 4px}
- IS .investigation #isLandscapeHint #hint{min-height:40px}
- IS .investigation #caseProgress{order:4;padding:4px 6px;gap:3px}
+ IS .investigation #caseProgress{padding:3px 6px;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ IS .investigation #caseProgress .chapter small{display:none}
  IS .investigation #caseProgress .chapter{min-height:0;padding:2px}
  IS .investigation #caseProgress .chapter small{font-size:.62rem}
- IS .investigation .stack{padding:4px 8px 6px}
- IS .investigation .stack button{min-height:40px}
  IS .investigation #inspection{padding:6px 8px}
  IS .investigation #inspection :is(#inspectImage,#inspectArt,.eyebrow){display:none}
  IS .investigation #inspection :is(h2,h3){font-size:.95rem;margin:2px 0}
  IS .investigation #inspection p{font-size:.76rem;margin:2px 0}
  IS .investigation:has(#inspection:not([hidden])) :is(.north,#isLandscapeHint){display:none}
+ IS .investigation:has(#inspection:not([hidden])) #investigationMain>.actions.stack{grid-area:auto;grid-row:4;grid-column:1/-1;padding-left:6px}
  IS .investigation #caseNotes{padding:4px 8px}
  IS .investigation #caseNotes :is(h2,h3){font-size:.78rem;margin:0 0 2px}
  IS .investigation #caseNotes :is(p,li){font-size:.72rem;line-height:1.3;margin:2px 0}
@@ -94,7 +96,11 @@ CSS=r"""
  MX[data-stage=prepare] #mxPrepChoices{grid-area:ctrl;align-self:stretch;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
  MX[data-stage=prepare] #mxPrepChoices{gap:4px}
  MX[data-stage=prepare] #mxPrepChoices button{width:100%;min-height:40px;height:auto;flex:0 0 auto;padding:3px 8px}
- MX:is([data-stage=prepare],[data-stage=swing]) #mxSide{max-height:96px}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide{max-height:100px;grid-template-rows:0 minmax(0,1fr) 0 0 auto;grid-template-areas:"clues clues" "lumi lumi" "prog prog" "access access" "hint btns"}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide #mxLandscapeHint{padding:4px 0 4px 8px}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide #mxLandscapeHint>button{max-width:none;width:100%}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide #mxLandscapeHint .mx-feedback{display:none}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide .mx-side-buttons{padding:4px 8px 4px 0}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSide #mxLumi{font-size:.72rem}
  MX :is(.mx-grid,.mx-main,#mxInline){display:contents}
  MX>.mx-head{grid-area:head;min-height:0;margin:0;justify-content:flex-end}
@@ -112,29 +118,41 @@ CSS=r"""
  MX #mxControl button{min-height:40px}
  MX #mxControl .mx-small{font-size:.68rem}
  MX #mxTargets:not([hidden]){grid-area:ctrl;min-height:0;overflow-y:auto;margin:0;padding:6px 8px}
- MX #mxSide{grid-area:side;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:0;display:flex;flex-direction:column}
- MX #mxSide>*{flex:0 0 auto}
- MX #mxSide .mx-lumi{padding:4px 8px;gap:8px;align-items:flex-start}
+ MX #mxSide{grid-area:side;min-height:0;max-height:none;overflow:hidden;margin:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-rows:minmax(0,auto) minmax(40px,1fr) auto auto auto auto;grid-template-areas:"clues clues" "lumi lumi" "prog prog" "access access" "hint hint" "btns btns";column-gap:5px}
+ MX #mxSide>*{min-width:0;min-height:0;margin:0}
+ MX #mxSide #mxSideClues{grid-area:clues;overflow-y:auto;overscroll-behavior:contain}
+ MX #mxSide #mxSideClues:empty{display:none}
+ MX #mxSide .mx-lumi{grid-area:lumi;overflow-y:auto;padding:0 8px;gap:8px;align-items:flex-start}
  MX #mxSide .mx-lumi img,MX #mxSide .mx-lumi b{display:none}
- MX #mxSide #mxLumi{font-size:.76rem;line-height:1.3}
- MX #mxSide #mxLandscapeHint button{min-height:40px}
- MX #mxSide #mxProgress{order:2;padding:4px 6px;gap:3px}
- MX #mxSide #mxProgress small{font-size:.62rem}
- MX #mxSide #mxSideClues{order:-1}
+ MX #mxSide #mxLumi{font-size:.76rem;line-height:1.3;margin:4px 0}
+ MX #mxSide #mxProgress{grid-area:prog;overflow:hidden;padding:3px 6px;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ MX #mxSide #mxProgress>*{min-height:0;padding:1px;gap:1px}
+ MX #mxSide #mxProgress b{width:20px;height:20px;font-size:.62rem}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide #mxProgress{display:none}
+ MX #mxSide #mxProgress small{font-size:.55rem;line-height:1.1;overflow-wrap:normal;hyphens:none}
+ MX #mxSide #mxAccess{grid-area:access;margin:0 8px 4px}
+ MX #mxSide #mxAccess>summary{min-height:34px;font-size:.72rem;padding:0}
+ MX #mxSide #mxAccess[open]{position:fixed;left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));z-index:30;background:#102a2f;box-shadow:0 -6px 24px #0008;padding:0 10px 8px;max-height:70dvh;overflow:auto;margin:0}
+ MX #mxSide .mx-targets>p{display:none}
+ MX #mxSide #mxList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+ MX #mxSide #mxList>*{font-size:.7rem}
+ MX #mxSide :is(#mxLandscapeHint,.mx-side-buttons,#mxAccess){min-height:auto}
+ MX #mxSide #mxLandscapeHint{grid-area:hint;padding:4px 8px 0;display:flex;gap:6px;align-items:center}
+ MX #mxSide #mxLandscapeHint>button{flex:0 0 auto;width:auto;max-width:48%}
+ MX #mxSide #mxLandscapeHint .mx-feedback{flex:1 1 auto;min-width:0;margin:0;font-size:.7rem;line-height:1.25;max-height:42px;overflow-y:auto}
+ MX #mxSide #mxLandscapeHint .mx-feedback:empty{display:none}
+ MX #mxSide #mxLandscapeHint:empty{display:none}
+ MX #mxSide #mxLandscapeHint button{min-height:40px;font-size:.72rem;padding:3px 10px;line-height:1.15}
+ MX #mxSide .mx-side-buttons{grid-area:btns;padding:4px 8px;gap:5px;display:flex}
+ MX #mxSide .mx-side-buttons>button{flex:1 1 0}
+ MX #mxSide .mx-side-buttons button{min-height:40px;padding:4px 6px;font-size:.72rem;line-height:1.15}
  MX #mxSide .mx-targets h2{font-size:.8rem;margin:0 0 2px}
  MX #mxSide .mx-targets p{font-size:.72rem;margin:0 0 4px}
- MX #mxSide .mx-side-buttons{order:3;padding:4px 8px;gap:5px;position:sticky;bottom:0;z-index:2;background:#123236;margin-top:auto}
- MX #mxSide{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
- MX #mxSide>*{flex:1 1 100%;min-width:0}
- MX #mxSide #mxLandscapeHint:not(:empty){order:3;flex:1 1 calc(45% - 4px);position:sticky;bottom:0;z-index:2;background:#123236;margin:0;padding:4px 0 4px 8px;align-self:flex-end}
- MX #mxSide #mxLandscapeHint:not(:empty)+*{}
- MX #mxSide:has(#mxLandscapeHint:not(:empty)) .mx-side-buttons{flex:1 1 calc(55% - 4px);padding-left:4px}
- MX #mxSide #mxLandscapeHint button{width:100%;font-size:.72rem;padding:3px 6px;line-height:1.15}
- MX #mxSide .mx-side-buttons button{min-height:40px;padding:4px 6px;font-size:.74rem}
- MX #mxSide #mxAccess{order:4;margin:0 8px 6px}
  MX .mx-tools{grid-area:tools;margin:0}
- MX[data-stage=arrival] #mxSide .mx-lumi{display:none}
- MX[data-stage=search]:not([hidden]){grid-template-rows:auto minmax(0,1fr) minmax(0,auto) auto;grid-template-areas:"pic head" "pic side" "pic ctrl" "pic tools"}
+ MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi{display:none}
+ MX:is([data-stage=arrival],[data-stage=search]) #mxSide{grid-template-rows:minmax(0,1fr) 0 auto auto auto auto}
+ MX[data-stage=search]:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"pic head" "pic side" "tools side" "ctrl side"}
  MX[data-stage=search] #mxControl{padding:4px 8px}
  MX[data-stage=search] #mxSearch{display:flex;gap:5px;align-items:flex-start}
  MX[data-stage=search] #mxSearch>*{flex:1 1 0;min-width:0;margin:0}
@@ -245,6 +263,8 @@ CSS=r"""
  MX #mxSide .mx-targets>p{display:none}
  MX #mxControl p{font-size:.72rem;margin:0 0 4px}
  IS .investigation .north{display:none}
+ IS .investigation{grid-template-rows:minmax(0,auto) 0 auto auto}
+ IS .investigation #caseProgress,MX #mxSide #mxProgress{display:none}
 }
 """
 import re
