@@ -1,0 +1,10 @@
+{
+"IS":{"src":"CQ_LOCALES","low":["exploreFree","frostInstruction","earlyTrack","trailDone","sampleInstruction","sledApproach","ribbonStart","ribbonMoved","ribbonDone","sledFound","earlySled","earlyBox","found","privateNote","neutral","roleBText","rolePrivate","pairNote","accessNote","cameraTipTouch","cameraTipMouse","helpText","bonusQuestion","frostFound","claimed"],
+ "high":["exploreFree","frostInstruction","sampleInstruction","helpText"]},
+"MX":{"src":"CQ_MX_LOCALES","low":["arrival","searchTask","privateSearch","privatePrep","notFound","searchDone","timeUp","accessNote","prepareTask","prepared","ready","swingTask","gestureStart","miss","hitGood","lastHit","assistNote","broken","hintSearch","hintPrep","hintSwing","searchPrivate","preparePrivate","pauseNote","wrong","roleNeutral","askPartner","story"],
+ "high":["arrival","searchTask","prepareTask","swingTask","hintPrep","privateSearch","privatePrep"]},
+"ES":{"src":"CQ_ES_LOCALES","low":["arrival","planTask","deliverTask","returnTask","rewardTask","giftTask","wrong","blocked","notReady","routeReady","letterBody","chooseDoor","autoNote","wrongAddress","detourTask","detourNote","hintFirst","hintCompare","spares","privateLetter","pairNote","roleNeutralTask","roleReaderTask","rolePlanTask","roleDeliveryTask","pairCurrentNote","nextAwait","passing"],
+ "high":["arrival","planTask","deliverTask","giftTask","letterBody","detourTask","hintCompare"]},
+"PH":{"src":"CQ_PH_LOCALES","low":["welcome","frameTask","patternTask","missingPanels","needVariety","frameDone","festivalTask","festivalDone","rewardTask","hintFrame","hintDesign1","hintDesign2","hintDesign3","hintFestival","hintArrival","hintReview","pairNeutral","pairReader","pairMaker","pairSwap","previewNote","orderMismatch","reviewOnly","migration"],
+ "high":["welcome","frameTask","patternTask","festivalTask","hintDesign1","pairMaker"]}
+}

@@ -1,0 +1,148 @@
+CHRISTMAS QUEST – MATICE CEFR INSTRUKCÍ (jazyk × pásmo × kapitola × typ textu)
+Pásma hry: A1–A2 = low, B1–B2 = mid (původní autorský text), C1–C2 = high.
+Stav: ✓ schválený text existuje a je testem ověřen (christmas-quest-cefr-instructions.test.cjs).
+
+== IS: 25 instrukčních klíčů; A1–A2 povinné, C1–C2 pro hlavní zadání (4)
+  exploreFree            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  frostInstruction       A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  earlyTrack             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  trailDone              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  sampleInstruction      A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  sledApproach           A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  ribbonStart            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  ribbonMoved            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  ribbonDone             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  sledFound              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  earlySled              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  earlyBox               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  found                  A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  privateNote            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  neutral                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  roleBText              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  rolePrivate            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  pairNote               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  accessNote             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  cameraTipTouch         A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  cameraTipMouse         A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  helpText               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  bonusQuestion          A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  frostFound             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  claimed                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+== MX: 28 instrukčních klíčů; A1–A2 povinné, C1–C2 pro hlavní zadání (7)
+  arrival                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  searchTask             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  privateSearch          A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  privatePrep            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  notFound               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  searchDone             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  timeUp                 A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  accessNote             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  prepareTask            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  prepared               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  ready                  A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  swingTask              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  gestureStart           A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  miss                   A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hitGood                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  lastHit                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  assistNote             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  broken                 A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintSearch             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintPrep               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  hintSwing              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  searchPrivate          A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  preparePrivate         A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  pauseNote              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  wrong                  A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  roleNeutral            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  askPartner             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  story                  A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+== ES: 28 instrukčních klíčů; A1–A2 povinné, C1–C2 pro hlavní zadání (7)
+  arrival                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  planTask               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  deliverTask            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  returnTask             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  rewardTask             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  giftTask               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  wrong                  A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  blocked                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  notReady               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  routeReady             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  letterBody             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  chooseDoor             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  autoNote               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  wrongAddress           A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  detourTask             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  detourNote             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintFirst              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintCompare            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  spares                 A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  privateLetter          A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  pairNote               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  roleNeutralTask        A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  roleReaderTask         A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  rolePlanTask           A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  roleDeliveryTask       A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  pairCurrentNote        A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  nextAwait              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  passing                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+== PH: 24 instrukčních klíčů; A1–A2 povinné, C1–C2 pro hlavní zadání (6)
+  welcome                A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  frameTask              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  patternTask            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  missingPanels          A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  needVariety            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  frameDone              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  festivalTask           A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  festivalDone           A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  rewardTask             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintFrame              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintDesign1            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  hintDesign2            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintDesign3            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintFestival           A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintArrival            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  hintReview             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  pairNeutral            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  pairReader             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  pairMaker              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: en✓ de✓ es✓ fr✓
+  pairSwap               A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  previewNote            A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  orderMismatch          A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  reviewOnly             A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+  migration              A1–A2: en✓ de✓ es✓ fr✓   C1–C2: — (zůstává B1–B2)
+
+== CO: 25 klíčů A1–A2 (en/de/es/fr ✓); zadání trasy už mělo 6 úrovních variant (beze změny)
+== JP: 9 nových variant *Easy (en/de/es/fr ✓) + stávající introEasy/rulesEasy/r1–3IntroEasy; zadání kol 6 úrovní (beze změny)
+== AU: 14 UI klíčů + 3 kvízové texty A1–A2 (en/de/es/fr ✓); kvízové banky po úrovních (beze změny)
+== ET: 17 UI klíčů + dotyk + úvod (cíl, ovládání) + briefing 5 textů A1–A2 (en/de/es/fr ✓); trasy 6 úrovní (beze změny)
+
+NEPOKRYTÉ KOMBINACE: žádné v seznamu instrukčních klíčů. Mimo rozsah (vědomě): názvy tlačítek a štítky (jednotná terminologie),
+kulturní texty deníku (už mají vlastní pásma), host texty intro/atlas/nastavení (CQ_COMMON) – pro A1 doporučuji samostatné kolo.
+
+PŘÍKLADY PŘED/PO (DE) – jedna instrukce z každé kapitoly:
+  IS frostInstruction
+    B1–B2 (dříve všude): Wische den Reif mit dem Finger oder der Maus ab. Du kannst auch jede vereiste Stelle antippen.
+    A1–A2: Wische den Reif mit dem Finger oder der Maus weg. Oder tippe auf jede weiße Stelle.
+    C1–C2: Wische den Reif mit dem Finger oder der Maus von der Scheibe; alternativ kannst du die vereisten Stellen nacheinander antippen.
+  MX swingTask
+    B1–B2 (dříve všude): Tippe oder klicke auf die schwingende Piñata. Du kannst auch durch ihre Mitte wischen. Fünf Treffer öffnen sie.
+    A1–A2: Tippe oder klicke auf die Piñata. Oder wische durch die Mitte. Triff sie fünfmal.
+    C1–C2: Tippe oder klicke auf die schwingende Piñata oder ziehe Finger bzw. Zeiger mitten durch sie hindurch. Erst fünf kräftige Treffer bringen sie zum Platzen.
+  ES planTask
+    B1–B2 (dříve všude): Lies den königlichen Auftrag. Wähle die drei Lieferorte in beliebiger Reihenfolge. Du musst keine Straßen und auch nicht das Lager auswählen.
+    A1–A2: Lies die königliche Liste. Wähle die drei Orte. Die Reihenfolge ist egal. Straßen und Lager wählst du nicht.
+    C1–C2: Studiere den königlichen Auftrag und bestimme die drei Lieferadressen – in beliebiger Reihenfolge. Um Straßen und Lager musst du dich nicht kümmern.
+  PH patternTask
+    B1–B2 (dříve všude): Wähle ein Papiermuster und dann eine nummerierte Spitze. Beachte den Auftrag. Mitte und Bänder gestaltest du selbst.
+    A1–A2: Wähle ein Papiermuster. Dann wähle eine Spitze mit Nummer. Lies den Auftrag. Die Mitte und die Bänder wählst du selbst.
+    C1–C2: Wähle ein Papiermuster und anschließend die nummerierte Spitze, die es bedecken soll, und halte dich dabei durchgehend an den Werkstattauftrag. Mitte und Bänder bleiben deinem Geschmack überlassen.
+  CO
+    B1–B2: Drücke einmal eine Richtungstaste: Lumi läuft bis zur Wand oder bis du abbiegst.
+    A1–A2: Drück einmal einen Pfeil. Lumi läuft bis zur Wand oder bis zur Kurve.
+  JP power
+    A1–A2: Jeder richtige Schnitt gibt dir Energie. Bei 100 % ist das Spiel 5 Sekunden langsam.
+  AU
+    A1–A2: Ziel mit den Pfeiltasten. Schieß mit der Leertaste. Bring drei oder mehr Lichter in einer Farbe zusammen.
+  ET Ziel
+    A1–A2: Hilf Lumi. Mach den Kalender wieder ganz. Es gibt 12 Fragmente in drei Räumen. Hol in jedem Raum alle Fragmente. Die Reihenfolge ist egal. Dann geh zum Torbogen.
