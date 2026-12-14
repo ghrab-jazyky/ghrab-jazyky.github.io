@@ -14,8 +14,8 @@ CSS=r"""
 @media (orientation:landscape) and (max-height:500px){
  FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))){height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;margin:0}
  FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>footer,FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main>.statusbar{display:none}
- FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main{flex:1 1 auto;min-height:0;overflow:hidden;padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
- P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])){height:100%;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;margin:0}
+ FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])){flex:1 1 auto;height:auto;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;margin:0}
  P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading){flex:0 0 auto;margin:0;min-height:40px}
  P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading) h1{font-size:1rem;line-height:1.15}
  P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading) :is(button,.tag){min-height:40px}
@@ -87,10 +87,10 @@ CSS=r"""
   grid-template-rows:auto minmax(0,auto) minmax(0,auto) minmax(48px,1fr) auto;grid-template-areas:"pic head" "pic prompt" "pic ctrl" "pic side" "pic tools";gap:5px 8px;align-items:stretch}
  MX[data-stage=prepare]:not([hidden]),MX[data-stage=swing]:not([hidden]){container-type:size;grid-template-rows:auto auto minmax(0,1fr) minmax(48px,auto);grid-template-areas:"pic head" "pic ctrl" "below ctrl" "below side"}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage{container-type:normal;display:block;align-self:start}
- MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage #mxScene{width:min(100%,calc((100cqh - 110px) * 16 / 9))}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100cqh - 110px) * 16 / 9)))}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSwingPrompt{grid-area:below;align-self:start}
  MX[data-stage=prepare] :is(#mxControl,#mxPrepare){display:contents}
- MX[data-stage=prepare] #mxSceneStage #mxScene{width:min(100%,calc((100cqh - 150px) * 16 / 9))}
+ MX[data-stage=prepare] #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100cqh - 150px) * 16 / 9)))}
  MX[data-stage=prepare] .mx-prep-top{grid-area:below;align-self:stretch;min-height:0;overflow-y:auto;padding:4px 8px;border:1px solid #bda36b55;border-radius:10px;background:#123236}
  MX[data-stage=prepare] .mx-prep-top p{font-size:.76rem;line-height:1.3;margin:2px 0}
  MX[data-stage=prepare] #mxPrepChoices{grid-area:ctrl;align-self:stretch;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
@@ -111,7 +111,7 @@ CSS=r"""
  MX #mxSwingPrompt{grid-area:prompt;margin:0;font-size:.78rem;line-height:1.3}
  MX #mxSceneStage{grid-area:pic;min-height:0;min-width:0;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
  MX #mxSceneStage #mxScene{width:min(100%,calc(100cqh * 16 / 9));max-height:none;margin:0 auto;flex:0 0 auto}
- MX #mxSceneStage:has(#mxCameraTip:not([hidden])) #mxScene{width:min(100%,calc((100cqh - 34px) * 16 / 9))}
+ MX #mxSceneStage:has(#mxCameraTip:not([hidden])) #mxScene{width:max(160px,min(100%,calc((100cqh - 34px) * 16 / 9)))}
  MX #mxCameraTip{margin:0;font-size:.66rem;line-height:1.25;align-self:stretch}
  MX #mxControl{grid-area:ctrl;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 8px}
  MX #mxControl p{font-size:.78rem;line-height:1.35;margin:0 0 6px}
@@ -217,7 +217,7 @@ CSS=r"""
  PH>.ph-heading .ph-top-actions{width:100%;min-width:0;gap:5px;justify-content:flex-end;flex-wrap:nowrap}
  PH>.ph-heading #phStageTag{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:38px;padding:0 8px;font-size:.74rem}
  PH>.ph-heading #phPause{min-height:40px;flex:0 0 auto;padding:4px 10px}
- PH #phScene{grid-area:pic;justify-self:center;align-self:start;width:min(100%,calc((100cqh - 96px) * 16 / 9));max-height:none;margin:0}
+ PH #phScene{grid-area:pic;justify-self:center;align-self:start;width:max(160px,min(100%,calc((100cqh - 96px) * 16 / 9)));max-height:none;margin:0}
  PH>.ph-task{grid-area:task;align-self:stretch;margin:0;padding:4px 8px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
  PH>.ph-task #phTask{font-size:.74rem;line-height:1.3;margin:0}
  PH>.ph-task .ph-order{margin:4px 0 0;padding:4px 8px}
@@ -226,7 +226,7 @@ CSS=r"""
  PH>.ph-task .ph-order li{margin:0}
  PH #phSteps{display:none}
  PH>.ph-task:has(#phOrder:not([hidden])) #phTask{display:none}
- PH:has(#phOrder:not([hidden])) #phScene{width:min(100%,calc((100cqh - 150px) * 16 / 9))}
+ PH:has(#phOrder:not([hidden])) #phScene{width:max(160px,min(100%,calc((100cqh - 150px) * 16 / 9)))}
  PH>.ph-task .ph-order{margin-top:0}
  PH #phDecorControls{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
  PH #phDecorControls>*{flex:1 1 100%;min-width:0;margin:0}
