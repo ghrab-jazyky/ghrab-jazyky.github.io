@@ -1239,6 +1239,36 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await page.locator('#rewardCollect').click();
     await fills('rewardDialog');
    });
+   await scenario('Traveller’s passport fits a landscape phone without scrolling at '+viewport.width+'×'+viewport.height,{
+    reducedMotion:'reduce',viewport,hasTouch:true,isMobile:true
+   },async({page,loadGame})=>{
+    for(const current of ['MX','ET']){
+     await loadGame();
+     await page.evaluate(({key,current})=>{
+      const core=window.CQ,save=core.fresh(42);
+      save.visitedIntro=true;save.mode='solo';
+      save.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf(current));
+      save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId,...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+      save.currentCountry=current;save.checkpoints[current]=core.rules(current).initial(777);
+      if(!core.save(localStorage,save,key))throw Error('Passport seed failed');
+     },{key:progress,current});
+     await loadGame();
+     await page.locator('#intro #resume').click();
+     // The compact in-chapter bar hides the top navigation on phones; use the app's own nav button.
+     await page.locator('header.top [data-go="passport"]').evaluate(button=>button.click());
+     await page.locator('#passport:not([hidden]) #earned:not([hidden])').waitFor();
+     const layout=await page.evaluate(()=>{
+      const view=document.querySelector('#passport'),page=document.scrollingElement;
+      const outside=[...view.querySelectorAll('h1,h2,h3,p,button,img,summary')].filter(node=>node.getClientRects().length&&!node.closest('details:not([open])>:not(summary)')).filter(node=>{const b=node.getBoundingClientRect();return b.top<-1||b.bottom>innerHeight+1||b.right>innerWidth+1}).map(node=>node.id||node.tagName);
+      const clipped=[...view.querySelectorAll('#passportReveal,.paper')].filter(node=>node.scrollHeight-node.clientHeight>1).map(node=>node.id||node.className);
+      return {scroll:page.scrollHeight-innerHeight,outside,clipped,tabs:!document.querySelector('#passportChapters').hidden};
+     });
+     assert.equal(layout.tabs,current==='ET','chapter tabs appear once several chapters are complete');
+     assert.ok(layout.scroll<=1,'passport page does not scroll '+current+' '+JSON.stringify(layout));
+     assert.deepEqual(layout.outside,[],'passport keeps every element on screen '+current);
+     assert.deepEqual(layout.clipped,[],'passport story text is not clipped '+current);
+    }
+   });
   }
 
   async function seedCompletedFinale(page, seen=false, beforeLastRound=false){

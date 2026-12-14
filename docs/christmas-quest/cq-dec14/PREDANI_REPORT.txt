@@ -116,3 +116,10 @@ DOPLNĚK 14. 12. 2026 VEČER – ISLAND NA TELEFONU NA ŠÍŘKU (release iceland
  - Ověřeno hraním: setření námrazy, volba stop, stuha, otáčení a zarovnání, výběr schránky, vyzvednutí boty.
  - Nový scénář v prohlížečovém testu (CI, Chromium i WebKit) hlídá, že okna vyplní displej bez posouvání.
  - Na výšku, na tabletu a na PC beze změny.
+
+DOPLNĚK 14. 12. 2026 VEČER – CESTOVNÍ PAS NA TELEFONU NALEŽATO
+- Patch patches/parent_50_passport.py (release passportLandscapeRelease). Platí jen pro orientaci naležato s výškou do 500 px.
+- Pas se vejde pod horní lištu bez posouvání stránky: stránka s předmětem (obrázek vlevo, příběh vpravo) a stránka s razítkem jsou vedle sebe, tlačítka v jedné řadě dole. Patička a stavový řádek se na pasu skryjí.
+- Při 2+ dokončených kapitolách nahradí řada záložek nadpis. Na výšce do 340 px se nadpis a popisek předmětu skryjí.
+- Kulturní deník po otevření zabere celou šíři knihy (obrázek a razítko se skryjí) a posouvá se jen uvnitř svého rámečku.
+- Ověřeno: 568×320, 667×375, 740×360 a 844×390; en/de/es/fr; A1/B1/C2; kapitoly MX–ET. Nový prohlížečový test: „Traveller’s passport fits a landscape phone…“.
