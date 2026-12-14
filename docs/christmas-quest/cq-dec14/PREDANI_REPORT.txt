@@ -104,3 +104,15 @@ B. Mobilní UX (P1)
  - WebKit a fyzický iPhone (Safari, safe-area, fullscreen) neověřeny.
  - Auto-zvětšení scény IS/MX: vlastník rozhodl ponechat vypnuté (zvětšení na klepnutí).
  - Nepokryto: host texty úvodu/atlasu/nastavení pro A1 (mimo herní zadání).
+
+DOPLNĚK 14. 12. 2026 VEČER – ISLAND NA TELEFONU NA ŠÍŘKU (release icelandDialogsRelease)
+ - Okna „Examine sample“, „Hidden symbol“ (sáně; stejné okno má i zamrzlé okno) a „Mystery solved“ přetékala
+   displej o 40–310 px a musela se posouvat (nadpis vzorku byl uříznutý).
+ - Nově na telefonu na šířku (výška ≤ 500 px) přes celý displej ve dvou sloupcích: vlevo obrázek na celou výšku,
+   vpravo nadpis, pokyn a tlačítka (vždy dole). Bez posouvání na 568×320, 667×375, 740×360, 844×390 a 915×412,
+   ve 4 jazycích a na úrovních A1, B1 a C2.
+ - C1–C2 bonusová otázka u Mystery solved: sbalená pod obrázkem; po rozbalení nahradí obrázek, odpovědi vedle sebe.
+ - 568×320: po uvolnění stuhy se skryje obecný pokyn (poznámka a stav říkají, co dál); u odhalení širší pravý sloupec.
+ - Ověřeno hraním: setření námrazy, volba stop, stuha, otáčení a zarovnání, výběr schránky, vyzvednutí boty.
+ - Nový scénář v prohlížečovém testu (CI, Chromium i WebKit) hlídá, že okna vyplní displej bez posouvání.
+ - Na výšku, na tabletu a na PC beze změny.
