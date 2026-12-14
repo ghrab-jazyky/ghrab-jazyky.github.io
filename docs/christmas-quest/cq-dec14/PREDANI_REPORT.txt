@@ -123,3 +123,14 @@ DOPLNĚK 14. 12. 2026 VEČER – CESTOVNÍ PAS NA TELEFONU NALEŽATO
 - Při 2+ dokončených kapitolách nahradí řada záložek nadpis. Na výšce do 340 px se nadpis a popisek předmětu skryjí.
 - Kulturní deník po otevření zabere celou šíři knihy (obrázek a razítko se skryjí) a posouvá se jen uvnitř svého rámečku.
 - Ověřeno: 568×320, 667×375, 740×360 a 844×390; en/de/es/fr; A1/B1/C2; kapitoly MX–ET. Nový prohlížečový test: „Traveller’s passport fits a landscape phone…“.
+
+DOPLNĚK 14. 12. 2026 NOC – DOKONČENÍ KAPITOL NA TELEFONU NALEŽATO
+- Release landscapeCompletionRelease. Platí jen pro orientaci naležato s výškou do 500 px.
+- patches/parent_60_completion.py:
+  - Obrazovka „Chapter complete“ (přechod po každé destinaci): předmět vlevo, text a tlačítka vpravo, mapa s trasou zůstává v pozadí.
+  - Velké finále: nadpis a tlačítka v jednom řádku; mapa, součty a závěrečná úloha vlevo; osm předmětů v mřížce 4×2 vpravo.
+  - Mexiko po rozbití piñaty a po vyzvednutí předmětu: obraz vlevo, karta odměny vpravo, bez posouvání.
+- patches/child_co.py: karta Kolumbie (start, objev, dokončení) je široká a ve dvou sloupcích (příběh vlevo, tlačítka vpravo).
+- patches/child_jp.py: karty Japonska (úvod, výsledek) pokrývají celou hru v jednom širokém panelu; spodní okraj o 3 px menší, takže se dokument neposouvá.
+- Ověřeno: 568×320, 667×375, 740×360, 844×390 a 915×412; en/de/es/fr; B1 a C2. Nový prohlížečový test „Chapter completion screens fit a landscape phone…“.
+- Mimo rozsah: Japonsko a Austrálie mají při šířce pod 640 px (iPhone SE 1. generace) i nadále skládané rozvržení hry. Pokus o jeho přepnutí na rozvržení naležato rozbil hrací plochu, proto byl vrácen.

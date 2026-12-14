@@ -52,7 +52,7 @@ const engines={chromium,webkit};
 for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Object.keys(engines))){
  // The shared regression shard runs other browser files concurrently.
  // Keep the dedicated workflow within its own job timeout.
- const suiteTimeout=(name==='webkit'?(process.env.CQ_INTRO_ENGINE?12:18):4)*60_000;
+ const suiteTimeout=(name==='webkit'?(process.env.CQ_INTRO_ENGINE?16:22):4)*60_000;
  test('CQ cinematic intro through the real session bootstrap in '+name,{timeout:suiteTimeout},async t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cq-intro-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -1268,6 +1268,85 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      assert.deepEqual(layout.outside,[],'passport keeps every element on screen '+current);
      assert.deepEqual(layout.clipped,[],'passport story text is not clipped '+current);
     }
+   });
+   await scenario('Chapter completion screens fit a landscape phone without scrolling at '+viewport.width+'×'+viewport.height,{
+    reducedMotion:'reduce',viewport,hasTouch:true,isMobile:true
+   },async({page,loadGame})=>{
+    const fits=async(frame,label,root)=>{
+     const layout=await frame.evaluate(root=>{
+      const scope=document.querySelector(root)||document.body;
+      const outside=[...scope.querySelectorAll('h1,h2,h3,p,button,img,select')].filter(node=>node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&!node.closest('[hidden],details:not([open])>:not(summary)')).filter(node=>{const b=node.getBoundingClientRect();return b.width>0&&(b.top<-1||b.bottom>innerHeight+1||b.left<-1||b.right>innerWidth+1)}).map(node=>node.id||node.className||node.tagName);
+      const boxes=[...scope.querySelectorAll('#modal,.cover-panel')].filter(node=>node.getClientRects().length).map(node=>node.scrollHeight-node.clientHeight).filter(extra=>extra>1);
+      return {scroll:document.scrollingElement.scrollHeight-innerHeight,outside,boxes};
+     },root);
+     assert.ok(layout.scroll<=1,label+' does not scroll '+JSON.stringify(layout));
+     assert.deepEqual(layout.outside,[],label+' keeps every element on screen');
+     assert.deepEqual(layout.boxes,[],label+' card does not scroll');
+    };
+    // Chapter bridge after every destination before the last one.
+    for(const done of ['IS','PH','AU']){
+     await loadGame();
+     await page.evaluate(({key,done})=>{
+      const core=window.CQ,save=core.fresh(42),index=core.CHAPTERS.indexOf(done),next=core.CHAPTERS[index+1];
+      save.visitedIntro=true;save.mode='solo';save.completed=core.CHAPTERS.slice(0,index+1);
+      save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId,...(countryId==='PH'?{data:{design:['dots','stripes','waves','dots','stripes']}}:{})}));
+      save.finalesSeen=[...save.completed];save.currentCountry=next;save.checkpoints[next]=core.rules(next).initial(777);
+      if(!core.save(localStorage,save,key))throw Error('Bridge seed failed');
+     },{key:progress,done});
+     await loadGame();
+     await page.locator('#intro #resume').click();
+     await page.locator('#atlasFinale').evaluate(button=>button.click());
+     await page.locator('#cqChapterBridge:not([hidden]) #bridgeContinue:not([hidden])').waitFor();
+     await fits(page.mainFrame(),'chapter bridge after '+done,'#finale');
+    }
+    // Grand finale.
+    await seedCompletedFinale(page,true);
+    await page.locator('#grandFinale:not([hidden]) #grandArtifacts li:nth-child(8)').waitFor();
+    await fits(page.mainFrame(),'grand finale','#finale');
+    // Mexico reveal before and after collecting the keepsake.
+    await loadGame();
+    await page.evaluate(key=>{
+     const core=window.CQ,save=core.fresh(42),rules=core.rules('MX'),checkpoint=rules.initial(777);
+     Object.assign(checkpoint.payload,{band:'mid',found:rules.puzzle(777,'mid').targets,prepared:3,hits:5});
+     save.visitedIntro=true;save.mode='solo';save.currentCountry='MX';save.completed=['IS'];
+     save.artifacts=[{countryId:'IS',artifactId:core.rules('IS').artifactId}];save.checkpoints.MX=checkpoint;
+     if(!core.save(localStorage,save,key))throw Error('Mexico seed failed');
+    },progress);
+    await loadGame();
+    await page.locator('#intro #resume').click();
+    await page.locator('#mxClaim').waitFor();
+    await fits(page.mainFrame(),'Mexico reveal','#scene');
+    await page.locator('#mxClaim').click();
+    await page.locator('#scene[data-stage="complete"]').waitFor();
+    await fits(page.mainFrame(),'Mexico keepsake','#scene');
+    // Colombia completion card.
+    await loadGame();
+    await seedColombia(page,'solo',2,2);
+    const colombia=page.frameLocator('#coArcade');
+    const coChild=await (await page.locator('#coArcade').elementHandle()).contentFrame();
+    await colombia.locator('#modalRoute').waitFor();
+    await coChild.waitForFunction(()=>performance.now()>=gate);
+    await colombia.locator('#advance').click();
+    await coChild.evaluate(()=>{const target=sites[order[2]];player.x=target.x;player.y=target.y;collect()});
+    await colombia.locator('#veil.ending #modal').waitFor();
+    await fits(coChild,'Colombia completion','#veil');
+    // Japan result card. Below 640 px Japan keeps its stacked phone layout, which this check does not cover.
+    if(viewport.width<640)return;
+    const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/cq-jp5b-completed-pair.json'),'utf8'));
+    fixture.checkpoints.JP.rounds.pop();fixture.currentCountry='JP';
+    fixture.completed=fixture.completed.filter(id=>id!=='JP');fixture.artifacts=fixture.artifacts.filter(item=>item.countryId!=='JP');
+    await loadGame();
+    await page.evaluate(({fixture,key})=>{if(!CQ.save(localStorage,CQ.sanitize(fixture),key))throw Error('Japan seed failed')},{fixture,key:progress});
+    await loadGame();
+    await page.locator('#intro #resume').click();
+    const japan=page.frameLocator('#jpArcade');
+    await japan.locator('#go').waitFor();
+    const jpChild=await (await page.locator('#jpArcade').elementHandle()).contentFrame();
+    await fits(jpChild,'Japan briefing','#cover');
+    await japan.locator('#go').click();
+    await jpChild.evaluate(()=>{const required=rounds[ri].counts;counts=[...required];correct+=required.reduce((total,count)=>total+count,0);score+=2400;complete()});
+    await japan.locator('#jpContinue:enabled').waitFor();
+    await fits(jpChild,'Japan result','#cover');
    });
   }
 
