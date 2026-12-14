@@ -1269,6 +1269,45 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      assert.deepEqual(layout.clipped,[],'passport story text is not clipped '+current);
     }
    });
+   await scenario('Parent chapters fit a landscape phone while playing at '+viewport.width+'×'+viewport.height,{
+    reducedMotion:'reduce',viewport,hasTouch:true,isMobile:true
+   },async({page,loadGame})=>{
+    // One busy stage per chapter, reached through the real reducers so sanitize() keeps it.
+    const stages={
+     IS:{picture:'#sceneFrame',controls:'#trailEvidence'},
+     MX:{picture:'#mxScene',controls:'#mxTargets'},
+     ES:{picture:'#esMap',controls:'#esControls'},
+     PH:{picture:'#phScene',controls:'#phControls'}
+    };
+    for(const [country,check] of Object.entries(stages)){
+     await loadGame();
+     await page.evaluate(({key,country})=>{
+      const core=window.CQ,save=core.fresh(42),rules=core.rules(country);
+      let checkpoint=rules.initial(777);
+      const run=action=>{checkpoint=rules.reduce(checkpoint,action).checkpoint};
+      if(country==='IS')for(let cell=0;cell<12;cell++)run({type:'wipe',cell});
+      if(country==='MX'){checkpoint.payload.band='mid';checkpoint.payload.seconds=90}
+      if(country==='ES'){run({type:'openLetter'});run({type:'begin',band:'mid'})}
+      if(country==='PH'){run({type:'begin',band:'mid',level:'B1'});for(let slot=0;slot<5;slot++)run({type:'frame',slot})}
+      save.visitedIntro=true;save.mode='solo';save.currentCountry=country;
+      save.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf(country));
+      save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));
+      save.checkpoints[country]=checkpoint;
+      if(!core.save(localStorage,save,key))throw Error(country+' play seed failed');
+     },{key:progress,country});
+     await loadGame();
+     await page.locator('#intro #resume').click();
+     await page.locator('#scene:not([hidden]) '+check.controls+':not([hidden])').waitFor();
+     const layout=await page.evaluate(check=>{
+      const rect=selector=>{const b=document.querySelector(selector).getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,right:b.right,height:b.height}};
+      return {scroll:document.scrollingElement.scrollHeight-innerHeight,picture:rect(check.picture),controls:rect(check.controls),vw:innerWidth,vh:innerHeight};
+     },check);
+     assert.ok(layout.scroll<=1,country+' play screen does not scroll '+JSON.stringify(layout));
+     assert.ok(layout.picture.top>=-1&&layout.picture.bottom<=layout.vh+1&&layout.picture.right<=layout.vw+1,country+' picture stays on screen '+JSON.stringify(layout));
+     assert.ok(layout.picture.height>=100,country+' picture keeps a usable size '+JSON.stringify(layout));
+     assert.ok(layout.controls.top>=-1&&layout.controls.top<layout.vh-40&&layout.controls.left>=layout.picture.right-1,country+' controls start beside the picture '+JSON.stringify(layout));
+    }
+   });
    await scenario('Chapter completion screens fit a landscape phone without scrolling at '+viewport.width+'×'+viewport.height,{
     reducedMotion:'reduce',viewport,hasTouch:true,isMobile:true
    },async({page,loadGame})=>{

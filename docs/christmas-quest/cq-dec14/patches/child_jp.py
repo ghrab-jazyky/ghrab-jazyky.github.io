@@ -15,6 +15,21 @@ def patch(s,once):
     return once(s,"function t(key,values={}){return UI[lang][key].replace(","function t(key,values={}){if(String(level).startsWith('A')&&typeof UI[lang][key+'Easy']==='string')key+='Easy';return UI[lang][key].replace(",'JP t')
 
 COVER_CSS="""
+/* Landscape phones 560-640 px wide (iPhone SE 1st gen) keep the side-by-side landscape layout instead of the stacked phone one. */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:640px){
+.shell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:5px 8px}
+.shell>.top{padding:0}.shell>.layout{grid-column:1/-1}.shell .foot{display:none}
+#jpCampaignNav{margin:0;align-self:center}
+.top-actions button,.jp-campaign-nav button{min-height:40px;padding:4px 8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 214px;gap:6px}
+.left{grid-row:auto;width:auto;min-width:0}
+.side{display:flex;flex-direction:column;width:auto;max-height:calc(100dvh - 55px);overflow:auto;overscroll-behavior:contain;gap:5px}
+.order{grid-row:auto;grid-column:auto}.side>.panel:not(.order){grid-column:auto}
+.order-clues{display:block}.panel{padding:8px}.panel h2{margin:2px 0;font-size:16px}.clue p{font-size:12px;margin:3px 0}
+.hud{margin-bottom:4px}.stat{padding:4px 6px}
+.arena,.immersive .arena,.in-play .arena,.immersive.in-play .arena{height:calc(100dvh - 112px);min-height:135px}
+.mobile-tools{display:none}
+}
 /* Landscape phones: start, briefing and result cards cover the whole game in one wide panel, so no text is cut or scrolled. */
 @media (orientation:landscape) and (max-height:500px){
 html body main.shell{padding-bottom:2px}

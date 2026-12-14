@@ -134,3 +134,15 @@ DOPLNĚK 14. 12. 2026 NOC – DOKONČENÍ KAPITOL NA TELEFONU NALEŽATO
 - patches/child_jp.py: karty Japonska (úvod, výsledek) pokrývají celou hru v jednom širokém panelu; spodní okraj o 3 px menší, takže se dokument neposouvá.
 - Ověřeno: 568×320, 667×375, 740×360, 844×390 a 915×412; en/de/es/fr; B1 a C2. Nový prohlížečový test „Chapter completion screens fit a landscape phone…“.
 - Mimo rozsah: Japonsko a Austrálie mají při šířce pod 640 px (iPhone SE 1. generace) i nadále skládané rozvržení hry. Pokus o jeho přepnutí na rozvržení naležato rozbil hrací plochu, proto byl vrácen.
+
+DOPLNĚK 14. 12. 2026 NOC – HRANÍ NA TELEFONU NALEŽATO
+- Release landscapePlayRelease. Platí jen pro orientaci naležato s výškou do 500 px.
+- patches/parent_70_play.py: Island, Mexiko, Španělsko a Filipíny se během hry vejdou na obrazovku bez posouvání stránky.
+  - Obraz vlevo v největší velikosti 16:9, kterou výška dovolí. Úkol, ovládání, LUMI a tlačítka jsou vpravo.
+  - Tlačítka „Ask LUMI for a hint“ a „My Vocabulary“ zůstávají viditelná dole v pravém sloupci.
+  - Seznamy kroků Islandu a Mexika zůstávají v pravém panelu. U Španělska a Filipín je skrytý, krok ukazuje štítek nahoře.
+  - Zaostřený pohled (tlačítko ⛶), obrazovka předání zařízení ve dvojici a odměna Mexika mají dál svá vlastní pravidla.
+- patches/child_jp.py, child_au.py: Japonsko a Austrálie mají i při šířce 560–639 px (iPhone SE 1. gen.) rozložení naležato. Úvodní karta Austrálie se vejde bez posouvání.
+- Španělsko na konci: text LUMIho už není oříznutý.
+- Ověřeno: 568×320, 667×375, 740×360, 780×330, 844×340, 844×390 a 915×412; en/de; B1/C2; samostatně i ve dvojici. Nový prohlížečový test „Parent chapters fit a landscape phone while playing…“.
+- Zbývá: v nejmenších výškách (pod ~340 px) se dlouhé texty v pravém panelu (poznámky, LUMI, seznam věcí) posouvají uvnitř svého rámečku. Stránka se neposouvá.

@@ -1,0 +1,258 @@
+# Landscape phones: the parent-hosted chapters (Iceland, Mexico, Spain, Philippines) fit the screen
+# while playing. The picture takes the left column at the largest 16:9 size the height allows; the
+# task, the current controls, LUMI and the buttons share the right column. The step list is hidden
+# there (the head tag or the task line already shows the step). The focus view, the pair role screen
+# and the reward layouts keep their own rules.
+# Selectors carry four ids so they outrank the older landscape rules without !important.
+F='html:not(.scene-focus-active,.mx-focus-active,.es-focus-active,.ph-focus-active)'
+P=F+' body #main #scene#scene#scene'
+IS=P+':not(.scene-focus,.role-blocked,.mx-view,.es-view,.ph-view):has(>.scene-grid)'
+ES=P+'.es-view:not(.es-focus,.mx-focus)'
+PH=P+'.ph-view:not(.ph-focus)'
+MX=P+'.mx-view:not(.mx-focus,[data-stage=reveal],[data-stage=complete])'
+CSS=r"""
+@media (orientation:landscape) and (max-height:500px){
+ FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))){height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>footer,FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main>.statusbar{display:none}
+ FB:has(#main #scene:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])))>main{flex:1 1 auto;min-height:0;padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete])){height:100%;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;margin:0}
+ P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading){flex:0 0 auto;margin:0;min-height:40px}
+ P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading) h1{font-size:1rem;line-height:1.15}
+ P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading) :is(button,.tag){min-height:40px}
+ /* Iceland */
+ IS:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto clamp(230px,44vw,340px);
+  grid-template-rows:minmax(0,auto) minmax(0,auto) auto minmax(0,1fr) auto;grid-template-areas:"pic pic task" "pic pic evid" "pic pic mhint" "pic pic inv" "tip access inv";gap:5px 8px;align-items:stretch}
+ IS>.page-head{grid-area:pic;align-self:start;justify-self:start;z-index:6;min-height:0;margin:6px;pointer-events:none}
+ IS>.page-head .actions{pointer-events:auto}
+ IS>.page-head #pause{min-height:40px;padding:4px 12px;background:#0d2529e6}
+ IS>.page-head :is(h1,.tag,.eyebrow){display:none}
+ IS>.page-head .actions{margin:0}
+ IS .scene-grid,IS .scene-grid>div:first-child{display:contents}
+ IS .field-task{grid-area:task;margin:0;padding:5px 8px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ IS .field-task #fieldStep{font-size:.72rem}
+ IS .field-task :is(#fieldTask,.is-task-copy){font-size:.74rem;line-height:1.3}
+ IS #trailEvidenceSlot{grid-area:evid;min-width:0;min-height:0;overflow-y:auto}
+ IS #trailEvidenceSlot:not(:has(#trailEvidence:not([hidden]))),IS #mobileHintSlot:empty{display:none}
+ IS #mobileHintSlot{grid-area:mhint;margin:0;min-width:0}
+ IS #mobileHintSlot #hint{width:100%;min-height:38px;margin:0}
+ IS #trailEvidence{margin:0;padding:4px 6px}
+ IS #trailEvidence h3{font-size:.7rem;margin:0 0 3px}
+ IS #trailEvidence .trail-options{gap:4px}
+ IS #trailEvidence .trail-marker{max-height:56px}
+ IS .scene-stage{grid-area:pic;min-height:0;min-width:0;container-type:size;display:grid;place-items:center;align-self:stretch;width:100%}
+ IS .scene-stage #sceneFrame{width:min(100%,calc(100cqh * 16 / 9));max-height:none;margin:auto}
+ IS #isCameraTip{grid-area:tip;margin:0;font-size:.66rem;line-height:1.25}
+ IS #accessAreas{grid-area:access;margin:0;min-width:0;align-self:end}
+ IS #accessAreas>summary{padding:0 8px}
+ IS #accessAreas>summary{min-height:36px;font-size:.74rem}
+ IS #accessAreas[open]{position:fixed;left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));z-index:30;background:#102a2f;box-shadow:0 -6px 24px #0008;padding:0 10px 8px}
+ IS #accessAreas[open] .camera-controls{flex-wrap:wrap;gap:4px}
+ IS .investigation{grid-area:inv;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;contain:none;margin:0;display:flex;flex-direction:column}
+ IS .investigation>*{flex:0 0 auto}
+ IS .investigation #investigationMain{display:contents}
+ IS .investigation #caseNotes{order:-2}
+ IS .investigation{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+ IS .investigation>*,IS .investigation #investigationMain>*{flex:1 1 100%;min-width:0}
+ IS .investigation #isLandscapeHint:not(:empty),IS .investigation #investigationMain>.actions.stack{order:5;flex:1 1 calc(50% - 4px);position:sticky;bottom:0;z-index:2;background:#123236;margin:0;padding:4px 6px;align-self:flex-end}
+ IS .investigation #investigationMain>.actions.stack{order:6}
+ IS .investigation #isLandscapeHint #hint,IS .investigation #investigationMain>.actions.stack button{width:100%;min-height:40px;font-size:.72rem;padding:3px 6px;line-height:1.15}
+ IS .investigation:has(#isLandscapeHint:empty) .actions.stack{flex-basis:100%}
+ IS .investigation #inspection{order:-1}
+ IS .investigation .north{padding:4px 8px;gap:8px}
+ IS .investigation .north .lumi-portrait,IS .investigation .north b{display:none}
+ IS .investigation #lumiText{font-size:.76rem;line-height:1.3}
+ IS .investigation #isLandscapeHint{padding:0 8px 4px}
+ IS .investigation #isLandscapeHint #hint{min-height:40px}
+ IS .investigation #caseProgress{order:4;padding:4px 6px;gap:3px}
+ IS .investigation #caseProgress .chapter{min-height:0;padding:2px}
+ IS .investigation #caseProgress .chapter small{font-size:.62rem}
+ IS .investigation .stack{padding:4px 8px 6px}
+ IS .investigation .stack button{min-height:40px}
+ IS .investigation #inspection{padding:6px 8px}
+ IS .investigation #inspection :is(#inspectImage,#inspectArt,.eyebrow){display:none}
+ IS .investigation #inspection :is(h2,h3){font-size:.95rem;margin:2px 0}
+ IS .investigation #inspection p{font-size:.76rem;margin:2px 0}
+ IS .investigation:has(#inspection:not([hidden])) :is(.north,#isLandscapeHint){display:none}
+ IS .investigation #caseNotes{padding:4px 8px}
+ IS .investigation #caseNotes :is(h2,h3){font-size:.78rem;margin:0 0 2px}
+ IS .investigation #caseNotes :is(p,li){font-size:.72rem;line-height:1.3;margin:2px 0}
+ IS .field-task .hideout-evidence{gap:4px}
+ IS .field-task .hideout-evidence>*{padding:3px 6px}
+ IS .field-task .hideout-evidence :is(small,span){font-size:.66rem}
+ IS .field-task .hideout-evidence :is(b,strong){font-size:.8rem}
+ /* Mexico */
+ MX:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,44vw,340px);
+  grid-template-rows:auto minmax(0,auto) minmax(0,auto) minmax(48px,1fr) auto;grid-template-areas:"pic head" "pic prompt" "pic ctrl" "pic side" "pic tools";gap:5px 8px;align-items:stretch}
+ MX[data-stage=prepare]:not([hidden]),MX[data-stage=swing]:not([hidden]){container-type:size;grid-template-rows:auto auto minmax(0,1fr) minmax(48px,auto);grid-template-areas:"pic head" "pic ctrl" "below ctrl" "below side"}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage{container-type:normal;display:block;align-self:start}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage #mxScene{width:min(100%,calc((100cqh - 110px) * 16 / 9))}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSwingPrompt{grid-area:below;align-self:start}
+ MX[data-stage=prepare] :is(#mxControl,#mxPrepare){display:contents}
+ MX[data-stage=prepare] #mxSceneStage #mxScene{width:min(100%,calc((100cqh - 150px) * 16 / 9))}
+ MX[data-stage=prepare] .mx-prep-top{grid-area:below;align-self:stretch;min-height:0;overflow-y:auto;padding:4px 8px;border:1px solid #bda36b55;border-radius:10px;background:#123236}
+ MX[data-stage=prepare] .mx-prep-top p{font-size:.76rem;line-height:1.3;margin:2px 0}
+ MX[data-stage=prepare] #mxPrepChoices{grid-area:ctrl;align-self:stretch;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+ MX[data-stage=prepare] #mxPrepChoices{gap:4px}
+ MX[data-stage=prepare] #mxPrepChoices button{width:100%;min-height:40px;height:auto;flex:0 0 auto;padding:3px 8px}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide{max-height:96px}
+ MX:is([data-stage=prepare],[data-stage=swing]) #mxSide #mxLumi{font-size:.72rem}
+ MX :is(.mx-grid,.mx-main,#mxInline){display:contents}
+ MX>.mx-head{grid-area:head;min-height:0;margin:0;justify-content:flex-end}
+ MX>.mx-head>div:first-child{display:none}
+ MX>.mx-head .mx-actions{width:100%;min-width:0;gap:5px;justify-content:flex-end}
+ MX>.mx-head #mxCount{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:38px;padding:0 8px;font-size:.74rem}
+ MX>.mx-head :is(#mxChecklist,#mxPause,#mxClues){min-height:40px;flex:0 0 auto;padding:4px 10px}
+ MX #mxSwingPrompt{grid-area:prompt;margin:0;font-size:.78rem;line-height:1.3}
+ MX #mxSceneStage{grid-area:pic;min-height:0;min-width:0;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+ MX #mxSceneStage #mxScene{width:min(100%,calc(100cqh * 16 / 9));max-height:none;margin:0 auto;flex:0 0 auto}
+ MX #mxSceneStage:has(#mxCameraTip:not([hidden])) #mxScene{width:min(100%,calc((100cqh - 34px) * 16 / 9))}
+ MX #mxCameraTip{margin:0;font-size:.66rem;line-height:1.25;align-self:stretch}
+ MX #mxControl{grid-area:ctrl;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 8px}
+ MX #mxControl p{font-size:.78rem;line-height:1.35;margin:0 0 6px}
+ MX #mxControl button{min-height:40px}
+ MX #mxControl .mx-small{font-size:.68rem}
+ MX #mxTargets:not([hidden]){grid-area:ctrl;min-height:0;overflow-y:auto;margin:0;padding:6px 8px}
+ MX #mxSide{grid-area:side;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:0;display:flex;flex-direction:column}
+ MX #mxSide>*{flex:0 0 auto}
+ MX #mxSide .mx-lumi{padding:4px 8px;gap:8px;align-items:flex-start}
+ MX #mxSide .mx-lumi img,MX #mxSide .mx-lumi b{display:none}
+ MX #mxSide #mxLumi{font-size:.76rem;line-height:1.3}
+ MX #mxSide #mxLandscapeHint button{min-height:40px}
+ MX #mxSide #mxProgress{order:2;padding:4px 6px;gap:3px}
+ MX #mxSide #mxProgress small{font-size:.62rem}
+ MX #mxSide #mxSideClues{order:-1}
+ MX #mxSide .mx-targets h2{font-size:.8rem;margin:0 0 2px}
+ MX #mxSide .mx-targets p{font-size:.72rem;margin:0 0 4px}
+ MX #mxSide .mx-side-buttons{order:3;padding:4px 8px;gap:5px;position:sticky;bottom:0;z-index:2;background:#123236;margin-top:auto}
+ MX #mxSide{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+ MX #mxSide>*{flex:1 1 100%;min-width:0}
+ MX #mxSide #mxLandscapeHint:not(:empty){order:3;flex:1 1 calc(45% - 4px);position:sticky;bottom:0;z-index:2;background:#123236;margin:0;padding:4px 0 4px 8px;align-self:flex-end}
+ MX #mxSide #mxLandscapeHint:not(:empty)+*{}
+ MX #mxSide:has(#mxLandscapeHint:not(:empty)) .mx-side-buttons{flex:1 1 calc(55% - 4px);padding-left:4px}
+ MX #mxSide #mxLandscapeHint button{width:100%;font-size:.72rem;padding:3px 6px;line-height:1.15}
+ MX #mxSide .mx-side-buttons button{min-height:40px;padding:4px 6px;font-size:.74rem}
+ MX #mxSide #mxAccess{order:4;margin:0 8px 6px}
+ MX .mx-tools{grid-area:tools;margin:0}
+ MX[data-stage=arrival] #mxSide .mx-lumi{display:none}
+ MX[data-stage=search]:not([hidden]){grid-template-rows:auto minmax(0,1fr) minmax(0,auto) auto;grid-template-areas:"pic head" "pic side" "pic ctrl" "pic tools"}
+ MX[data-stage=search] #mxControl{padding:4px 8px}
+ MX[data-stage=search] #mxSearch{display:flex;gap:5px;align-items:flex-start}
+ MX[data-stage=search] #mxSearch>*{flex:1 1 0;min-width:0;margin:0}
+ MX[data-stage=search] #mxSearch .mx-tools button{min-height:40px;font-size:.72rem;padding:3px 6px;line-height:1.15}
+ MX[data-stage=search] #mxSearch #mxAccess>summary{min-height:40px;font-size:.72rem;padding:0 6px}
+ MX[data-stage=search] #mxSearch #mxAccess[open]{position:fixed;left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));z-index:30;background:#102a2f;box-shadow:0 -6px 24px #0008;padding:0 10px 8px;max-height:70dvh;overflow:auto}
+ MX>.mx-head,MX>.mx-head .mx-actions{flex-wrap:nowrap}
+ MX #mxList{gap:0}
+ MX #mxList>*{min-height:0;padding-block:2px;font-size:.74rem;line-height:1.25}
+ MX #mxListNote{font-size:.68rem;margin:2px 0 0}
+ MX #mxControl h2,MX #mxControl h3{font-size:.86rem;margin:0 0 4px}
+ MX #mxPrepChoices{gap:5px}
+ MX #mxPrepChoices button{min-height:44px;height:auto;padding:4px 6px}
+ MX #mxPrepChoices button span{font-size:.74rem;line-height:1.2}
+ MX #mxPrepCount{font-size:.86rem}
+ MX .mx-swing-tools button{min-height:44px;height:auto}
+ MX .mx-tools button{min-height:40px;width:100%}
+ /* Spain */
+ ES:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,48vw,360px);
+  grid-template-rows:auto minmax(0,auto) minmax(0,1fr) auto;grid-template-areas:"task head" "task ctrl" "pic ctrl" "pic side";gap:5px 8px;align-items:stretch}
+ ES .es-grid{display:contents}
+ ES>.es-head{grid-area:head;min-height:0;margin:0;justify-content:flex-end;flex-wrap:nowrap}
+ ES>.es-head>div:first-child{display:none}
+ ES>.es-head .es-top{width:100%;min-width:0;gap:5px;justify-content:flex-end;flex-wrap:nowrap}
+ ES>.es-head #esCount{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:38px;padding:0 8px;font-size:.74rem}
+ ES>.es-head #esPause{min-height:40px;flex:0 0 auto;padding:4px 10px}
+ ES>.es-task{grid-area:task;margin:0;padding:4px 8px;gap:6px;min-height:0;overflow-y:auto;flex-wrap:nowrap;align-items:center}
+ ES>.es-task #esStageTask{font-size:.74rem;line-height:1.3;margin:0;flex:1 1 140px}
+ ES>.es-task button{min-height:40px;padding:3px 8px;font-size:.7rem;line-height:1.15;flex:0 0 auto;max-width:42%;white-space:normal}
+ ES #esMapSlot{grid-area:pic;min-height:0;min-width:0;container-type:size;display:grid;place-items:center;padding:0}
+ ES #esMapSlot #esMap{width:min(100%,calc(100cqh * 16 / 9));max-height:none;margin:auto}
+ ES #esControls{grid-area:ctrl;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 8px}
+ ES #esControls :is(p,li,.es-stats){font-size:.76rem;line-height:1.3}
+ ES #esControls .es-stats{gap:4px;margin:0 0 4px}
+ ES #esControls button{min-height:40px}
+ ES #esControls .es-buttons{margin-top:4px;gap:5px;display:flex;flex-wrap:nowrap}
+ ES #esControls .es-buttons button{flex:1 1 0;min-width:0;padding:3px 6px;font-size:.72rem;line-height:1.15}
+ ES #esControls .es-address-list>summary{min-height:36px;font-size:.72rem}
+ ES #esControls .es-small{font-size:.68rem;margin:3px 0 0}
+ ES #esControls .es-detour-preview{display:none}
+ ES #esControls #esDetour{gap:5px}
+ ES #esControls .es-detour-option{padding:5px 8px;min-height:44px}
+ ES #esControls .es-detour-option :is(strong,span,small){font-size:.72rem;line-height:1.25}
+ ES #esPrivate:not([hidden]){grid-area:ctrl;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:8px 10px}
+ ES #esPrivate h2{font-size:1rem;margin:2px 0}
+ ES #esPrivate p{font-size:.78rem;line-height:1.35;margin:2px 0 6px}
+ ES #esPrivate button{min-height:40px}
+ ES .es-side{grid-area:side;min-height:0;max-height:92px;overflow-y:auto;overscroll-behavior:contain;margin:0;display:flex;flex-direction:column}
+ ES .es-side>*{flex:0 0 auto}
+ ES .es-side .es-lumi{padding:4px 8px;gap:8px}
+ ES .es-side .es-lumi :is(img,b){display:none}
+ ES .es-side #esLumi{font-size:.74rem;line-height:1.3}
+ ES .es-side :is(#esSteps,#esDispatch){display:none}
+ ES .es-side .es-side-actions{display:flex;gap:5px;padding:4px 8px;order:-1}
+ ES .es-side .es-side-actions button{flex:1 1 0;min-height:40px;padding:3px 6px;font-size:.72rem;line-height:1.15}
+ /* Philippines: picture top-left, the task and workshop order under it; controls, LUMI and buttons on the right. */
+ PH:not([hidden]){container-type:size;display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,47vw,360px);
+  grid-template-rows:auto auto minmax(0,1fr) minmax(0,auto) auto;grid-template-areas:"pic head" "pic ctrl" "task ctrl" "task lumi" "task act";gap:5px 8px;align-items:start}
+ PH :is(.ph-grid,.ph-aside){display:contents}
+ PH>.ph-heading{grid-area:head;min-height:0;margin:0;justify-content:flex-end;flex-wrap:nowrap}
+ PH>.ph-heading>div:first-child{display:none}
+ PH>.ph-heading .ph-top-actions{width:100%;min-width:0;gap:5px;justify-content:flex-end;flex-wrap:nowrap}
+ PH>.ph-heading #phStageTag{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:38px;padding:0 8px;font-size:.74rem}
+ PH>.ph-heading #phPause{min-height:40px;flex:0 0 auto;padding:4px 10px}
+ PH #phScene{grid-area:pic;justify-self:center;align-self:start;width:min(100%,calc((100cqh - 96px) * 16 / 9));max-height:none;margin:0}
+ PH>.ph-task{grid-area:task;align-self:stretch;margin:0;padding:4px 8px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ PH>.ph-task #phTask{font-size:.74rem;line-height:1.3;margin:0}
+ PH>.ph-task .ph-order{margin:4px 0 0;padding:4px 8px}
+ PH>.ph-task .ph-order :is(b,p,li){font-size:.68rem;line-height:1.28}
+ PH>.ph-task .ph-order ul{margin:2px 0 0;padding-left:16px}
+ PH>.ph-task .ph-order li{margin:0}
+ PH #phSteps{display:none}
+ PH>.ph-task:has(#phOrder:not([hidden])) #phTask{display:none}
+ PH:has(#phOrder:not([hidden])) #phScene{width:min(100%,calc((100cqh - 150px) * 16 / 9))}
+ PH>.ph-task .ph-order{margin-top:0}
+ PH #phDecorControls{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+ PH #phDecorControls>*{flex:1 1 100%;min-width:0;margin:0}
+ PH #phDecorControls>.ph-label{display:none}
+ PH #phDecorControls>.ph-small-actions{flex:1 1 calc(50% - 2px);display:flex;gap:4px}
+ PH #phDecorControls>.ph-small-actions button{flex:1 1 0;min-width:0}
+ PH #phDecorControls>#phOrnaments{order:9}
+ PH #phDecorControls>.ph-small-actions button{padding:3px 4px;font-size:.7rem;line-height:1.15}
+ PH #phControls{grid-area:ctrl;align-self:stretch;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 8px}
+ PH #phControls button{min-height:40px}
+ PH #phControls .ph-count{font-size:.76rem;margin:0 0 3px}
+ PH #phControls .ph-label{font-size:.7rem;margin:3px 0 2px}
+ PH #phControls #phCompactStar{display:none}
+ PH #phControls .ph-patterns{gap:4px}
+ PH #phControls .ph-pattern{min-height:40px;height:auto;padding:3px 4px;display:flex;flex-direction:column;gap:2px}
+ PH #phControls .ph-pattern .ph-swatch{height:14px}
+ PH #phControls .ph-pattern span:not(.ph-swatch){font-size:.66rem;line-height:1.1}
+ PH #phControls .ph-points{display:flex;flex-wrap:wrap;gap:4px}
+ PH #phControls .ph-points>button{flex:1 1 40px;min-width:40px;width:auto;height:auto;min-height:40px;padding:2px 4px;font-size:.72rem}
+ PH #phControls .ph-small-actions{gap:4px;margin-top:4px}
+ PH #phControls .ph-small-actions button{min-height:40px;font-size:.74rem;padding:3px 6px}
+ PH #phControls .ph-ornaments>summary{min-height:36px;font-size:.74rem}
+ PH #phControls .ph-bamboo-piece{min-height:40px;height:auto;padding:3px 8px}
+ PH #phControls .ph-wide{min-height:40px}
+ PH .ph-lumi{grid-area:lumi;align-self:stretch;min-height:0;max-height:46px;overflow-y:auto;margin:0;padding:4px 8px;gap:8px}
+ PH .ph-lumi :is(img,b){display:none}
+ PH .ph-lumi #phLumi{font-size:.74rem;line-height:1.3}
+ PH .ph-side-actions{grid-area:act;margin:0;padding:4px 8px;display:flex;gap:5px}
+ PH .ph-side-actions button{flex:1 1 0;min-height:40px;padding:3px 6px;font-size:.72rem;line-height:1.15}
+/* Pair role hand-over: the picture is only a blank placeholder there. */
+ html body #main #scene.role-blocked:not(.scene-focus) .scene-stage{display:none}
+}
+@media (orientation:landscape) and (max-height:340px){
+ MX #mxSide .mx-targets>p{display:none}
+ MX #mxControl p{font-size:.72rem;margin:0 0 4px}
+ IS .investigation .north{display:none}
+}
+"""
+import re
+CSS=CSS.replace("FB:has",F+" body:has")
+CSS=re.sub(r"(?<![A-Za-z#.\-])IS(?=[ :>\[])",lambda m:IS,CSS)
+CSS=re.sub(r"(?<![A-Za-z#.\-])ES(?=[ :>\[])",lambda m:ES,CSS)
+CSS=re.sub(r"(?<![A-Za-z#.\-])PH(?=[ :>\[])",lambda m:PH,CSS)
+CSS=re.sub(r"(?<![A-Za-z#.\-])MX(?=[ :>\[])",lambda m:MX,CSS)
+CSS=re.sub(r"(?<![A-Za-z#.\-])P(?=[ :>\[])",lambda m:P,CSS)
+def patch(s,once):
+    return once(s,"\n</style><style id=\"cqSessionCss\">","\n"+CSS.strip()+"\n</style><style id=\"cqSessionCss\">",'play landscape css')
