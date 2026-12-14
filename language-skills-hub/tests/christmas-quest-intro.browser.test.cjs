@@ -1192,6 +1192,55 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    });
   }
 
+  for(const viewport of [{width:667,height:375},{width:568,height:320}]){
+   await scenario('Iceland dialogs fill a landscape phone without scrolling at '+viewport.width+'×'+viewport.height,{
+    reducedMotion:'reduce',viewport,hasTouch:true,isMobile:true
+   },async({page,loadGame})=>{
+    await loadGame();
+    // Replays real reducer actions up to the track stage, so sanitize() keeps the checkpoint.
+    const puzzle=await page.evaluate(key=>{
+     const rules=window.CQ.rules('IS');
+     let checkpoint=rules.initial(777);
+     for(let cell=0;cell<12;cell++)checkpoint=rules.reduce(checkpoint,{type:'wipe',cell}).checkpoint;
+     const save=window.CQ.fresh(42);
+     save.visitedIntro=true;save.mode='solo';save.currentCountry='IS';save.checkpoints.IS=checkpoint;
+     if(!window.CQ.save(localStorage,save,key))throw Error('Iceland seed failed');
+     const q=rules.puzzle(777);
+     return {tracks:q.tracks.map(round=>round.findIndex(option=>option.id==='match')),target:q.target};
+    },progress);
+    await loadGame();
+    await page.locator('#intro #resume').click();
+    const fills=async id=>{
+     const box=await page.locator('#'+id).evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      const outside=[...el.querySelectorAll('h2,p,button,img')].filter(node=>node.getClientRects().length&&!node.closest('details:not([open])')&&!node.closest('.sled-detail')).filter(node=>{const b=node.getBoundingClientRect();return b.top<-1||b.bottom>innerHeight+1}).map(node=>node.id||node.tagName);
+      return {open:el.open,x:r.x,y:r.y,width:r.width,height:r.height,scroll:el.scrollHeight-el.clientHeight,outside,vw:innerWidth,vh:innerHeight};
+     });
+     assert.ok(box.open&&box.x===0&&box.y===0&&Math.abs(box.width-box.vw)<1&&Math.abs(box.height-box.vh)<1,id+' fills the screen '+JSON.stringify(box));
+     assert.ok(box.scroll<=1,id+' does not scroll '+JSON.stringify(box));
+     assert.deepEqual(box.outside,[],id+' keeps every element on screen');
+    };
+    for(const [round,index] of puzzle.tracks.entries()){
+     await page.locator('.trail-marker').nth(index).click();
+     if(round===0)await fills('sampleDialog');
+     await page.locator('#sampleConfirm').click();
+    }
+    await page.locator('.hotspot[data-area="sled"]').click();
+    await fills('detailDialog');
+    for(let i=0;i<3;i++)await page.locator('#ribbonAction').click();
+    await fills('detailDialog');
+    for(let i=0;i<4&&!(await page.locator('#detailContinue').isVisible());i++){
+     await page.locator('#alignAction').click();
+     if(!(await page.locator('#detailContinue').isVisible()))await page.locator('#turnAction').click();
+    }
+    await page.locator('#detailContinue').click();
+    await page.locator('.mailbox-marker[data-shape="'+puzzle.target+'"]').first().click();
+    await fills('rewardDialog');
+    await page.locator('#rewardCollect').click();
+    await fills('rewardDialog');
+   });
+  }
+
   async function seedCompletedFinale(page, seen=false, beforeLastRound=false){
    const lastRound=await page.evaluate(({key,seen,beforeLastRound})=>{
     const core=window.CQ;
