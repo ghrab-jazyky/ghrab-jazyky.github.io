@@ -16,13 +16,10 @@ CSS='''@media (orientation:landscape) and (max-height:500px){
  I .investigation .north{min-height:clamp(62px,26vh,106px)}
  I .field-task #fieldFeedback{font-size:.74rem;line-height:1.3;padding:2px 0 2px 8px;margin-block-start:3px}
  I .investigation #lumiText{font-size:.72rem;line-height:1.3}
- I .field-task #trackEvidenceClue{font-size:.74rem;line-height:1.3;font-weight:inherit}
+ I .field-task>:not(.hideout-evidence),I .field-task>:not(.hideout-evidence) :is(p,b,span,strong){font-size:.74rem;line-height:1.3}
+ I .field-task #trackEvidenceClue{font-weight:inherit}
  I #trailEvidence .trail-marker{max-height:none}
  I #isCameraTip{font-size:.62rem;line-height:1.25;align-self:center}
-}
-@media (orientation:landscape) and (max-height:500px) and (pointer:fine){
- I #isCameraTip{display:none}
- I #accessAreas{grid-area:tip;align-self:stretch}
 }
 @media (orientation:landscape) and (max-height:340px){
  I:has(.hideout-evidence:not([hidden])) .field-task :is(#fieldTask,.is-task-copy,#fieldStep){font-size:.66rem;line-height:1.25}
