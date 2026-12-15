@@ -37,24 +37,44 @@ _joy_patch=patch
 EXPLORER_CSS=r"""
 /* Wait is hidden in real time (it only said "keep moving"); step mode keeps it, as it passes a turn on touch screens. */
 body:not(.et-step) #wait{display:none!important}
+/* Pressed arrow: a disc inside the button, so it never spills over the joystick ring. */
+#directionPad button.is-active{background:radial-gradient(circle,#edc58a 0 15px,transparent 16px)}
 @media(max-height:500px) and (orientation:landscape) and (min-width:480px){
+ /* Bottom of the side column: Freeze and the joystick only. */
  .side{column-gap:6px;row-gap:0;
   grid-template-columns:minmax(0,1fr) calc(var(--cq-joy) + 12px);
-  grid-template-rows:minmax(0,1fr) 30px calc(var(--cq-joy) + 8px)}
- .side::before{content:"";grid-column:1/-1;grid-row:2/4;margin-top:4px;border:1px solid var(--line);border-radius:13px;
+  grid-template-rows:minmax(0,1fr) calc(var(--cq-joy) + 14px)}
+ .side::before{content:"";grid-column:1/-1;grid-row:2;margin-top:4px;border:1px solid var(--line);border-radius:13px;
   background:radial-gradient(ellipse at 100% 0%,#31514c70,transparent 65%),linear-gradient(150deg,#183d43,#102830);
   box-shadow:0 4px 18px #0003,inset 0 1px #e8c99316}
- .side>.panel:first-child{grid-column:1/-1;grid-row:1;position:static}
  .side>.panel:nth-child(2),.side>.panel:nth-child(2) .controls{display:contents}
  .side>.panel:nth-child(2)>.eyebrow{display:none}
- #directionPad{grid-column:2;grid-row:3;justify-self:center;align-self:start;margin:0}
- .act,.act:not(#x){grid-column:1;grid-row:2/4;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:10px 0 0 8px}
- .actions{grid-column:1;grid-row:2/4;align-self:end;display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 8px 8px}
- .side>.panel:first-child .statusline{position:absolute;inset-inline-end:6px;bottom:calc(var(--cq-joy) + 8px);
-  width:var(--cq-joy);height:30px;margin:0;padding-top:4px;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:6px}
- body.et-step .act:not(#x){grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
- .side>.panel:first-child .statusline #hearts{font-size:1.05rem;line-height:1}
- .side>.panel:first-child .statusline small{font-size:.56rem;letter-spacing:.04em}
+ #directionPad{grid-column:2;grid-row:2;justify-self:center;align-self:center;margin:4px 0 0}
+ .act,.act:not(#x){grid-column:1;grid-row:2;align-self:center;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:4px 10px 0 10px}
+ body.et-step .act:not(#x){grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* Briefing leaves the thumb zone: top-left corner of the board, above Light pulse. */
+ .layout{position:relative}
+ .layout>.side>.actions{position:absolute;z-index:2;grid-row:auto;grid-column:auto;top:auto;left:auto;bottom:7px;right:calc(clamp(250px,36vw,326px) + 13px);margin:0;display:block}
+ .actions #hint{min-height:44px;padding:4px 8px;font-size:.73rem;line-height:1.15;white-space:normal}
+ /* Dossier: health is the first value of the top row; power-ups on one line; objective always in view. */
+ .side>.panel:first-child{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);
+  align-content:start;column-gap:10px;row-gap:3px;grid-template-rows:none;grid-auto-rows:max-content;grid-template-areas:none}
+ .side>.panel:first-child>*{grid-column:1/-1}
+ .side>#r9Dossier.panel>*{min-height:min-content}
+ .side>.panel:first-child .statusline{grid-column:1;grid-row:1;display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;margin:0;gap:2px}
+ .side>.panel:first-child .statusline #hearts{font-size:1rem;line-height:1.05}
+ .side>.panel:first-child .statusline small{font-size:.6rem;letter-spacing:0}
+ .side>.panel:first-child .meters{grid-column:2;grid-row:1;border-top:0;padding:0;margin:0}
+ .side>.panel:first-child .objective{grid-row:2}
+ .side>.panel:first-child .msg{grid-row:3;margin:0;height:auto;min-height:0;max-height:none;overflow:visible;-webkit-line-clamp:unset;display:block}
+ .side>.panel:first-child .powers{grid-row:4;margin:0}
+ .side>.panel:first-child .fragments{grid-row:5;margin:0}
+ .side>.panel:first-child .powers div{display:flex;justify-content:center;align-items:baseline;gap:5px;padding:2px 4px}
+ .side>.panel:first-child .powers small{display:inline}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:640px){
+ .layout>.side>.actions{top:7px;bottom:auto;right:auto;left:7px;width:63px}
+ .actions #hint{width:63px;padding:4px 3px}
 }
 """
 def patch(s,once):
