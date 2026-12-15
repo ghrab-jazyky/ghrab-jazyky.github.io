@@ -34,7 +34,7 @@ COVER_CSS="""
 @media (orientation:landscape) and (max-height:500px){
 html body main.shell{padding-bottom:2px}
 html body .cover:not([hidden]){position:fixed;inset:0;z-index:60;padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));place-items:center}
-html body .cover:not([hidden]) .cover-panel,html body .cover:not([hidden]) #coverContent:has(#start){width:min(100%,800px);max-height:calc(100dvh - 12px);box-sizing:border-box}
+html body .cover:not([hidden]) .cover-panel,html body .cover:not([hidden]) #coverContent:has(#start){width:min(100%,600px);max-height:calc(100dvh - 12px);margin:auto;box-sizing:border-box}
 }
 @media (orientation:landscape) and (max-height:340px){
 html body .cover:not([hidden]) .cover-panel{padding:8px 12px}
