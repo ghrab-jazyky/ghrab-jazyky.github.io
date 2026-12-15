@@ -1279,6 +1279,41 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      ES:{picture:'#esMap',controls:'#esControls'},
      PH:{picture:'#phScene',controls:'#phControls'}
     };
+    // A1-A2 picture choices in Mexico and the royal dispatch letters in Spain stay on one screen.
+    await loadGame();
+    await page.evaluate(key=>{
+     const core=window.CQ,save=core.fresh(42),checkpoint=core.rules('MX').initial(777);
+     Object.assign(checkpoint.payload,{band:'low',seconds:90,found:core.rules('MX').puzzle(777,'low').targets});
+     save.visitedIntro=true;save.mode='solo';save.currentCountry='MX';save.completed=['IS'];
+     save.artifacts=[{countryId:'IS',artifactId:core.rules('IS').artifactId}];save.checkpoints.MX=checkpoint;
+     if(!core.save(localStorage,save,key))throw Error('Mexico picture-choice seed failed');
+    },progress);
+    await page.goto(gameUrl.replace('level=B1','level=A2'),{waitUntil:'domcontentloaded'});
+    await page.locator('#intro #begin').waitFor();
+    if(await page.locator('#phoneRotation[open] button').isVisible())await page.locator('#phoneRotation[open] button').click();
+    await page.locator('#intro #resume').click();
+    await page.locator('#mxPrepChoices button img').first().waitFor();
+    const choices=await page.locator('#mxPrepChoices button').evaluateAll(buttons=>buttons.map(button=>{const b=button.getBoundingClientRect();return {top:b.top,bottom:b.bottom,vh:innerHeight}}));
+    assert.ok(choices.length===3&&choices.every(choice=>choice.top>=-1&&choice.bottom<=choice.vh+1),'Mexico picture choices are all on screen '+JSON.stringify(choices));
+    await loadGame();
+    await page.evaluate(key=>{
+     const core=window.CQ,save=core.fresh(42),rules=core.rules('ES');
+     let checkpoint=rules.initial(777);
+     checkpoint=rules.reduce(checkpoint,{type:'openLetter'}).checkpoint;
+     checkpoint=rules.reduce(checkpoint,{type:'begin',band:'low'}).checkpoint;
+     save.visitedIntro=true;save.mode='solo';save.currentCountry='ES';save.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf('ES'));
+     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));save.checkpoints.ES=checkpoint;
+     if(!core.save(localStorage,save,key))throw Error('Spain dispatch seed failed');
+    },progress);
+    await loadGame();
+    await page.locator('#intro #resume').click();
+    await page.locator('#esPlanDispatch').click();
+    await page.locator('#esDispatchDialog[open] .es-letter').first().waitFor();
+    const dispatch=await page.evaluate(()=>{const dialog=document.querySelector('#esDispatchDialog'),box=dialog.getBoundingClientRect();
+     const outside=[...dialog.querySelectorAll('b,span,small,button')].filter(node=>{const b=node.getBoundingClientRect();return b.bottom>innerHeight+1||b.top<-1||b.right>innerWidth+1}).length;
+     return {box:[box.left,box.top,box.width,box.height],scroll:dialog.scrollHeight-dialog.clientHeight,letters:[...dialog.querySelectorAll('.es-letter')].map(letter=>letter.scrollHeight-letter.clientHeight),outside,vw:innerWidth,vh:innerHeight};
+    });
+    assert.ok(Math.abs(dispatch.box[2]-dispatch.vw)<=1&&Math.abs(dispatch.box[3]-dispatch.vh)<=1&&dispatch.scroll<=1&&dispatch.outside===0&&dispatch.letters.every(extra=>extra<=1),'royal dispatch fills the phone without scrolling '+JSON.stringify(dispatch));
     for(const [country,check] of Object.entries(stages)){
      await loadGame();
      await page.evaluate(({key,country})=>{

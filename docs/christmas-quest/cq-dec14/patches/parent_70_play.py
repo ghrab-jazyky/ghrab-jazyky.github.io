@@ -21,14 +21,15 @@ CSS=r"""
  P:not([hidden],.scene-focus,.role-blocked):where(:not(.co-view,.jp-view,.au-view,.et-view):not(.mx-view[data-stage=reveal],.mx-view[data-stage=complete]))>:is(.page-head,.ph-heading) :is(button,.tag){min-height:40px}
  /* Iceland */
  IS:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto clamp(230px,44vw,340px);
-  grid-template-rows:minmax(0,auto) minmax(0,auto) auto minmax(0,1fr) auto;grid-template-areas:"pic pic task" "pic pic evid" "pic pic mhint" "pic pic inv" "tip access inv";gap:5px 8px;align-items:stretch}
+  grid-template-rows:minmax(0,auto) auto minmax(0,1fr) minmax(0,auto) auto;grid-template-areas:"pic pic evid" "pic pic mhint" "pic pic inv" "task task inv" "tip access inv";gap:5px 8px;align-items:stretch}
+ IS:not([hidden]):has(.hideout-evidence:not([hidden])){grid-template-rows:minmax(0,auto) minmax(0,auto) auto minmax(0,1fr) auto;grid-template-areas:"pic pic task" "pic pic evid" "pic pic mhint" "pic pic inv" "tip access inv"}
  IS>.page-head{grid-area:pic;align-self:start;justify-self:start;z-index:6;min-height:0;margin:6px;pointer-events:none}
  IS>.page-head .actions{pointer-events:auto}
  IS>.page-head #pause{min-height:40px;padding:4px 12px;background:#0d2529e6}
- IS>.page-head :is(h1,.tag,.eyebrow){display:none}
+ IS>.page-head>:not(.actions),IS>.page-head .actions .tag{display:none}
  IS>.page-head .actions{margin:0}
  IS .scene-grid,IS .scene-grid>div:first-child{display:contents}
- IS .field-task{grid-area:task;margin:0;padding:5px 8px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ IS .field-task{grid-area:task;margin:0;padding:4px 8px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
  IS .field-task #fieldStep{font-size:.72rem}
  IS .field-task :is(#fieldTask,.is-task-copy){font-size:.74rem;line-height:1.3}
  IS #trailEvidenceSlot{grid-area:evid;min-width:0;min-height:0;overflow-y:auto}
@@ -63,7 +64,7 @@ CSS=r"""
  IS .investigation #isLandscapeHint #hint,IS .investigation #investigationMain>.actions.stack button{width:100%;min-height:40px;font-size:.72rem;padding:3px 6px;line-height:1.15}
  IS .investigation .north{padding:0 8px;gap:8px}
  IS .investigation #lumiText{margin:4px 0}
- IS .investigation .north .lumi-portrait,IS .investigation .north b{display:none}
+ IS .investigation .north :is(.lumi-portrait,img,canvas,b){display:none}
  IS .investigation #lumiText{font-size:.76rem;line-height:1.3}
  IS .investigation #caseProgress{padding:3px 6px;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
  IS .investigation #caseProgress .chapter small{display:none}
@@ -90,11 +91,16 @@ CSS=r"""
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100dvh - 165px) * 16 / 9)))}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSwingPrompt{grid-area:below;align-self:start}
  MX[data-stage=prepare] :is(#mxControl,#mxPrepare){display:contents}
- MX[data-stage=prepare] #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100dvh - 205px) * 16 / 9)))}
+ MX[data-stage=prepare] #mxSceneStage #mxScene{width:max(160px,min(100%,calc((100dvh - 180px) * 16 / 9)))}
  MX[data-stage=prepare] .mx-prep-top{grid-area:below;align-self:stretch;min-height:0;overflow-y:auto;padding:4px 8px;border:1px solid #bda36b55;border-radius:10px;background:#123236}
  MX[data-stage=prepare] .mx-prep-top p{font-size:.76rem;line-height:1.3;margin:2px 0}
  MX[data-stage=prepare] #mxPrepChoices{grid-area:ctrl;align-self:stretch;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
  MX[data-stage=prepare] #mxPrepChoices{gap:4px}
+ MX[data-stage=prepare] #mxFeedback{display:none}
+ MX[data-stage=prepare] #mxPrepChoices:has(img){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:5px}
+ MX[data-stage=prepare] #mxPrepChoices:has(img) button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:4px;min-height:44px;height:auto}
+ MX[data-stage=prepare] #mxPrepChoices:has(img) button img{width:100%;height:auto;max-height:calc(100dvh - 200px);aspect-ratio:auto;object-fit:contain;margin:0;border-radius:6px}
+ MX[data-stage=prepare] #mxPrepChoices:has(img) button span{font-size:.7rem;line-height:1.15;text-align:center}
  MX[data-stage=prepare] #mxPrepChoices button{width:100%;min-height:40px;height:auto;flex:0 0 auto;padding:3px 8px}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSide{max-height:100px;grid-template-rows:0 minmax(0,1fr) 0 0 auto;grid-template-areas:"clues clues" "lumi lumi" "prog prog" "access access" "hint btns"}
  MX:is([data-stage=prepare],[data-stage=swing]) #mxSide #mxLandscapeHint{padding:4px 0 4px 8px}
@@ -124,7 +130,7 @@ CSS=r"""
  MX #mxSide #mxSideClues{grid-area:clues;overflow-y:auto;overscroll-behavior:contain}
  MX #mxSide #mxSideClues:empty{display:none}
  MX #mxSide .mx-lumi{grid-area:lumi;overflow-y:auto;padding:0 8px;gap:8px;align-items:flex-start}
- MX #mxSide .mx-lumi img,MX #mxSide .mx-lumi b{display:none}
+ MX #mxSide .mx-lumi :is(img,canvas,b){display:none}
  MX #mxSide #mxLumi{font-size:.76rem;line-height:1.3;margin:4px 0}
  MX #mxSide #mxProgress{grid-area:prog;overflow:hidden;padding:3px 6px;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
  MX #mxSide #mxProgress>*{min-height:0;padding:1px;gap:1px}
@@ -172,7 +178,7 @@ CSS=r"""
  MX .mx-tools button{min-height:40px;width:100%}
  /* Spain */
  ES:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,48vw,360px);
-  grid-template-rows:auto minmax(0,auto) minmax(0,1fr) auto;grid-template-areas:"task head" "task ctrl" "pic ctrl" "pic side";gap:5px 8px;align-items:stretch}
+  grid-template-rows:auto minmax(0,auto) minmax(0,1fr) auto;grid-template-areas:"task head" "task ctrl" "pic ctrl" "lumi act";gap:5px 8px;align-items:stretch}
  ES .es-grid{display:contents}
  ES>.es-head{grid-area:head;min-height:0;margin:0;justify-content:flex-end;flex-wrap:nowrap}
  ES>.es-head>div:first-child{display:none}
@@ -196,17 +202,17 @@ CSS=r"""
  ES #esControls #esDetour{gap:5px}
  ES #esControls .es-detour-option{padding:5px 8px;min-height:44px}
  ES #esControls .es-detour-option :is(strong,span,small){font-size:.72rem;line-height:1.25}
+ ES #esControls .es-detour-option small,ES #esControls:has(#esDetour:not([hidden])) .es-small{display:none}
  ES #esPrivate:not([hidden]){grid-area:ctrl;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:8px 10px}
  ES #esPrivate h2{font-size:1rem;margin:2px 0}
  ES #esPrivate p{font-size:.78rem;line-height:1.35;margin:2px 0 6px}
  ES #esPrivate button{min-height:40px}
- ES .es-side{grid-area:side;min-height:0;max-height:92px;overflow-y:auto;overscroll-behavior:contain;margin:0;display:flex;flex-direction:column}
- ES .es-side>*{flex:0 0 auto}
- ES .es-side .es-lumi{padding:4px 8px;gap:8px}
- ES .es-side .es-lumi :is(img,b){display:none}
+ ES .es-side{display:contents}
+ ES .es-side .es-lumi{grid-area:lumi;margin:0;padding:3px 8px;gap:8px;min-height:0;max-height:48px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #bda36b44;border-radius:10px;background:#123236}
+ ES .es-side .es-lumi :is(img,canvas,b){display:none}
  ES .es-side #esLumi{font-size:.74rem;line-height:1.3}
  ES .es-side :is(#esSteps,#esDispatch){display:none}
- ES .es-side .es-side-actions{display:flex;gap:5px;padding:4px 8px;order:-1}
+ ES .es-side .es-side-actions{grid-area:act;display:flex;gap:5px;padding:0;margin:0}
  ES .es-side .es-side-actions button{flex:1 1 0;min-height:40px;padding:3px 6px;font-size:.72rem;line-height:1.15}
  /* Philippines: picture top-left, the task and workshop order under it; controls, LUMI and buttons on the right. */
  PH:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,47vw,360px);
@@ -252,14 +258,29 @@ CSS=r"""
  PH #phControls .ph-bamboo-piece{min-height:40px;height:auto;padding:3px 8px}
  PH #phControls .ph-wide{min-height:40px}
  PH .ph-lumi{grid-area:lumi;align-self:stretch;min-height:0;max-height:46px;overflow-y:auto;margin:0;padding:4px 8px;gap:8px}
- PH .ph-lumi :is(img,b){display:none}
+ PH .ph-lumi :is(img,canvas,b){display:none}
  PH .ph-lumi #phLumi{font-size:.74rem;line-height:1.3}
  PH .ph-side-actions{grid-area:act;margin:0;padding:4px 8px;display:flex;gap:5px}
  PH .ph-side-actions button{flex:1 1 0;min-height:40px;padding:3px 6px;font-size:.72rem;line-height:1.15}
 /* Pair role hand-over: the picture is only a blank placeholder there. */
  html body #main #scene.role-blocked:not(.scene-focus) .scene-stage{display:none}
+ /* Royal dispatch: the three letters side by side over the whole screen. */
+ html body dialog#esDispatchDialog[open]{position:fixed;inset:0;width:100dvw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:8px;
+  padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ html body #esDispatchDialog[open] .es-dialog-head{flex:0 0 auto;margin:0;align-items:center}
+ html body #esDispatchDialog[open] #esDispatchTitle{font-size:1.15rem;margin:0}
+ html body #esDispatchDialog[open] #esCloseDispatch{min-height:44px}
+ html body #esDispatchDialog[open] #esDialogList{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;overflow:hidden;margin:0;align-items:stretch}
+ html body #esDispatchDialog[open] .es-letter{margin:0;min-height:0;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+ html body #esDispatchDialog[open] .es-letter b{font-size:1.15rem;line-height:1.2}
+ html body #esDispatchDialog[open] .es-letter span{font-size:1.02rem;line-height:1.3}
+ html body #esDispatchDialog[open] .es-letter small{font-size:1rem;line-height:1.4;padding-top:6px}
 }
 @media (orientation:landscape) and (max-height:340px){
+ html body #esDispatchDialog[open] .es-letter b{font-size:1rem}
+ html body #esDispatchDialog[open] .es-letter span{font-size:.9rem}
+ html body #esDispatchDialog[open] .es-letter small{font-size:.86rem}
+ IS:not([hidden]){grid-template-rows:minmax(0,auto) minmax(0,auto) auto minmax(0,1fr) auto;grid-template-areas:"pic pic task" "pic pic evid" "pic pic mhint" "pic pic inv" "tip access inv"}
  MX #mxSide .mx-targets>p{display:none}
  MX #mxControl p{font-size:.72rem;margin:0 0 4px}
  IS .investigation .north{display:none}
