@@ -83,3 +83,32 @@ def patch(s,once):
     a="setText($('modeLabel'),mode.toUpperCase()+' / '+(step?'STEP MODE':'REAL TIME'));"
     s=once(s,a,a+"document.body.classList.toggle('et-step',!!step);",'ET step class')
     return s
+
+_tablet_prev=patch
+# 15. 12. 2026: tablets held landscape use the phone landscape arrangement (joystick bottom right,
+# health in the dossier, Briefing and Light pulse beside the board, board as large as the height allows).
+TABLET_LANDSCAPE='(orientation:landscape) and (pointer:coarse) and (min-height:501px) and (max-width:1400px)'
+TABLET_CSS='''
+/* Tablets: there is height to spare, so Light pulse and Briefing go under the board instead of
+   taking width beside it, the side column is narrower and the board fills the stage. */
+@media'''+TABLET_LANDSCAPE+'''{
+ html{font-size:17px}
+ .layout{grid-template-columns:minmax(0,1fr) 272px}
+ .layout>.side{max-height:none}
+ .stage #board{max-height:none}
+ .stage,.stage:not(#x){padding:5px 5px 64px 5px}
+ #pulse,#pulse:not(#x){width:128px;inset-inline-start:10px;inset-block-end:10px;font-size:.85rem}
+ .layout>.side>.actions,.layout>.side>.actions:not(#x){top:auto;bottom:10px;right:auto;left:148px;width:128px}
+ .layout>.side>.actions #hint{width:128px;font-size:.85rem}
+}
+'''
+def patch(s,once):
+    s=_tablet_prev(s,once)
+    import re as _re
+    def widen(m):
+        rest=m.group(1)
+        return '@media(max-height:500px) and (orientation:landscape)'+rest+','+TABLET_LANDSCAPE+rest+'{'
+    s,n=_re.subn(r'@media\(max-height:500px\) and \(orientation:landscape\)((?: and \(min-width:\d+px\))?)\{',widen,s)
+    if n<9: raise SystemExit('ET tablet: expected 9 landscape phone media blocks, found %d'%n)
+    i=s.rfind('</style>');s=s[:i]+TABLET_CSS+s[i:]
+    return s

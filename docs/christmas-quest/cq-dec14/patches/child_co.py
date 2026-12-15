@@ -98,3 +98,23 @@ _fit_patch=patch
 def patch(s,once):
     s=_fit_patch(s,once)
     i=s.rfind('</style>');return s[:i]+MODAL_CSS+s[i:]
+
+_tablet_prev=patch
+TABLET_LANDSCAPE='(orientation:landscape) and (pointer:coarse) and (min-height:501px) and (max-width:1400px)'
+def patch(s,once):
+    s=_tablet_prev(s,once)
+    import re as _re
+    def widen(m):
+        cond=m.group(1)
+        if 'max-height:500px' not in cond: return m.group(0)
+        parts=[p.strip() for p in cond.split(',')]
+        extra=[]
+        for p in parts:
+            if 'max-height:500px' in p:
+                q=_re.sub(r'\s*and\s*\(max-height:500px\)|\(max-height:500px\)\s*and\s*','',p)
+                q=_re.sub(r'\s*and\s*\(max-width:\d+px\)|\(max-width:\d+px\)\s*and\s*','',q)
+                q=q.replace('(max-height:500px)','').strip()
+                extra.append((q+' and ' if q else '')+TABLET_LANDSCAPE)
+        return '@media'+cond+','+','.join(extra)+'{'
+    s,n=_re.subn(r'@media([^{]*)\{',widen,s)
+    return s
