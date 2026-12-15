@@ -215,9 +215,9 @@ CSS=r"""
  ES #esPrivate button{min-height:40px}
  ES:not([hidden]):has(#esOpenedLetter:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(190px,30vw,260px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pic head" "pic ctrl" "pic act"}
  ES:has(#esOpenedLetter:not([hidden]))>.es-task,ES:has(#esOpenedLetter:not([hidden])) .es-side .es-lumi,ES #esMap:has(#esOpenedLetter:not([hidden])) :is(#esArrivalArt,#esFocus){display:none}
- ES:has(#esOpenedLetter:not([hidden])) #esMapSlot{place-items:stretch}
+ ES:has(#esOpenedLetter:not([hidden])) #esMapSlot{place-items:stretch;align-self:start;height:calc(100dvh - 62px);max-height:calc(100dvh - 62px);overflow:hidden}
  ES #esMapSlot #esMap:has(#esOpenedLetter:not([hidden])){width:100%;height:100%;aspect-ratio:auto;max-height:none;overflow:hidden;background:none;border:0;box-shadow:none}
- ES #esOpenedLetter:not([hidden]){position:static;inset:auto;width:100%;height:100%;box-sizing:border-box;margin:0;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr);gap:4px 14px;overflow:hidden;transform:none}
+ ES #esOpenedLetter:not([hidden]){position:static;inset:auto;width:100%;height:100%;max-height:calc(100dvh - 62px);box-sizing:border-box;margin:0;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr);gap:4px 14px;overflow:hidden;transform:none}
  ES #esOpenedLetter>span[aria-hidden]{display:none}
  ES #esOpenedLetter>h2{grid-column:1;grid-row:1;margin:0;font-size:1.15rem;line-height:1.2}
  ES #esOpenedLetter>p{grid-column:1;grid-row:2;margin:0;min-height:0;overflow-y:auto;font-size:.92rem;line-height:1.4}
