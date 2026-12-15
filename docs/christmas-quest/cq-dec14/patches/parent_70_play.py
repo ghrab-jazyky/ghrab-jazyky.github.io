@@ -134,10 +134,10 @@ CSS=r"""
  MX #mxSide .mx-lumi{grid-area:lumi;overflow-y:auto;padding:0 8px;gap:8px;align-items:flex-start}
  MX #mxSide .mx-lumi b{display:none}
  MX #mxSide .mx-lumi{align-items:center}
- MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi{grid-area:btns;justify-self:start;align-self:center;width:46px;padding:0;overflow:visible;z-index:1}
- MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi>div{display:none}
+ MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi{grid-area:btns;align-self:center;padding:0 8px;overflow:visible}
+ MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi #mxLumi{display:none}
+ MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi b{display:inline;font-size:.8rem;letter-spacing:.12em;color:var(--gold,#e7c784)}
  MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi :is(img,canvas){width:44px;max-height:46px;object-fit:contain;margin:0}
- MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-side-buttons{margin-inline-start:50px}
  MX #mxSide #mxSideClues:not(:has(*)){display:none}
  MX #mxSide .mx-lumi :is(img,canvas){flex:0 0 auto;width:clamp(44px,16vh,72px);height:auto;margin-top:4px}
  MX #mxSide #mxLumi{font-size:.76rem;line-height:1.3;margin:4px 0}

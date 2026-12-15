@@ -458,19 +458,18 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
    await pass();
    assert.ok(requests.every(url=>!url.includes('intro-v1.2')));
   });
-  await scenario('vocabulary stays readable without shared storage',{reducedMotion:'reduce'},async({page,loadGame,pass})=>{
+  await scenario('the passport offers no vocabulary button and no link out of the game',{reducedMotion:'reduce'},async({page,loadGame,pass})=>{
    await loadGame();
    await page.locator('#intro #begin').click();
    await pass();
    assert.equal(await page.locator('.statusbar [data-t="edition"]').textContent(),'Christmas Quest');
    assert.equal(await page.locator('footer span').textContent(),'LSH · Christmas Quest');
+   // A shared (zamek) link keeps students in the game: no Back to LSH link.
+   assert.equal(await page.locator('#exit').isVisible(),false);
    await page.locator('header [data-go="passport"]:visible').first().click();
-   await page.locator('#passport [data-go="vocab"]').click();
-   await page.locator('#vocabList .vocab-row').first().waitFor();
-   assert.ok(await page.locator('#vocabList .vocab-row b').first().textContent());
-   assert.ok(await page.locator('#vocabList .vocab-row small[lang="cs"]').first().textContent());
-   assert.equal(await page.locator('#vocabList button').count(),0);
-   assert.equal(await page.locator('#vocabMsg').isVisible(),false);
+   await page.locator('#passport:not([hidden])').waitFor();
+   // My Vocabulary was removed from play on 15 Dec 2026.
+   assert.equal(await page.locator('#passport [data-go="vocab"]').isVisible(),false);
    assert.equal(await page.locator('#vocabLink').isVisible(),false);
   });
   await scenario('reset stays in settings and unsupported fullscreen stays hidden',{
