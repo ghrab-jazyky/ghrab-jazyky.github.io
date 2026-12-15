@@ -118,3 +118,8 @@ def patch(s,once):
         return '@media'+cond+','+','.join(extra)+'{'
     s,n=_re.subn(r'@media([^{]*)\{',widen,s)
     return s
+
+_novocab_prev=patch
+def patch(s,once):
+    s=_novocab_prev(s,once)
+    i=s.rfind('</style>');return s[:i]+'#coVocab{display:none!important}\n'+s[i:]
