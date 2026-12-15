@@ -1314,6 +1314,21 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      return {box:[box.left,box.top,box.width,box.height],scroll:dialog.scrollHeight-dialog.clientHeight,letters:[...dialog.querySelectorAll('.es-letter')].map(letter=>letter.scrollHeight-letter.clientHeight),outside,vw:innerWidth,vh:innerHeight};
     });
     assert.ok(Math.abs(dispatch.box[2]-dispatch.vw)<=1&&Math.abs(dispatch.box[3]-dispatch.vh)<=1&&dispatch.scroll<=1&&dispatch.outside===0&&dispatch.letters.every(extra=>extra<=1),'royal dispatch fills the phone without scrolling '+JSON.stringify(dispatch));
+    await loadGame();
+    await page.evaluate(key=>{
+     const core=window.CQ,save=core.fresh(42),rules=core.rules('ES');
+     const checkpoint=rules.reduce(rules.initial(777),{type:'openLetter'}).checkpoint;
+     save.visitedIntro=true;save.mode='solo';save.currentCountry='ES';save.completed=core.CHAPTERS.slice(0,core.CHAPTERS.indexOf('ES'));
+     save.artifacts=save.completed.map(countryId=>({countryId,artifactId:core.rules(countryId).artifactId}));save.checkpoints.ES=checkpoint;
+     if(!core.save(localStorage,save,key))throw Error('Spain letter seed failed');
+    },progress);
+    await loadGame();
+    await page.locator('#intro #resume').click();
+    await page.locator('#esOpenedLetter:not([hidden])').waitFor();
+    const letter=await page.evaluate(()=>{const rect=selector=>{const b=document.querySelector(selector).getBoundingClientRect();return [b.top,b.bottom,b.right]};
+     return {scroll:document.scrollingElement.scrollHeight-innerHeight,letter:rect('#esOpenedLetter'),begin:rect('#esBegin'),vw:innerWidth,vh:innerHeight};
+    });
+    assert.ok(letter.scroll<=1&&letter.letter[0]>=-1&&letter.letter[1]<=letter.vh+1&&letter.begin[1]<=letter.vh+1&&letter.begin[2]<=letter.vw+1,'opened royal letter stays on screen '+JSON.stringify(letter));
     for(const [country,check] of Object.entries(stages)){
      await loadGame();
      await page.evaluate(({key,country})=>{

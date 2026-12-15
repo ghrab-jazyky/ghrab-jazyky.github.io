@@ -157,6 +157,7 @@ CSS=r"""
  MX #mxSide .mx-targets p{font-size:.72rem;margin:0 0 4px}
  MX .mx-tools{grid-area:tools;margin:0}
  MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi{display:none}
+ MX[data-stage=arrival] #mxSide #mxProgress{display:none}
  MX:is([data-stage=arrival],[data-stage=search]) #mxSide{grid-template-rows:minmax(0,1fr) 0 auto auto auto auto}
  MX[data-stage=search]:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"pic head" "pic side" "tools side" "ctrl side"}
  MX[data-stage=search] #mxControl{padding:4px 8px}
@@ -194,6 +195,11 @@ CSS=r"""
  ES #esControls :is(p,li,.es-stats){font-size:.76rem;line-height:1.3}
  ES #esControls .es-stats{gap:4px;margin:0 0 4px}
  ES #esControls button{min-height:40px}
+ ES #esControls:has(#esArrival:not([hidden])),ES #esControls:has(#esReveal:not([hidden])){display:flex;flex-direction:column;align-items:stretch;padding:10px 14px}
+ ES #esControls:has(#esArrival:not([hidden]))::before,ES #esControls:has(#esArrival:not([hidden]))::after,ES #esControls:has(#esReveal:not([hidden]))::before,ES #esControls:has(#esReveal:not([hidden]))::after{content:"";flex:1 1 0}
+ ES #esControls :is(#esArrival,#esReveal):not([hidden]){display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+ ES #esControls :is(#esBegin,#esClaim){width:100%;min-height:52px;font-size:1rem}
+ ES #esControls #esFinishText{font-size:.9rem;margin:0}
  ES #esControls .es-buttons{margin-top:4px;gap:5px;display:flex;flex-wrap:nowrap}
  ES #esControls .es-buttons button{flex:1 1 0;min-width:0;padding:3px 6px;font-size:.72rem;line-height:1.15}
  ES #esControls .es-address-list>summary{min-height:36px;font-size:.72rem}
@@ -207,6 +213,21 @@ CSS=r"""
  ES #esPrivate h2{font-size:1rem;margin:2px 0}
  ES #esPrivate p{font-size:.78rem;line-height:1.35;margin:2px 0 6px}
  ES #esPrivate button{min-height:40px}
+ ES:not([hidden]):has(#esOpenedLetter:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(190px,30vw,260px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"pic head" "pic ctrl" "pic act"}
+ ES:has(#esOpenedLetter:not([hidden]))>.es-task,ES:has(#esOpenedLetter:not([hidden])) .es-side .es-lumi,ES #esMap:has(#esOpenedLetter:not([hidden])) :is(#esArrivalArt,#esFocus){display:none}
+ ES:has(#esOpenedLetter:not([hidden])) #esMapSlot{place-items:stretch}
+ ES #esMapSlot #esMap:has(#esOpenedLetter:not([hidden])){width:100%;height:100%;aspect-ratio:auto;max-height:none;overflow:hidden;background:none;border:0;box-shadow:none}
+ ES #esOpenedLetter:not([hidden]){position:static;inset:auto;width:100%;height:100%;box-sizing:border-box;margin:0;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr);gap:4px 14px;overflow:hidden;transform:none}
+ ES #esOpenedLetter>span[aria-hidden]{display:none}
+ ES #esOpenedLetter>h2{grid-column:1;grid-row:1;margin:0;font-size:1.15rem;line-height:1.2}
+ ES #esOpenedLetter>p{grid-column:1;grid-row:2;margin:0;min-height:0;overflow-y:auto;font-size:.92rem;line-height:1.4}
+ ES #esOpenedLetter>#esLetterManifest{grid-column:2;grid-row:1/-1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+ ES #esOpenedLetter #esLetterManifest .es-letter{margin:0}
+ ES:has(#esOpenedLetter:not([hidden])) .es-side .es-side-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ ES:has(#esOpenedLetter:not([hidden])) .es-side .es-side-actions #esHint{grid-column:1/-1}
+ ES:has(#esOpenedLetter:not([hidden])) .es-side .es-side-actions button{min-height:40px;font-size:.7rem;padding:2px 6px;line-height:1.1}
+ ES #esOpenedLetter #esLetterManifest small{display:none}
+ ES #esOpenedLetter #esLetterManifest .es-letter :is(b,span){font-size:.86rem;line-height:1.25}
  ES .es-side{display:contents}
  ES .es-side .es-lumi{grid-area:lumi;margin:0;padding:3px 8px;gap:8px;min-height:0;max-height:48px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #bda36b44;border-radius:10px;background:#123236}
  ES .es-side .es-lumi :is(img,canvas,b){display:none}
@@ -243,6 +264,10 @@ CSS=r"""
  PH #phDecorControls>.ph-small-actions button{padding:3px 4px;font-size:.7rem;line-height:1.15}
  PH #phControls{grid-area:ctrl;align-self:stretch;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 8px}
  PH #phControls button{min-height:40px}
+ PH #phControls{display:flex;flex-direction:column}
+ PH #phControls::before,PH #phControls::after{content:"";flex:1 1 0}
+ PH #phControls>*{flex:0 0 auto}
+ PH #phControls #phStart,PH #phControls .ph-wide{min-height:52px;font-size:1rem}
  PH #phControls .ph-count{font-size:.76rem;margin:0 0 3px}
  PH #phControls .ph-label{font-size:.7rem;margin:3px 0 2px}
  PH #phControls #phCompactStar{display:none}
@@ -277,6 +302,9 @@ CSS=r"""
  html body #esDispatchDialog[open] .es-letter small{font-size:1rem;line-height:1.4;padding-top:6px}
 }
 @media (orientation:landscape) and (max-height:340px){
+ ES #esOpenedLetter:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);padding:6px 8px;gap:3px 10px}
+ ES #esOpenedLetter>h2{font-size:.98rem}
+ ES #esOpenedLetter>p{font-size:.8rem;line-height:1.3}
  ES>.es-task:has(button:not([hidden])) #esStageTask{display:none}
  ES>.es-task button{max-width:none;flex:1 1 auto}
  html body #esDispatchDialog[open] .es-letter b{font-size:1rem}
