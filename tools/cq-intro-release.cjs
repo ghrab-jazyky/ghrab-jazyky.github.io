@@ -326,8 +326,8 @@ const lumiLandscapeRelease=Object.freeze({
 });
 const noVocabRelease=Object.freeze({
   ...lumiLandscapeRelease,
-  game:'7759808a861e3838de66a70142b285ec7e6cc4b8c0f064404dde539261a1d021',
-  version:'16753727e32c8f5fc7056c46b47de2201373d41926d2eb47000552b8b074865d',
+  game:'c7b347f31254e3901ac131285942f8d1c334bd9403f8a4fa9cc39c1fa726ce1a',
+  version:'6dd727793c7521e589ca4911bf25c83b0d79fbf8e5b10ff5c6c153d4e3e6cb42',
   colombiaDocument:'088344490dfd621f59f99fa4c273b1b5947d53188e89667624f70b2c11ed3cb8',
   japanDocument:'8c47541e16236a60a4dd8f9504cb485e115092c00678fac6db8b868fdb39bfb7',
   australiaDocument:'678947ea475eb439ddbb3be0e7b69d88053156d95ce2a4dfee62703e30c5b9e1',
