@@ -65,7 +65,8 @@ CSS=r"""
  IS .investigation .north{padding:0 8px;gap:8px}
  IS .investigation #lumiText{margin:4px 0}
  IS .investigation .north{align-items:center}
- IS .investigation .north .lumi-portrait{flex:0 0 auto;width:clamp(56px,24vh,104px);height:auto;margin:4px 0}
+ IS .investigation .north .lumi-portrait{flex:0 0 auto;width:clamp(56px,24vh,96px);height:auto;aspect-ratio:520/484;contain:size;overflow:hidden;margin:4px 0}
+ IS .investigation .north .lumi-portrait :is(img,canvas){width:100%;height:100%;max-height:none;object-fit:contain}
  IS .investigation .north b{display:none}
  IS .investigation #lumiText{font-size:.76rem;line-height:1.3}
  IS .investigation #caseProgress{padding:3px 6px;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -137,9 +138,9 @@ CSS=r"""
  MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi{grid-area:btns;align-self:center;padding:0 8px;overflow:visible}
  MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi #mxLumi{display:none}
  MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi b{display:inline;font-size:.8rem;letter-spacing:.12em;color:var(--gold,#e7c784)}
- MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi :is(img,canvas){width:44px;max-height:46px;object-fit:contain;margin:0}
+ MX:is([data-stage=arrival],[data-stage=search]) #mxSide .mx-lumi :is(img,canvas){width:44px;height:42px;margin:0}
  MX #mxSide #mxSideClues:not(:has(*)){display:none}
- MX #mxSide .mx-lumi :is(img,canvas){flex:0 0 auto;width:clamp(44px,16vh,72px);height:auto;margin-top:4px}
+ MX #mxSide .mx-lumi :is(img,canvas){flex:0 0 auto;width:44px;height:42px;contain:size;object-fit:contain;margin-top:4px}
  MX #mxSide #mxLumi{font-size:.76rem;line-height:1.3;margin:4px 0}
  MX #mxSide #mxProgress{grid-area:prog;overflow:hidden;padding:3px 6px;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
  MX #mxSide #mxProgress>*{min-height:0;padding:1px;gap:1px}
@@ -240,7 +241,7 @@ CSS=r"""
  ES .es-side .es-lumi{grid-area:lumi;margin:0;padding:3px 8px;gap:8px;min-height:0;max-height:48px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #bda36b44;border-radius:10px;background:#123236}
  ES .es-side .es-lumi b{display:none}
  ES .es-side .es-lumi{align-items:center}
- ES .es-side .es-lumi :is(img,canvas){flex:0 0 auto;width:40px;height:auto;max-height:42px;object-fit:contain}
+ ES .es-side .es-lumi :is(img,canvas){flex:0 0 auto;width:40px;height:38px;contain:size;object-fit:contain}
  ES .es-side #esLumi{font-size:.74rem;line-height:1.3}
  ES .es-side :is(#esSteps,#esDispatch){display:none}
  ES .es-side .es-side-actions{grid-area:act;display:flex;gap:5px;padding:0;margin:0}
@@ -295,7 +296,7 @@ CSS=r"""
  PH .ph-lumi{grid-area:lumi;align-self:stretch;min-height:0;max-height:46px;overflow-y:auto;margin:0;padding:4px 8px;gap:8px}
  PH .ph-lumi b{display:none}
  PH .ph-lumi{align-items:center}
- PH .ph-lumi :is(img,canvas){flex:0 0 auto;width:38px;height:auto;max-height:40px;object-fit:contain}
+ PH .ph-lumi :is(img,canvas){flex:0 0 auto;width:38px;height:36px;contain:size;object-fit:contain}
  PH .ph-lumi #phLumi{font-size:.74rem;line-height:1.3}
  PH .ph-side-actions{grid-area:act;margin:0;padding:4px 8px;display:flex;gap:5px}
  PH .ph-side-actions button{flex:1 1 0;min-height:40px;padding:3px 6px;font-size:.72rem;line-height:1.15}
