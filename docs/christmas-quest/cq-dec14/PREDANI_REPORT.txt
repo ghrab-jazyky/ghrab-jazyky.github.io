@@ -146,3 +146,13 @@ DOPLNĚK 14. 12. 2026 NOC – HRANÍ NA TELEFONU NALEŽATO
 - Španělsko na konci: text LUMIho už není oříznutý.
 - Ověřeno: 568×320, 667×375, 740×360, 780×330, 844×340, 844×390 a 915×412; en/de; B1/C2; samostatně i ve dvojici. Nový prohlížečový test „Parent chapters fit a landscape phone while playing…“.
 - Zbývá: v nejmenších výškách (pod ~340 px) se dlouhé texty v pravém panelu (poznámky, LUMI, seznam věcí) posouvají uvnitř svého rámečku. Stránka se neposouvá.
+
+DOPLNĚK 15. 12. 2026 RÁNO – OPRAVY PODLE TELEFONU (800×360, celá obrazovka, A2)
+- Release landscapePlayFixRelease (patch parent_70_play.py):
+  - Animovaný portrét LUMIho (canvas) se v postranním panelu na telefonu naležato skrývá, takže text LUMIho není useknutý.
+  - Mexiko, příprava piñaty na A1–A2: tři obrázkové volby vedle sebe, bez posouvání; duplicitní řádek zpětné vazby pod obrázkem je skrytý.
+  - Island: úkol kroku pod obrázkem (krok se stopami a s krabicí), poznámky ze vyšetřování mají víc místa; štítek kroku už nepřekrývá obrázek.
+  - Španělsko: LUMI pod mapou, tlačítka vpravo dole; u objížďky jsou obě trasy vidět celé.
+  - Královský příkaz (Royal dispatch): přes celou obrazovku, tři dopisy vedle sebe, bez posouvání.
+- Test „Parent chapters fit…“ nově hlídá obrázkové volby A2 v Mexiku a královský příkaz.
+- Pozn.: při opuštění Filipín (reload/přechod stránky) se v konzoli objeví hlášení CSP k datovému obrázku SVG. Je stejné i v produkci a hraní neovlivňuje.
