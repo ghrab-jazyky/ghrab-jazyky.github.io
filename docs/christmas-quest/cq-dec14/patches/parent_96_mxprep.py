@@ -25,5 +25,21 @@ CSS='''@media (orientation:landscape) and (max-height:500px){
  M .mx-prep-top{padding:2px 8px}
 }
 '''.replace('M ',M+' ').replace(' M{',' '+M+'{')
+# Search stage: LUMI sits at the start of the button row; the buttons start after the avatar.
+S=('html:not(.scene-focus-active,.mx-focus-active,.es-focus-active,.ph-focus-active) body #main '
+   '#scene#scene#scene#scene.mx-view[data-stage=search]:not(.mx-focus,[hidden])')
+CSS+='''@media (orientation:landscape) and (max-height:500px){
+ S #mxSide .mx-lumi{justify-self:start;width:46px;padding:0 0 0 4px}
+ S #mxSide .mx-lumi b{display:none}
+ S #mxSide .mx-side-buttons{margin-inline-start:50px}
+}
+'''.replace('S #',S+' #')
+# All Mexico stages on landscape phones: no 1-5 step list, the search list gets the room.
+A=('html:not(.scene-focus-active,.mx-focus-active,.es-focus-active,.ph-focus-active) body #main '
+   '#scene#scene#scene#scene.mx-view:not(.mx-focus,[hidden])')
+CSS+='''@media (orientation:landscape) and (max-height:500px){
+ A #mxSide #mxProgress{display:none}
+}
+'''.replace('A #',A+' #')
 def patch(s,once):
     return once(s,"\n</style><style id=\"cqSessionCss\">","\n"+CSS.strip()+"\n</style><style id=\"cqSessionCss\">",'mexico prepare layout')

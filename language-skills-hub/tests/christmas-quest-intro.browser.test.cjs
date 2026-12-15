@@ -557,8 +557,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
      const beforeZoom=await page.locator(selectors.zoom).textContent();
      await page.locator(selectors.picture).press('+');
      assert.notEqual(await page.locator(selectors.zoom).textContent(),beforeZoom);
-     await page.locator(selectors.alternatives+' summary').tap();
-     assert.equal(await page.locator(selectors.controls).isVisible(),true);
+     // Touch screens have no Alternative controls since 15 Dec 2026.
+     assert.equal(await page.locator(selectors.alternatives).isVisible(),false);
     }
    });
   }
@@ -604,7 +604,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
        ['#mxCanvas','#mxCameraTip','#mxZoom','#mxAccess']).map(selector=>page.locator(selector));
       await tip.waitFor();
       const [touch,mouse,buttons,section]=cameraCopy[lang];
-      assert.equal(await tip.textContent(),(hasTouch?touch:mouse)+' '+buttons+' '+section+'.');
+      assert.equal(await tip.textContent(),hasTouch?touch:mouse+' '+buttons+' '+section+'.');
+      assert.equal(await details.isVisible(),!hasTouch);
       assert.equal(await details.locator('summary').textContent(),section);
       assert.equal(await details.getAttribute('open'),null);
       const zoomLevel=async()=>parseInt(await zoom.textContent(),10);
