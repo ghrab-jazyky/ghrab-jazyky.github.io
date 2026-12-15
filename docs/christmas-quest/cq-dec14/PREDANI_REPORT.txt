@@ -156,3 +156,10 @@ DOPLNĚK 15. 12. 2026 RÁNO – OPRAVY PODLE TELEFONU (800×360, celá obrazovka
   - Královský příkaz (Royal dispatch): přes celou obrazovku, tři dopisy vedle sebe, bez posouvání.
 - Test „Parent chapters fit…“ nově hlídá obrázkové volby A2 v Mexiku a královský příkaz.
 - Pozn.: při opuštění Filipín (reload/přechod stránky) se v konzoli objeví hlášení CSP k datovému obrázku SVG. Je stejné i v produkci a hraní neovlivňuje.
+
+DOPLNĚK 15. 12. 2026 DOPOLEDNE – ŠPANĚLSKO: DOPIS A HLAVNÍ TLAČÍTKA
+- Release landscapeLetterRelease (patch parent_70_play.py):
+  - Otevřený dopis Tří králů na telefonu naležato: dopis vlevo přes celou výšku (text a seznam dárků ve dvou sloupcích), vpravo „Plan the royal route“ a tlačítka. Popisy dveří jsou dál v královském příkazu.
+  - Jediné hlavní tlačítko kroku (Open the royal seal, Collect the crown, Enter the workshop…) je ve Španělsku a na Filipínách svisle uprostřed panelu a přes celou jeho šířku.
+  - Mexiko při příjezdu: v pravém panelu už není useknutý pruh se seznamem kroků.
+- Test „Parent chapters fit…“ nově hlídá i otevřený dopis.
