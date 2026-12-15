@@ -188,8 +188,8 @@ CSS=r"""
  ES>.es-task{grid-area:task;margin:0;padding:4px 8px;gap:6px;min-height:0;overflow-y:auto;flex-wrap:nowrap;align-items:center}
  ES>.es-task #esStageTask{font-size:.74rem;line-height:1.3;margin:0;flex:1 1 140px}
  ES>.es-task button{min-height:40px;padding:3px 8px;font-size:.7rem;line-height:1.15;flex:0 0 auto;max-width:42%;white-space:normal}
- ES #esMapSlot{grid-area:pic;min-height:0;min-width:0;container-type:size;display:grid;place-items:center;padding:0}
- ES #esMapSlot #esMap{width:min(100%,calc(100cqh * 16 / 9));max-height:none;margin:auto}
+ ES #esMapSlot{grid-area:pic;min-height:0;min-width:0;display:grid;place-items:center;padding:0}
+ ES #esMapSlot #esMap{width:max(160px,min(100%,calc((100dvh - 175px) * 16 / 9)));max-height:none;margin:auto}
  ES #esControls{grid-area:ctrl;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px 8px}
  ES #esControls :is(p,li,.es-stats){font-size:.76rem;line-height:1.3}
  ES #esControls .es-stats{gap:4px;margin:0 0 4px}
