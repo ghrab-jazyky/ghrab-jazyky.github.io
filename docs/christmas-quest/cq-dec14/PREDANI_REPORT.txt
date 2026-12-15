@@ -163,3 +163,6 @@ DOPLNĚK 15. 12. 2026 DOPOLEDNE – ŠPANĚLSKO: DOPIS A HLAVNÍ TLAČÍTKA
   - Jediné hlavní tlačítko kroku (Open the royal seal, Collect the crown, Enter the workshop…) je ve Španělsku a na Filipínách svisle uprostřed panelu a přes celou jeho šířku.
   - Mexiko při příjezdu: v pravém panelu už není useknutý pruh se seznamem kroků.
 - Test „Parent chapters fit…“ nově hlídá i otevřený dopis.
+
+DOPLNĚK 15. 12. 2026 – JAPONSKO: KARTA UPROSTŘED
+- Release jpCoverRelease (patch child_jp.py): úvodní i výsledková karta Japonska je na telefonu naležato široká nejvýš 600 px a stojí uprostřed obrazovky, místo aby se roztahovala přes celou šířku.
