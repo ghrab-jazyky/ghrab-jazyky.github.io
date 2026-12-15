@@ -263,8 +263,8 @@ const landscapePlayRelease=Object.freeze({
 });
 const landscapePlayFixRelease=Object.freeze({
   ...landscapePlayRelease,
-  game:'b06196b227d4557ece8c31ad018ee4d5d3c55dd071849961ff9e16fded8e3cc0',
-  version:'68596b3940b5af06a22c14dc549805fba550a58ff40b8390e943d7810c62b9e3',
+  game:'e27f6134029e91acc9e62bad2bfc837dd74413d5e43a2da4fd9fe4114ad25e48',
+  version:'93a4c53281cea79f9ec2c3bf3f4c172d0401e54e76c1c16ac09f2e6bf97f65a2',
   colombiaDocument:'05d27e167428b55475cbc72196729793b99d2500646d51117aa2764d3761f315',
   japanDocument:'bb4d1fd6074214b39391520c52b231a1d0f6cb12b82a83e678516d27d5be4b37',
   australiaDocument:'678947ea475eb439ddbb3be0e7b69d88053156d95ce2a4dfee62703e30c5b9e1',

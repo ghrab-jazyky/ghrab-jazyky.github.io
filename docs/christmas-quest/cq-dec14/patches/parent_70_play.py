@@ -178,7 +178,7 @@ CSS=r"""
  MX .mx-tools button{min-height:40px;width:100%}
  /* Spain */
  ES:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,48vw,360px);
-  grid-template-rows:auto minmax(0,auto) minmax(0,1fr) auto;grid-template-areas:"task head" "task ctrl" "pic ctrl" "lumi act";gap:5px 8px;align-items:stretch}
+  grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"task head" "pic ctrl" "lumi act";gap:5px 8px;align-items:stretch}
  ES .es-grid{display:contents}
  ES>.es-head{grid-area:head;min-height:0;margin:0;justify-content:flex-end;flex-wrap:nowrap}
  ES>.es-head>div:first-child{display:none}
@@ -277,6 +277,8 @@ CSS=r"""
  html body #esDispatchDialog[open] .es-letter small{font-size:1rem;line-height:1.4;padding-top:6px}
 }
 @media (orientation:landscape) and (max-height:340px){
+ ES>.es-task:has(button:not([hidden])) #esStageTask{display:none}
+ ES>.es-task button{max-width:none;flex:1 1 auto}
  html body #esDispatchDialog[open] .es-letter b{font-size:1rem}
  html body #esDispatchDialog[open] .es-letter span{font-size:.9rem}
  html body #esDispatchDialog[open] .es-letter small{font-size:.86rem}
