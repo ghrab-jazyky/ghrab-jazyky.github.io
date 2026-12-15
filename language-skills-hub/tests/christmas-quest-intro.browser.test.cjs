@@ -529,7 +529,8 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
       const panel=select(keys.panel).getBoundingClientRect();
       const inside=(inner,outer)=>inner.left>=outer.left-1&&inner.right<=outer.right+1&&inner.top>=outer.top-1&&inner.bottom<=outer.bottom+1;
       const clippedOrSplit=[];
-      for(const element of document.querySelectorAll(keys.steps)){
+      // Iceland hides its 01-05 step list on landscape phones (15 Dec 2026); check what is shown.
+      for(const element of [...document.querySelectorAll(keys.steps)].filter(node=>node.offsetParent)){
        const box=element.getBoundingClientRect();
        const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
        for(let node=walker.nextNode();node;node=walker.nextNode()){
@@ -817,7 +818,7 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     const trackClue=field.locator('#trackEvidenceClue');
     for(let round=0;round<3;round++){
      const expected=await trackClue.innerText();
-     assert.match(expected,/At this fork, identify/);
+     assert.match(expected,/Here, find the trail with/);
      await press(page.locator('#trailLayer [data-track="match"]'));
      const sampleClue=sample.locator('#trackSampleClue');
      await sampleClue.waitFor();
@@ -849,12 +850,12 @@ for(const name of (process.env.CQ_INTRO_ENGINE?[process.env.CQ_INTRO_ENGINE]:Obj
     await handoff.waitFor();
     await press(handoff);
     const privateTrack=await role.locator('#roleText').innerText();
-    assert.match(privateTrack,/At this fork, identify/);
+    assert.match(privateTrack,/Here, find the trail with/);
     await press(handoff);
     await press(handoff);
     await press(page.locator('#trailLayer [data-track="match"]'));
     assert.equal(await sample.locator('#trackSampleClue').innerText(),'Ask your partner to describe the clue.');
-    assert.equal((await sample.innerText()).includes(privateTrack.match(/At this fork, identify.+/)[0]),false);
+    assert.equal((await sample.innerText()).includes(privateTrack.match(/Here, find the trail with.+/)[0]),false);
 
     await enter('IS',true);
     await handoff.waitFor();
