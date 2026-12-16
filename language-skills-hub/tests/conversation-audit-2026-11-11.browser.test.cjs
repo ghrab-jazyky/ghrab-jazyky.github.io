@@ -52,7 +52,7 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
     await go('human-rights');
     const reference=await metrics();
     await go('krizove-situace');
-    for(let n=0;n<8;n++){
+    for(let n=0;n<9;n++){
      await page.locator('#sectionNav button').nth(n).evaluate(el=>el.click());
      const m=await metrics();
      assert.ok(Math.abs(m.size-size)<0.15,name+' '+width+' '+n+' font-size '+m.size);
@@ -67,7 +67,7 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
    await page.setViewportSize({width:390,height:844});
    for(const lang of ['en','es','de','fr'])for(const level of ['A1','A2','B1','B2','C1','C2']){
     await go('krizove-situace',lang,level);
-    for(let n=0;n<8;n++){
+    for(let n=0;n<9;n++){
      await page.locator('#sectionNav button').nth(n).evaluate(el=>el.click());
      const m=await metrics();
      assert.ok(Math.abs(m.size-20)<0.15);

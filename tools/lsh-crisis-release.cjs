@@ -43,9 +43,44 @@ const typographyChanges = Object.freeze([
 // typography-certified card were rewritten (real crisis scenarios, official Czech guidance).
 // The exact predecessor bytes are restored from Git and must match the typography pin.
 const contentRelease = Object.freeze({
-  card: '1a541eb01dcccb12b401f4ec045066c862733383675a7db76b147d8aff9f0e03',
+  card: '2b8d4ba76c5e3edf7f8c3798d91623ed3ae648e4348fb211e067f3ac2fbf5448',
   predecessorCommit: '6e44fe07e0650fd4ab319545f530360b3f7ce0e0',
-  changedLines: Object.freeze(['<meta http-equiv="Content-Security-Policy"', 'const CONTENT = ', 'const CZ_GLOSSARY = '])
+  changedLines: Object.freeze(['<meta http-equiv="Content-Security-Policy"', 'const CONTENT = ', 'const CZ_GLOSSARY = ']),
+  // Engine: the station count comes from the data (9 stations incl. cyber attack) instead of a fixed 8.
+  engineChanges: Object.freeze([
+    [
+      "x.current>=0&&x.current<8)current=x.current;",
+      "x.current>=0&&x.current<CONTENT[lang].levels[level].stations.length)current=x.current;"
+    ],
+    [
+      "`${u.station} ${current+1} / 8`",
+      "`${u.station} ${current+1} / ${data().stations.length}`"
+    ],
+    [
+      "`${u.station} ${current+1} ${u.of} 8 · ${u.progress}`",
+      "`${u.station} ${current+1} ${u.of} ${data().stations.length} · ${u.progress}`"
+    ],
+    [
+      "current===7?u.stay:",
+      "current===data().stations.length-1?u.stay:"
+    ],
+    [
+      "$('nextBtn').disabled=current===7;",
+      "$('nextBtn').disabled=current===data().stations.length-1;"
+    ],
+    [
+      "${level} · 8 ${lang==='de'",
+      "${level} · ${data().stations.length} ${lang==='de'"
+    ],
+    [
+      "if(i<0||i>7)return;hideLookup();",
+      "if(i<0||i>=data().stations.length)return;hideLookup();"
+    ],
+    [
+      "if(n<0||n>7)return;e.preventDefault();",
+      "if(n<0||n>=data().stations.length)return;e.preventDefault();"
+    ]
+  ])
 });
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const at = file => execFileSync('git', ['show', baselineCommit + ':' + file], {cwd: root});
@@ -128,11 +163,16 @@ function contentPredecessor(bytes) {
   assert.equal(sha(bytes), contentRelease.card, 'CL-CRISIS exact content card successor');
   const previous = execFileSync('git', ['show', contentRelease.predecessorCommit + ':' + files.card], {cwd: root, maxBuffer: 16 * 1024 * 1024});
   assert.equal(sha(previous), typographyHotfix.card, 'CL-CRISIS content predecessor is the typography card');
-  const now = bytes.toString('utf8').split('\n'), before = previous.toString('utf8').split('\n');
+  let engine = bytes.toString('utf8');
+  for (const [before, after] of contentRelease.engineChanges) {
+    assert.equal(engine.split(after).length, 2, 'CL-CRISIS exact engine change: ' + after);
+    engine = engine.replace(after, before);
+  }
+  const now = engine.split('\n'), before = previous.toString('utf8').split('\n');
   assert.equal(now.length, before.length, 'CL-CRISIS content rework keeps the card layout');
   const changed = now.map((line, i) => line === before[i] ? null : i).filter(i => i !== null);
   assert.deepEqual(changed.map(i => contentRelease.changedLines.find(p => now[i].startsWith(p) && before[i].startsWith(p)) || null),
-    contentRelease.changedLines, 'CL-CRISIS content rework changes only CSP hash, CONTENT and CZ_GLOSSARY');
+    contentRelease.changedLines, 'CL-CRISIS content rework changes only CSP hash, CONTENT, CZ_GLOSSARY and the listed engine lines');
   const scripts = [...bytes.toString('utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1, 'CL-CRISIS single inline script');
   const scriptHash = 'sha256-' + createHash('sha256').update(scripts[0][1], 'utf8').digest('base64');

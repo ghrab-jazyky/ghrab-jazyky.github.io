@@ -110,7 +110,7 @@ test('CL-CRISIS typography manifest extends the exact Japan successor by one car
   assert.throws(() => crisis.typographyVersion(manifestBytes.toString('utf8')), /exact pre-typography version successor/);
 });
 
-// Content rework 2026-12-16: real crisis scenarios; only CONTENT and CZ_GLOSSARY change.
+// Content rework 2026-12-16: real crisis scenarios (9 stations incl. cyber attack).
 test('CL-CRISIS content rework keeps the engine and covers every word offline', () => {
   const html = read(crisis.files.card).toString('utf8');
   crisis.contentPredecessor(Buffer.from(html));
@@ -121,7 +121,7 @@ test('CL-CRISIS content rework keeps the engine and covers every word offline', 
   for (const lang of ['en', 'es', 'de', 'fr']) {
     for (const level of levels) {
       const data = content[lang].levels[level];
-      assert.equal(data.stations.length, 8, lang + level);
+      assert.equal(data.stations.length, 9, lang + level);
       for (const station of data.stations) {
         assert.equal(station.questions.length, 3);
         const explain = levels.indexOf(level) >= 3;
@@ -138,5 +138,7 @@ test('CL-CRISIS content rework keeps the engine and covers every word offline', 
     assert.deepEqual(missing, [], lang + ' offline glossary coverage');
   }
   assert.match(content.en.levels.B1.stations[5].challenge, /158/);
-  assert.match(content.en.levels.B1.stations[7].challenge, /25 kg/);
+  assert.match(content.en.levels.B1.stations[7].challenge, /NÚKIB/);
+  assert.match(content.en.levels.B1.stations[8].challenge, /25 kg/);
+  assert.doesNotMatch(html, /\/ 8`|current===7|i>7\)|n>7\)/, 'engine has no fixed station count');
 });

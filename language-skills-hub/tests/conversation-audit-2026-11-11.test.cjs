@@ -43,7 +43,8 @@ test('every card has the same UI keys and the same station shape in every langua
   for(const k of ['estimated','timeByLevel'])assert.equal(k in c.content[l].ui,false,c.id+' '+l+' unused '+k);
   for(const lv of LEVELS){
    const v=c.content[l].levels[lv];
-   assert.equal(v.stations.length,8);assert.equal(v.vocab.length,12);assert.equal(v.toolkit.length,4);
+   // Krizové situace has 9 stations (cyber attack added 2026-12-16 on the owner's decision); every other card keeps 8.
+   assert.equal(v.stations.length,c.id==='cl-krizove-situace'?9:8,c.id);assert.equal(v.vocab.length,12);assert.equal(v.toolkit.length,4);
    v.stations.forEach((s,i)=>{
     assert.equal(s.questions.length,3,c.id+' '+l+' '+lv+' '+i);
     assert.equal(s.support.length,3,c.id+' '+l+' '+lv+' '+i+' support');
@@ -53,7 +54,7 @@ test('every card has the same UI keys and the same station shape in every langua
  }
 });
 test('a station uses a scenario box either in all languages or in none',()=>{
- for(const c of loaded)for(const lv of LEVELS)for(let i=0;i<8;i++){
+ for(const c of loaded)for(const lv of LEVELS)for(let i=0;i<c.content.en.levels[lv].stations.length;i++){
   const has=LANGS.map(l=>Boolean((c.content[l].levels[lv].stations[i].scenario||'').trim()));
   assert.equal(new Set(has).size,1,c.id+' '+lv+' station '+(i+1)+' '+has.join(','));
  }
