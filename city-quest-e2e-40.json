@@ -6,16 +6,16 @@
   "passed": 40,
   "failed": 0,
   "totalCompletedMissions": 320,
-  "sha": "99475c25d5ba6e64d8af7988b676215b13da1f53",
+  "sha": "c22a284ac2f495618e9694a2a6e88c4932c290b5",
   "workflowSha": null,
   "sourceMatchesCommit": true,
-  "servedHash": "3f80f11d7fedd7d5fa3eb54f244ef01975b579c7aeba1b5383d137b8d038cec6",
+  "servedHash": "cb767e6d88ef5a28b2da270187d4cd911954e60dddbd76da6167e53e158fd76e",
   "engine": "chromium",
   "viewport": {
     "width": 1280,
     "height": 900
   },
-  "sourceHash": "3f80f11d7fedd7d5fa3eb54f244ef01975b579c7aeba1b5383d137b8d038cec6",
+  "sourceHash": "cb767e6d88ef5a28b2da270187d4cd911954e60dddbd76da6167e53e158fd76e",
   "geometryEvidence": [
     {
       "case": "EN/A1/city",
@@ -1947,7 +1947,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 3776,
+      "elapsedMs": 3984,
       "metroPhases": {}
     },
     {
@@ -1956,7 +1956,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4044,
+      "elapsedMs": 4324,
       "metroPhases": {}
     },
     {
@@ -1965,7 +1965,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4056,
+      "elapsedMs": 4390,
       "metroPhases": {}
     },
     {
@@ -1974,7 +1974,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 28819,
+      "elapsedMs": 28714,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2032,7 +2032,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4536,
+      "elapsedMs": 4572,
       "metroPhases": {}
     },
     {
@@ -2041,7 +2041,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 29610,
+      "elapsedMs": 30489,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2099,7 +2099,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4430,
+      "elapsedMs": 4791,
       "metroPhases": {}
     },
     {
@@ -2108,7 +2108,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 29893,
+      "elapsedMs": 29978,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2166,7 +2166,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 5045,
+      "elapsedMs": 4691,
       "metroPhases": {}
     },
     {
@@ -2175,7 +2175,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 29296,
+      "elapsedMs": 30828,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2233,7 +2233,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 3557,
+      "elapsedMs": 3638,
       "metroPhases": {}
     },
     {
@@ -2242,7 +2242,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4000,
+      "elapsedMs": 4104,
       "metroPhases": {}
     },
     {
@@ -2251,7 +2251,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 3995,
+      "elapsedMs": 4482,
       "metroPhases": {}
     },
     {
@@ -2260,7 +2260,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 27745,
+      "elapsedMs": 29148,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2318,7 +2318,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4935,
+      "elapsedMs": 4833,
       "metroPhases": {}
     },
     {
@@ -2327,7 +2327,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 30459,
+      "elapsedMs": 29810,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2385,7 +2385,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4431,
+      "elapsedMs": 4460,
       "metroPhases": {}
     },
     {
@@ -2394,7 +2394,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 29943,
+      "elapsedMs": 29513,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2452,7 +2452,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4920,
+      "elapsedMs": 4702,
       "metroPhases": {}
     },
     {
@@ -2461,7 +2461,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 30097,
+      "elapsedMs": 29809,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2519,7 +2519,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 3641,
+      "elapsedMs": 3852,
       "metroPhases": {}
     },
     {
@@ -2528,7 +2528,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4237,
+      "elapsedMs": 4245,
       "metroPhases": {}
     },
     {
@@ -2537,7 +2537,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4506,
+      "elapsedMs": 4293,
       "metroPhases": {}
     },
     {
@@ -2546,7 +2546,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 29331,
+      "elapsedMs": 27886,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2604,7 +2604,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4585,
+      "elapsedMs": 4312,
       "metroPhases": {}
     },
     {
@@ -2613,7 +2613,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 30147,
+      "elapsedMs": 29611,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2671,7 +2671,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4706,
+      "elapsedMs": 4534,
       "metroPhases": {}
     },
     {
@@ -2680,7 +2680,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 30142,
+      "elapsedMs": 30841,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2738,7 +2738,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4905,
+      "elapsedMs": 4897,
       "metroPhases": {}
     },
     {
@@ -2747,7 +2747,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 29991,
+      "elapsedMs": 30204,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2805,7 +2805,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 3967,
+      "elapsedMs": 3705,
       "metroPhases": {}
     },
     {
@@ -2814,7 +2814,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4290,
+      "elapsedMs": 4158,
       "metroPhases": {}
     },
     {
@@ -2823,7 +2823,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4520,
+      "elapsedMs": 4409,
       "metroPhases": {}
     },
     {
@@ -2832,7 +2832,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 28050,
+      "elapsedMs": 28167,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2890,7 +2890,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4437,
+      "elapsedMs": 4406,
       "metroPhases": {}
     },
     {
@@ -2899,7 +2899,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 30257,
+      "elapsedMs": 29637,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -2957,7 +2957,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4983,
+      "elapsedMs": 5065,
       "metroPhases": {}
     },
     {
@@ -2966,7 +2966,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 30426,
+      "elapsedMs": 30232,
       "metroPhases": {
         "5": {
           "select-line": 1,
@@ -3024,7 +3024,7 @@
       "mode": "city",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 4625,
+      "elapsedMs": 4914,
       "metroPhases": {}
     },
     {
@@ -3033,7 +3033,7 @@
       "mode": "mixed",
       "pass": true,
       "missions": 8,
-      "elapsedMs": 29277,
+      "elapsedMs": 30509,
       "metroPhases": {
         "5": {
           "select-line": 1,
