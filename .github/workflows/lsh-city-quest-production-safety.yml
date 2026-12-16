@@ -33,7 +33,7 @@ jobs:
           const version=JSON.parse(fs.readFileSync(dir+'version.json','utf8'));
           const html=fs.readFileSync(dir+relative,'utf8');
           const hash=crypto.createHash('sha256').update(html).digest('hex');
-          assert.equal(hash,'9a899ea0a3d0098b157a81ff0f6ba4ebb3d586689e6e3ac51858c89a25dcd0dd');
+          assert.equal(hash,'3f80f11d7fedd7d5fa3eb54f244ef01975b579c7aeba1b5383d137b8d038cec6');
           assert.equal(version.contentHashes[id],hash);
           assert.equal(version.topicCount,37);
           assert.equal(version.variantCount,774);
