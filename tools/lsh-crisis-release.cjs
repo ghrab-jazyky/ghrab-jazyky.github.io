@@ -39,6 +39,14 @@ const typographyChanges = Object.freeze([
   Object.freeze([".main-question{font-size:clamp(1.35rem,2vw,1.8rem);margin:8px 0 12px}",".main-question{font-size:clamp(1.25rem,1.65vw,1.55rem);margin:8px 0 12px}"]),
   Object.freeze([".main-question{font-size:1.42rem}",".main-question{font-size:1.2rem}"])
 ]);
+// Content rework successor (2026-12-16): only the CSP script hash, CONTENT and CZ_GLOSSARY lines of the
+// typography-certified card were rewritten (real crisis scenarios, official Czech guidance).
+// The exact predecessor bytes are restored from Git and must match the typography pin.
+const contentRelease = Object.freeze({
+  card: '1a541eb01dcccb12b401f4ec045066c862733383675a7db76b147d8aff9f0e03',
+  predecessorCommit: '6e44fe07e0650fd4ab319545f530360b3f7ce0e0',
+  changedLines: Object.freeze(['<meta http-equiv="Content-Security-Policy"', 'const CONTENT = ', 'const CZ_GLOSSARY = '])
+});
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const at = file => execFileSync('git', ['show', baselineCommit + ':' + file], {cwd: root});
 const read = file => fs.readFileSync(path.join(root, file));
@@ -116,6 +124,35 @@ function restorePreTypography(bytes) {
   return previous;
 }
 
+function contentPredecessor(bytes) {
+  assert.equal(sha(bytes), contentRelease.card, 'CL-CRISIS exact content card successor');
+  const previous = execFileSync('git', ['show', contentRelease.predecessorCommit + ':' + files.card], {cwd: root, maxBuffer: 16 * 1024 * 1024});
+  assert.equal(sha(previous), typographyHotfix.card, 'CL-CRISIS content predecessor is the typography card');
+  const now = bytes.toString('utf8').split('\n'), before = previous.toString('utf8').split('\n');
+  assert.equal(now.length, before.length, 'CL-CRISIS content rework keeps the card layout');
+  const changed = now.map((line, i) => line === before[i] ? null : i).filter(i => i !== null);
+  assert.deepEqual(changed.map(i => contentRelease.changedLines.find(p => now[i].startsWith(p) && before[i].startsWith(p)) || null),
+    contentRelease.changedLines, 'CL-CRISIS content rework changes only CSP hash, CONTENT and CZ_GLOSSARY');
+  const scripts = [...bytes.toString('utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1, 'CL-CRISIS single inline script');
+  const scriptHash = 'sha256-' + createHash('sha256').update(scripts[0][1], 'utf8').digest('base64');
+  const csp = now.find(line => line.startsWith(contentRelease.changedLines[0]));
+  assert.ok(csp.includes(scriptHash), 'CL-CRISIS CSP allows exactly the reworked inline script');
+  assert.equal(csp.replace(scriptHash, ''), before.find(line => line.startsWith(contentRelease.changedLines[0])).replace(/sha256-[A-Za-z0-9+\/=]{44}/, ''), 'CL-CRISIS CSP otherwise unchanged');
+  return previous;
+}
+
+function preContentVersion(text) {
+  text = text.toString('utf8');
+  assert.equal(text.split(contentRelease.card).length, 2, 'CL-CRISIS single content manifest hash');
+  return text.replace(contentRelease.card, typographyHotfix.card);
+}
+
+function contentVersion(text) {
+  assert.equal(text.split(typographyHotfix.card).length, 2, 'CL-CRISIS single typography manifest hash');
+  return text.replace(typographyHotfix.card, contentRelease.card);
+}
+
 function beforeSceneViewVersion(bytes) {
   const text = bytes.toString('utf8');
   const digest = sha(bytes);
@@ -126,7 +163,7 @@ function beforeSceneViewVersion(bytes) {
 function assertLive(readFile = read) {
   historicalCards(readFile(files.cards));
   historicalI18n(readFile(files.i18n));
-  const liveManifest = beforeSceneViewVersion(readFile(files.version));
+  const liveManifest = beforeSceneViewVersion(Buffer.from(preContentVersion(readFile(files.version))));
   assert.equal(sha(liveManifest), typographyHotfix.version, 'CL-CRISIS exact typography version successor');
   const preTypography = liveManifest.toString('utf8').replace(typographyHotfix.card, sha256.card);
   assert.equal(sha(preTypography), japanHotfix.version, 'CL-CRISIS exact pre-typography version successor');
@@ -136,11 +173,11 @@ function assertLive(readFile = read) {
   for (const kind of ['vocabulary', 'vocabularyPage']) {
     assert.equal(sha(readFile(files[kind])), sha256[kind], 'CL-CRISIS exact ' + kind + ' successor');
   }
-  restorePreTypography(readFile(files.card));
+  restorePreTypography(contentPredecessor(readFile(files.card)));
   const previous = at(files.version).toString('utf8');
   clash.assertPair(readFile(clash.files.card).toString('utf8'), previous, clash.baselinePair());
   assert.equal(manifest, successorVersion(previous));
   return true;
 }
 
-module.exports = {assertLive, beforeSceneViewVersion, files, historicalCards, historicalI18n, sha256, successorVersion, typographyHotfix, restorePreTypography, typographyVersion};
+module.exports = {assertLive, beforeSceneViewVersion, contentPredecessor, contentRelease, contentVersion, preContentVersion, files, historicalCards, historicalI18n, sha256, successorVersion, typographyHotfix, restorePreTypography, typographyVersion};
