@@ -74,7 +74,9 @@ test('Teacher guide is collapsed but follows city/metro mission and gives concre
  try{
   await go(page,'de','B2');
   assert.equal(await page.locator('#cqTeacherGuide').evaluate(e=>e.open),false);
-  assert.match(await page.locator('#cqTeacherMeta').textContent(),/MĚSTO.*B2.*12–19/);
+  assert.match(await page.locator('#cqTeacherMeta').textContent(),/MĚSTO.*B2/);
+  // Audit 2026-12-16 S4: no age data in the UI.
+  assert.doesNotMatch(await page.locator('#cqTeacherMeta').textContent(),/let\b/);
   await page.locator('#cqTeacherGuide summary').click();
   assert.equal(await page.locator('#cqTeacherGuide').evaluate(e=>e.open),true);
   assert.ok((await page.locator('#cqTeacherGoal').innerText()).length>20);

@@ -1,0 +1,3089 @@
+{
+  "schema": "city-quest-40-journey-e2e-v1",
+  "variantCount": 40,
+  "runCount": 40,
+  "filter": null,
+  "passed": 40,
+  "failed": 0,
+  "totalCompletedMissions": 320,
+  "sha": "99475c25d5ba6e64d8af7988b676215b13da1f53",
+  "workflowSha": null,
+  "sourceMatchesCommit": true,
+  "servedHash": "3f80f11d7fedd7d5fa3eb54f244ef01975b579c7aeba1b5383d137b8d038cec6",
+  "engine": "chromium",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "sourceHash": "3f80f11d7fedd7d5fa3eb54f244ef01975b579c7aeba1b5383d137b8d038cec6",
+  "geometryEvidence": [
+    {
+      "case": "EN/A1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/A2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/B2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "EN/C2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/A2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/B2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "ES/C2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/A2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/B2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "DE/C2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/A2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/B2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C1/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/city",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 1,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 2,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 3,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 4,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 5,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 6,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 7,
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "case": "FR/C2/mixed",
+      "mission": 8,
+      "width": 1280,
+      "scrollWidth": 1280
+    }
+  ],
+  "d1A11y": false,
+  "d1Evidence": [],
+  "cases": [
+    {
+      "language": "en",
+      "level": "A1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 3776,
+      "metroPhases": {}
+    },
+    {
+      "language": "en",
+      "level": "A2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4044,
+      "metroPhases": {}
+    },
+    {
+      "language": "en",
+      "level": "B1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4056,
+      "metroPhases": {}
+    },
+    {
+      "language": "en",
+      "level": "B1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 28819,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 1,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "en",
+      "level": "B2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4536,
+      "metroPhases": {}
+    },
+    {
+      "language": "en",
+      "level": "B2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 29610,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "en",
+      "level": "C1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4430,
+      "metroPhases": {}
+    },
+    {
+      "language": "en",
+      "level": "C1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 29893,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "en",
+      "level": "C2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 5045,
+      "metroPhases": {}
+    },
+    {
+      "language": "en",
+      "level": "C2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 29296,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "es",
+      "level": "A1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 3557,
+      "metroPhases": {}
+    },
+    {
+      "language": "es",
+      "level": "A2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4000,
+      "metroPhases": {}
+    },
+    {
+      "language": "es",
+      "level": "B1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 3995,
+      "metroPhases": {}
+    },
+    {
+      "language": "es",
+      "level": "B1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 27745,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 1,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "es",
+      "level": "B2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4935,
+      "metroPhases": {}
+    },
+    {
+      "language": "es",
+      "level": "B2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 30459,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "es",
+      "level": "C1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4431,
+      "metroPhases": {}
+    },
+    {
+      "language": "es",
+      "level": "C1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 29943,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "es",
+      "level": "C2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4920,
+      "metroPhases": {}
+    },
+    {
+      "language": "es",
+      "level": "C2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 30097,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "de",
+      "level": "A1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 3641,
+      "metroPhases": {}
+    },
+    {
+      "language": "de",
+      "level": "A2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4237,
+      "metroPhases": {}
+    },
+    {
+      "language": "de",
+      "level": "B1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4506,
+      "metroPhases": {}
+    },
+    {
+      "language": "de",
+      "level": "B1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 29331,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 1,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "de",
+      "level": "B2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4585,
+      "metroPhases": {}
+    },
+    {
+      "language": "de",
+      "level": "B2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 30147,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "de",
+      "level": "C1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4706,
+      "metroPhases": {}
+    },
+    {
+      "language": "de",
+      "level": "C1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 30142,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "de",
+      "level": "C2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4905,
+      "metroPhases": {}
+    },
+    {
+      "language": "de",
+      "level": "C2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 29991,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "fr",
+      "level": "A1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 3967,
+      "metroPhases": {}
+    },
+    {
+      "language": "fr",
+      "level": "A2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4290,
+      "metroPhases": {}
+    },
+    {
+      "language": "fr",
+      "level": "B1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4520,
+      "metroPhases": {}
+    },
+    {
+      "language": "fr",
+      "level": "B1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 28050,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 1,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 1,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "fr",
+      "level": "B2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4437,
+      "metroPhases": {}
+    },
+    {
+      "language": "fr",
+      "level": "B2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 30257,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "fr",
+      "level": "C1",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4983,
+      "metroPhases": {}
+    },
+    {
+      "language": "fr",
+      "level": "C1",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 30426,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "language": "fr",
+      "level": "C2",
+      "mode": "city",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 4625,
+      "metroPhases": {}
+    },
+    {
+      "language": "fr",
+      "level": "C2",
+      "mode": "mixed",
+      "pass": true,
+      "missions": 8,
+      "elapsedMs": 29277,
+      "metroPhases": {
+        "5": {
+          "select-line": 1,
+          "select-direction": 1,
+          "select-platform": 1,
+          "board": 1,
+          "ride": 3,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "6": {
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 7,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "7": {
+          "notice": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 5,
+          "transfer": 1,
+          "exit": 1,
+          "speech": 2,
+          "complete": 1
+        },
+        "8": {
+          "walk-to-entrance": 1,
+          "checkpoint": 2,
+          "enter": 1,
+          "select-line": 1,
+          "select-direction": 2,
+          "select-platform": 2,
+          "board": 2,
+          "ride": 6,
+          "transfer": 1,
+          "exit": 1,
+          "walk-to-museum": 1,
+          "speech": 2,
+          "complete": 1
+        }
+      }
+    }
+  ]
+}

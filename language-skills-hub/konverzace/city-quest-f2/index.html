@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070f20">
 <meta name="description" content="City Quest: offline city and metro navigation in English, Spanish, German and French at A1–C2, with interactive metro missions at B1–C2.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VZE7Why1vAVoq3ka2PltJuxYoYBfrAyCT0ukvm4qaf0='; style-src 'sha256-5oHIAeEazdp5AC38VlZKo3W7CM6UQNtq4+Bj33xk1Bk='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fNPxzi5qfa3X3Mx8cFFhM3I5BB/KqT5KETligXyHlPc='; style-src 'sha256-U6YjDKeKRTH4NxZqLoE4uc9khuTMhw2PPa+lw0e92mY='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314253d%22%2F%3E%3Cpath%20d%3D%22M16%204v24M4%2016h24%22%20stroke%3D%22%2364e6ad%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%2314253d%22%20stroke%3D%22%23f3f8ff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m20%2010-3%209-6%203%203-9z%22%20fill%3D%22%2364e6ad%22%2F%3E%3C%2Fsvg%3E">
 <title>City Quest · Interactive Language Game · EN ES DE FR · A1–C2</title>
 
@@ -2211,14 +2211,20 @@ body[data-presentation="on"] .metro-lab{margin:10px 0}
 .cq-locked-badge[hidden]{display:none}
 :root[data-cq-locked="true"] .cq-ux-session-strip .f2-field{display:none}
 @media (max-width:600px),(max-height:500px){
- .topbar{flex-wrap:nowrap;align-items:center}
+ .topbar{flex-wrap:wrap;align-items:center}
  .topbar .brand strong{font-size:.9rem}
  .topbar .brand>div:not(.brand-mark){display:none}
- .topbar .header-actions{width:auto;flex-wrap:nowrap;margin-left:auto}
- .header-actions>#resetBtn,#f3ExperienceSummary,#cqTeacherGuideLabel,#cqUxAboutLabel{font-size:0!important;gap:0!important;min-width:44px;justify-content:center;padding:6px 8px}
- .header-actions>#resetBtn::before,#f3ExperienceSummary::before,#cqTeacherGuideLabel::before,#cqUxAboutLabel::before{content:attr(data-icon);font-size:1.1rem;line-height:1}
+ .topbar{gap:4px}
+ .header-actions{gap:3px!important}
+ .topbar .header-actions{width:auto;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;min-width:0}
+ .header-actions>#resetBtn,.header-actions>#cqBackLink,#f3ExperienceSummary,#cqTeacherGuideLabel,#cqUxAboutLabel{font-size:0!important;gap:0!important;min-width:44px;justify-content:center;padding:6px 8px}
+ .header-actions>#resetBtn::before,.header-actions>#cqBackLink::before,#f3ExperienceSummary::before,#cqTeacherGuideLabel::before,#cqUxAboutLabel::before{content:attr(data-icon);font-size:1.1rem;line-height:1}
+ .header-actions>#cqBackLink{display:inline-flex;align-items:center}
  #f3ExperienceSummary::after,#cqTeacherGuideLabel::after,#cqUxAboutLabel::after{display:none!important}
- .cq-ux-about[open],#cqTeacherGuide[open],#f3Experience[open]{position:static}
+ .topbar{position:relative}
+ #cqTeacherGuide:not([open])>.cq-teacher-content,.cq-ux-about:not([open])>.cq-ux-about-panel{display:none!important}
+ .cq-ux-about,#cqTeacherGuide,#f3Experience,.cq-ux-about[open],#cqTeacherGuide[open],#f3Experience[open]{position:static;flex:0 0 auto!important;max-width:none!important}
+ .cq-ux-about-panel,#cqTeacherGuide>.cq-teacher-content{position:absolute!important;left:6px!important;right:6px!important;top:calc(100% + 4px)!important;width:auto!important;max-width:none!important;max-height:70dvh!important;z-index:45}
  .cq-ux-session-strip{gap:4px;padding:5px 6px}
  .cq-ux-session-strip .f2-settings{gap:5px}
  .cq-ux-session-strip .f2-field{flex:1 1 0;min-width:84px}
@@ -2227,10 +2233,13 @@ body[data-presentation="on"] .metro-lab{margin:10px 0}
  .cq-ux-session-strip .f3d-session-advice,.f3d-learning-rail{display:none!important}
  .cq-ux-session-strip .f1-dashboard{gap:5px}
  .cq-ux-session-strip .f1-mode .btn{min-height:40px;padding:5px 8px}
- .map-head{flex-wrap:nowrap}
- .map-head .map-controls{display:flex;flex-wrap:nowrap;gap:4px;width:auto;margin-left:auto}
+ .map-head{flex-wrap:wrap}
+ .map-head .map-controls{display:flex;flex-wrap:wrap;gap:4px;width:auto;margin-left:auto;min-width:0}
  .map-controls .btn{min-height:40px;padding:4px 7px;font-size:.74rem}
- .cq-mode-option{white-space:nowrap}
+}
+@media (max-width:380px){
+ .header-actions>.btn,.header-actions>#cqBackLink,#f3ExperienceSummary,#cqTeacherGuideLabel,#cqUxAboutLabel{min-width:38px!important;padding:5px!important}
+ .topbar .brand-mark{width:30px;height:30px}
 }
 /* Phone in landscape: map and task side by side, each scrolls on its own. */
 @media (max-height:500px) and (min-width:600px) and (orientation:landscape){
@@ -2245,7 +2254,7 @@ body[data-presentation="on"] .metro-lab{margin:10px 0}
 /* Docked metro decision (S1). */
 @media (max-width:1050px) and (min-height:560px){
  #f1Panel .cq-dock{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:35;margin:0!important;padding:8px;max-height:42dvh;overflow:auto;border:1px solid var(--cyan);border-radius:14px;background:var(--panel);box-shadow:0 -8px 26px #0009}
- #f1Panel .cq-dock[data-cq-prompt]::before{content:attr(data-cq-prompt);display:block;grid-column:1/-1;flex:1 1 100%;margin:0 0 6px;font-size:.8rem;line-height:1.3;color:var(--muted)}
+ #f1Panel .cq-dock[data-cq-prompt]::before{content:attr(data-cq-prompt);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;grid-column:1/-1;flex:1 1 100%;margin:0 0 6px;font-size:.8rem;line-height:1.3;color:var(--muted)}
  html.cq-has-dock body{padding-bottom:var(--cq-dock-h,190px)}
  html.cq-has-dock #f1Panel,html.cq-has-dock #f1Panel.f3-reveal{animation:none!important;transform:none!important}
 }
@@ -2287,7 +2296,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
 <header class="topbar">
   <div class="brand"><div class="brand-mark" aria-hidden="true">CQ</div><div><strong>CITY QUEST</strong><small id="cityQuestHeaderType">Language Skills Hub · Interactive language game</small></div></div>
   <div class="header-actions">
-    <a class="btn cq-back-link" id="cqBackLink" href="../../index.html">← LSH</a>
+    <a class="btn cq-back-link" id="cqBackLink" href="../../index.html" data-icon="⌂">← LSH</a>
     <button class="btn" id="themeBtn" type="button" aria-label="Switch colour theme">☀ Light mode</button>
     <button class="btn" id="resetBtn" type="button" data-icon="↺">↺ Reset mission</button>
     <details class="f3-experience" id="f3Experience">
@@ -6141,7 +6150,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
       metroReset:"Passer de la ville au métro réinitialise les missions 05–08 ; les missions 01–04 sont conservées."}
   };
   const metroNarrative={"en":{"5":"New chapter · The next morning, you return to Central Station. A friend has just arrived by train with a heavy suitcase. After exploring Riverton on foot, help your friend reach Museum Quarter by metro.","6":"Later that day, you start another journey at Market Square. Your friend wants to see a match near Stadium station. Choose a connection and explain where to change trains.","7":"The following day, you are back at Central Station. A closure disrupts the M1 route to Museum Quarter. Read the notice and find a safe alternative.","8":"Final journey · Collect the reserved group tickets on foot at the Market Square information desk – the museum itself does not sell group tickets. Your classmate is borrowing the group's audio guides at the university. She is new in Riverton and has never used the metro alone, so you promised to pick her up on the platform at University station and travel to the museum together."},"es":{"5":"Nueva etapa · A la mañana siguiente, vuelves a la Estación Central (estación de metro Central Station). Una amiga acaba de llegar en tren con una maleta pesada. Después de recorrer Riverton a pie, ayúdala a llegar en metro a Museum Quarter.","6":"Más tarde, empiezas otro recorrido en Market Square. Tu amiga quiere asistir a un partido cerca de la estación Stadium. Elige una conexión y explícale dónde hacer transbordo.","7":"Al día siguiente, vuelves a Central Station. Un corte afecta a la línea M1 hacia Museum Quarter. Lee el aviso y busca una ruta alternativa segura.","8":"Reto final · Recoge a pie las entradas de grupo reservadas en el punto de información de la Plaza del Mercado (estación Market Square): el museo no vende entradas de grupo. Tu compañera está recogiendo las audioguías del grupo en la universidad. Es nueva en Riverton y nunca ha viajado sola en metro, así que le prometiste ir a buscarla al andén de la estación University y llegar con ella al museo."},"de":{"5":"Neues Kapitel · Am nächsten Morgen kehrst du zum Hauptbahnhof (Central Station) zurück. Eine Freundin ist gerade mit einem schweren Koffer angekommen. Nachdem du Riverton zu Fuß erkundet hast, hilf ihr, mit der U-Bahn zur Station Museum Quarter zu kommen.","6":"Später beginnst du am Marktplatz (Station Market Square) eine neue Fahrt. Deine Freundin möchte ein Spiel in der Nähe der Station Stadium sehen. Wähle die Verbindung und erkläre, wo sie umsteigen muss.","7":"Am folgenden Tag bist du wieder an der Central Station. Eine Sperrung unterbricht die M1-Verbindung nach Museum Quarter. Lies die Meldung und finde eine sichere Alternative.","8":"Abschlussaufgabe · Hole zu Fuß am Informationsschalter am Marktplatz (Station Market Square) die reservierten Gruppentickets ab – das Museum selbst verkauft keine Gruppentickets. Deine Mitschülerin leiht an der Universität die Audioguides für eure Gruppe aus. Sie ist neu in Riverton und ist noch nie allein U-Bahn gefahren. Deshalb hast du versprochen, sie am Bahnsteig der Station University abzuholen und mit ihr zum Museum zu fahren."},"fr":{"5":"Nouvelle étape · Le lendemain matin, vous retournez à la gare centrale (station de métro Central Station). Une amie vient d'arriver en train avec une lourde valise. Après avoir exploré Riverton à pied, aidez-la à rejoindre Museum Quarter en métro.","6":"Plus tard, vous partez de Market Square pour un nouveau trajet. Votre amie souhaite assister à un match près de la station Stadium. Choisissez une correspondance et expliquez où changer de ligne.","7":"Le jour suivant, vous êtes de retour à Central Station. Une fermeture perturbe la ligne M1 vers Museum Quarter. Lisez l'avis et trouvez un autre itinéraire sûr.","8":"Défi final · Récupérez à pied les billets de groupe réservés au point d'information de la place du Marché (station Market Square) : le musée ne vend pas de billets de groupe. Votre camarade emprunte les audioguides du groupe à l'université. Elle vient d'arriver à Riverton et n'a jamais pris le métro seule ; vous lui avez donc promis de venir la chercher sur le quai de la station University et de rejoindre le musée avec elle."}};
-  const cqModeText={"en":["Journey mode","City only","City + metro","Switch journey mode?","Missions 05–08 already contain progress. Switching modes restarts them; completed missions 01–04 stay.","Keep mode","Switch mode"],"es":["Modalidad","Solo ciudad","Ciudad + metro","¿Cambiar de modalidad?","Ya hay progreso en las misiones 05–08. Al cambiar se reinician; las misiones 01–04 se conservan.","Mantener","Cambiar"],"de":["Spielmodus","Nur Stadt","Stadt + U-Bahn","Spielmodus wechseln?","In den Aufgaben 05–08 gibt es Fortschritte. Der Wechsel setzt sie zurück; Aufgaben 01–04 bleiben erhalten.","Beibehalten","Wechseln"],"fr":["Mode de parcours","Ville uniquement","Ville + métro","Changer de mode ?","Vous avez déjà avancé dans les missions 05–08. Le changement les réinitialise ; les missions 01–04 restent terminées.","Garder","Changer"]};
+  const cqModeText={"en":["Journey mode","City only","City + metro","Switch journey mode?","Missions 05–08 already contain progress. Switching modes restarts them; completed missions 01–04 stay.","Keep mode","Switch mode"],"es":["Modalidad","Solo ciudad","Ciudad + metro","¿Cambiar de modalidad?","Ya hay progreso en las misiones 05–08. Al cambiar se reinician; las misiones 01–04 se conservan.","Mantener","Cambiar"],"de":["Spielmodus","Nur Stadt","Stadt + U‑Bahn","Spielmodus wechseln?","In den Aufgaben 05–08 gibt es Fortschritte. Der Wechsel setzt sie zurück; Aufgaben 01–04 bleiben erhalten.","Beibehalten","Wechseln"],"fr":["Mode de parcours","Ville uniquement","Ville + métro","Changer de mode ?","Vous avez déjà avancé dans les missions 05–08. Le changement les réinitialise ; les missions 01–04 restent terminées.","Garder","Changer"]};
   const cqTeacherCity=[["5 min","Rozpoznat místo podle jeho funkce a slovní indicie.","nádraží, muzeum, nemocnice, knihovna, náměstí, park","Pojmenovat místo a vysvětlit volbu.","Nejprve slovníček a ukázání místa na mapě.","Popsat místo bez názvu, partner hádá."],["8 min","Najít pěší trasu a zformulovat pokyny.","křižovatka, blok, vpravo, vlevo, rovně","Popsat celou trasu od startu do cíle.","Nejprve trasu projít prstem, potom klikat.","Vysvětlit volbu průchozích bodů a alternativ."],["8 min","Požádat o cestu, upřesnit informaci a zdvořile reagovat.","dotaz, orientační bod, upřesnění, omluva","Vlastními slovy odpovědět turistovi ještě před výběrem možnosti.","Zahrát turistu s předem připravenými frázemi.","Zvládnout improvizované upřesnění bez čtení možností."],["6 min","Porozumět postupným pokynům a převést je na pohyb.","směr, křižovatka, zatočení, pokračování","Nahlas zopakovat, co znamená další pokyn.","Použít kompas a kontrolovat každý krok.","Následovat pokyny partnera jen podle vlevo/vpravo/rovně."],["6 min","Číst jízdní řád autobusu a vybrat vhodný spoj.","linka, odjezd, příjezd, cíl, přístupnost","Zdůvodnit číslo linky, čas a zastávku.","Začít pouze linkou a cílem.","Porovnat i nevhodné spoje s ohledem na čas."],["6 min","Najít chybu v pokynech a opravit ji.","chybná odbočka, správný směr, omluva","Vysvětlit omyl a podat jednoznačnou opravu.","Znázornit otočku šipkami.","Taktně formulovat omluvu a novou instrukci."],["7 min","Reagovat na uzavřenou ulici a najít objížďku.","uzávěra, objížďka, alternativa, přístup","Vysvětlit, kudy cesta vede a proč je bezpečná.","Nejdříve označit uzavřený úsek.","Porovnat dvě přípustné trasy."],["10–12 min","Spojit navigaci přes několik cílů do jednoho příběhu.","opakování směrových frází a městských míst","Souvisle vysvětlit jednotlivé části cesty.","Dát jen dvě krátké instrukce na každý bod.","Navádět turistu bez ukazování mapy."]];
   const cqTeacherMetro=[["8 min","Vybrat linku, směr, nástupiště a místo výstupu.","linka, konečná, nástupiště, výstup","Srozumitelně vysvětlit celou jízdu.","Přečíst společně nástupištní tabule.","Zdůvodnit, proč opačný směr nevyhovuje."],["8 min","Najít a vysvětlit správný přestup.","přestup, linka, konečná, nástupiště","Popsat výchozí linku, stanici přestupu a pokračování.","Prstem ukázat přestupní uzel.","Porovnat alternativu, kterou hra případně odmítá."],["8 min","Pochopit výluku a vybrat alternativní spojení.","výluka, uzávěra, náhradní cesta","Zformulovat stručné vysvětlení změny trasy.","Podtrhnout klíčovou informaci ve výluce.","Vysvětlit výluku turistovi vhodným registrem."],["12–15 min","Propojit pěší navigaci, metro, přestup a pěší dokončení.","vchod, jízdenka, přestup, výstup, orientace","Popsat cestu a zdůvodnit setkání na University.","Mluvit samostatně o každé etapě.","Zdůvodnit volbu metra místo kratší pěší cesty."]];
   const cqPlacePurpose={"en":{"station":"Trains arrive and depart here.","museum":"Historical objects are displayed here.","hospital":"Doctors treat patients here.","library":"You can borrow books here.","square":"An open public meeting place.","park":"A green area by the river.","cafe":"Drinks and snacks are served here.","post":"Letters and parcels are sent here."},"es":{"station":"Aquí llegan y salen los trenes.","museum":"Aquí se exponen objetos históricos.","hospital":"Aquí se atiende a los pacientes.","library":"Aquí se prestan libros.","square":"Un espacio público para encontrarse.","park":"Una zona verde junto al río.","cafe":"Aquí sirven bebidas y comida ligera.","post":"Aquí se envían cartas y paquetes."},"de":{"station":"Hier kommen Züge an und fahren ab.","museum":"Hier werden historische Gegenstände ausgestellt.","hospital":"Hier behandelt man Patientinnen und Patienten.","library":"Hier kann man Bücher ausleihen.","square":"Ein öffentlicher Treffpunkt im Freien.","park":"Eine Grünanlage am Fluss.","cafe":"Hier gibt es Getränke und kleine Speisen.","post":"Hier verschickt man Briefe und Pakete."},"fr":{"station":"Les trains arrivent et partent d'ici.","museum":"On y expose des objets historiques.","hospital":"On y soigne les patients.","library":"On y emprunte des livres.","square":"Un lieu public où l'on se retrouve.","park":"Un espace vert près de la rivière.","cafe":"On y sert des boissons et des en-cas.","post":"On y envoie des lettres et des colis."}};
@@ -6608,9 +6617,13 @@ body[data-motion="off"] .cq-stamp{animation:none}
     if(prompt)row.dataset.cqPrompt=prompt.textContent;
     row.classList.add("cq-dock");
     document.documentElement.classList.add("cq-has-dock");
-    window.requestAnimationFrame(()=>{
-      if(row.isConnected)document.documentElement.style.setProperty("--cq-dock-h",Math.ceil(row.getBoundingClientRect().height+20)+"px");
-    });
+    const measure=()=>{
+      if(!row.isConnected)return;
+      // Large text: the answer matters more than the repeated question.
+      if(row.dataset.cqPrompt&&row.scrollHeight>window.innerHeight*.34){row.removeAttribute("data-cq-prompt");}
+      document.documentElement.style.setProperty("--cq-dock-h",Math.ceil(row.getBoundingClientRect().height+20)+"px");
+    };
+    measure();window.requestAnimationFrame(measure);
   }
   dockQuery.addEventListener?.("change",()=>dockMetroDecision());
   function focusTaskControl(node){node.focus({preventScroll:true});revealTaskControl(node);}
