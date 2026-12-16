@@ -96,8 +96,9 @@ test('CL-CRISIS typography successor preserves the certified content and script'
 
 test('CL-CRISIS typography manifest extends the exact Japan successor by one card hash', () => {
   const {japanHotfix, currentSha256} = require('../../tools/cq-intro-release.cjs');
+  const {cityQuestVersion, preCityQuestVersion} = require('../../tools/lsh-city-quest-release.cjs');
   const manifestBytes = read(crisis.files.version);
-  const live = crisis.preContentVersion(manifestBytes);
+  const live = crisis.preContentVersion(preCityQuestVersion(manifestBytes));
   const typography = crisis.beforeSceneViewVersion(Buffer.from(live));
   const previous = typography.replace(crisis.typographyHotfix.card, crisis.sha256.card);
   const digest = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
@@ -105,7 +106,7 @@ test('CL-CRISIS typography manifest extends the exact Japan successor by one car
   assert.equal(crisis.typographyVersion(previous), typography);
   assert.equal(live, typography.replace(japanHotfix.game, currentSha256.game));
   assert.equal(currentSha256.version, digest(manifestBytes));
-  assert.equal(crisis.contentVersion(live), manifestBytes.toString('utf8'));
+  assert.equal(cityQuestVersion(crisis.contentVersion(live)), manifestBytes.toString('utf8'));
   assert.throws(() => crisis.typographyVersion(previous + '\n'), /exact pre-typography version successor/);
   assert.throws(() => crisis.typographyVersion(manifestBytes.toString('utf8')), /exact pre-typography version successor/);
 });

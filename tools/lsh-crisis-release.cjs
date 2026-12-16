@@ -6,6 +6,7 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const clash = require('./lsh-clash-release.cjs');
+const {preCityQuestVersion} = require('./lsh-city-quest-release.cjs');
 const {sha256: cqIntro, japanHotfix, sceneViewRelease, instructionsRelease, localeRelease, audioRelease, passportRelease, mexicoSceneRelease, chapterPlayRelease, colombiaCompletionRelease, ethiopiaRouteRelease, ethiopiaDirectPlayRelease, deviceLayoutRelease, playerCopyRelease, publicRelease, landscapeControlsRelease, finaleScreenRelease, phoneLandscapeRelease, mobileStageRelease, mobileFullscreenRelease, pictureAndJoystickRelease, glowBurstPositionRelease, roundJoystickRelease, ethiopiaJoystickRelease, ethiopiaPulseLayoutRelease, sceneZoomRelease, classroomRelease, mobileInstructionsRelease, icelandDialogsRelease, passportLandscapeRelease, landscapeCompletionRelease, landscapePlayRelease, landscapePlayFixRelease, landscapeLetterRelease, jpCoverRelease, etExplorerRelease, etDossierRelease, tabletRelease, lumiLandscapeRelease, noVocabRelease, phoneSceneRelease, noAltControlsRelease, taskFontRelease, esPhoneRelease} = require('./cq-intro-release.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -203,7 +204,7 @@ function beforeSceneViewVersion(bytes) {
 function assertLive(readFile = read) {
   historicalCards(readFile(files.cards));
   historicalI18n(readFile(files.i18n));
-  const liveManifest = beforeSceneViewVersion(Buffer.from(preContentVersion(readFile(files.version))));
+  const liveManifest = beforeSceneViewVersion(Buffer.from(preContentVersion(preCityQuestVersion(readFile(files.version)))));
   assert.equal(sha(liveManifest), typographyHotfix.version, 'CL-CRISIS exact typography version successor');
   const preTypography = liveManifest.toString('utf8').replace(typographyHotfix.card, sha256.card);
   assert.equal(sha(preTypography), japanHotfix.version, 'CL-CRISIS exact pre-typography version successor');

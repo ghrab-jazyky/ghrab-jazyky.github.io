@@ -36,9 +36,10 @@ function introVersion(r9Version){
  return r9Version.replace(FORWARD,intro.sha256.game);
 }
 function currentVersion(r9Version){return clashRelease.successorVersion(introVersion(r9Version));}
-const liveVersion=(r9Version,gamePin=intro.currentSha256.game)=>crisis.contentVersion(crisis
+const {cityQuestVersion}=require('../../tools/lsh-city-quest-release.cjs');
+const liveVersion=(r9Version,gamePin=intro.currentSha256.game)=>cityQuestVersion(crisis.contentVersion(crisis
  .typographyVersion(crisis.successorVersion(currentVersion(r9Version)).replace(intro.sha256.game,intro.japanHotfix.game))
- .replace(intro.japanHotfix.game,gamePin));
+ .replace(intro.japanHotfix.game,gamePin)));
 function assertLive(){
  const html=read(game),v=read(version);
  const gamePin=sha(html);
