@@ -78,13 +78,13 @@ test('Vocabulary reveals its return link only after resolving the destination', 
 // Only the main-question font declarations may differ from the original certified card.
 test('CL-CRISIS typography successor preserves the certified content and script', () => {
   const {createHash} = require('node:crypto');
-  const card = read(crisis.files.card);
+  const card = crisis.contentPredecessor(read(crisis.files.card));
   const original = crisis.restorePreTypography(card);
   const digest = value => createHash('sha256').update(value).digest('hex');
   const live = card.toString('utf8');
   assert.equal(digest(original), crisis.sha256.card);
   assert.equal(digest(card), crisis.typographyHotfix.card);
-  assert.equal(JSON.parse(read(crisis.files.version)).contentHashes['cl-krizove-situace'], digest(card));
+  assert.equal(JSON.parse(read(crisis.files.version)).contentHashes['cl-krizove-situace'], digest(read(crisis.files.card)));
   const withoutStyles = html => html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '<style></style>');
   assert.equal(withoutStyles(live), withoutStyles(original));
   assert.ok(live.includes('.main-question{font-size:clamp(1.25rem,1.65vw,1.55rem);line-height:1.3;letter-spacing:-.023em;font-weight:750;'));
@@ -96,14 +96,49 @@ test('CL-CRISIS typography successor preserves the certified content and script'
 
 test('CL-CRISIS typography manifest extends the exact Japan successor by one card hash', () => {
   const {japanHotfix, currentSha256} = require('../../tools/cq-intro-release.cjs');
-  const live = read(crisis.files.version).toString('utf8');
-  const typography = crisis.beforeSceneViewVersion(live);
+  const manifestBytes = read(crisis.files.version);
+  const live = crisis.preContentVersion(manifestBytes);
+  const typography = crisis.beforeSceneViewVersion(Buffer.from(live));
   const previous = typography.replace(crisis.typographyHotfix.card, crisis.sha256.card);
   const digest = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
   assert.equal(digest(previous), japanHotfix.version);
   assert.equal(crisis.typographyVersion(previous), typography);
   assert.equal(live, typography.replace(japanHotfix.game, currentSha256.game));
-  assert.equal(currentSha256.version, digest(live));
+  assert.equal(currentSha256.version, digest(manifestBytes));
+  assert.equal(crisis.contentVersion(live), manifestBytes.toString('utf8'));
   assert.throws(() => crisis.typographyVersion(previous + '\n'), /exact pre-typography version successor/);
-  assert.throws(() => crisis.typographyVersion(live), /exact pre-typography version successor/);
+  assert.throws(() => crisis.typographyVersion(manifestBytes.toString('utf8')), /exact pre-typography version successor/);
+});
+
+// Content rework 2026-12-16: real crisis scenarios (9 stations incl. cyber attack).
+test('CL-CRISIS content rework keeps the engine and covers every word offline', () => {
+  const html = read(crisis.files.card).toString('utf8');
+  crisis.contentPredecessor(Buffer.from(html));
+  const pick = name => JSON.parse(html.split('\n').find(l => l.startsWith('const ' + name + ' = ')).slice(('const ' + name + ' = ').length).replace(/;\s*$/, ''));
+  const content = pick('CONTENT'), glossary = pick('CZ_GLOSSARY');
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const strings = (o, out = []) => (typeof o === 'string' ? out.push(o) : Object.values(o || {}).forEach(v => strings(v, out)), out);
+  for (const lang of ['en', 'es', 'de', 'fr']) {
+    for (const level of levels) {
+      const data = content[lang].levels[level];
+      assert.equal(data.stations.length, 9, lang + level);
+      for (const station of data.stations) {
+        assert.equal(station.questions.length, 3);
+        const explain = levels.indexOf(level) >= 3;
+        assert.equal(Array.isArray(station.explanations), explain, lang + level + ' Explain only from B2');
+        assert.equal(typeof station.mainExplain === 'string', explain);
+      }
+      const text = strings(data).join(' ');
+      assert.doesNotMatch(text, /not practical preparation|not emergency procedures|Do not draft/i, 'no blanket ban on preparedness');
+    }
+    assert.match(content[lang].ui.privacy, /112/);
+    const words = new Set(strings(content[lang]).flatMap(t => [...t.matchAll(/[\p{L}\p{M}]+(?:[’'-][\p{L}\p{M}]+)*/gu)].map(m => m[0].toLocaleLowerCase().replace(/[’‘]/g, "'"))));
+    const dict = glossary.words[lang];
+    const missing = [...words].filter(w => !Object.hasOwn(dict, w) && !(lang === 'de' && /^(sie|ihnen|ihr|ihre|ihren|ihrem|ihrer)$/.test(w)));
+    assert.deepEqual(missing, [], lang + ' offline glossary coverage');
+  }
+  assert.match(content.en.levels.B1.stations[5].challenge, /158/);
+  assert.match(content.en.levels.B1.stations[7].challenge, /NÚKIB/);
+  assert.match(content.en.levels.B1.stations[8].challenge, /25 kg/);
+  assert.doesNotMatch(html, /\/ 8`|current===7|i>7\)|n>7\)/, 'engine has no fixed station count');
 });
