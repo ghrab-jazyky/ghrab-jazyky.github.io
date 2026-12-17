@@ -136,8 +136,13 @@ test('Metro place aliases and transfer icon are consistent with surface labels',
     await page.locator('#f1Stations button').nth(7).click();
     const central=await page.locator('[data-landmark-label="CENTRAL STATION"] text').textContent();
     const square=await page.locator('[data-landmark-label="MARKET SQUARE"] text').textContent();
-    assert.equal(central,'CENTRAL STATION');
-    assert.equal(square,'MARKET SQUARE');
+    // Audit S8: the surface map stays localized; the metro station name is
+    // kept in the accessible label of the same landmark.
+    const localized={es:['ESTACIÓN CENTRAL','PLAZA DEL MERCADO'],de:['HAUPTBAHNHOF','MARKTPLATZ'],fr:['GARE CENTRALE','PLACE DU MARCHÉ']}[language];
+    assert.equal(central,localized[0]);
+    assert.equal(square,localized[1]);
+    assert.match(await page.locator('[data-landmark-label="CENTRAL STATION"]').getAttribute('aria-label'),/CENTRAL STATION/);
+    assert.match(await page.locator('[data-landmark-label="MARKET SQUARE"]').getAttribute('aria-label'),/MARKET SQUARE/);
     assert.equal(await page.locator('#mapLocation').textContent(),'Central Station');
     if(language==='de'){
      const nav=page.locator('#f1Stations'),last=nav.locator('button').nth(7);

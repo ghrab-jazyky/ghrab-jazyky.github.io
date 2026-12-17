@@ -16,7 +16,7 @@
 ## 2. Rychlá učitelská přejímka ve třídě
 
 **Cílová úroveň:** A1–C2 (nové autentické úkoly B2–C2).  
-**Skupina:** přibližně 12–19 let, studenti gymnázia.  
+**Skupina:** studenti gymnázia.  
 **Cíl:** ověřit, že žáci zvládnou samostatně zvolit misi, orientovat se na mapě a skutečně vyslovit smysluplnou odpověď, nikoliv jen kliknout.  
 **Čas:** 45 minut pro reprezentativní vyzkoušení několika misí; **nenahrazuje** kompletní redakční kontrolu 256 řádků.  
 **Slabší žáci:** slovníček a mapa k dispozici; učitel předvede jednu navigační repliku, poté žák samostatně zkusí další.  
@@ -117,7 +117,7 @@ Po opravách textů, ovládání a přístupnosti na PR #175 je nutné znovu spu
 
 ## Dodatek C — alternativní trasy, diferenciace CEFR a skutečný průchod (24. 11. 2026)
 **Cílová úroveň:** B2–C2 pro nové rozhodovací úlohy a alternativní metro trasy; relativní pěší pokyny od A2.  
-**Věková skupina:** gymnázium, přibližně 12–19 let podle úrovně.  
+**Skupina:** gymnázium, podle zvolené úrovně.  
 **Cíl:** samostatně ověřovat platnost trasy, rozlišovat podmínky a doložená fakta, formulovat vlastní použitelné instrukce.  
 **Čas:** 3–5 minut navíc na ústní zdůvodnění; nové objektivní rozhodnutí obvykle do 1–2 minut.  
 **Slabší:** použít mapu, značení, kontextovou nápovědu a nejprve projít základní trasu.  

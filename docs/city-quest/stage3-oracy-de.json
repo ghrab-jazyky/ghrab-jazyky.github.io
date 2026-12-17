@@ -37,7 +37,7 @@
       "C2": "Zwei Besucher verwechseln Hauptbahnhof und Marktplatz und streiten darüber, wo sie sich treffen sollen. Vermittle zwischen ihnen, unterscheide beide Orte präzise und bestätige den beabsichtigten Treffpunkt."
     },
     "2": {
-      "B2": "Erkläre deinen Fußweg zum Stadtmuseum über den Marktplatz. Vergleiche ihn mit einer anderen auf dem Plan erkennbaren Route und begründe, warum der Platz zum Auftrag gehört.",
+      "B2": "Erkläre deinen Fußweg zum Stadtmuseum über den Marktplatz. Vergleiche ihn mit einer anderen auf dem Plan erkennbaren Route und erkläre, wie du deine Freundin am Brunnen abholst.",
       "C1": "Eine Gruppe muss vor dem Museumsbesuch die Bibliothek aufsuchen. Erkläre die Route in klaren Etappen und weise auf eine Kreuzung hin, an der man leicht falsch abbiegen könnte.",
       "C2": "Du musst über die Bibliothek zum Stadtmuseum gelangen und die markierte Straßensperrung umgehen. Vergleiche einen scheinbar kürzeren, aber gesperrten Weg mit einer gültigen Route und erläutere die Vorgaben taktvoll."
     },
@@ -79,9 +79,9 @@
       "C2": "Formuliere eine kurze Bahnsteigdurchsage für deine gewählte Verbindung nach Museum Quarter und erkläre dieselbe Strecke anschließend einer Person ohne U-Bahn-Erfahrung. Trenne nachprüfbare Streckendaten von unbestätigten Betriebszusagen."
     },
     "6": {
-      "B2": "Ein Besucher möchte von Market Square nach Stadium fahren. Beschreibe deine tatsächlichen Umstiege und vergleiche die Verbindung über University mit der Alternative über Central Station und Museum Quarter.",
+      "B2": "Ein Besucher möchte vom Market Square zur Station Stadium fahren. Beschreibe deine tatsächlichen Umstiege und vergleiche die Verbindung über University mit der Alternative über Central Station und Museum Quarter.",
       "C1": "Ein Fahrgast sorgt sich wegen des Umsteigens. Erkläre deine gewählte Verbindung und schlage eine praktikable Alternative vor, falls der Umstieg an der Station University nicht möglich ist. Beziehe dich auf die Abfahrtstafeln.",
-      "C2": "Zwei Fahrgäste sind uneinig, ob die Verbindung über University die einzige gültige Strecke nach Stadium ist. Kläre den Widerspruch anhand des Netzplans und der Bahnsteigschilder und begründe deine Empfehlung mit einem passenden Vorbehalt."
+      "C2": "Zwei Fahrgäste sind uneinig, ob die Verbindung über University die einzige gültige Strecke zur Station Stadium ist. Kläre den Widerspruch anhand des Netzplans und der Bahnsteigschilder und begründe deine Empfehlung mit einem passenden Vorbehalt."
     },
     "7": {
       "B2": "Der M1-Abschnitt zwischen Old Town und Museum Quarter ist gesperrt. Vergleiche die unterbrochene Verbindung mit der Ausweichroute über M2 und M3 und erkläre den Umstieg.",
@@ -89,9 +89,9 @@
       "C2": "Gib als Stationspersonal zuerst eine kurze öffentliche Störungsdurchsage und danach eine beruhigende persönliche Erklärung. Trenne dabei die bestätigte Sperrung von nicht überprüften Angaben zum weiteren Betrieb."
     },
     "8": {
-      "B2": "Erkläre, warum die Abholung der Museumstickets am Market Square und das Treffen mit einer Mitschülerin samt Audioguides an University diese Route erfordern. Gib die Schritte in der richtigen Reihenfolge an.",
-      "C1": "Deine Gruppe muss Tickets abholen, sich an University treffen und zum Stadtmuseum gelangen. Entwickle einen stimmigen Plan und erläutere, wie du eine Verspätung mitteilen würdest, ohne eine Aufgabe auszulassen.",
-      "C2": "Ein Begleiter betont, dass man vom Market Square zum Museum laufen könnte; ein anderer erinnert an das Treffen an University. Vereine beide berechtigten Aussagen und Verpflichtungen in einem präzisen, taktvollen Routenplan."
+      "B2": "Erkläre, warum die Abholung der Museumstickets am Market Square und das Treffen mit einer Mitschülerin samt Audioguides an der Station University diese Route erfordern. Gib die Schritte in der richtigen Reihenfolge an.",
+      "C1": "Deine Gruppe muss Tickets abholen, sich an der Station University treffen und zum Stadtmuseum gelangen. Entwickle einen stimmigen Plan und erläutere, wie du eine Verspätung mitteilen würdest, ohne eine Aufgabe auszulassen.",
+      "C2": "Ein Begleiter betont, dass man vom Market Square zum Museum laufen könnte; ein anderer erinnert an das Treffen an der Station University. Vereine beide berechtigten Aussagen und Verpflichtungen in einem präzisen, taktvollen Routenplan."
     }
   }
 }

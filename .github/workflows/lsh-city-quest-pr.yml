@@ -1,0 +1,53 @@
+name: LSH City Quest regression on pull requests
+# Audit 2026-12-16 (S9): every change of the City Quest card is tested before it
+# reaches main. Chromium only; the full engine matrix stays in the manual
+# release-blocker workflow.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'language-skills-hub/konverzace/city-quest-f2/**'
+      - 'language-skills-hub/tests/city-quest-*'
+      - 'docs/city-quest/**'
+      - 'tools/lsh-city-quest-release.cjs'
+      - '.github/workflows/lsh-city-quest-pr.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: City Quest static suites
+        run: node --test $(git ls-files 'language-skills-hub/tests/city-quest-*.test.cjs' ':!:language-skills-hub/tests/*.browser.test.cjs')
+  browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host --user 1001
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+      - name: City Quest browser suites and 40 full journeys
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory . >/tmp/cq-pr-http.log 2>&1 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in $(seq 1 30); do
+            if node -e 'fetch(process.argv[1]).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' http://127.0.0.1:8765/language-skills-hub/konverzace/city-quest-f2/index.html >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          node --test $(ls language-skills-hub/tests/city-quest-*.browser.test.cjs | grep -v release-40)
+          CQ_40_REPORT=desktop.json node --test language-skills-hub/tests/city-quest-release-40.browser.test.cjs
+          CQ_GA_GEOMETRY=1 CQ_WIDTH=390 CQ_HEIGHT=844 CQ_40_ONLY="en/B2/mixed,de/C1/mixed,es/A1/city,fr/C2/city" CQ_40_REPORT=phone.json node --test language-skills-hub/tests/city-quest-release-40.browser.test.cjs
