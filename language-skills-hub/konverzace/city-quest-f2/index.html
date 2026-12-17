@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070f20">
 <meta name="description" content="City Quest: offline city and metro navigation in English, Spanish, German and French at A1–C2, with interactive metro missions at B1–C2.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1jft6bOaqvpnFNN5VXzKoLcby/MxJvtIiTfiDlFgIf0='; style-src 'sha256-Gmw1f3IUj0tTVQFI6ZIiAhO1FESTjO2xLoBrJeAKY+s='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/ssutmp5bhR4EOBmWkPO0b6Hfa4LBgirRvx5ycocd+U='; style-src 'sha256-Gmw1f3IUj0tTVQFI6ZIiAhO1FESTjO2xLoBrJeAKY+s='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314253d%22%2F%3E%3Cpath%20d%3D%22M16%204v24M4%2016h24%22%20stroke%3D%22%2364e6ad%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%2314253d%22%20stroke%3D%22%23f3f8ff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m20%2010-3%209-6%203%203-9z%22%20fill%3D%22%2364e6ad%22%2F%3E%3C%2Fsvg%3E">
 <title>City Quest · Interactive Language Game · EN ES DE FR · A1–C2</title>
 
@@ -2485,7 +2485,23 @@ body[data-motion="off"] .cq-stamp{animation:none}
 </main>
 <button type="button" id="f3PresentationExit" class="f3-presentation-exit" hidden>✕ Exit presentation</button>
 <div id="f3Status" class="f3-screen-reader-only" role="status" aria-live="polite" aria-atomic="true"></div>
-<script>(function (root, factory) {
+<script>/* City Quest – map of the script layers (top to bottom, load order matters)
+ *  1. CityQuestEngine      F0 city graph, moves, model directions (pure)
+ *  2. CityQuestArt         F0 illustrated SVG city artwork
+ *  3. city map setup       artwork, route lines and crossroads nodes; theme and zoom buttons
+ *  4. CityQuestF1Engine    F1 missions 1–8: explore, transit, repair, detour, quest (pure)
+ *  5. CityQuestF2Content   EN texts; 6. ES/DE/FR packs added to the same object
+ *  7. CityQuestF2Engine    CEFR difficulty, choices and deterministic ordering (pure)
+ *  8. RivertonMetro        fictional metro network (3 lines, 14 stations)
+ *  9. RivertonMetroGame    metro missions 5–8 state machine (pure)
+ * 10. RivertonMetroLanguage  metro texts in 4 languages × 6 levels
+ * 11. RivertonMetroPublicAddress  station announcements (text only)
+ * 12. F2 user interface    missions, mission panel, saving, stars and passport
+ * 13. metro visual         network map, platform/train scenes, journey card
+ * 14. F3 experience layer  theme, motion, sound cues, presentation mode
+ * No network requests, no external files, no student data leaves the tab.
+ */
+(function (root, factory) {
   "use strict";
   const engine = factory();
   if (typeof module === "object" && module.exports) module.exports = engine;
@@ -3010,9 +3026,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
 (function (root, build) {
   "use strict";
   var base = root && root.CityQuestEngine;
-  if (!base && typeof module === "object" && module.exports) {
-    base = require("../city-quest-f0/engine.js");
-  }
+  if (!base) throw new Error("City Quest: the F0 engine must load first");
   var game = build(base);
   if (typeof module === "object" && module.exports) module.exports = game;
   if (root) root.CityQuestF1Engine = game;
@@ -3813,8 +3827,8 @@ body[data-motion="off"] .cq-stamp{animation:none}
  */
 (function(root, factory){
   "use strict";
-  let base=root&&root.CityQuestF1Engine;
-  if(!base&&typeof module==="object"&&module.exports)base=require("../city-quest-f1/engine.js");
+  const base=root&&root.CityQuestF1Engine;
+  if(!base)throw new Error("City Quest: the F1 engine must load first");
   const engine=factory(base);
   if(typeof module==="object"&&module.exports)module.exports=engine;
   if(root)root.CityQuestF2Engine=engine;
@@ -4193,7 +4207,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
 (function(root,factory){
   "use strict";
   const source={
- "$comment": "DESIGN REFERENCE ONLY – not a production/importable F2 metro engine or approved localization. All stops, times, lines and platform data are fictional.",
+ "$comment": "Riverton Metro network used by City Quest missions 05–08. All stops, times, lines and platform data are fictional.",
  "schemaVersion": "city-quest-f2.1-design.1",
  "status": "F2.1B visual prototype",
  "fictional": true,
@@ -4783,7 +4797,8 @@ body[data-motion="off"] .cq-stamp{animation:none}
  */
 (function(root,factory){
  "use strict";
- const metro=root.RivertonMetro||(typeof require==="function"?require("../city-quest-f2-1b/metro-network.js"):null);
+ const metro=root.RivertonMetro;
+ if(!metro)throw new Error("City Quest: the metro network must load first");
  const api=factory(metro);
  if(root)root.RivertonMetroGame=api;
  if(typeof module==="object"&&module.exports)module.exports=api;
@@ -5704,7 +5719,8 @@ body[data-motion="off"] .cq-stamp{animation:none}
  */
 (function(root,factory){
  "use strict";
- const network=root.RivertonMetro||(typeof require==="function"?require("../city-quest-f2-1b/metro-network.js"):null);
+ const network=root.RivertonMetro;
+ if(!network)throw new Error("City Quest: the metro network must load first");
  const api=factory(network);
  if(root)root.RivertonMetroPublicAddress=api;
  if(typeof module==="object"&&module.exports)module.exports=api;
@@ -7861,10 +7877,10 @@ body[data-motion="off"] .cq-stamp{animation:none}
  // Only fictional station proper names remain in English. All surrounding
  // controls, captions and accessibility labels are learner-language specific.
  const chromeText={
-  en:{networkControl:"NETWORK CONTROL",networkName:"Riverton Metro",simulation:"LOCAL SIMULATION",mapRegion:"Scrollable diagram of three fictional metro lines",svgMap:"Interactive schematic map of Riverton Metro",mapLegend:"Metro line legend",mapSwipe:"↔ Swipe map to explore · Select a station",sidebar:"Metro journey and platform",journey:"JOURNEY DISPLAY",from:"FROM",to:"TO",journeyProgress:"Journey progress",immersive:"IMMERSIVE SCENE",sceneToggle:"Switch metro environment",platformTab:"Platform",trainTab:"On board",paAria:"Contextual metro public-address text",inspector:"SELECTED STATION",served:line=>"Served by "+line+".",transfer:lines=>"Interchange between "+lines+".",surface:"Surface connection:",inspectorHelp:"Inspect a station or follow the mission to practise navigation.",portals:{central_station:"Central railway station",market_square:"Market Square",museum_quarter:"Metro entrance, one block south of City Museum",riverside:"Near Riverside Park"},badges:["3 colour-coded lines","14 stations","3 interchanges","Offline SVG world"],demoTitle:"CHOOSE AN ENGLISH REFERENCE SCENARIO",demoHint:"Explore the four English-only reference journeys. The interactive missions are available separately in four languages.",scenarioAria:"Choose an English example metro journey"},
-  es:{networkControl:"CONTROL DE LA RED",networkName:"Metro de Riverton",simulation:"SIMULACIÓN LOCAL",mapRegion:"Plano desplazable de tres líneas de metro ficticias",svgMap:"Plano esquemático interactivo del Metro de Riverton",mapLegend:"Leyenda de líneas de metro",mapSwipe:"↔ Desliza el plano · Selecciona una estación",sidebar:"Trayecto y andén del metro",journey:"RECORRIDO",from:"DESDE",to:"HASTA",journeyProgress:"Progreso del trayecto",immersive:"ESCENA INMERSIVA",sceneToggle:"Cambiar de vista del metro",platformTab:"Andén",trainTab:"A bordo",paAria:"Avisos de megafonía simulados por escrito",inspector:"ESTACIÓN SELECCIONADA",served:line=>"Línea disponible: "+line+".",transfer:lines=>"Correspondencia entre "+lines+".",surface:"Acceso desde la calle:",inspectorHelp:"Consulta una estación o sigue la misión para practicar.",portals:{central_station:"Estación Central",market_square:"Market Square",museum_quarter:"Entrada del metro, una manzana al sur del Museo de la Ciudad",riverside:"Cerca de Riverside Park"},badges:["3 líneas diferenciadas","14 estaciones","3 correspondencias","Mundo SVG sin conexión"],demoTitle:"ELIGE UN EJEMPLO EN INGLÉS",demoHint:"Explora cuatro recorridos de referencia en inglés. Las misiones interactivas se ofrecen por separado en cuatro idiomas.",scenarioAria:"Elegir un recorrido de ejemplo en inglés"},
-  de:{networkControl:"LINIENNETZ",networkName:"U-Bahn Riverton",simulation:"LOKALE SIMULATION",mapRegion:"Verschiebbarer Netzplan mit drei fiktiven U-Bahn-Linien",svgMap:"Interaktiver schematischer U-Bahn-Plan von Riverton",mapLegend:"Legende der U-Bahn-Linien",mapSwipe:"↔ Netzplan verschieben · Station auswählen",sidebar:"U-Bahn-Strecke und Bahnsteig",journey:"FAHRTVERLAUF",from:"VON",to:"NACH",journeyProgress:"Fortschritt der Fahrt",immersive:"ILLUSTRIERTE SZENE",sceneToggle:"U-Bahn-Ansicht wechseln",platformTab:"Bahnsteig",trainTab:"Im Zug",paAria:"Schriftliche Simulation von U-Bahn-Durchsagen",inspector:"AUSGEWÄHLTE STATION",served:line=>"Bedient von "+line+".",transfer:lines=>"Umstieg zwischen "+lines+".",surface:"Zugang von der Straße:",inspectorHelp:"Sieh dir eine Station an oder folge der Aufgabe, um das Navigieren zu üben.",portals:{central_station:"Hauptbahnhof",market_square:"Market Square",museum_quarter:"U-Bahn-Eingang, einen Häuserblock südlich des Stadtmuseums",riverside:"In der Nähe des Riverside Park"},badges:["3 farbige Linien","14 Stationen","3 Umstiege","Offline-SVG-Welt"],demoTitle:"ENGLISCHES BEISPIEL WÄHLEN",demoHint:"Erkunde vier englischsprachige Beispielrouten. Die interaktiven Aufgaben sind separat in vier Sprachen verfügbar.",scenarioAria:"Englische Beispielstrecke wählen"},
-  fr:{networkControl:"PLAN DU RÉSEAU",networkName:"Métro de Riverton",simulation:"SIMULATION LOCALE",mapRegion:"Plan défilant de trois lignes de métro fictives",svgMap:"Plan schématique interactif du métro de Riverton",mapLegend:"Légende des lignes de métro",mapSwipe:"↔ Faites défiler le plan · Choisissez une station",sidebar:"Trajet et quai du métro",journey:"PARCOURS",from:"DE",to:"À",journeyProgress:"Progression du trajet",immersive:"SCÈNE ILLUSTRÉE",sceneToggle:"Changer la vue du métro",platformTab:"Quai",trainTab:"À bord",paAria:"Simulation écrite des annonces du métro",inspector:"STATION SÉLECTIONNÉE",served:line=>"Desservie par "+line+".",transfer:lines=>"Correspondance entre "+lines+".",surface:"Accès depuis la rue :",inspectorHelp:"Consultez une station ou suivez la mission pour vous entraîner.",portals:{central_station:"Gare centrale",market_square:"Market Square",museum_quarter:"Entrée du métro, au carrefour juste au sud du musée municipal",riverside:"Près du Riverside Park"},badges:["3 lignes différenciées","14 stations","3 correspondances","Univers SVG hors ligne"],demoTitle:"CHOISISSEZ UN EXEMPLE EN ANGLAIS",demoHint:"Explorez quatre trajets de référence en anglais. Les missions interactives sont disponibles séparément en quatre langues.",scenarioAria:"Choisir un trajet d'exemple en anglais"}
+  en:{networkControl:"NETWORK CONTROL",networkName:"Riverton Metro",simulation:"LOCAL SIMULATION",mapRegion:"Scrollable diagram of three fictional metro lines",svgMap:"Interactive schematic map of Riverton Metro",mapLegend:"Metro line legend",mapSwipe:"↔ Swipe map to explore · Select a station",sidebar:"Metro journey and platform",journey:"JOURNEY DISPLAY",from:"FROM",to:"TO",journeyProgress:"Journey progress",immersive:"IMMERSIVE SCENE",paAria:"Contextual metro public-address text",inspector:"SELECTED STATION",served:line=>"Served by "+line+".",transfer:lines=>"Interchange between "+lines+".",surface:"Surface connection:",inspectorHelp:"Inspect a station or follow the mission to practise navigation.",portals:{central_station:"Central railway station",market_square:"Market Square",museum_quarter:"Metro entrance, one block south of City Museum",riverside:"Near Riverside Park"}},
+  es:{networkControl:"CONTROL DE LA RED",networkName:"Metro de Riverton",simulation:"SIMULACIÓN LOCAL",mapRegion:"Plano desplazable de tres líneas de metro ficticias",svgMap:"Plano esquemático interactivo del Metro de Riverton",mapLegend:"Leyenda de líneas de metro",mapSwipe:"↔ Desliza el plano · Selecciona una estación",sidebar:"Trayecto y andén del metro",journey:"RECORRIDO",from:"DESDE",to:"HASTA",journeyProgress:"Progreso del trayecto",immersive:"ESCENA INMERSIVA",paAria:"Avisos de megafonía simulados por escrito",inspector:"ESTACIÓN SELECCIONADA",served:line=>"Línea disponible: "+line+".",transfer:lines=>"Correspondencia entre "+lines+".",surface:"Acceso desde la calle:",inspectorHelp:"Consulta una estación o sigue la misión para practicar.",portals:{central_station:"Estación Central",market_square:"Market Square",museum_quarter:"Entrada del metro, una manzana al sur del Museo de la Ciudad",riverside:"Cerca de Riverside Park"}},
+  de:{networkControl:"LINIENNETZ",networkName:"U-Bahn Riverton",simulation:"LOKALE SIMULATION",mapRegion:"Verschiebbarer Netzplan mit drei fiktiven U-Bahn-Linien",svgMap:"Interaktiver schematischer U-Bahn-Plan von Riverton",mapLegend:"Legende der U-Bahn-Linien",mapSwipe:"↔ Netzplan verschieben · Station auswählen",sidebar:"U-Bahn-Strecke und Bahnsteig",journey:"FAHRTVERLAUF",from:"VON",to:"NACH",journeyProgress:"Fortschritt der Fahrt",immersive:"ILLUSTRIERTE SZENE",paAria:"Schriftliche Simulation von U-Bahn-Durchsagen",inspector:"AUSGEWÄHLTE STATION",served:line=>"Bedient von "+line+".",transfer:lines=>"Umstieg zwischen "+lines+".",surface:"Zugang von der Straße:",inspectorHelp:"Sieh dir eine Station an oder folge der Aufgabe, um das Navigieren zu üben.",portals:{central_station:"Hauptbahnhof",market_square:"Market Square",museum_quarter:"U-Bahn-Eingang, einen Häuserblock südlich des Stadtmuseums",riverside:"In der Nähe des Riverside Park"}},
+  fr:{networkControl:"PLAN DU RÉSEAU",networkName:"Métro de Riverton",simulation:"SIMULATION LOCALE",mapRegion:"Plan défilant de trois lignes de métro fictives",svgMap:"Plan schématique interactif du métro de Riverton",mapLegend:"Légende des lignes de métro",mapSwipe:"↔ Faites défiler le plan · Choisissez une station",sidebar:"Trajet et quai du métro",journey:"PARCOURS",from:"DE",to:"À",journeyProgress:"Progression du trajet",immersive:"SCÈNE ILLUSTRÉE",paAria:"Simulation écrite des annonces du métro",inspector:"STATION SÉLECTIONNÉE",served:line=>"Desservie par "+line+".",transfer:lines=>"Correspondance entre "+lines+".",surface:"Accès depuis la rue :",inspectorHelp:"Consultez une station ou suivez la mission pour vous entraîner.",portals:{central_station:"Gare centrale",market_square:"Market Square",museum_quarter:"Entrée du métro, au carrefour juste au sud du musée municipal",riverside:"Près du Riverside Park"}}
  };
  const cx=()=>chromeText[$("f2Language").value]||chromeText.en;
  function localizeMetroChrome(){
