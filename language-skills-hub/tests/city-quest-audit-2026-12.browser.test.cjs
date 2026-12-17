@@ -42,6 +42,17 @@ test('Fixed catalogue link locks language and level; free link stays free',{time
   await context.close();
   ({page,context,errors}=await open(browser,'?lang=xx&level=B2&zamek=1'));
   assert.equal(await page.locator('#f2Language').isDisabled(),false,'invalid pair is not locked');
+  assert.equal(await page.locator('#cqBackLink').count(),0,'any zamek link has no way back to LSH');
+  await context.close();
+  // 17. 12. 2026: phones, landscape phones and tablets keep students in the game too.
+  for(const [w,h] of [[390,844],[844,390],[768,1024]]){
+   ({page,context,errors}=await open(browser,'?practice=1&lang=es&level=A2&zamek=1',w,h,true));
+   assert.equal(await page.locator('#cqBackLink').count(),0,'no LSH link on '+w+'x'+h);
+   assert.equal(await page.locator('a[href*="index.html"]').count(),0,'no catalogue link on '+w+'x'+h);
+   assert.deepEqual(errors,[]);await context.close();
+  }
+  ({page,context,errors}=await open(browser,'?practice=1',390,844,true));
+  assert.equal(await page.locator('#cqBackLink').isVisible(),true,'catalogue preview keeps the LSH link');
   await context.close();
  }finally{await browser.close();}
 });
