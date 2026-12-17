@@ -1,6 +1,6 @@
 'use strict';
 
-// City Quest audit release (2026-12-16): the only manifest change is the
+// City Quest audit release (2026-12-16, shared-link exit fix 2026-12-17): the only manifest change is the
 // City Quest card hash. Every older release proof can be checked against
 // the predecessor manifest by reversing exactly this one hash.
 const assert = require('node:assert/strict');
@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const auditRelease = Object.freeze({
   id: 'cl-city-quest-f2',
   previous: '0f62b677fb3e0b29b01802acd5a762e7a12cde438d3e47e94c5a766f8f9f2e53',
-  card: '90619dd9c2ea1d9244b3e40d61f9e538519f77de62f1a77563981bc341fa390c'
+  card: 'e627acd6da933ba46993766b69eff8ae67ef28431adf9de495291d8852764f02'
 });
 
 function cityQuestVersion(text) {

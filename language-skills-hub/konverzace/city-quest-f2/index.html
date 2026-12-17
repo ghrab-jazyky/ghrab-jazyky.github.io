@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070f20">
 <meta name="description" content="City Quest: offline city and metro navigation in English, Spanish, German and French at A1–C2, with interactive metro missions at B1–C2.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/ssutmp5bhR4EOBmWkPO0b6Hfa4LBgirRvx5ycocd+U='; style-src 'sha256-DDczPnri2/znLiiFJAOAunSSnRwjCXJSgui8JDciXTA='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0smEgWx1SA9c0QvblYHQy7n7+ucbZxE3zbpKOVuC8Ew='; style-src 'sha256-i4cF6tbbykvhZRwnbVIOMqwmlf7ATp4IqGSc2v9EEVE='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314253d%22%2F%3E%3Cpath%20d%3D%22M16%204v24M4%2016h24%22%20stroke%3D%22%2364e6ad%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%2314253d%22%20stroke%3D%22%23f3f8ff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m20%2010-3%209-6%203%203-9z%22%20fill%3D%22%2364e6ad%22%2F%3E%3C%2Fsvg%3E">
 <title>City Quest · Interactive Language Game · EN ES DE FR · A1–C2</title>
 
@@ -2125,7 +2125,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
 .f2-help[open]>summary::before{transform:rotate(90deg)}
 .cq-access-col{text-align:center;font-size:1.05rem}
 .cq-back-link{text-decoration:none;white-space:nowrap}
-:root[data-cq-locked="true"] .cq-back-link{display:none}
+:root[data-cq-locked="true"] .cq-back-link,:root[data-cq-locked="true"] #cqBackLink{display:none!important}
 .cq-completion-phrases li{margin:.25em 0}
 @media (prefers-reduced-motion:reduce){.f2-help summary::before{transition:none}}
 </style>
@@ -7602,6 +7602,9 @@ body[data-motion="off"] .cq-stamp{animation:none}
     return true;
   }
   restoreSession();
+  // 17. 12. 2026: a shared link with zamek keeps students inside the game.
+  // The LSH link is removed from the page (CSS alone did not win on phones).
+  if(launchParams.has("zamek")){const back=$("cqBackLink");if(back)back.remove();}
   if(launchLocked){
     for(const id of ["f2Language","f2Level"]){
       $(id).disabled=true;$(id).setAttribute("aria-disabled","true");
