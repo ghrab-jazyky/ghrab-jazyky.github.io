@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070f20">
 <meta name="description" content="City Quest: offline city and metro navigation in English, Spanish, German and French at A1–C2, with interactive metro missions at B1–C2.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+39xJYTTP1eor320gRJHuruqqoCU5lWSsKZIfcBktAY='; style-src 'sha256-Gmw1f3IUj0tTVQFI6ZIiAhO1FESTjO2xLoBrJeAKY+s='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1jft6bOaqvpnFNN5VXzKoLcby/MxJvtIiTfiDlFgIf0='; style-src 'sha256-Gmw1f3IUj0tTVQFI6ZIiAhO1FESTjO2xLoBrJeAKY+s='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314253d%22%2F%3E%3Cpath%20d%3D%22M16%204v24M4%2016h24%22%20stroke%3D%22%2364e6ad%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%2314253d%22%20stroke%3D%22%23f3f8ff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m20%2010-3%209-6%203%203-9z%22%20fill%3D%22%2364e6ad%22%2F%3E%3C%2Fsvg%3E">
 <title>City Quest · Interactive Language Game · EN ES DE FR · A1–C2</title>
 
@@ -2356,7 +2356,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
     <select id="f2Level"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
   </div>
   
-  <button class="btn metro-jump" id="metroJump" type="button" hidden aria-controls="metroLab">🚇 Riverton Metro · Preview</button>
    <div class="cq-mode-picker" id="cqModePicker" role="group" aria-labelledby="cqModeLabel" hidden>
     <span id="cqModeLabel">Journey mode</span>
     <div class="cq-mode-segments"><button id="cityOnlyToggle" type="button" class="cq-mode-option" aria-pressed="true">City only</button><button id="metroPilotToggle" type="button" class="cq-mode-option" aria-pressed="false">City + metro</button></div>
@@ -2422,14 +2421,8 @@ body[data-motion="off"] .cq-stamp{animation:none}
       <div class="metro-overline"><span class="metro-spark"></span> RIVERTON TRANSIT SYSTEM <span class="metro-divider">/</span> INTERACTIVE CITY NETWORK</div>
       <h2 id="metroHeading">The city has another layer.</h2>
       <p>Discover the metro network, explore an illustrated platform and follow a train through Riverton. Fictional network and timetables. This preview does not grade speaking.</p>
-      <div class="metro-banner-badges"><span>3 colour-coded lines</span><span>14 stations</span><span>3 interchanges</span><span>Offline SVG world</span></div>
     </div>
-    <div class="metro-monogram" aria-hidden="true"><span>R</span><small>METRO</small></div>
   </header>
-  <div class="metro-scenario-toolbar">
-    <div class="metro-scenario-head"><strong>CHOOSE YOUR DEMO MISSION</strong><small>Explore the city transit network in a guided reference view.</small></div>
-    <div id="metroScenarios" class="metro-scenario-list" role="group" aria-label="Select a fictional metro journey"></div>
-  </div>
   <div class="metro-workspace">
     <div class="metro-network-card">
       <div class="metro-network-head">
@@ -2467,10 +2460,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
       <div class="metro-scene-card">
         <div class="metro-scene-toolbar">
           <div><span class="metro-eyebrow">IMMERSIVE SCENE</span><h2 id="metroSceneHeading">Platform view</h2></div>
-          <div class="metro-scene-toggle" role="group" aria-label="Switch metro environment">
-            <button type="button" id="metroViewPlatform" class="metro-scene-tab active" aria-pressed="true">Platform</button>
-            <button type="button" id="metroViewTrain" class="metro-scene-tab" aria-pressed="false">On board</button>
-          </div>
         </div>
         <div class="metro-scene-viewport"><svg id="metroSceneSvg" viewBox="0 0 900 460" role="img" aria-label="Illustrated metro station scene"></svg></div>
         <section class="metro-pa" id="metroPublicAddress" aria-label="Contextual metro public-address text" aria-live="polite" aria-atomic="true" hidden>
@@ -2485,16 +2474,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
         </section>
         <div class="metro-stop-strip"><span class="metro-stop-indicator" id="metroStopIndicator">●</span><strong id="metroSceneStation">Central Station</strong><small id="metroSceneLine">M1 · Azure Line</small></div>
       </div>
-      <div class="metro-action-card">
-        <span class="metro-eyebrow">YOUR NEXT MOVE</span>
-        <p id="metroInstruction" class="metro-instruction">Select a mission to explore the network.</p>
-        <p id="metroNextInfo" class="metro-next-info"></p>
-        <div class="metro-actions">
-          <button type="button" class="metro-primary" id="metroAdvance">Board · Next stop <span aria-hidden="true">→</span></button>
-          <button type="button" class="metro-secondary" id="metroReplay">↺ Replay</button>
-        </div>
-        <div id="metroFeedback" role="status" aria-live="polite" aria-atomic="true" class="metro-feedback">Choose a mission to begin.</div>
-      </div>
       <div class="metro-inspector" id="metroInspector">
         <div class="metro-inspector-top"><strong>SELECTED STATION</strong><span id="metroInspectorLine">M1</span></div>
         <h3 id="metroInspectorName">Central Station</h3>
@@ -2502,7 +2481,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
       </div>
     </section>
   </div>
-  <footer class="metro-disclaimer"><span>Illustrative network · Guided review only</span><span>The network is fictional. Speaking activities are self-assessed and never automatically graded.</span></footer>
 </section>
 </main>
 <button type="button" id="f3PresentationExit" class="f3-presentation-exit" hidden>✕ Exit presentation</button>
@@ -7795,8 +7773,8 @@ body[data-motion="off"] .cq-stamp{animation:none}
  const M=window.RivertonMetro,LC=window.RivertonMetroLanguage,PA=window.RivertonMetroPublicAddress;
  if(!M)throw Error("Riverton Metro network module is missing.");
  const $=id=>document.getElementById(id);
- const lab=$("metroLab"),jump=$("metroJump"),network=$("metroNetworkSvg"),scene=$("metroSceneSvg");
- if(!lab||!jump||!network||!scene)throw Error("F2.1B metro markup missing");
+ const lab=$("metroLab"),network=$("metroNetworkSvg"),scene=$("metroSceneSvg");
+ if(!lab||!network||!scene)throw Error("F2.1B metro markup missing");
  const svgNS="http://www.w3.org/2000/svg";
   const networkCard=lab.querySelector(".metro-network-card"),sceneCard=lab.querySelector(".metro-scene-card");
   networkCard.id="cqMetroNetworkCard";sceneCard.id="cqMetroSceneCard";
@@ -7814,17 +7792,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
   const inspectLabel=document.createElement("summary");inspectLabel.id="cqMetroInspectLabel";inspect.append(inspectLabel,$("metroInspector"));networkCard.appendChild(inspect);
   visual.append(brief,views,lab.querySelector(".metro-journey-card"),networkCard,sceneCard,notice);
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- // CQ-F5-006: guided EN references contain answers to live missions.
- // They remain usable only in explicit authoring/QA visual preview mode.
- // This is a pedagogical UI spoiler guard, NOT protection against someone
- // inspecting route data in this offline public JavaScript.
- const authoringReview=new URLSearchParams(window.location.search).get("cq-review")==="1";
- const review=[
-  {id:"metro_05_b1",number:"05",title:"Find your line",subtitle:"Central Station → Museum Quarter"},
-  {id:"metro_06_b1",number:"06",title:"Change trains",subtitle:"Market Square → Stadium"},
-  {id:"metro_07_b1",number:"07",title:"Service disruption",subtitle:"Find an alternative route"},
-  {id:"metro_08_b1",number:"08",title:"City + Metro",subtitle:"Experience a cross-city journey"}
- ];
  const f3cText={
   en:{picker:"Inspect any station",locate:"◎ My stop",task:"↑ Mission",
    hint:"Inspect stations without moving your traveller. Only the mission panel advances the journey.",
@@ -7870,7 +7837,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
     sceneCard.hidden=active&&workspaceView==="network";
     notice.hidden=!active;
     // Keep ancillary station tools available without consuming the network viewport.
-    // Restore the original reference-gallery layout when leaving a game mission.
+    // Outside a mission the station tools return to the network card.
     const tools=$("f3cMetroTools"),footer=networkCard.querySelector(".metro-network-footer");
     if(active&&tools.parentElement!==inspect)inspect.insertBefore(tools,$("metroInspector"));
     if(!active&&tools.parentElement!==networkCard)networkCard.insertBefore(tools,footer);
@@ -7882,8 +7849,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
     if(!gameMode||b.disabled)return;
     workspaceView=b.dataset.cqMetroView;updateWorkspaceView();
   });
- // Game-mode maps and scenes are localized; the separate EN reference gallery
- // deliberately keeps its original English visual examples.
+ // Maps and scenes are localized; station names stay English proper nouns.
  const sceneText={
   en:{network:"UNDERGROUND NETWORK / 3 LINES",scale:"NOT TO SCALE",mapCaption:"MULTILINGUAL METRO MISSION · OFFLINE",closed:"SERVICE CLOSED",nextService:"NEXT SERVICE",signs:"Follow the signs",awaiting:"Awaiting departure",disruption:"SERVICE DISRUPTION",interchange:"INTERCHANGE",nextStop:"NEXT STOP / CURRENT LOCATION",platformAt:"Illustrated platform at ",trainAt:"Illustrated metro train on ",lineAt:" on ",terminus:"CHECK TERMINUS",platform:"CHECK PLATFORM",reached:"DESTINATION REACHED",preview:"WAYFINDING PREVIEW",platformWord:"PLATFORM",follow:"FOLLOW EXIT SIGNS",notice:"SERVICE DISRUPTION · CHECK THE NETWORK",transfer:"CHANGE TRAINS · FOLLOW INTERCHANGE SIGNS",chooseLine:"STATION CONCOURSE · FIND YOUR LINE",chooseDirection:"DEPARTURES · CHECK THE TRAIN TERMINUS",choosePlatform:"PLATFORM CHECK · MATCH LINE AND TERMINUS",towards:"TOWARDS",inspector:"Station connections"},
   es:{network:"RED DE METRO / 3 LÍNEAS",scale:"NO ESTÁ A ESCALA",mapCaption:"MISIÓN MULTILINGÜE · SIN CONEXIÓN",closed:"TRAMO CERRADO",nextService:"PRÓXIMO SERVICIO",signs:"Sigue las señales",awaiting:"Esperando la salida",disruption:"SERVICIO INTERRUMPIDO",interchange:"TRANSBORDO",nextStop:"PRÓXIMA PARADA / UBICACIÓN ACTUAL",platformAt:"Andén ilustrado en ",trainAt:"Interior ilustrado del metro en ",lineAt:" · línea ",terminus:"COMPRUEBA EL DESTINO",platform:"COMPRUEBA EL ANDÉN",reached:"DESTINO ALCANZADO",preview:"VISTA PREVIA",platformWord:"ANDÉN",follow:"SIGUE LAS SEÑALES DE SALIDA",notice:"INCIDENCIA · CONSULTA EL PLANO",transfer:"TRANSBORDO · SIGUE LAS SEÑALES",chooseLine:"VESTÍBULO · ELIGE UNA LÍNEA",chooseDirection:"SALIDAS · COMPRUEBA EL DESTINO",choosePlatform:"ANDÉN · COMPRUEBA LÍNEA Y DESTINO",towards:"DIRECCIÓN",inspector:"Conexiones de la estación"},
@@ -7892,9 +7858,8 @@ body[data-motion="off"] .cq-stamp{animation:none}
  };
  const tr=()=>gameMode?(sceneText[$("f2Language").value]||sceneText.en):sceneText.en;
 
- // Only fictional station proper names and the EN-only reference gallery's
- // illustrative tasks remain in English. All surrounding controls, captions
- // and accessibility labels are learner-language specific.
+ // Only fictional station proper names remain in English. All surrounding
+ // controls, captions and accessibility labels are learner-language specific.
  const chromeText={
   en:{networkControl:"NETWORK CONTROL",networkName:"Riverton Metro",simulation:"LOCAL SIMULATION",mapRegion:"Scrollable diagram of three fictional metro lines",svgMap:"Interactive schematic map of Riverton Metro",mapLegend:"Metro line legend",mapSwipe:"↔ Swipe map to explore · Select a station",sidebar:"Metro journey and platform",journey:"JOURNEY DISPLAY",from:"FROM",to:"TO",journeyProgress:"Journey progress",immersive:"IMMERSIVE SCENE",sceneToggle:"Switch metro environment",platformTab:"Platform",trainTab:"On board",paAria:"Contextual metro public-address text",inspector:"SELECTED STATION",served:line=>"Served by "+line+".",transfer:lines=>"Interchange between "+lines+".",surface:"Surface connection:",inspectorHelp:"Inspect a station or follow the mission to practise navigation.",portals:{central_station:"Central railway station",market_square:"Market Square",museum_quarter:"Metro entrance, one block south of City Museum",riverside:"Near Riverside Park"},badges:["3 colour-coded lines","14 stations","3 interchanges","Offline SVG world"],demoTitle:"CHOOSE AN ENGLISH REFERENCE SCENARIO",demoHint:"Explore the four English-only reference journeys. The interactive missions are available separately in four languages.",scenarioAria:"Choose an English example metro journey"},
   es:{networkControl:"CONTROL DE LA RED",networkName:"Metro de Riverton",simulation:"SIMULACIÓN LOCAL",mapRegion:"Plano desplazable de tres líneas de metro ficticias",svgMap:"Plano esquemático interactivo del Metro de Riverton",mapLegend:"Leyenda de líneas de metro",mapSwipe:"↔ Desliza el plano · Selecciona una estación",sidebar:"Trayecto y andén del metro",journey:"RECORRIDO",from:"DESDE",to:"HASTA",journeyProgress:"Progreso del trayecto",immersive:"ESCENA INMERSIVA",sceneToggle:"Cambiar de vista del metro",platformTab:"Andén",trainTab:"A bordo",paAria:"Avisos de megafonía simulados por escrito",inspector:"ESTACIÓN SELECCIONADA",served:line=>"Línea disponible: "+line+".",transfer:lines=>"Correspondencia entre "+lines+".",surface:"Acceso desde la calle:",inspectorHelp:"Consulta una estación o sigue la misión para practicar.",portals:{central_station:"Estación Central",market_square:"Market Square",museum_quarter:"Entrada del metro, una manzana al sur del Museo de la Ciudad",riverside:"Cerca de Riverside Park"},badges:["3 líneas diferenciadas","14 estaciones","3 correspondencias","Mundo SVG sin conexión"],demoTitle:"ELIGE UN EJEMPLO EN INGLÉS",demoHint:"Explora cuatro recorridos de referencia en inglés. Las misiones interactivas se ofrecen por separado en cuatro idiomas.",scenarioAria:"Elegir un recorrido de ejemplo en inglés"},
@@ -7913,21 +7878,13 @@ body[data-motion="off"] .cq-stamp{animation:none}
   const ends=lab.querySelectorAll(".metro-journey-path small");
   if(ends.length===2){ends[0].textContent=c.from;ends[1].textContent=c.to;}
   set(".metro-scene-card .metro-eyebrow",c.immersive);
-  set("#metroViewPlatform",c.platformTab);
-  set("#metroViewTrain",c.trainTab);
   set(".metro-inspector-top strong",c.inspector);
-  set(".metro-scenario-head strong",c.demoTitle);
-  set(".metro-scenario-head small",c.demoHint);
-  const badges=lab.querySelectorAll(".metro-banner-badges span");
-  badges.forEach((node,i)=>{if(c.badges[i])node.textContent=c.badges[i];});
   $("metroNetworkViewport").setAttribute("aria-label",c.mapRegion);
   network.setAttribute("aria-label",c.svgMap);
   $("metroLegend").setAttribute("aria-label",c.mapLegend);
   lab.querySelector(".metro-side").setAttribute("aria-label",c.sidebar);
   $("metroJourneyProgress").setAttribute("aria-label",c.journeyProgress);
-  lab.querySelector(".metro-scene-toggle").setAttribute("aria-label",c.sceneToggle);
   $("metroPublicAddress").setAttribute("aria-label",c.paAria);
-  $("metroScenarios").setAttribute("aria-label",c.scenarioAria);
  }
 
  const motionOff=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches||
@@ -7939,7 +7896,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
   south_gate:[395,686],hilltop:[100,108],science_centre:[502,169],
   stadium:[947,496],harbour:[1031,670]
  };
- let current=M.startPreview(review[0].id),inspected="central_station",view="platform",overview=false,gameMode=null;
+ let current=M.startPreview("metro_05_b1"),inspected="central_station",view="platform",overview=false,gameMode=null;
  const svg=(tag,attrs,content)=>{
   const n=document.createElementNS(svgNS,tag);
   for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,String(v));
@@ -8217,8 +8174,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
   renderInspector();
   const message=ux().inspect(stationName(id));
   if(announce)$("f3cMapLive").textContent=message;
-  $("metroFeedback").textContent=message;
-  $("metroFeedback").dataset.state="info";
  }
  function renderInspector(){
   const station=M.station(inspected),lines=M.joined(inspected);
@@ -8418,10 +8373,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
   drawPublicAddress();
   const localized=gameCopy()?.labels;
   $("metroSceneHeading").textContent=view==="platform"?(localized?.scenePlatform||"Platform view"):(localized?.sceneTrain||"On-board experience");
-  $("metroViewPlatform").setAttribute("aria-pressed",String(view==="platform"));
-  $("metroViewTrain").setAttribute("aria-pressed",String(view==="train"));
-  $("metroViewPlatform").classList.toggle("active",view==="platform");
-  $("metroViewTrain").classList.toggle("active",view==="train");
   $("metroSceneStation").textContent=stationName(atStation());
   $("metroSceneLine").textContent=displayLineId()+" · "+currentLine().name;
   $("metroStopIndicator").style.color=lineColour(displayLineId());
@@ -8433,19 +8384,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
    const sw=html(e,"span","metro-legend-swatch");
    sw.style.setProperty("--metro-colour",line.color);
    html(e,"span","",line.id+" "+line.name);
-  }
- }
- function drawScenarios(){
-  const host=$("metroScenarios");host.replaceChildren();
-  for(const x of review){
-   const button=html(host,"button","metro-scenario-button");
-   button.type="button";button.dataset.scenario=x.id;
-   button.setAttribute("aria-pressed",String(x.id===current.scenarioId));
-   html(button,"span","metro-scenario-number",x.number);
-   const copy=html(button,"span","metro-scenario-content");
-   html(copy,"strong","",x.title);
-   html(copy,"small","",x.subtitle);
-   button.addEventListener("click",()=>chooseScenario(x.id));
   }
  }
  function drawJourney(){
@@ -8462,121 +8400,31 @@ body[data-motion="off"] .cq-stamp{animation:none}
   alert.hidden=!(s.closedEdges?.length);
   if(!alert.hidden)alert.textContent=gameMode?"⚠ "+gameCopy().phases.notice:
     "⚠ M1 Old Town – Museum Quarter CLOSED · follow the alternative via University";
-  if(gameMode){
-    const lang=$("f2Language").value,level=$("f2Level").value,copy=gameCopy();
-    $("metroInstruction").textContent=LC.stage(lang,level,gameMode.stationNumber,gameMode.phase,
-      {station:stationName(gameMode.metroStation)});
-    brief.textContent=$("metroInstruction").textContent;
-    $("metroNextInfo").textContent=copy.labels.step+" "+(current.index+1)+"/"+steps.length+
-      " · "+stationName(gameMode.metroStation)+" · "+(gameMode.lineId||copy.labels.noLine);
-    $("metroAdvance").disabled=true;
-    $("metroFeedback").textContent=copy.labels.choice;
-    $("metroFeedback").dataset.state="info";
-    return;
-  }
-  $("metroInstruction").textContent=current.finished?
-    "You have reached "+stationName(s.goal)+". Explain your route to your partner.":
-    next.kind==="transfer"?
-      "Change at "+stationName(now.station)+" from "+now.line+" to "+next.line+".":
-    next.kind==="ride"?
-      "Take "+next.line+" from "+stationName(now.station)+" to "+stationName(next.station)+".":"Explore the network.";
-  const nextText=next?next.kind==="transfer"?"TRANSFER → "+next.line+" · "+stationName(next.station):
-    "NEXT STOP → "+stationName(next.station):
-    "DESTINATION REACHED";
-  $("metroNextInfo").textContent=nextText+"  •  STEP "+(current.index+1)+"/"+steps.length;
-  const button=$("metroAdvance");
-  button.disabled=current.finished;
-  const buttonLabel=current.finished?"Mission preview complete":
-    next.kind==="transfer"?"Change to "+next.line+" →":
-    current.index===0?"Board "+next.line+" · next stop →":"Next station →";
-  button.replaceChildren(document.createTextNode(buttonLabel));
-  $("metroFeedback").textContent=current.finished?
-    "✓ Destination reached. The network engine verified every segment and transfer.":
-    current.index===0?"Begin with the guided route, or inspect any station on the network.":
-    now.kind==="transfer"?"Transfer confirmed at "+stationName(now.station)+". Continue your journey.":
-    "Arrived at "+stationName(now.station)+" on "+now.line+".";
-  $("metroFeedback").dataset.state=current.finished?"complete":"progress";
+  // The journey card is shown only inside an active metro mission.
+  if(!gameMode)return;
+  brief.textContent=LC.stage($("f2Language").value,$("f2Level").value,gameMode.stationNumber,gameMode.phase,
+    {station:stationName(gameMode.metroStation)});
  }
  function renderAll(){
-  drawScenarios();renderNetwork();drawScene();drawJourney();renderInspector();
+  renderNetwork();drawScene();drawJourney();renderInspector();
   updateMapTools();
- }
- function chooseScenario(id){
-  if(gameMode)return;
-  current=M.startPreview(id);inspected=scenario().start;view="platform";renderAll();
- }
- function advance(){
-  if(gameMode||current.finished)return;
-  const from=step();
-  current=M.advancePreview(current);
-  inspected=atStation();
-  const now=step();
-  view=now.kind==="transfer"?"platform":now.kind==="ride"?"train":"platform";
-  renderAll();
-  // Mark exactly one step per explicit click; no timers or auto-advancement.
-  $("metroFeedback").textContent=now.kind==="transfer"?
-    "⇄ Changed from "+from.line+" to "+now.line+" at "+stationName(now.station)+".":
-    "● Next stop: "+stationName(now.station)+".";
-  if(current.finished){
-    view="platform";drawScene();
-    $("metroFeedback").textContent="✓ Journey completed at "+stationName(now.station)+
-      ". Explain line choices and transfer directions aloud.";
-    $("metroFeedback").dataset.state="complete";
-  }
  }
  function updateVisibility(){
   const level=$("f2Level").value,bridge=window.CityQuestF2MetroBridge;
-  // F4R: the reference gallery is intentionally EN-only, but the surrounding
-  // instructions must be localized for students learning ES/DE/FR.
-  const gallery={
-    en:{
-      jump:"🚇 Riverton Metro · EN visual preview (B1+)",
-      overline:"RIVERTON TRANSIT SYSTEM / GUIDED REFERENCE",
-      heading:"The city has another layer.",
-      intro:"Discover the metro network, explore an illustrated platform and follow a train through Riverton. Fictional network and timetables. This preview does not grade speaking.",
-      disclaimer:"The network is fictional. Station names are shown in English. Language missions are available in four languages at B1–C2."
-    },
-    es:{
-      jump:"🚇 Metro de Riverton · ejemplo visual en inglés (B1+)",
-      overline:"METRO DE RIVERTON / EJEMPLO VISUAL EN INGLÉS",
-      heading:"Descubre otra manera de recorrer la ciudad.",
-      intro:"Explora el metro ficticio y observa un viaje de ejemplo en inglés. Esta galería no evalúa la expresión oral. Las misiones interactivas están disponibles en cuatro idiomas.",
-      disclaimer:"Referencia visual en inglés sin calificación · Los nombres de las estaciones son nombres propios · Las misiones están disponibles de B1 a C2."
-    },
-    de:{
-      jump:"🚇 Riverton U-Bahn · englisches Anschauungsbeispiel (B1+)",
-      overline:"RIVERTON U-BAHN / VISUELLES BEISPIEL AUF ENGLISCH",
-      heading:"Entdecke die Stadt aus einer neuen Perspektive.",
-      intro:"Erkunde das fiktive U-Bahn-Netz und verfolge eine englische Beispielreise. Diese Vorschau bewertet das Sprechen nicht. Die spielbaren Aufgaben gibt es in vier Sprachen.",
-      disclaimer:"Unbenotetes englisches Anschauungsbeispiel · Stationsnamen bleiben englische Eigennamen · Spielbare Aufgaben auf B1 bis C2."
-    },
-    fr:{
-      jump:"🚇 Métro de Riverton · exemple visuel en anglais (B1+)",
-      overline:"MÉTRO DE RIVERTON / EXEMPLE VISUEL EN ANGLAIS",
-      heading:"Découvrez une autre façon de parcourir la ville.",
-      intro:"Explorez le réseau fictif et suivez un exemple de trajet en anglais. Cette galerie n'évalue pas l'oral. Les missions interactives sont disponibles dans quatre langues.",
-      disclaimer:"Exemple visuel en anglais sans note · Les noms des stations sont des noms propres · Missions interactives de B1 à C2."
-    }
-  }[$("f2Language").value]||null;
   const pilot=!!bridge?.pilotActive(),sceneVisible=!!bridge?.metroVisible();
   // During mission 08 surface walking, gameMode is intentionally null while
   // the metro pilot remains active. Resolve language content from the bridge
   // state rather than only from an active underground illustration.
   const surfaceState=pilot?bridge.current():null;
-  const shown=pilot?sceneVisible:authoringReview&&!["A1","A2"].includes(level),
+  const shown=pilot&&sceneVisible,
     copy=pilot&&surfaceState?LC.pack($("f2Language").value,level,surfaceState.stationNumber):null;
   localizeMetroChrome();
-  lab.hidden=!shown;jump.hidden=pilot||!shown;
-  lab.querySelector(".metro-scenario-toolbar").hidden=pilot;
-  lab.querySelector(".metro-action-card").hidden=pilot;
-  lab.querySelector(".metro-scene-toggle").hidden=pilot;
-  lab.querySelector(".metro-banner .metro-overline").textContent=pilot?
-    copy.kicker+" · "+level:gallery.overline;
-  $("metroHeading").textContent=pilot?copy.title:gallery.heading;
-  lab.querySelector(".metro-banner-copy > p").textContent=pilot?copy.overview:gallery.intro;
-  lab.querySelector(".metro-disclaimer").textContent=pilot?
-    copy.native+" · "+level+" · "+copy.offline:gallery.disclaimer;
-  jump.textContent=gallery.jump;
+  lab.hidden=!shown;
+  if(copy){
+    lab.querySelector(".metro-banner .metro-overline").textContent=copy.kicker+" · "+level;
+    $("metroHeading").textContent=copy.title;
+    lab.querySelector(".metro-banner-copy > p").textContent=copy.overview;
+  }
   if(shown)renderAll();
   else updateMapTools();
   updateWorkspaceView();
@@ -8597,7 +8445,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
       view=state.phase==="ride"?"train":"platform";
     }else{
       workspaceKey="";workspaceView="network";
-      current=M.startPreview(review[0].id);
+      current=M.startPreview("metro_05_b1");
       inspected=M.scenario(current.scenarioId).start;
       view="platform";
     }
@@ -8646,15 +8494,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
  });
  $("metroMapZoom").addEventListener("click",()=>{
   overview=!overview;syncNetworkZoom();
- });
- $("metroAdvance").addEventListener("click",advance);
- $("metroReplay").addEventListener("click",()=>chooseScenario(current.scenarioId));
- $("metroViewPlatform").addEventListener("click",()=>{view="platform";drawScene();});
- $("metroViewTrain").addEventListener("click",()=>{view="train";drawScene();});
- jump.addEventListener("click",()=>{
-  lab.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-  $("metroHeading").setAttribute("tabindex","-1");
-  $("metroHeading").focus({preventScroll:true});
  });
  $("f2Level").addEventListener("change",updateVisibility);
  $("f2Language").addEventListener("change",updateVisibility);
