@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const auditRelease = Object.freeze({
   id: 'cl-city-quest-f2',
   previous: '0f62b677fb3e0b29b01802acd5a762e7a12cde438d3e47e94c5a766f8f9f2e53',
-  card: 'd1063ef188871deffda548c95d567e6430a9095ddf7254b05b291708c79ff932'
+  card: '7159b4de0f7153f78b7c962b9060eab9c37a05bd595bf3319f670e05e120c7b2'
 });
 
 function cityQuestVersion(text) {

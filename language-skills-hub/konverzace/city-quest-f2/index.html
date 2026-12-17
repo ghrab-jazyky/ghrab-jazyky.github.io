@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070f20">
 <meta name="description" content="City Quest: offline city and metro navigation in English, Spanish, German and French at A1–C2, with interactive metro missions at B1–C2.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fNPxzi5qfa3X3Mx8cFFhM3I5BB/KqT5KETligXyHlPc='; style-src 'sha256-Gmw1f3IUj0tTVQFI6ZIiAhO1FESTjO2xLoBrJeAKY+s='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+39xJYTTP1eor320gRJHuruqqoCU5lWSsKZIfcBktAY='; style-src 'sha256-Gmw1f3IUj0tTVQFI6ZIiAhO1FESTjO2xLoBrJeAKY+s='; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2314253d%22%2F%3E%3Cpath%20d%3D%22M16%204v24M4%2016h24%22%20stroke%3D%22%2364e6ad%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%2314253d%22%20stroke%3D%22%23f3f8ff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22m20%2010-3%209-6%203%203-9z%22%20fill%3D%22%2364e6ad%22%2F%3E%3C%2Fsvg%3E">
 <title>City Quest · Interactive Language Game · EN ES DE FR · A1–C2</title>
 
@@ -2391,10 +2391,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
 </section>
 </div>
 <nav class="f1-stations" id="f1Stations" aria-label="Eight City Quest missions"></nav>
-<div class="tabs f1-legacy-tabs" role="tablist" aria-label="Legacy F0 mission controls" hidden>
- <button class="btn tab" type="button" id="routeTab" role="tab" aria-selected="true" aria-controls="routeView">01 · Find the Route</button>
- <button class="btn tab" type="button" id="dialogueTab" role="tab" aria-selected="false" aria-controls="dialogueView">02 · Ask for Directions</button>
-</div>
 <section class="layout">
  <article class="map-card">
    <div class="map-head">
@@ -2417,37 +2413,6 @@ body[data-motion="off"] .cq-stamp{animation:none}
    <div class="map-footer"><div class="legend"><em><span class="dot"></span> Your route</em><em>🚉 Start</em><em>🏛️ Destination</em></div><span>Use the compass pad or tap crossroads</span></div>
  </article>
  <div class="sidebar">
-   <section class="side-card view" id="routeView" role="tabpanel" aria-labelledby="routeTab">
-     <span class="step-label">MISSION 01 / ENGLISH B1</span><h2>Find the Route</h2>
-     <div class="objective"><strong>🎯 Your mission</strong><p>Start at Central Station. Find a walking route to the City Museum, then explain it in English.</p></div>
-     <p>Tap the nearby crossroads to build your route, or use the directional controls. Each click moves exactly one city block.</p>
-     <div class="direction-tools" role="group" aria-label="Compass controls. Choose a direction to move one block.">
-       <button class="btn" id="north" type="button" aria-label="Move north one block"><span aria-hidden="true">↑</span> North</button>
-       <button class="btn" id="south" type="button" aria-label="Move south one block"><span aria-hidden="true">↓</span> South</button>
-       <button class="btn" id="west" type="button" aria-label="Move west one block"><span aria-hidden="true">←</span> West</button>
-       <button class="btn" id="east" type="button" aria-label="Move east one block"><span aria-hidden="true">→</span> East</button>
-     </div>
-     <div class="status" id="routeStatus" role="status" aria-live="polite">You are at Central Station. Choose the next crossroads.</div>
-     <div class="route-tools"><button class="btn" id="undoBtn" type="button">↶ Undo step</button><button class="btn" id="routeGuideBtn" type="button" aria-expanded="false">🗣 Speaking support</button></div>
-     <div id="routeGuide" class="note" hidden><strong>Speaking support</strong><p>Excuse me. Go straight ahead. Turn left/right at the next crossroads. Walk past the park. The museum is on your left.</p></div>
-     <div id="routeResult" hidden>
-       <h3>🗣 Explain the route aloud</h3>
-       <p>First explain it to a tourist in your own words. Then compare your directions with the model.</p>
-       <button class="btn primary" id="modelBtn" type="button" aria-expanded="false">Reveal model directions</button>
-       <p id="modelText" class="route-list" hidden></p>
-       <p class="note"><strong>Self-check:</strong> Did you use sequence markers, correct directions, a landmark and a polite closing?</p>
-     </div>
-   </section>
-   <section class="side-card view" id="dialogueView" role="tabpanel" aria-labelledby="dialogueTab" hidden>
-      <span class="step-label">MISSION 02 / ENGLISH B1</span><h2>Ask for Directions</h2>
-      <div class="objective"><strong>🎯 Your mission</strong><p>Help a lost tourist reach the museum. Make your instructions polite, accurate and easy to follow.</p></div>
-      <div class="feedback-title"><div class="avatar" aria-hidden="true">🧳</div><div><strong id="actorName">Tourist</strong><div class="muted">Riverton City Centre</div></div></div>
-      <div class="dialogue-actor" id="actorLine"></div><p id="dialoguePrompt"></p>
-      <div class="dialogue-options" id="dialogueOptions"></div>
-      <div class="status" id="dialogueStatus" role="status" aria-live="polite">Choose a response. Your words shape the conversation.</div>
-      <div class="route-tools"><button type="button" class="btn" id="dialogueBack">↶ Previous turn</button><button type="button" class="btn" id="dialogueReset">↺ Restart conversation</button></div>
-      <p class="note">Solo mode: read the options aloud before selecting. Pair mode: Student A plays the tourist; Student B gives directions using the same map.</p>
-   </section>
    <section class="side-card f1-mission-panel" id="f1Panel" hidden tabindex="-1" aria-live="off" aria-label="Interactive City Quest mission"></section>
  </div>
 </section>
@@ -2981,17 +2946,14 @@ body[data-motion="off"] .cq-stamp{animation:none}
 ;
 (() => {
   "use strict";
+  // Shared city map: artwork, route lines and crossroads nodes. The mission
+  // logic (F2) binds its own listeners to these nodes. The original F0 route
+  // and dialogue panels were removed in the 2026-12 clean-up.
   const E = window.CityQuestEngine;
   if (!E) return;
   const SVG = "http://www.w3.org/2000/svg";
   const map = document.getElementById("cityMap");
   const $ = id => document.getElementById(id);
-  let route = [E.start];
-  let scene = "start";
-  let history = [];
-  let active = "route";
-  let showingModel = false;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const el = (type, attributes = {}, text = null) => {
     const node = document.createElementNS(SVG, type);
     Object.entries(attributes).forEach(([key, val]) => node.setAttribute(key, String(val)));
@@ -3021,82 +2983,20 @@ body[data-motion="off"] .cq-stamp{animation:none}
           "font-family":"system-ui,sans-serif","pointer-events":"none"},
           E.same(point,E.start)?"S":"M"));
       }
-      const activate=()=>{
-        if(active==="route")applyMove(E.move(route,point));
-        else $("dialogueStatus").textContent="Map tip: look for the City Museum in the northern part of Riverton.";
-      };
-      group.addEventListener("click",activate);
-      group.addEventListener("keydown",event=>{
-        if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}
-      });
     }));
     add(map,el("circle",{id:"routeHalo",r:23,cx:E.position(E.start).x,cy:E.position(E.start).y,
       fill:"none",stroke:"#0e8592","stroke-width":3,class:"route-halo",
       "pointer-events":"none","aria-hidden":"true"}));
-    renderRoute();
-  }
-  function renderRoute(){
-    const points=route.map(n=>{const p=E.position(n);return p.x+","+p.y;}).join(" ");
-    $("activePath").setAttribute("points",points);
-    const front=$("activePathFront");
-    front.setAttribute("points",points);
-    const length=front.getTotalLength();
-    if(length>0 && !reduceMotion && front.dataset.length!==String(length)){
-      front.style.transition="none";
-      front.style.strokeDasharray=String(length);
-      front.style.strokeDashoffset=String(length);
-      window.requestAnimationFrame(()=>{
-        front.style.transition="stroke-dashoffset .56s cubic-bezier(.12,.75,.20,1)";
-        front.style.strokeDashoffset="0";
-      });
-    }else if(reduceMotion){
-      front.style.strokeDasharray="none";
-      front.style.strokeDashoffset="0";
-    }
-    front.dataset.length=String(length);
-    const last=route[route.length-1];
+    // Initial node look before F2 renders the active mission.
     map.querySelectorAll("[data-node]").forEach(node=>{
       const [c,r]=node.getAttribute("data-node").split("-").map(Number);
-      const isHere=c===last.c&&r===last.r;
-      const isGoal=c===E.goal.c&&r===E.goal.r;
-      const selected=route.some(p=>p.c===c&&p.r===r);
+      const isHere=c===E.start.c&&r===E.start.r,isGoal=c===E.goal.c&&r===E.goal.r;
       const circle=node.querySelectorAll("circle")[1];
-      circle.setAttribute("r",isHere?15:isGoal?13:selected?10:8);
-      circle.setAttribute("fill",isHere?"#ffbd62":isGoal?"#7cf1b5":selected?"#1cc5d7":"#fefefe");
+      circle.setAttribute("r",isHere?15:isGoal?13:8);
+      circle.setAttribute("fill",isHere?"#ffbd62":isGoal?"#7cf1b5":"#fefefe");
       circle.setAttribute("stroke",isHere?"#fff":isGoal?"#0a7164":"#61939d");
-      node.setAttribute("aria-pressed",selected?"true":"false");
       node.setAttribute("aria-current",isHere?"location":"false");
     });
-    const arrived=E.same(last,E.goal);
-    const current=E.position(last);
-    $("routeHalo").setAttribute("cx",current.x);
-    $("routeHalo").setAttribute("cy",current.y);
-    $("mapViewport").classList.toggle("reached",arrived);
-    $("mapLocationBar").classList.toggle("reached",arrived);
-    $("mapLocation").textContent=arrived?"City Museum":route.length===1?"Central Station":
-      "Crossroads "+(route.length-1)+" · "+(last.c+1)+"/"+(last.r+1);
-    $("mapProgress").textContent=(route.length-1)+" blocks walked · "+E.distance(last,E.goal)+" blocks remaining";
-    $("routeResult").hidden=!arrived;
-    $("undoBtn").disabled=route.length<2;
-    ["north","east","south","west"].forEach(id=>{
-      const offsets={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]};
-      const d=offsets[id];
-      $(""+id).disabled=arrived||!E.isNode({c:last.c+d[0],r:last.r+d[1]});
-    });
-    $("modelText").textContent=E.instructions(route);
-    $("modelText").hidden=!arrived||!showingModel;
-    $("modelBtn").setAttribute("aria-expanded",String(showingModel));
-    const status=$("routeStatus");
-    if(arrived){status.textContent="Destination reached! "+(route.length-1)+" blocks travelled. Explain your route aloud before revealing the model.";status.dataset.tone="good";}
-  }
-  function keepWaypointVisible(){
-    const viewport=$("mapViewport");
-    if(!viewport.classList.contains("detail"))return;
-    const last=E.position(route[route.length-1]);
-    const zoom=map.getBoundingClientRect().width/1196;
-    const left=Math.max(0,last.x*zoom-viewport.clientWidth*.38);
-    const top=Math.max(0,last.y*zoom-viewport.clientHeight*.56);
-    viewport.scrollTo({left:left,top:top,behavior:reduceMotion?"auto":"smooth"});
   }
   function setMapDetail(detail){
     const viewport=$("mapViewport");
@@ -3104,93 +3004,18 @@ body[data-motion="off"] .cq-stamp{animation:none}
     $("mapZoom").setAttribute("aria-pressed",String(detail));
     $("mapZoom").textContent=detail?"− Whole city":"＋ Map detail";
     $("mapTouchTip").textContent=detail?"↔ Swipe sideways to explore · Tap a crossroads":"Select Map detail to zoom in on street names";
-    if(detail)window.requestAnimationFrame(keepWaypointVisible);
+    if(detail)window.requestAnimationFrame(showStart);
     else viewport.scrollTo({left:0,top:0,behavior:"auto"});
   }
-  function applyMove(result){
-    route=result.route;
-    const status=$("routeStatus");
-    status.textContent=result.message;
-    status.dataset.tone=["success","moved","undo"].includes(result.outcome)?"good":"warn";
-    showingModel=false;
-    renderRoute();
-    window.requestAnimationFrame(keepWaypointVisible);
+  // Zoomed map opens at Central Station (F2 then follows the active route).
+  function showStart(){
+    const viewport=$("mapViewport");
+    if(!viewport.classList.contains("detail"))return;
+    const start=E.position(E.start),zoom=map.getBoundingClientRect().width/1196;
+    viewport.scrollTo({left:Math.max(0,start.x*zoom-viewport.clientWidth*.38),
+      top:Math.max(0,start.y*zoom-viewport.clientHeight*.56),
+      behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   }
-  function setTab(tab){
-    active=tab;
-    const isRoute=tab==="route";
-    $("routeView").hidden=!isRoute;
-    $("dialogueView").hidden=isRoute;
-    $("routeTab").setAttribute("aria-selected",String(isRoute));
-    $("dialogueTab").setAttribute("aria-selected",String(!isRoute));
-    document.getElementById("routeTab").classList.toggle("active",isRoute);
-    document.getElementById("dialogueTab").classList.toggle("active",!isRoute);
-  }
-  function showScene(){
-    const data=E.scenes[scene];
-    $("actorName").textContent=data.actor;
-    $("actorLine").textContent=data.line;
-    $("dialoguePrompt").textContent=data.prompt;
-    const options=$("dialogueOptions");
-    options.replaceChildren();
-    data.options.forEach(choice=>{
-      const button=document.createElement("button");
-      button.type="button";
-      button.className="btn";
-      button.textContent=choice.label;
-      button.addEventListener("click",()=>{
-        const result=E.choose(scene,choice.id);
-        history.push(scene);
-        scene=result.next;
-        showScene();
-        $("dialogueStatus").textContent=result.feedback;
-        $("dialogueStatus").dataset.tone=result.tone;
-      });
-      options.appendChild(button);
-    });
-    if(scene==="complete"){
-      const btn=document.createElement("button");
-      btn.type="button";btn.className="btn primary";btn.textContent="✓ Restart the mission";
-      btn.addEventListener("click",resetDialogue);
-      options.appendChild(btn);
-    }
-    $("dialogueBack").disabled=history.length===0;
-  }
-  function resetDialogue(){
-    scene="start";history=[];
-    showScene();
-    $("dialogueStatus").textContent="Choose a response. Your words shape the conversation.";
-    $("dialogueStatus").dataset.tone="";
-  }
-  function resetRoute(){
-    route=[E.start];showingModel=false;
-    $("routeStatus").textContent="You are at Central Station. Choose the next crossroads.";
-    $("routeStatus").dataset.tone="";
-    renderRoute();
-  }
-  $("routeTab").addEventListener("click",()=>setTab("route"));
-  $("dialogueTab").addEventListener("click",()=>setTab("dialogue"));
-  $("north").addEventListener("click",()=>applyMove(E.step(route,"north")));
-  $("south").addEventListener("click",()=>applyMove(E.step(route,"south")));
-  $("west").addEventListener("click",()=>applyMove(E.step(route,"west")));
-  $("east").addEventListener("click",()=>applyMove(E.step(route,"east")));
-  $("undoBtn").addEventListener("click",()=>{
-    if(route.length>1)applyMove(E.move(route,route[route.length-2]));
-  });
-  $("mapReset").addEventListener("click",resetRoute);
-  $("resetBtn").addEventListener("click",()=>{resetRoute();resetDialogue();setTab("route");});
-  $("routeGuideBtn").addEventListener("click",()=>{
-    const open=$("routeGuide").hidden;
-    $("routeGuide").hidden=!open;
-    $("routeGuideBtn").setAttribute("aria-expanded",String(open));
-  });
-  $("modelBtn").addEventListener("click",()=>{
-    showingModel=!showingModel;renderRoute();
-  });
-  $("dialogueBack").addEventListener("click",()=>{
-    if(history.length){scene=history.pop();showScene();$("dialogueStatus").textContent="Previous dialogue turn restored.";$("dialogueStatus").dataset.tone="";}
-  });
-  $("dialogueReset").addEventListener("click",resetDialogue);
   $("themeBtn").addEventListener("click",()=>{
     const root=document.documentElement;
     const next=root.dataset.theme==="dark"?"light":"dark";
@@ -3199,16 +3024,9 @@ body[data-motion="off"] .cq-stamp{animation:none}
   $("mapZoom").addEventListener("click",()=>{
     setMapDetail(!$("mapViewport").classList.contains("detail"));
   });
-  $("mapViewport").addEventListener("keydown",event=>{
-    if(event.target!==$("mapViewport")||active!=="route")return;
-    const keyMap={ArrowUp:"north",ArrowDown:"south",ArrowLeft:"west",ArrowRight:"east"};
-    if(keyMap[event.key]){event.preventDefault();applyMove(E.step(route,keyMap[event.key]));}
-  });
-  setTab("route");
   drawCity();
   // Default to readable detail on compact screens. The user may choose the whole city at any time.
   setMapDetail(window.matchMedia("(max-width: 1600px), (max-height: 900px)").matches);
-  showScene();
 })();
 ;
 (function (root, build) {
@@ -7860,11 +7678,7 @@ body[data-motion="off"] .cq-stamp{animation:none}
     }
     screen();renderMap();
   }
-  // F0's map listeners stay active, but its legacy route mode is disabled.
-  // F2 explicitly handles the same crossroads through a separate verified engine.
-  $("dialogueTab").click();
-  $("routeView").hidden=true;$("dialogueView").hidden=true;
-  // Capture reset clicks so the F0 legacy handler cannot re-enable its route mode.
+  // Mission reset is owned by F2 (capture phase, before any other handler).
   for(const id of ["resetBtn","mapReset"]){
     $(id).addEventListener("click",e=>{e.stopImmediatePropagation();e.preventDefault();resetStation();},true);
   }
