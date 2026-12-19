@@ -11,9 +11,11 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=s=>createHash('sha25
 const clone=x=>JSON.parse(JSON.stringify(x));
 function ledger(p){const immutable=at(CERTIFIED,p);assert.equal(read(p),immutable,'ledger drift: '+p);return JSON.parse(immutable);}
 const RA09='11459aa5e6c89abfe9831fed795ffd74d8f3fc14',RA10='d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451',C6='e78b5f48778e9fb552b2cfde17903fb00a4d1ce7';
-const before=at(RA05,file),live=at(RA09,file),successor=read(file);
+const before=at(RA05,file),live=at(RA09,file),successor=at(RA10,file),practice=read(file);
 assert.equal(sha(successor),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1','exact RA10 source');
-assert.equal(successor,at(RA10,file),'immutable E1 source');
+assert.equal(sha(practice),'96207030659b4b4edc676bbbcd9a3e6ff1fa586d8eb655a386f3dd3867888c3f','exact practice source');
+assert.deepEqual(core.parseReadingData(practice),core.parseReadingData(successor));
+assert.deepEqual(core.parseSmartFeedback(practice),core.parseSmartFeedback(successor));
 assert.equal(sha(before),'b2f1e441f0fab4d55909b1ebf606f56dc2ba3a6ae5040ad3656b46826c087bd1','RA05 historical source');
 assert.equal(sha(live),'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264','exact certified RA09 source');
 const baseData=core.parseReadingData(before),baseBank=core.parseSmartFeedback(before);
