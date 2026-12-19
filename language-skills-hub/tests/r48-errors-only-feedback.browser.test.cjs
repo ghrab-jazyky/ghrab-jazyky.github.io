@@ -95,6 +95,16 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
     if(smart){
      assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'SUMMARY');
      assert.equal(await page.locator('#resultDetails article.review').count(),0);
+     const grade=await page.locator('#gradeProposal .grade-number').innerText();
+     assert.equal(await page.locator('.sf-band').count(),5);
+     assert.equal(await page.locator('.sf-band[aria-current] b').innerText(),grade);
+     const toggle=page.locator('#sfTextToggle'),report=page.locator('.sf-text-report');
+     await toggle.click();
+     assert.equal(await report.isVisible(),true);
+     assert.equal(await report.inputValue(),await copiedReport(page));
+     assert.equal(await page.locator('#resultDetails article.review').count(),0);
+     await toggle.click();
+     assert.equal(await report.isVisible(),false);
      await page.locator('#sfAccept').click();
     }
     const cards=page.locator('#resultDetails article.review');
@@ -142,6 +152,14 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
     assert.match(copy,/CHYBNE/);
     assert.ok(copy.includes(questions[2].q),'Teacher copy missing a correct question');
     await checkPdf(page,'reading');
+    if(smart){
+     await page.evaluate(()=>{
+      window.LSHPdfReport={...window.LSHPdfReport,downloadLocal:async()=>{throw Error('Download unavailable')}};
+     });
+     await page.locator('#exportPdf').click();
+     await page.locator('.sf-text-report').waitFor();
+     assert.equal(await page.locator('.sf-text-report').inputValue(),copy);
+    }
     assert.deepEqual(errors,[]);
    }finally{await browser.close();}
   });

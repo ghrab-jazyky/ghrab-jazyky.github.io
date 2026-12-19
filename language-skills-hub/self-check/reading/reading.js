@@ -119,6 +119,25 @@
   de:{"button":"Detaillierte CSV-Tabelle herunterladen","pdf":"Vollständigen PDF-Test herunterladen","copy":"Vollständiges Testergebnis kopieren","note":"Das PDF enthält alle Fragen, Antworten, Lösungen und Fehler. Ohne Namen; bitte vom Schulkonto versenden. Optionale Reflexion wird mitgesendet, aber nicht bewertet.","done":"CSV gespeichert.","pdfDone":"Vollständiges PDF gespeichert. Bitte der Lehrkraft zusenden.","copied":"Vollständiger Test kopiert. Bitte der Lehrkraft zusenden.","error":"Export fehlgeschlagen."},
   fr:{"button":"Télécharger CSV pour tableau","pdf":"Télécharger PDF complet du test","copy":"Copier le test complet","note":"Le PDF contient toutes les questions, tes réponses, les solutions et tes erreurs. Il ne contient pas de nom ; envoie-le depuis ton courriel scolaire. La réflexion facultative est incluse sans être notée.","done":"CSV téléchargé.","pdfDone":"PDF complet téléchargé. Transmets-le au professeur.","copied":"Test complet copié. Transmets-le au professeur.","error":"Échec de l'exportation."}
  }[locale];
+ const reportLabels={
+  en:{scale:'Grading scale',title:'Report for your teacher',pdf:'Download PDF for teacher',text:'Show full text report',hide:'Hide text report',select:'Select all text',note:'If the PDF does not download, copy the full text and send it to your teacher. Nothing is sent automatically.'},
+  es:{scale:'Escala de calificaciones',title:'Informe para tu profesor',pdf:'Descargar PDF para el profesor',text:'Mostrar informe completo en texto',hide:'Ocultar informe',select:'Seleccionar todo el texto',note:'Si no puedes descargar el PDF, copia el texto completo y envíaselo a tu profesor. Nada se envía automáticamente.'},
+  de:{scale:'Notenschlüssel',title:'Bericht für deine Lehrkraft',pdf:'PDF für die Lehrkraft herunterladen',text:'Vollständigen Textbericht anzeigen',hide:'Textbericht ausblenden',select:'Gesamten Text auswählen',note:'Falls der PDF-Download nicht klappt, kopiere den vollständigen Text und sende ihn deiner Lehrkraft. Es wird nichts automatisch versendet.'},
+  fr:{scale:'Barème de notation',title:'Rapport pour ton professeur',pdf:'Télécharger le PDF pour le professeur',text:'Afficher le rapport complet en texte',hide:'Masquer le rapport',select:'Sélectionner tout le texte',note:'Si le téléchargement du PDF échoue, copie le texte intégral et envoie-le à ton professeur. Aucun envoi automatique.'}
+ }[locale];
+ function showGradeScale(proposal){
+  const scale=add('div','sf-scale');
+  scale.append(add('strong',null,reportLabels.scale));
+  gradeCore.BANDS.forEach(({grade,min},i,bands)=>{
+   const max=i?bands[i-1].min-1:100;
+   const band=add('span','sf-band');
+   band.append(add('b',null,String(grade)),document.createTextNode(min+'–'+max+' %'));
+   if(grade===proposal.grade)band.setAttribute('aria-current','true');
+   scale.append(band);
+  });
+  $('gradeProposal').append(scale);
+ }
+ let setupTeacherReport;
  let variant=null;
  const answers=Object.create(null);
  let submitted=false,timedUI=null,lastReport=null,annotationAPI=null,submittedReflection='';
@@ -418,6 +437,7 @@
    add('p','small-note',ui.roundingLabel+': '+proposal.displayedPercent+' % → '+proposal.roundedPercent+' %'),
    add('p','small-note',ui.gradeWarning)
   );
+  if(smartPilot)showGradeScale(proposal);
   const normalized=resultsCore.reviewReading(report);
   const tiles=resultsCore.scoreTiles(normalized,{
    points:ui.points,objectivePercent:ui.percentage,
@@ -457,6 +477,7 @@
    const notice=add('p','sf-unavailable','PDF není dostupné: při načtení testu se nepodařilo připravit originální logo školy. Použij úplnou textovou kopii nebo CSV.');
    notice.lang='cs';notice.id='sfPdfUnavailable';$('exportStatus').before(notice);
   }
+  if(smartPilot)setupTeacherReport();
   $('results').hidden=false;
   $('results').focus({preventScroll:true});
   $('results').scrollIntoView({behavior:'smooth',block:'start'});
@@ -593,12 +614,13 @@
     $('exportStatus').textContent=exportsCopy.error+' '+String(error.message||error);
    }
   });
+  let reportTime;
   const completeReport=()=>{
    if(!lastReport||!variant||!window.LSHPdfReport)throw new Error('PDF report unavailable.');
    const proposal=gradeCore.proposal(lastReport.points,lastReport.maxPoints);
    return {
     skill:'reading',topicId:selected.topic,topic:variant.title,
-    language:selected.lang,level:selected.level,generatedAt:Date.now(),
+    language:selected.lang,level:selected.level,generatedAt:reportTime||Date.now(),
     readingText:variant.paragraphs.join('\n\n'),
     summary:{earned:proposal.earned,max:proposal.max,
      percent:proposal.displayedPercent,roundedPercent:proposal.roundedPercent,
@@ -613,6 +635,55 @@
     security:window.LSHPdfReport.securityFromAttempt(timedUI?.status())
    };
   };
+  let showTextReport;
+  setupTeacherReport=()=>{
+   reportTime=Date.now();
+   const area=$('results').querySelector('.result-export');
+   const actions=area.querySelector('.archive-actions');
+   const labels=reportLabels;
+   area.classList.add('sf-archive');
+   area.prepend(add('h3',null,labels.title),add('p','small-note',labels.note));
+   $('exportPdf').textContent=labels.pdf;
+   $('exportStatus').setAttribute('role','status');
+   const toggle=add('button','action ghost',labels.text);
+   toggle.type='button';toggle.id='sfTextToggle';
+   toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-controls','sfTextPanel');
+   $('exportCopy').before(toggle);
+   const panel=add('div','sf-text-panel');
+   panel.id='sfTextPanel';panel.hidden=true;
+   const text=add('textarea','sf-text-report');
+   text.readOnly=true;text.spellcheck=false;text.lang='cs';
+   text.setAttribute('aria-label','Úplný textový protokol pro učitele');
+   const select=add('button','action ghost',labels.select);
+   select.type='button';
+   select.addEventListener('click',()=>{text.focus();text.select()});
+   panel.append(text,select);
+   actions.after(panel);
+   showTextReport=(open=true)=>{
+    if(open&&!text.value){
+     if(window.LSHPdfReport)text.value=window.LSHPdfReport.fullText(completeReport());
+     else{
+      // The report library itself may be unavailable on a partial page load.
+      const grade=gradeCore.proposal(lastReport.points,lastReport.maxPoints);
+      const lines=[variant.title,selected.lang+' / '+selected.level,
+       'Body: '+grade.earned+' / '+grade.max,'Úspěšnost: '+grade.displayedPercent+' % → '+grade.roundedPercent+' %',
+       'Návrh známky: '+grade.grade,'Nouzový výpis bez záznamu průběhu testu.',...variant.paragraphs];
+      lastReport.details.forEach((item,i)=>lines.push('',(i+1)+'. '+item.prompt,
+       ...variant.questions.find(q=>q.id===item.id).choices,
+       'Odpověď studenta: '+(item.answered?item.selectedAnswer:'Bez odpovědi'),
+       'Správná odpověď: '+item.correctAnswer,(item.correct?'1':'0')+'/1',item.explanation||''));
+      if(submittedReflection)lines.push('Nehodnocená reflexe',submittedReflection);
+      text.value=lines.join('\n');
+     }
+    }
+    panel.hidden=!open;
+    toggle.textContent=open?labels.hide:labels.text;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open)text.focus();
+   };
+   toggle.addEventListener('click',()=>showTextReport(panel.hidden));
+  };
   $('exportPdf').addEventListener('click',async()=>{
    try{
     if(smartPilot){
@@ -622,6 +693,7 @@
     $('exportStatus').textContent=exportsCopy.pdfDone;
    }catch(error){
     $('exportStatus').textContent=exportsCopy.error+' '+String(error.message||error);
+    if(showTextReport)showTextReport();
    }
   });
   $('exportCopy').addEventListener('click',async()=>{
@@ -630,6 +702,7 @@
     $('exportStatus').textContent=exportsCopy.copied;
    }catch(error){
     $('exportStatus').textContent=exportsCopy.error+' '+String(error.message||error);
+    if(showTextReport)showTextReport();
    }
   });
   try{
