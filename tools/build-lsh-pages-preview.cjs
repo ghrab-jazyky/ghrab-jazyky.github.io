@@ -153,7 +153,8 @@ assert.equal(pdfManifest.files.length,96);
 function inputDigest(commit){
  const h=crypto.createHash('sha256');
  for(const filename of referenceInputs){
-  const bytes=pinnedBytes(commit,src+filename);
+  const raw=pinnedBytes(commit,src+filename);
+  const bytes=commit===practiceCommit&&filename==='data/cards.json'?crisis.historicalCards(raw):raw;
   h.update(filename+'\0'+bytes.length+'\0');h.update(bytes);
  }
  return h.digest('hex');
