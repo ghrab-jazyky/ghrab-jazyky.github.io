@@ -79,7 +79,8 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
      const q=e.after.question,f=e.after.feedback,selection=answers[q.id],card=page.locator('#resultDetails .sf-card[data-question-id="'+q.id+'"]');
      assert.equal(await card.count(),1,q.id);assert.equal(await card.locator('.feedback-answer.expected dd').textContent(),q.choices[q.answer]);
      assert.equal(await card.locator('.feedback-answer.submitted dd').textContent(),selection===undefined?'Bez odpovědi':q.choices[selection]);
-     assert.ok((await card.innerText()).includes(f.correctWhy));assert.ok((await card.locator('.sf-tip p').textContent()).includes(selection===undefined?f.unanswered.tip:f.distractors[String(selection)].tip));
+     await card.locator('.sf-solution').click();
+      assert.ok((await card.innerText()).includes(f.correctWhy));assert.ok((await card.locator('.sf-tip p').textContent()).includes(selection===undefined?f.unanswered.tip:f.distractors[String(selection)].tip));
      assert.deepEqual(await card.locator('.sf-quote p').allTextContents(),f.evidence.map(e=>e.text));
     }
     await page.locator('#sfDone').click();assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'DONE');

@@ -109,6 +109,25 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
      questions[1].choices[questions[1].answer]);
     for(const c of [cards.nth(0),cards.nth(1)]){
      if(smart){
+      const toggle=c.locator('.sf-solution');
+      const expected=c.locator('.feedback-answer.expected');
+      const original=await c.locator('.submitted dd').textContent();
+      const score=await page.locator('#scoreSummary').textContent();
+      assert.equal(await c.locator('.submitted').isVisible(),true);
+      assert.equal(await expected.isVisible(),false);
+      assert.equal(await c.locator('.sf-analysis').isVisible(),false);
+      assert.equal(await c.locator('button').count(),1);
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      assert.equal(await expected.isVisible(),true);
+      assert.equal(await c.locator('.sf-analysis').isVisible(),true);
+      await toggle.press('Enter');
+      assert.equal(await expected.isVisible(),false);
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      await toggle.click();
+      assert.equal(await c.locator('.submitted dd').textContent(),original);
+      assert.equal(await page.locator('#scoreSummary').textContent(),score);
+      assert.equal(await page.locator('#questionList input:enabled').count(),0);
       assert.equal(await c.locator('.sf-evidence').count(),1);
       assert.equal(await c.locator('.sf-tip').count(),1);
       assert.ok((await c.locator('.sf-part').filter({hasText:'Proč je to správně'}).textContent()).trim().length>30);

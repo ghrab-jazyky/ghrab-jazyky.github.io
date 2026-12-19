@@ -120,7 +120,15 @@ fieldset.question .choice>span{min-width:0;overflow-wrap:anywhere}
 .sf-skill{font-weight:700}
 .sf-state{margin-left:auto;color:var(--wrong);font-weight:800}
 .sf-prompt{margin:0 0 14px;font-size:clamp(1rem,1.8vw,1.24rem);line-height:1.45}
-.sf-card .feedback-compare{margin:12px 0 20px}
+.sf-card .feedback-compare{margin:12px 0}
+.sf-card .feedback-compare.sf-folded{grid-template-columns:minmax(0,1fr)}
+.sf-card .sf-solution{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;max-width:100%;padding:10px 14px;border:1px solid var(--accent);border-radius:9px;color:var(--accent);background:var(--field);font-size:.9rem;font-weight:800;line-height:1.45;white-space:normal;text-align:center}
+.sf-card .sf-solution:hover,.sf-card .sf-solution[aria-expanded=true]{background:var(--panel2)}
+.sf-card .sf-solution:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.sf-card .sf-solution::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:4px}
+.sf-card .sf-solution[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 0 0}
+.sf-card .sf-analysis{margin-top:16px;border-top:1px solid var(--line)}
+@media(max-width:580px){.sf-card .sf-solution{width:100%}}
 .sf-card .feedback-answer{min-width:0}
 .sf-part,.sf-evidence,.sf-tip{margin:16px 0 0}
 .sf-part h4,.sf-evidence h4,.sf-tip h4{margin:0 0 5px;font-size:.92rem;line-height:1.4}

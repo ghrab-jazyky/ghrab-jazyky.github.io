@@ -367,21 +367,33 @@
       const cell=node('div','feedback-answer '+kind);
       cell.append(node('dt',null,label),node('dd',null,value,lang));pair.append(cell);
      }
-     box.append(pair);
-     if(!item.answered)sectionText(box,'Bez odpovědi','Tuhle otázku jsi nechal bez odpovědi.');
+     const expected=pair.querySelector('.expected');
+     const analysis=node('div','sf-analysis');
+     analysis.id='sfAnalysis-'+qIndex;
+     expected.id='sfExpected-'+qIndex;
+     const toggle=btn('sfSolution-'+qIndex,'','sf-solution',()=>setExpanded(analysis.hidden));
+     toggle.setAttribute('aria-controls',expected.id+' '+analysis.id);
+     function setExpanded(open){
+      expected.hidden=analysis.hidden=!open;
+      pair.classList.toggle('sf-folded',!open);
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.textContent=open?'Skrýt řešení a rozbor':'Zobrazit řešení a podrobný rozbor';
+     }
+     setExpanded(false);
+     box.append(pair,toggle,analysis);
      const f=premium?resolved[index]:null;
      if(f){
-      if(f.status==='wrong')sectionText(box,'Proč tvoje odpověď nesedí',f.whyWrong);
-      sectionText(box,'Proč je to správně',f.correctWhy);
+      if(f.status==='wrong')sectionText(analysis,'Proč tvoje odpověď nesedí',f.whyWrong);
+      sectionText(analysis,'Proč je to správně',f.correctWhy);
       const evidence=node('section','sf-evidence');evidence.append(node('h4',null,'Opora v textu'));
       for(const e of f.evidence){
        const quote=node('blockquote','sf-quote');
        quote.append(node('span','sf-quote-label','Odstavec '+(e.p+1)),node('p',null,e.text,selected.lang));evidence.append(quote);
       }
-      box.append(evidence);
-      const tip=node('section','sf-tip');tip.append(node('h4',null,'Tip pro příště'),node('p',null,f.tip));box.append(tip);
+      analysis.append(evidence);
+      const tip=node('section','sf-tip');tip.append(node('h4',null,'Tip pro příště'),node('p',null,f.tip));analysis.append(tip);
      }else{
-      sectionText(box,'Původní vysvětlení',item.explanation||'Prober tuto úlohu s učitelem.',item.explanation?selected.lang:'cs');
+      sectionText(analysis,'Původní vysvětlení',item.explanation||'Prober tuto úlohu s učitelem.',item.explanation?selected.lang:'cs');
      }
      details.append(box);
     });

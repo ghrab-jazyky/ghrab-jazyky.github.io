@@ -113,6 +113,7 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
       assert.equal(await card.locator('.sf-prompt').textContent(),q.q,q.id);
       assert.equal(await card.locator('.feedback-answer.expected dd').textContent(),q.choices[q.answer],q.id);
       assert.equal(await card.locator('.feedback-answer.submitted dd').textContent(),selection===undefined?'Bez odpovědi':q.choices[selection],q.id);
+      await card.locator('.sf-solution').click();
       const content=await card.innerText();
       assert.ok(content.includes(f.correctWhy),q.id+' correct reasoning');
       assert.ok((await card.locator('.sf-tip p').textContent()).includes(selection===undefined?f.unanswered.tip:f.distractors[String(selection)].tip),q.id+' exact tip');
