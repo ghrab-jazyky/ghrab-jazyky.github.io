@@ -1,6 +1,6 @@
 /* F6 / RA09: profile-scoped practice-only progressive feedback. The card owns
  * selection, first-attempt tracking, checking, evidence navigation and storage.
- * This module is a read-only projection of the validated, already loaded bank.
+ * Retry clears one current choice. The validated bank and first attempts stay intact.
  * RA04A: progressive disclosure. The original verdict is the fallback; its
  * duplicate answer/explanation is hidden only when the enhanced panel exists.
  */
@@ -54,6 +54,17 @@ function installPracticeSmartFeedback(core,profile){
   '#questions .sf-practice-quote-label,#questions .sf-practice-note{color:var(--muted);font-size:.75rem;font-weight:650}',
   '#questions .verdict .sf-practice-retry{border:1px solid var(--border);border-radius:8px;text-decoration:none;padding:7px 10px;margin:9px 0 0;font-size:.8rem;min-height:44px}',
   '#questions .sf-practice-retry:hover{border-color:var(--accent)}',
+  '#questions .sf-practice[data-state="wrong"]{container-type:inline-size}#questions .sf-practice-actions{position:relative}',
+  '#questions .sf-practice[data-state="wrong"] .sf-practice-detail{border:0;padding:0;margin:8px 0 0}',
+  '#questions .sf-practice[data-state="wrong"] :is(.sf-practice-retry,summary){box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--accent);border-radius:9px;font-size:.86rem;line-height:1.4;cursor:pointer;list-style:none}',
+  '#questions .sf-practice[data-state="wrong"] summary::-webkit-details-marker{display:none}',
+  '#questions .sf-practice[data-state="wrong"] summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 0 0 12px;flex:none}',
+  '#questions .sf-practice[data-state="wrong"] details[open] summary::after{transform:rotate(225deg);margin-top:3px}',
+  '#questions .sf-practice[data-state="wrong"] .sf-practice-retry{background:var(--accent);color:var(--bg);margin:0}',
+  '#questions .sf-practice[data-state="wrong"] :is(summary,.sf-practice-retry):focus-visible{outline:2px solid var(--text);outline-offset:3px}',
+  '#questions .sf-practice[data-state="wrong"] .sf-practice-detail summary:hover{background:var(--panel2)}',
+  '@container (min-width: 29rem){#questions .sf-practice[data-state="wrong"] .sf-practice-retry{position:absolute;top:0;left:0;width:9rem}#questions .sf-practice[data-state="wrong"] .sf-practice-detail summary{margin-left:9.5rem;width:calc(100% - 9.5rem)}}',
+  '@media screen{#questions .sf-practice[data-state="wrong"]:has(details:not([open]))~.evidence-button{display:none}}',
   '#questions .sf-practice-fallback{display:block;color:var(--muted);margin:7px 0}',
   '@media print{#questions .sf-practice,#questions .sf-practice-fallback{display:none!important}}'
  ].join('\n');
@@ -85,19 +96,47 @@ function installPracticeSmartFeedback(core,profile){
   head.append(element('strong','sf-practice-title','Smart Feedback · strategie'),
    element('span','sf-practice-state',correct?'Správná odpověď':selected===null?'Nezodpovězeno':'Můžeš odpověď opravit'));
   panel.append(head);
-  if(rich.status==='wrong')section(panel,'První krok · zkus to znovu',q.kind==='gap'?(gapRevealed()?'Řešení mezery je nyní v textu. Porovnej svou volbu s řešením a s kontextem.':'Vynechaná věta zůstává skrytá. Porovnej svou volbu s kontextem a zkus to znovu.'):'Tato volba zatím není správná. Než odkryješ řešení, využij strategii a zkus odpovědět znovu.');
+  if(rich.status==='wrong'&&q.kind==='gap')section(panel,'Doplnění věty',gapRevealed()?'Řešení mezery je nyní v textu. Porovnej svou volbu s řešením a s kontextem.':'Vynechaná věta zůstává skrytá. Porovnej svou volbu s kontextem.');
   if(rich.status==='unanswered')section(panel,'První krok · dokonči otázku',q.kind==='gap'?(gapRevealed()?'Odpověď zatím chybí. Řešení mezery je nyní v textu. Porovnej jednotlivé možnosti s kontextem.':'Odpověď zatím chybí. Vynechaná věta zůstává skrytá, dokud ji nedoplníš správně nebo neodkryješ řešení.'):'Odpověď zatím chybí. Využij radu a vrať se k úloze, než odkryješ řešení.');
   if(!correct){
    section(panel,'Strategie pro další pokus',rich.tip,'sf-practice-tip');
-   const retry=element('button','sf-practice-retry','Vrátit se k odpovědím');retry.type='button';
+   const retry=element('button','sf-practice-retry',selected===null?'Vybrat odpověď':'Zkusit znovu');
+   retry.type='button';
+   // An open annotation draft must be protected before repainting the text.
+   if(selected!==null)retry.dataset.gapDisclosure='true';
    retry.addEventListener('click',()=>{
-    const input=card.querySelector('.choices input:checked')||card.querySelector('.choices input');
-    input?.focus(); // Do not change the answer, first attempt or checked state.
+    const first=card.querySelector('.choices input');
+    if(!first||!card.isConnected)return;
+    const choice=card.querySelector('.choices input:checked');
+    if(choice){
+     const attempt=entry();
+     delete attempt.values[q.id];
+     choice.checked=false;
+     if(q.kind==='gap')delete attempt.gapReveal;
+     const repaint=activeEvidence!==null||q.kind==='gap';
+     activeEvidence=null;
+     clearReturn();
+     verdict.hidden=true;
+     save();
+     if(repaint)renderReading();
+     updateProgress();
+     renderResult();
+    }
+    first.focus({preventScroll:true});
+    card.scrollIntoView({block:'center',behavior:'instant'});
+    first.scrollIntoView({block:'nearest',behavior:'instant'});
    });
    panel.append(retry);
   }
   const detail=element('details','sf-practice-detail');
   detail.append(element('summary','',correct?'Proč je to správně · opora v textu':'Zobrazit řešení a podrobný rozbor'));
+  if(rich.status==='wrong'){
+   const summary=detail.querySelector('summary');
+   const label=summary.textContent;
+   detail.addEventListener('toggle',()=>{
+    summary.textContent=detail.open?'Skrýt řešení a rozbor':label;
+   });
+  }
   if(q.kind==='gap'){
    detail.querySelector('summary').dataset.gapDisclosure='true';
    detail.addEventListener('toggle',()=>{if(detail.open&&detail.isConnected)discloseGap(q.id)});
@@ -126,7 +165,11 @@ function installPracticeSmartFeedback(core,profile){
    detail.append(quote);
   }
   if(omitted)detail.append(element('p','sf-practice-note','Část opory je v dosud skryté větě. Zobrazí se po správném doplnění nebo otevření řešení úlohy s mezerou.'));
-  panel.append(detail);
+  if(rich.status==='wrong'){
+   const actions=element('div','sf-practice-actions');
+   actions.append(panel.querySelector('.sf-practice-retry'),detail);
+   panel.append(actions);
+  }else panel.append(detail);
   // The original answer/diagnostic remains available if validation fails.
   // The evidence button is a separate explicit opt-in to source evidence.
   verdict.insertBefore(panel,verdict.querySelector('.evidence-button'));

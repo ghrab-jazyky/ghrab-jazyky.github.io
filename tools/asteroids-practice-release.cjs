@@ -4,4 +4,8 @@ const practice='96207030659b4b4edc676bbbcd9a3e6ff1fa586d8eb655a386f3dd3867888c3f
 const pdfManifest='a736ef0b14b9bb794c47b6ed4d76f8ba8889c86b8fe092f969e3c85a052d7f48';
 const withPractice=text=>text.replace(certified,practice);
 const beforePractice=text=>text.replace(practice,certified);
-module.exports={certified,practice,pdfManifest,withPractice,beforePractice};
+const feedbackFiles=Object.freeze({
+ 'scripts/smart-feedback-practice-runtime.js':'6e9ec255d62012fa776d007438ea0b6d3fc538b2cb05bdead7a1682c6ca956f3',
+ 'self-check/reading/reading-practice-annotations.js':'310ed8a7ed3c8a244e65f42b92ff968e96a2aa2b6563611ae0d07165a29159c4'
+});
+module.exports={feedbackFiles,certified,practice,pdfManifest,withPractice,beforePractice};

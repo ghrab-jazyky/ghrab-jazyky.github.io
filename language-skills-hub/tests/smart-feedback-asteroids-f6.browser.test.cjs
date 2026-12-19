@@ -151,8 +151,15 @@ for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
      }
      const first=await page.locator('#result .first-try').textContent();
      assert.equal(await card(qs[0]).locator('.sf-practice-answer').isVisible(),false,tag+' genuine retry without visible solution');
-     await card(qs[0]).locator('.sf-practice-retry').click();
-     assert.equal(await card(qs[0]).locator('input:checked').evaluate(e=>e===document.activeElement),true,tag+' retry focus');
+     const retry=card(qs[0]).locator('.sf-practice-retry');
+     assert.equal(await retry.innerText(),'Zkusit znovu');
+     assert.equal(await card(qs[0]).locator('.evidence-button').isVisible(),false);
+     await retry.click();
+     assert.equal(await card(qs[0]).locator('input:checked').count(),0,tag+' clear wrong choice');
+     assert.equal(await card(qs[0]).locator('.verdict').isVisible(),false);
+     assert.equal(await card(qs[2]).locator('input:checked').inputValue(),String(qs[2].answer));
+     assert.equal(await card(qs[2]).locator('.sf-practice[data-state="correct"]').isVisible(),true);
+     assert.equal(await card(qs[0]).locator('input').first().evaluate(e=>e===document.activeElement),true,tag+' retry focus');
      await card(qs[0]).locator('input[type="radio"]').nth(qs[0].answer).check();
      await card(qs[0]).locator('.sf-practice').waitFor({state:'detached'});
      await page.locator('#check').click();

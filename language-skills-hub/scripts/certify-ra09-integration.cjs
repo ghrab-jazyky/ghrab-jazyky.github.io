@@ -25,7 +25,13 @@ function historicalBridge(prefix){
  new Function('require','module','exports','__dirname',generator)(require,historical,historical.exports,__dirname);
  return historical.exports.buildBridge(prefix,at(BASE,'self-check/reading/reading-core.js'),at(BASE,'scripts/smart-feedback-practice-runtime.js'));
 }
-function assertCertified(p){assert.equal(read(p),at(AUDIT,p),'live RA09 certified bytes: '+p);}
+function assertCertified(p){
+ const {feedbackFiles}=require('../../tools/asteroids-practice-release.cjs');
+ if(Object.hasOwn(feedbackFiles,p)){
+  assert.equal(at('fe29bd84b352605fab219995f75f4d7ff14db721',p),at(AUDIT,p),'original RA09 feedback: '+p);
+  assert.equal(sha(read(p)),feedbackFiles[p],'practice feedback revision: '+p);
+ }else assert.equal(read(p),at(AUDIT,p),'live RA09 certified bytes: '+p);
+}
 function tree(ref){return new Map(git('ls-tree','-r','-z',ref).toString('utf8').split('\0').filter(Boolean).map(row=>{const tab=row.indexOf('\t');return [row.slice(tab+1),row.slice(0,tab)]}));}
 function verifyTree(){
  git('merge-base','--is-ancestor',MAIN,'HEAD');git('merge-base','--is-ancestor',AUDIT,'HEAD');

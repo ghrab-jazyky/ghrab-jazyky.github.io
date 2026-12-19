@@ -19,7 +19,8 @@ test('F6: exact original bridge prefix, exact bundled validator and no runtime n
  assert.equal(read('self-check/reading/reading-practice-annotations.js'),expected());
  for(const p of ['self-check/reading/reading-practice-annotations.js','scripts/reading-practice-annotations-runtime.js','scripts/smart-feedback-practice-runtime.js','scripts/smart-feedback-practice-bundle.cjs'])integration.assertCertified(p);
  assert.doesNotMatch(runtime,/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts|localStorage|sessionStorage)\b/);
- assert.doesNotMatch(runtime,/\.innerHTML\s*=|\.outerHTML\s*=|\.checked\s*=|\.value\s*=/);
+ assert.equal(runtime.split('choice.checked=false;').length,2,'only retry clears a radio');
+ assert.doesNotMatch(runtime.replace('choice.checked=false;',''),/\.innerHTML\s*=|\.outerHTML\s*=|\.checked\s*=|\.value\s*=/);
 });
 test('F6: historical TEST runtime and live unaffected bank, scoring, annotations, exports and lock bytes unchanged',()=>{
  for(const p of ['cteni/asteroids/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading.css','self-check/reading/index.html','self-check/reading/reading-annotations.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js','self-check/session/session-ui.js','self-check/session/attempt-core.js','self-check/session/tab-guard.js','self-check/session/unlock-gestures.js','printouts/rl-asteroids/manifest-all.json']){
