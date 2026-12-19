@@ -87,6 +87,7 @@ const referenceInputs=[
  'self-check/reading/print-page.html','self-check/reading/print-page.js',
  'self-check/reading/print-page.css','scripts/build-reading-print-pdfs.cjs'
 ];
+const {feedbackFiles}=require('./asteroids-practice-release.cjs');
 const referenceRuntime=[...new Set([...referenceInputs,
  'index.html','assets/hub.js','assets/hub.css',
  'self-check/reading/index.html','self-check/reading/reading.js','self-check/reading/reading.css',
@@ -101,6 +102,8 @@ for(const p of referenceRuntime){
  if(p==='cteni/asteroids/index.html'){
   assert.deepEqual(pinnedBytes(referenceRuntimeCommit,src+p),pinnedBytes(historicalRA09,src+p),'RA09 runtime-era historical card');
   assert.deepEqual(read(src+p),pinnedBytes(practiceCommit,src+p),'Exact Asteroids practice revision');
+ }else if(Object.hasOwn(feedbackFiles,p)){
+  assert.equal(sha(read(src+p)),feedbackFiles[p],'Practice feedback release mismatch: '+p);
  }else{
   const live=p==='data/cards.json'?crisis.historicalCards(read(src+p)):read(src+p);
   const historical=sha(pinnedBytes(referenceRuntimeCommit,src+p));
