@@ -72,7 +72,7 @@ const referenceRuntimeCommit='fcff2f3d92a9bdb1bdb48952d0516013a9fb5499';
 // Practice-only revision. Keep RA10 as the certified PDF source.
 const practiceCommit=execFileSync('git',['log','-1','--format=%H','--',asteroids],{cwd:root,encoding:'utf8'}).trim();
 const practiceHash='96207030659b4b4edc676bbbcd9a3e6ff1fa586d8eb655a386f3dd3867888c3f';
-assert.equal(astBlob,'18e90e752c7bc84da01019665d5df6376a203f73','Asteroids practice blob mismatch');
+assert.equal(astBlob,'18e90e752c7bc84da01019665d5df6376a203f73','RA09 candidate card bytes changed; re-audit before publication');
 assert.equal(sha(ast),practiceHash,'Asteroids practice SHA256 mismatch');
 assert.equal(manifest.contentHashes['rl-asteroids'],practiceHash,'Asteroids catalog hash mismatch');
 assert.doesNotMatch(ast.toString('utf8'),/open-task|openAnswer|openQuestion|openHead|openNote/);
@@ -172,7 +172,7 @@ assert.equal(sha(certifiedManifest),'5d1d3914fe3787d250c2c7cb35e21534d55dc550c25
 const dataLine=b=>b.toString('utf8').match(/^const DATA=.*$/m)[0];
 assert.equal(dataLine(ast),dataLine(pinnedBytes(approvedAuditCommit,asteroids)));
 const practiceDigest=inputDigest(practiceCommit);
-assert.deepEqual(pdfManifest,{...JSON.parse(certifiedManifest),sourceSha256:practiceDigest});
+assert.deepEqual(pdfManifest,{...JSON.parse(certifiedManifest),sourceSha256:practiceDigest},'RA09 PDF provenance or certified record mismatch');
 assert.equal(sha(read(pdfManifestPath)),'a736ef0b14b9bb794c47b6ed4d76f8ba8889c86b8fe092f969e3c85a052d7f48','Practice manifest exact bytes');
 const oldRecords=new Map(JSON.parse(ra09Manifest).files.map(f=>[f.path,f]));
 assert.equal(oldRecords.size,96);

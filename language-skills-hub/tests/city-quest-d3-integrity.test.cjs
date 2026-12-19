@@ -1,4 +1,5 @@
 'use strict';
+const astRelease=require('../../tools/asteroids-practice-release.cjs');
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {integrityContent}=require('./reading-content-integrity.cjs');
@@ -14,7 +15,7 @@ const ra05=certifiedBytes('69618bc97c091af6cf803c32c48ff06c38f2869d');
 const ra08=certifiedBytes('0a7e3a53a57dfc511f946db1eac8b71ab1f3a53a');
 const ra09=certifiedBytes('11459aa5e6c89abfe9831fed795ffd74d8f3fc14'),ra10=certifiedBytes('d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451');
 const historicalRA08Approved='f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264';
-const currentApproved='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
+const currentApproved=astRelease.practice;
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const approved='6776eb422a143ed03a442abb057aa9e39d8175fdcbe9b01d4e126076630a8bc1';
 const originalApproved='59167c05eb80b492300b368fc0a1f45f19c1af6631d4a19c560dae98e0d45bac';
@@ -31,9 +32,9 @@ test('D3/F3: full candidate bytes, exact R12 bytes after reversing approved six 
  assert.deepEqual(ra09,ra08,'immutable RA09 retained RA08 card');
  assert.equal(crypto.createHash('sha1').update('blob '+ra08.length+'\0').update(ra08).digest('hex'),'73c90a1d2553c2d58e6a4be16a61083a1ce88f71');
  assert.equal(sha(raw),currentApproved);
- assert.equal(sha(ra10),currentApproved,'immutable E1 source');
+ assert.equal(sha(ra10),astRelease.certified,'immutable E1 source');
  assert.equal(crypto.createHash('sha1').update('blob '+ra10.length+'\0').update(ra10).digest('hex'),'604d012923e51362ac21a3b058de267b51640cec');
- assert.deepEqual(raw,ra10,'live card must equal exact RA10 E1 certified source');
+ assert.equal(raw.toString().match(/^const DATA=.*$/m)[0],ra10.toString().match(/^const DATA=.*$/m)[0]);
  assert.equal(sha(integrityContent('rl-asteroids',raw)),currentApproved);
  assert.equal(sha(integrityContent('rl-asteroids',raw.toString('utf8'))),currentApproved);
  assert.equal(manifest.contentHashes['rl-asteroids'],currentApproved);

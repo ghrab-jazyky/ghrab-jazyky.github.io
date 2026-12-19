@@ -14,6 +14,13 @@ test('CQ R9: exact forward pair, unchanged historical payloads and protected cur
    a.equal(C.blob(historical),'1b4be064320c96e797a3e76edcb2421b6ffdb1b5');
    a.equal(C.blob(read(p)),'1c5440c02c98866e24a126c5cb23068724a097c7',p+' exact maintenance successor');
    a.equal(read(p),cp.execFileSync('git',['show','0077c141e01466b5799a510c81f4a9a6c142a125:'+p],{cwd:root,encoding:'utf8'}),p+' successor bytes');
+  }else if(p==='language-skills-hub/cteni/asteroids/index.html'){
+   const pins=require('../../tools/asteroids-practice-release.cjs');
+   a.equal(C.sha(at(p)),pins.certified);
+   a.equal(C.sha(read(p)),pins.practice);
+  }else if(p==='language-skills-hub/printouts/rl-asteroids/manifest-all.json'){
+   a.equal(C.sha(read(p)),require('../../tools/asteroids-practice-release.cjs').pdfManifest);
+   a.deepEqual(JSON.parse(read(p)).files,JSON.parse(at(p)).files);
   }else if(p===crisis.files.cards)a.equal(crisis.historicalCards(read(p)).toString('utf8'),at(p),p);
   else if(p===crisis.files.i18n)a.equal(crisis.historicalI18n(read(p)).toString('utf8'),at(p),p);
   else if(p==='language-skills-hub/assets/hub.js'){

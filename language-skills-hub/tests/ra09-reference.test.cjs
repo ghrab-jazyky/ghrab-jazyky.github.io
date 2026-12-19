@@ -1,4 +1,5 @@
 'use strict';
+const astRelease=require('../../tools/asteroids-practice-release.cjs');
 const CQ9=require('./cq-r9-exact-successor.cjs');
 const crisis=require('../../tools/lsh-crisis-release.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -91,7 +92,7 @@ test('RA09 exact RA08 content, 24 variants, 360 questions and 1689 states; all 9
 });
 
 test('RA10 exact 94 reviewed changes, 1689 scoring/feedback states, 48 changed print models',async()=>{
- const actual=read('cteni/asteroids/index.html'),sha256='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
+ const actual=read('cteni/asteroids/index.html'),sha256=astRelease.practice;
  assert.equal(sha(actual),sha256);
  const edits=new Map(require('./ra09-certified-editorial.cjs').expectedEdits('RA10').map(e=>[e.id,e]));
  const next=core.parseReadingData(actual),bank=core.parseSmartFeedback(actual);
