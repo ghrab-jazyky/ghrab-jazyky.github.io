@@ -62,15 +62,16 @@ jobs:
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),path=require('node:path');
           const report=JSON.parse(fs.readFileSync('release-preview/evidence/publication-manifest.json','utf8'));
-          assert.equal(report.asteroids.cardRevision,'RA10-C6-D2-E1');
-          assert.equal(report.asteroids.gitBlob,'604d012923e51362ac21a3b058de267b51640cec');
-          assert.equal(report.asteroids.sha256,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+          assert.equal(report.asteroids.cardRevision,'practice-without-reflection');
+          assert.equal(report.asteroids.gitBlob,'18e90e752c7bc84da01019665d5df6376a203f73');
+          assert.equal(report.asteroids.sha256,'96207030659b4b4edc676bbbcd9a3e6ff1fa586d8eb655a386f3dd3867888c3f');
           assert.equal(report.asteroids.referenceRuntimeCommit,'fcff2f3d92a9bdb1bdb48952d0516013a9fb5499');
           assert.equal(report.asteroids.referenceCertificationRunId,46624732212);
-          assert.equal(report.asteroids.sourceCommit,'d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451');
+          assert.equal(report.asteroids.sourceCommit,require('node:child_process').execFileSync('git',['log','-1','--format=%H','--','language-skills-hub/cteni/asteroids/index.html'],{encoding:'utf8'}).trim());
+          assert.equal(report.asteroids.pdfSourceCommit,'d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451');
           assert.equal(report.asteroids.auditRunId,46708097800);
           assert.equal(report.asteroids.assetSaveRunId,46708877679);
-          assert.equal(report.asteroids.pdfSourceSha256,'24b9b6e24ed9747cb4ce6fdd2e693564b41c2b45d470ae71bc2f5fb23520850f');
+          assert.equal(report.asteroids.pdfSourceSha256,'bcc956b0b013a74ef24caae455a7fe0ace6c4280ea4c2cd87b4b198e4b70d73a');
           assert.equal(report.cardChecks.length,37);assert.equal(report.pdfs,96);
           assert.equal(report.files.length,report.included);
           for(const record of report.files){

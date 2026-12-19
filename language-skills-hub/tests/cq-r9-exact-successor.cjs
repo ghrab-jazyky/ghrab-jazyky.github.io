@@ -1,4 +1,5 @@
 'use strict';
+const astRelease=require('../../tools/asteroids-practice-release.cjs');
 // Exact successor proof shared by historical tests. Immutable ET8/RA10
 // assertions stay on their original bytes; live runtime independently pinned.
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),a=require('node:assert/strict');
@@ -37,9 +38,9 @@ function introVersion(r9Version){
 }
 function currentVersion(r9Version){return clashRelease.successorVersion(introVersion(r9Version));}
 const {cityQuestVersion}=require('../../tools/lsh-city-quest-release.cjs');
-const liveVersion=(r9Version,gamePin=intro.currentSha256.game)=>cityQuestVersion(crisis.contentVersion(crisis
+const liveVersion=(r9Version,gamePin=intro.currentSha256.game)=>astRelease.withPractice(cityQuestVersion(crisis.contentVersion(crisis
  .typographyVersion(crisis.successorVersion(currentVersion(r9Version)).replace(intro.sha256.game,intro.japanHotfix.game))
- .replace(intro.japanHotfix.game,gamePin)));
+ .replace(intro.japanHotfix.game,gamePin))));
 function assertLive(){
  const html=read(game),v=read(version);
  const gamePin=sha(html);

@@ -1,4 +1,5 @@
 'use strict';
+const astRelease=require('../../tools/asteroids-practice-release.cjs');
 const CQLOG=require('./cq-r9-changelog.cjs');
 const CQ9=require('./cq-r9-exact-successor.cjs');
 // ET8 release: immutable runtime identity, all historical mission payloads,
@@ -26,7 +27,7 @@ test('ET8 actual release bytes and exact historical payloads',()=>{
  const expected=ra09.replace(integration.AST,'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
  a.equal(integration.at('d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451','version.json'),expected,'immutable E1 manifest');
  a.equal(manifest,expected,'only the certified Asteroids hash may change');
- a.equal(sha(read('language-skills-hub/cteni/asteroids/index.html')),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+ a.equal(sha(read('language-skills-hub/cteni/asteroids/index.html')),astRelease.practice);
  a.equal(JSON.parse(manifest).contentHashes['cl-christmas-quest'],PIN);
  a.match(html,/data-cq-access="locked"/);a.match(html,/lsh:temporary-test-lock:developer:v1/);
  CQ9.assertLive();

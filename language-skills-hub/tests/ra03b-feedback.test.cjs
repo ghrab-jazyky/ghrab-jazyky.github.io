@@ -1,4 +1,5 @@
 'use strict';
+const astRelease=require('../../tools/asteroids-practice-release.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createHash,webcrypto}=require('node:crypto');
 if(!globalThis.crypto)globalThis.crypto=webcrypto;
@@ -22,7 +23,7 @@ test('RA03B target-language clues occur verbatim and resolve from valid banks',a
  const liveData=core.parseReadingData(live),oldData=core.parseReadingData(source);
  const expected=require('./ra09-certified-editorial.cjs');
  assert.equal(expected.summary.ra10,94);
- assert.equal(createHash('sha256').update(live).digest('hex'),'a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1');
+ assert.equal(createHash('sha256').update(live).digest('hex'),astRelease.practice);
  for(const e of ra.CHANGES){
   for(const [html,data,historical] of [[source,oldData,true],[live,liveData,false]]){
    const v=core.variantFromData(data,e.lang,'B2'),q=v.questions.find(q=>q.id===e.id);

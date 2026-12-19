@@ -204,7 +204,7 @@ function beforeSceneViewVersion(bytes) {
 function assertLive(readFile = read) {
   historicalCards(readFile(files.cards));
   historicalI18n(readFile(files.i18n));
-  const liveManifest = beforeSceneViewVersion(Buffer.from(preContentVersion(preCityQuestVersion(readFile(files.version)))));
+  const liveManifest = beforeSceneViewVersion(Buffer.from(preContentVersion(require('./asteroids-practice-release.cjs').beforePractice(preCityQuestVersion(readFile(files.version))))));
   assert.equal(sha(liveManifest), typographyHotfix.version, 'CL-CRISIS exact typography version successor');
   const preTypography = liveManifest.toString('utf8').replace(typographyHotfix.card, sha256.card);
   assert.equal(sha(preTypography), japanHotfix.version, 'CL-CRISIS exact pre-typography version successor');
