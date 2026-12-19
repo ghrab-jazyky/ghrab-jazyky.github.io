@@ -5,6 +5,8 @@ const pdfManifest='a736ef0b14b9bb794c47b6ed4d76f8ba8889c86b8fe092f969e3c85a052d7
 const withPractice=text=>text.replace(certified,practice);
 const beforePractice=text=>text.replace(practice,certified);
 const feedbackFiles=Object.freeze({
+ 'self-check/reading/reading.css':'95280dbb71258e21c058d2a7a036449c5a2d3d24f594a65a8e2b04218da32406',
+ 'self-check/reading/reading.js':'9f1aae3cf174a7eb0009d375de2c1d180d5edfad292a9d83e6758ed026f1ac02',
  'scripts/smart-feedback-practice-runtime.js':'6e9ec255d62012fa776d007438ea0b6d3fc538b2cb05bdead7a1682c6ca956f3',
  'self-check/reading/reading-practice-annotations.js':'310ed8a7ed3c8a244e65f42b92ff968e96a2aa2b6563611ae0d07165a29159c4'
 });

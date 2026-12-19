@@ -26,7 +26,7 @@ test('F6: historical TEST runtime and live unaffected bank, scoring, annotations
  for(const p of ['cteni/asteroids/index.html','self-check/reading/reading-core.js','self-check/reading/reading.js','self-check/reading/reading.css','self-check/reading/index.html','self-check/reading/reading-annotations.js','self-check/results/pdf-report.js','self-check/results/grade-core.js','self-check/results/export-core.js','self-check/session/session-ui.js','self-check/session/attempt-core.js','self-check/session/tab-guard.js','self-check/session/unlock-gestures.js','printouts/rl-asteroids/manifest-all.json']){
   // RA03B replaces the print corpus; its current exact input hashes,
   // full PDF bytes and reproducibility are checked by the PDF release gate.
-  const superseded=['self-check/reading/reading.js','self-check/reading/index.html','self-check/session/session-ui.js','self-check/session/attempt-core.js','printouts/rl-asteroids/manifest-all.json'];
+  const superseded=['self-check/reading/reading.css','self-check/reading/reading.js','self-check/reading/index.html','self-check/session/session-ui.js','self-check/session/attempt-core.js','printouts/rl-asteroids/manifest-all.json'];
   // RA-02 replacement is covered by the R30 deadline regressions. Unaffected
   // paths still compare byte-for-byte; historical claims keep their original proof.
   const actual=superseded.includes(p)?execFileSync('git',['show','4d8cc333e02c65bcd83d6a5304d6d389eeccf608:language-skills-hub/'+p],{cwd:repo,maxBuffer:6000000}).toString('utf8'):p==='cteni/asteroids/index.html'?ra03a.revertSource(ra03b.revertSource(certifiedSource())):p==='self-check/reading/reading-core.js'?integration.at(integration.BASE,p):read(p);
