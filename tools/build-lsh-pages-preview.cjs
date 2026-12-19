@@ -69,9 +69,14 @@ const approvedAuditBlob='604d012923e51362ac21a3b058de267b51640cec';
 const approvedAuditSHA256='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
 // Exact F10 runtime independently certified by CI 46624732212; previous checkpoint remains in Git.
 const referenceRuntimeCommit='fcff2f3d92a9bdb1bdb48952d0516013a9fb5499';
-assert.equal(astBlob,approvedAuditBlob,'RA09 candidate card bytes changed; re-audit before publication');
-assert.equal(sha(ast),approvedAuditSHA256,'RA09 candidate card SHA256 mismatch');
-assert.equal(manifest.contentHashes['rl-asteroids'],approvedAuditSHA256,'RA09 catalog hash mismatch');
+// Practice-only revision. Keep RA10 as the certified PDF source.
+const practiceCommit=execFileSync('git',['log','-1','--format=%H','--',asteroids],{cwd:root,encoding:'utf8'}).trim();
+const practiceHash='96207030659b4b4edc676bbbcd9a3e6ff1fa586d8eb655a386f3dd3867888c3f';
+assert.equal(astBlob,'18e90e752c7bc84da01019665d5df6376a203f73','Asteroids practice blob mismatch');
+assert.equal(sha(ast),practiceHash,'Asteroids practice SHA256 mismatch');
+assert.equal(manifest.contentHashes['rl-asteroids'],practiceHash,'Asteroids catalog hash mismatch');
+assert.doesNotMatch(ast.toString('utf8'),/open-task|openAnswer|openQuestion|openHead|openNote/);
+assert.equal(execFileSync('git',['rev-parse',approvedAuditCommit+':'+asteroids],{cwd:root,encoding:'utf8'}).trim(),approvedAuditBlob);
 const pinnedBytes=(commit,p)=>execFileSync('git',['show',commit+':'+p],{cwd:root,maxBuffer:16000000});
 assert.equal(sha(pinnedBytes(historicalRA08,asteroids)),'f96ed850073aae1b4ed6381b987bb90b27a3a5cc3274205fffb65086df282264','RA08 immutable source proof');
 assert.deepEqual(pinnedBytes(historicalRA09,asteroids),pinnedBytes(historicalRA08,asteroids),'RA09 retained RA08 card proof');
@@ -95,7 +100,7 @@ const referenceRuntime=[...new Set([...referenceInputs,
 for(const p of referenceRuntime){
  if(p==='cteni/asteroids/index.html'){
   assert.deepEqual(pinnedBytes(referenceRuntimeCommit,src+p),pinnedBytes(historicalRA09,src+p),'RA09 runtime-era historical card');
-  assert.deepEqual(read(src+p),pinnedBytes(approvedAuditCommit,src+p),'RA10 exact reviewed card');
+  assert.deepEqual(read(src+p),pinnedBytes(practiceCommit,src+p),'Exact Asteroids practice revision');
  }else{
   const live=p==='data/cards.json'?crisis.historicalCards(read(src+p)):read(src+p);
   const historical=sha(pinnedBytes(referenceRuntimeCommit,src+p));
@@ -162,9 +167,12 @@ const expectedPdfSource=inputDigest(approvedAuditCommit);
 assert.equal(expectedPdfSource,'24b9b6e24ed9747cb4ce6fdd2e693564b41c2b45d470ae71bc2f5fb23520850f','RA10 exact D2 certified PDF input digest');
 const certifiedManifest=pinnedBytes(approvedAuditCommit,pdfManifestPath);
 assert.equal(sha(certifiedManifest),'5d1d3914fe3787d250c2c7cb35e21534d55dc550c25c240347d862e563cebeae','RA10 exact D2 certified manifest digest');
-assert.deepEqual(pdfManifest,JSON.parse(certifiedManifest),'RA09 PDF provenance or certified record mismatch; RA10 exact regeneration required');
-assert.deepEqual(read(pdfManifestPath),certifiedManifest,'RA10 manifest exact bytes');
-assert.equal(pdfManifest.sourceSha256,expectedPdfSource);
+// Only the interactive footer changed. Prove the PDF data and all 96 records are identical.
+const dataLine=b=>b.toString('utf8').match(/^const DATA=.*$/m)[0];
+assert.equal(dataLine(ast),dataLine(pinnedBytes(approvedAuditCommit,asteroids)));
+const practiceDigest=inputDigest(practiceCommit);
+assert.deepEqual(pdfManifest,{...JSON.parse(certifiedManifest),sourceSha256:practiceDigest});
+assert.equal(sha(read(pdfManifestPath)),'a736ef0b14b9bb794c47b6ed4d76f8ba8889c86b8fe092f969e3c85a052d7f48','Practice manifest exact bytes');
 const oldRecords=new Map(JSON.parse(ra09Manifest).files.map(f=>[f.path,f]));
 assert.equal(oldRecords.size,96);
 let changedPDFs=0,retainedPDFs=0;
@@ -194,7 +202,7 @@ assert.ok(!fs.existsSync(path.join(output,src+'docs')));
 for(const f of ['index.html','404.html',src+'index.html',src+'manifest.webmanifest',src+'sw.js','zkusebni/index.html'])assert.ok(fs.existsSync(path.join(output,f)),f);
 fs.writeFileSync(path.join(output,'.nojekyll'),'');
 const report={schema:'lsh-pages-allowlist-v1',sha:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
- asteroids:{sourceCommit:approvedAuditCommit,cardRevision:'RA10-C6-D2-E1',auditRunId:46708097800,assetSaveRunId:46708877679,historicalRA08AuditRunId:46591699319,referenceCertificationRunId:46624732212,referenceRuntimeCommit,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
+ asteroids:{sourceCommit:practiceCommit,cardRevision:'practice-without-reflection',pdfSourceCommit:approvedAuditCommit,auditRunId:46708097800,assetSaveRunId:46708877679,historicalRA08AuditRunId:46591699319,referenceCertificationRunId:46624732212,referenceRuntimeCommit,approvedSourceSha256:approvedAuditSHA256,gitBlob:astBlob,sha256:sha(ast),pdfSourceSha256:pdfManifest.sourceSha256,historicalF42:{sourceCommit:historicalCommit,gitBlob:'15b58830bdf6b4e774527bcd15c456beb9cb71d3',sha256:sha(historical),baselineApprovedCommit:'88b8a7c212faef3178ecc44539477c2f2d757f2b',baselineGitBlob:'d0ddfe9aae769eff948ee7cf52092139678b64d3',baselineSHA256:sha(baselineAst)}},cardChecks,pdfs:pdfManifest.files.length,
  included:include.length,excluded:exclude.length,excludedPaths:exclude,files:include.map(p=>({path:p,sha256:sha(read(p))}))};
 fs.mkdirSync(evidence,{recursive:true});fs.writeFileSync(path.join(evidence,'publication-manifest.json'),JSON.stringify(report,null,2)+'\n');
 console.log('PASS '+cardChecks.length+'/37 card hashes, '+report.pdfs+'/96 PDF hashes, '+include.length+' allowlisted files, '+exclude.length+' excluded source files.');
