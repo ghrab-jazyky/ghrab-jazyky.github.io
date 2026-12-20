@@ -11,6 +11,7 @@ function installPracticeSmartFeedback(core,profile){
     typeof checked!=='function'||typeof curr!=='function')return;
  const root=document.documentElement;
  const marker=profile.markerId;
+ if(document.getElementById(marker))window.LSHReadingSkillNavigation?.(document.getElementById('skillTabs'),true);
  const nodes=document.querySelectorAll('script[id="'+marker+'"][type="application/json"]');
  const bankHtml=nodes.length===1?'<script type="application/json" id="'+marker+'">'+nodes[0].textContent+'</script>':'';
  const cache=new Map();
@@ -64,7 +65,7 @@ function installPracticeSmartFeedback(core,profile){
   '#questions .sf-practice[data-state="wrong"] :is(summary,.sf-practice-retry):focus-visible{outline:2px solid var(--text);outline-offset:3px}',
   '#questions .sf-practice[data-state="wrong"] .sf-practice-detail summary:hover{background:var(--panel2)}',
   '@container (min-width: 29rem){#questions .sf-practice[data-state="wrong"] .sf-practice-retry{position:absolute;top:0;left:0;width:9rem}#questions .sf-practice[data-state="wrong"] .sf-practice-detail summary{margin-left:9.5rem;width:calc(100% - 9.5rem)}}',
-  '@media screen{#questions .sf-practice[data-state="wrong"]:has(details:not([open]))~.evidence-button{display:none}}',
+  '@media screen{#questions .sf-practice[data-state="wrong"][data-solution="closed"]~.evidence-button{display:none}}',
   '#questions .sf-practice-fallback{display:block;color:var(--muted);margin:7px 0}',
   '@media print{#questions .sf-practice,#questions .sf-practice-fallback{display:none!important}}'
  ].join('\n');
@@ -133,9 +134,12 @@ function installPracticeSmartFeedback(core,profile){
   if(rich.status==='wrong'){
    const summary=detail.querySelector('summary');
    const label=summary.textContent;
-   detail.addEventListener('toggle',()=>{
+   panel.dataset.solution='closed';
+   // Native toggle events can arrive after the next paint. Mirror open before it.
+   new MutationObserver(()=>{
+    panel.dataset.solution=detail.open?'open':'closed';
     summary.textContent=detail.open?'Skrýt řešení a rozbor':label;
-   });
+   }).observe(detail,{attributes:true,attributeFilter:['open']});
   }
   if(q.kind==='gap'){
    detail.querySelector('summary').dataset.gapDisclosure='true';

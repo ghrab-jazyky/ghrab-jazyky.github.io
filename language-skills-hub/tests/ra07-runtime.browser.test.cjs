@@ -68,7 +68,13 @@ test('RA07 '+name+' F08 explicit verdict state, retry, variant switch and fallba
   const legacy=await verdict.locator(':scope > strong,:scope > div,:scope > .reason,:scope > .gap-legacy-solution').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).display));
   assert.ok(legacy.length>0&&legacy.every(x=>x==='none'),'legacy solution hidden');
   assert.equal(await panel.locator('.sf-practice-answer').isVisible(),false);
+  const evidence=verdict.locator('.evidence-button');
+  assert.equal(await evidence.count(),1);
+  assert.equal(await evidence.isVisible(),false);
   await panel.locator('summary').click();await panel.locator('.sf-practice-answer').waitFor();
+  await evidence.waitFor();
+  await panel.locator('summary').click();await evidence.waitFor({state:'hidden'});
+  await panel.locator('summary').click();await evidence.waitFor();
   assert.equal(await panel.locator('.sf-practice-answer p').textContent(),q.choices[q.answer]);
   await card.locator('input').nth(q.answer).check();await page.locator('#check').click();await card.locator('.sf-practice[data-state="correct"]').waitFor();
   assert.equal(await verdict.getAttribute('data-sf-practice-ready'),'1');
@@ -90,6 +96,7 @@ test('RA07 '+name+' F08 explicit verdict state, retry, variant switch and fallba
  await verdict.locator('.sf-practice-fallback').waitFor();
  assert.equal(await verdict.getAttribute('data-sf-practice-ready'),null);assert.equal(await verdict.locator('.sf-practice').count(),0);
  assert.equal(await verdict.locator(':scope > strong').first().isVisible(),true);
+ assert.equal(await verdict.locator('.evidence-button').isVisible(),true);
  assert.deepEqual(errors,[]);
 }));
 test('RA07 '+name+' F09 manifest refresh, pending state, late response isolation and failure fallback',{timeout:120000},()=>use(async context=>{

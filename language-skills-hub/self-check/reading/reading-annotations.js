@@ -898,13 +898,9 @@
 })(typeof globalThis!=='undefined'?globalThis:this);
 
 /* Asteroids touch navigation in the shared reading UI. */
-(() => {
-  if (typeof document === 'undefined' || !document.getElementById) return;
-  const practice = document.getElementById('skillTabs');
-  if (practice && !document.getElementById('lsh-smart-feedback-asteroids-v1')) return;
-  if (!practice && !document.getElementById('readingSkillTabs')) return;
-  if (!practice && (new URLSearchParams(location.search).get('topic') || 'rl-asteroids') !== 'rl-asteroids') return;
-  const tabs = practice || document.getElementById('readingSkillTabs');
+// Call only from the registered practice or test profile, never from URL parameters.
+if (typeof window !== 'undefined') window.LSHReadingSkillNavigation = function(tabs, practice) {
+  if (!tabs || tabs.parentElement.classList.contains('asteroid-navigation')) return;
   document.body.classList.add(practice ? 'asteroid-practice' : 'asteroid-test');
   const labels = {
     en: ['Scroll skills left', 'Scroll skills right'],
@@ -949,7 +945,12 @@
     updateEdges();
   }
   tabs.addEventListener('scroll', updateEdges, {passive: true});
-  new ResizeObserver(layout).observe(row);
-  new MutationObserver(layout).observe(tabs, {childList: true, attributes: true, attributeFilter: ['hidden']});
+  // The test starts hidden, including when waiting for a timed attempt.
+  // Observe its visibility directly. The row changes size when we show arrows.
+  const changes = new MutationObserver(layout);
+  changes.observe(tabs, {childList: true, attributes: true, attributeFilter: ['hidden']});
+  const workspace = tabs.closest('#workspace');
+  if (workspace) changes.observe(workspace, {attributes: true, attributeFilter: ['hidden']});
+  window.addEventListener('resize', layout);
   layout();
-})();
+};

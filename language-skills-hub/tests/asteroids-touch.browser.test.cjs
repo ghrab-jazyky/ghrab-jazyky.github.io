@@ -49,3 +49,27 @@ for (const practice of [true, false]) {
     }
   });
 }
+
+test('Legacy reading cards keep their practice and result controls isolated', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+  page.on('dialog', dialog => dialog.accept());
+  const catalog = require('../data/cards.json').entries;
+  const legacy = require('../scripts/reading-profiles.json').filter(row => row.mode === 'legacy');
+  for (const {topicId} of legacy) {
+    const entry = catalog.find(e => e.id === topicId);
+    await page.goto(root + entry.relative + '?lang=de&level=B1');
+    await page.locator('#openAnswer').waitFor();
+    assert.equal(await page.locator('.choice input:checked').count(), 0, topicId);
+    await page.locator('.choice').first().tap();
+    await page.reload();
+    await page.locator('.choice input:checked').first().waitFor({state: 'attached'});
+    assert.equal(await page.locator('.asteroid-navigation, .sf-practice').count(), 0, topicId);
+    await page.goto(root + 'self-check/reading/index.html?topic=' + topicId + '&lang=de&level=B1');
+    await page.locator('#submitButton').tap();
+    await page.locator('.grade-number').waitFor();
+    assert.ok(await page.locator('.review.wrong').count() > 0, topicId);
+    assert.equal(await page.locator('.asteroid-navigation, #sfAccept, #sfTextToggle').count(), 0, topicId);
+  }
+});
