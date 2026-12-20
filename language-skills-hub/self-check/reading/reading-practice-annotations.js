@@ -577,10 +577,11 @@ function installPracticeSmartFeedback(core,profile){
    const summary=detail.querySelector('summary');
    const label=summary.textContent;
    panel.dataset.solution='closed';
-   detail.addEventListener('toggle',()=>{
+   // Native toggle events can arrive after the next paint. Mirror open before it.
+   new MutationObserver(()=>{
     panel.dataset.solution=detail.open?'open':'closed';
     summary.textContent=detail.open?'Skrýt řešení a rozbor':label;
-   });
+   }).observe(detail,{attributes:true,attributeFilter:['open']});
   }
   if(q.kind==='gap'){
    detail.querySelector('summary').dataset.gapDisclosure='true';
