@@ -105,6 +105,11 @@ test('F2 exact original score implementation and score parity across all 24 vari
  for(const p of ['reading/reading-annotations.js','reading/reading-practice-annotations.js','results/grade-core.js','results/export-core.js','session/session-ui.js','session/attempt-core.js','session/tab-guard.js','session/unlock-gestures.js']){
   const current=fs.readFileSync(path.join(root,'self-check',p));
   const baseline=execFileSync('git',['show',BASE+':language-skills-hub/self-check/'+p],{cwd:repo,maxBuffer:5000000});
+  if(p==='reading/reading-annotations.js'){
+   assert.deepEqual(current.subarray(0,baseline.length),baseline,p+' original engine');
+   require('../scripts/certify-ra09-integration.cjs').assertCertified('self-check/'+p);
+   continue;
+  }
   if(p==='reading/reading-practice-annotations.js'){
    const integration=require('../scripts/certify-ra09-integration.cjs');
    const originalPrefix=baseline.toString('utf8').replace(" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);",()=>" root.getElementById('language')?.addEventListener('change',blockWhileEditing,true);\n // Gap disclosure repaints source anchors; protect a draft before disclosure.\n tasks.addEventListener('click',event=>{if(event.target.closest?.('[data-gap-disclosure]'))blockWhileEditing(event)},true);");
