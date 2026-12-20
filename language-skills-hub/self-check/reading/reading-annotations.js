@@ -945,7 +945,16 @@ if (typeof window !== 'undefined') window.LSHReadingSkillNavigation = function(t
     updateEdges();
   }
   tabs.addEventListener('scroll', updateEdges, {passive: true});
-  if (typeof ResizeObserver === 'function') new ResizeObserver(layout).observe(row);
+  // Showing the arrows can resize the row. Write only after resize delivery.
+  if (typeof ResizeObserver === 'function') {
+    let lastWidth;
+    new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      if (width > 0) requestAnimationFrame(layout);
+    }).observe(row);
+  }
   else window.addEventListener('resize', layout);
   new MutationObserver(layout).observe(tabs, {childList: true, attributes: true, attributeFilter: ['hidden']});
   layout();

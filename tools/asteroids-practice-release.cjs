@@ -6,7 +6,7 @@ const withPractice=text=>text.replace(certified,practice);
 const beforePractice=text=>text.replace(practice,certified);
 const feedbackFiles=Object.freeze({
  'self-check/reading/reading-annotations.css':'c13b1e2bba503368ab6f793bf3a8de38fe1b6c371af5874fe804626dd2740673',
- 'self-check/reading/reading-annotations.js':'102b7cacaaf636c9a85b7319d66970487d4adcc0aac0853b8475e3e153f1fd14',
+ 'self-check/reading/reading-annotations.js':'3f6d9b1efa226b41e8a23802076ff037db96bb1ba9f861762955da1a9c6d16ed',
  'self-check/reading/reading.css':'a8f9f888389c18ff05cfcc02c0d1e42a91d7633fb6a313e43d58401993faf304',
  'self-check/reading/reading.js':'1114508281faea18bdfd2a6deed05d79bbb37b7d8f7217722916398ee000fd75',
  'scripts/smart-feedback-practice-runtime.js':'e93eb604887e8dbadf38352bbfa28f82915766f95e24fbe01cdfd00448134406',
