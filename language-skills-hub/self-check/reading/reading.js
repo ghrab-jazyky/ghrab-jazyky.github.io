@@ -721,6 +721,7 @@
    // Scope is derived from the validated catalog entry and canonical variant.
    const profile=core.referenceProfileForCatalog(entry);
    smartPilot=profile!==null;
+   if(profile)window.LSHReadingSkillNavigation?.($('readingSkillTabs'),false);
    if(smartPilot){
     const [prepared,validated]=await Promise.all([
      Promise.resolve().then(()=>window.LSHPdfReport?.prepareLocalLogo(document,5000)).catch(()=>false),

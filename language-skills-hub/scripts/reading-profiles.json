@@ -1,0 +1,16 @@
+[
+  {
+    "topicId": "rl-asteroids",
+    "practiceTopicId": "asteroids-planetary-defence",
+    "mode": "reference",
+    "catalog": {
+      "titleCaseActions": true,
+      "rehearsalVersion": "rl-lock-rehearsal-20261120-9",
+      "pdfDownloadStem": "Reading-Lab-Asteroids"
+    }
+  },
+  {"topicId": "rl-can-mistakes", "practiceTopicId": "can-mistakes-help-us-learn", "mode": "legacy"},
+  {"topicId": "rl-plastic-ocean", "practiceTopicId": "plastic-ocean-and-our-choices", "mode": "legacy"},
+  {"topicId": "rl-email-friend", "practiceTopicId": "an-email-from-a-friend", "mode": "legacy"},
+  {"topicId": "rl-instant-messages", "practiceTopicId": "instant-messages", "mode": "legacy"}
+]
