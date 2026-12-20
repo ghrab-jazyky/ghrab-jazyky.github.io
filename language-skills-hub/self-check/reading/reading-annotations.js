@@ -945,17 +945,12 @@ if (typeof window !== 'undefined') window.LSHReadingSkillNavigation = function(t
     updateEdges();
   }
   tabs.addEventListener('scroll', updateEdges, {passive: true});
-  // Showing the arrows can resize the row. Write only after resize delivery.
-  if (typeof ResizeObserver === 'function') {
-    let lastWidth;
-    new ResizeObserver(([entry]) => {
-      const width = entry.contentRect.width;
-      if (width === lastWidth) return;
-      lastWidth = width;
-      if (width > 0) requestAnimationFrame(layout);
-    }).observe(row);
-  }
-  else window.addEventListener('resize', layout);
-  new MutationObserver(layout).observe(tabs, {childList: true, attributes: true, attributeFilter: ['hidden']});
+  // The test starts hidden, including when waiting for a timed attempt.
+  // Observe its visibility directly. The row changes size when we show arrows.
+  const changes = new MutationObserver(layout);
+  changes.observe(tabs, {childList: true, attributes: true, attributeFilter: ['hidden']});
+  const workspace = tabs.closest('#workspace');
+  if (workspace) changes.observe(workspace, {attributes: true, attributeFilter: ['hidden']});
+  window.addEventListener('resize', layout);
   layout();
 };
