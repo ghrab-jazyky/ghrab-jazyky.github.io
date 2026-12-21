@@ -1,7 +1,7 @@
 'use strict';
 const certified='a4b30257375b85f861fc2ed3de017f4b7c36a9408c448a81f3d3529f53de08c1';
 const practice='96207030659b4b4edc676bbbcd9a3e6ff1fa586d8eb655a386f3dd3867888c3f';
-const pdfManifest='a736ef0b14b9bb794c47b6ed4d76f8ba8889c86b8fe092f969e3c85a052d7f48';
+const pdfManifest='3bc37490907e825c9370045261b3585d510cf864b522d5d25a7b4b90deb89c74';
 const previousMistakes='4b2ad4d8a43047259cc45e0efe9351e989c731eadb7ee7c1a15084eb246a2be3';
 const mistakes='a0c8d4f131d8f3a17a61d890d3640254b8cfa3e314b2aa42c9a066c2f828c635';
 const withPractice=text=>text.replace(certified,practice).replace(previousMistakes,mistakes);
