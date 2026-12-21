@@ -20,7 +20,7 @@ test('RA09 registered scope, existing keys, no automatic onboarding',()=>{
  assert.equal(core.practiceReferenceProfile('asteroids-planetary-defence'),p);
  const catalog=JSON.parse(read('data/cards.json'));
  for(const entry of catalog.entries){
-  assert.equal(!!core.referenceProfileForCatalog(entry),entry.id==='rl-asteroids');
+  assert.equal(!!core.referenceProfileForCatalog(entry),['rl-asteroids','rl-can-mistakes'].includes(entry.id));
  }
  const entry=core.readingEntry(catalog,'rl-asteroids');
  for(const patch of [{languages:['en']},{levels:['B2']},{skill:'poslech'},{languages:['en','en','de','fr']}])

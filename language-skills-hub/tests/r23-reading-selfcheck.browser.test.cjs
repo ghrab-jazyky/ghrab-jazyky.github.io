@@ -7,6 +7,7 @@ const {chromium,webkit}=require('playwright');
 const root='http://127.0.0.1:8765/language-skills-hub/self-check/reading/index.html';
 const cases=[
  {name:'Reading EN/B2 Asteroids, desktop',topic:'rl-asteroids',lang:'en',level:'B2',width:1280,height:900,count:18},
+ {name:'Reading ES/B1 Plastic, mobile',correctFirst:true,topic:'rl-plastic-ocean',lang:'es',level:'B1',width:390,height:844,count:12},
  {name:'Reading ES/B1 Mistakes, mobile',topic:'rl-can-mistakes',lang:'es',level:'B1',width:390,height:844,count:12}
 ];
 
@@ -50,7 +51,7 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
     assert.notEqual(await page.evaluate(()=>document.documentElement.dataset.theme),meta.theme);
     await page.locator('#submitButton').click();
     await page.waitForSelector('#results:not([hidden])');
-    if(item.topic==='rl-asteroids'){
+    if(['rl-asteroids','rl-can-mistakes'].includes(item.topic)){
      const details=page.locator('#resultDetails');
      assert.equal(await details.getAttribute('data-sf-phase'),'SUMMARY');
      assert.equal(await details.locator('article').count(),0,'No detailed answers before student opt-in');
@@ -60,7 +61,7 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
      await page.locator('#sfAccept').click();
      assert.equal(await details.getAttribute('data-sf-phase'),'FEEDBACK');
     }
-    assert.equal(await page.locator('#resultDetails .review').count(),item.count);
+    assert.equal(await page.locator('#resultDetails .review').count(),item.count-(item.correctFirst?1:0));
     assert.equal(await page.locator('#submitButton').isDisabled(),true);
     assert.equal(await page.locator('fieldset.question input:not([disabled])').count(),0);
     assert.equal(posts.length,0,'Unexpected attempt upload/network write: '+posts);

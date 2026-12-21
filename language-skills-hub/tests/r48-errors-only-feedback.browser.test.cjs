@@ -64,8 +64,9 @@ async function checkLayout(page){
 }
 for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
  for(const spec of [{topic:'rl-asteroids',lang:'en',level:'B1'},
+  {topic:'rl-plastic-ocean',lang:'es',level:'B2'},
   {topic:'rl-can-mistakes',lang:'es',level:'B2'}]){
-  test('R48 '+name+' Reading '+spec.lang+'/'+spec.level+
+  test('R48 '+name+' Reading '+spec.topic+' '+spec.lang+'/'+spec.level+
     ': show one wrong and one blank answer; archive all questions',{timeout:150000},async()=>{
    const browser=await engine.launch({headless:true});
    try{
@@ -91,7 +92,7 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
     }
     await page.locator('#submitButton').click();
     await page.locator('#results:not([hidden])').waitFor();
-    const smart=spec.topic==='rl-asteroids';
+    const smart=['rl-asteroids','rl-can-mistakes'].includes(spec.topic);
     if(smart){
      assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'SUMMARY');
      assert.equal(await page.locator('#resultDetails article.review').count(),0);

@@ -5,15 +5,15 @@ const {chromium} = require('playwright');
 
 // Serve the repository root on port 8765 or set LSH_ORIGIN.
 const root = (process.env.LSH_ORIGIN || 'http://127.0.0.1:8765') + '/language-skills-hub/';
-for (const practice of [true, false]) {
-  test('Asteroids touch navigation in ' + (practice ? 'practice' : 'test'), async t => {
+for (const slug of ['asteroids','can-mistakes']) for (const practice of [true, false]) {
+  test(slug + ' touch navigation in ' + (practice ? 'practice' : 'test'), async t => {
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
     t.after(() => browser.close());
     const page = await browser.newPage({
       viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, reducedMotion: 'reduce'
     });
-    await page.goto(root + (practice ? 'cteni/asteroids/' :
-      'self-check/reading/index.html?topic=rl-asteroids&lang=de&level=C2'));
+    await page.goto(root + (practice ? 'cteni/'+slug+'/' :
+      'self-check/reading/index.html?topic=rl-'+slug+'&lang=de&level=C2'));
     if (practice) {
       await page.selectOption('#language', 'de');
       await page.locator('[data-level=C2]').tap();

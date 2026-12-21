@@ -59,15 +59,18 @@ test('R44: five cards, 120 variants, 1800 unchanged questions and all 391 exact 
 test('R44: all five practice cards have exactly one return route with language labels',()=>{
  const script=read('assets/lsh/reading-return.js');
  const css=read('assets/lsh/reading-return.css');
- const ast=read('cteni/asteroids/index.html');
- assert.match(ast,/id="backToQuestion"/);
- assert.match(ast,/Reading Lab navigation v2\.3/);
- assert.match(ast,/returnMode==='locate'/);
- assert.match(ast,/returnMode==='evidence'/);
+ const enhanced=['rl-asteroids','rl-can-mistakes'];
+ for(const entry of cards.filter(x=>enhanced.includes(x.id))){
+  const html=read(entry.relative);
+  assert.equal(html.split('id="backToQuestion"').length-1,1,entry.id);
+  assert.match(html,entry.id==='rl-asteroids'?/Reading Lab navigation v2\.3/:/Reading Lab navigation v4\.3/);
+  assert.match(html,/returnMode==='locate'/);
+  assert.match(html,/returnMode==='evidence'/);
+  assert.doesNotMatch(html,/reading-return\.js/);
+ }
  assert.match(script,/const allowLocate=/);
  assert.match(script,/checkedEvidence/);
- assert.doesNotMatch(ast,/reading-return\.js/);
- for(const entry of cards.filter(x=>x.id!=='rl-asteroids')){
+ for(const entry of cards.filter(x=>!enhanced.includes(x.id))){
   const s=read(entry.relative);
   assert.match(s,/href="\.\.\/\.\.\/assets\/lsh\/reading-return\.css"/,entry.id);
   assert.match(s,/src="\.\.\/\.\.\/assets\/lsh\/reading-return\.js"/,entry.id);

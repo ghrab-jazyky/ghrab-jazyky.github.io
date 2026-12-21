@@ -11,6 +11,12 @@ Značka v Gitu `reading-asteroids-reference-v1` zachycuje pracovní referenční
 - Při nedostatku místa jsou dostupné šipky a posun prstem. V obou režimech ověřit změnu orientace s rozpracovanou odpovědí. Kontrolovat 44 px u tlačítek navigace a zpětné vazby.
 - Přesné kontrolní součty zdroje, manifestu PDF a vydaných souborů rozhraní jsou v `tools/asteroids-practice-release.cjs` v kořeni repozitáře. Původní certifikovaný zdroj tiskových materiálů zůstává zachovaný.
 
+## Pilotní převod Can Mistakes Help Us Learn?
+
+Profil `rl-can-mistakes` používá klíč `can-mistakes-help-us-learn`. Procvičování nadále čte odpovědi v relaci pod verzí `v4.3`. Při načtení se odpovědi nemažou. Test `tests/reading-mistakes.test.cjs` ověřuje původní data a slovník a prochází 24 variant se 360 otázkami, 960 chybnými volbami a 360 možnostmi vynechat otázku. Celkem ověřuje 1 680 stavů.
+
+Při revizi českých vysvětlení porovnávat konkrétní znění otázky a citaci v daném jazyce. Otázky na stejné pozici se mezi jazyky liší. PDF s výsledkem vytváří aplikace po odevzdání testu. Předem připravené pracovní listy Asteroidů mají vlastní nastavení v katalogu.
+
 ## Jak připravit další téma
 
 1. Soubor `scripts/reading-profiles.json` mapuje ID katalogu na TOPIC_ID procvičování. Režim `legacy` zachovává stávající funkce. Režim `reference` zapíná profil procvičování a testu včetně navigace. Volitelné pole `catalog` řídí odděleně nabídku učitelských funkcí a tiskových PDF. Rozsah jazyků, úrovně a cesta jsou v `data/cards.json`.
@@ -24,7 +30,7 @@ Následující příkazy se spouštějí v adresáři `language-skills-hub` s No
 
 ```sh
 node scripts/reading-profiles.cjs --check
-node --test tests/reading-profiles.test.cjs tests/ra09-reference.test.cjs tests/smart-feedback-asteroids-f6.test.cjs
+node --test tests/reading-mistakes.test.cjs tests/reading-profiles.test.cjs tests/ra09-reference.test.cjs tests/smart-feedback-asteroids-f6.test.cjs
 ```
 
 Pro prohlížečové testy musí webový server na 127.0.0.1 portu 8765 obsluhovat kořen repozitáře a Playwright musí mít k dispozici Chromium a WebKit.
