@@ -17,12 +17,17 @@ Profil `rl-can-mistakes` používá klíč `can-mistakes-help-us-learn`. Procvi�
 
 Při revizi českých vysvětlení porovnávat konkrétní znění otázky a citaci v daném jazyce. Otázky na stejné pozici se mezi jazyky liší. PDF s výsledkem vytváří aplikace po odevzdání testu. Předem připravené pracovní listy Asteroidů mají vlastní nastavení v katalogu.
 
+## Plastic in Our World
+
+Profil `rl-plastic-ocean` zachovává klíč `plastic-ocean-and-our-choices` a verzi odpovědí `v2`. Všech 24 variant obsahuje celkem 360 úloh a 1 038 chybných možností. Spolu s vynechanými odpověďmi jde o 1 758 stavů. Například v A1 se německý text odehrává u jezera a ostatní u moře. U vyšších úrovní se mezi jazyky liší i počet odstavců.
+
 ## Jak připravit další téma
 
 1. Soubor `scripts/reading-profiles.json` mapuje ID katalogu na TOPIC_ID procvičování. Režim `legacy` zachovává stávající funkce. Režim `reference` zapíná profil procvičování a testu včetně navigace. Volitelné pole `catalog` řídí odděleně nabídku učitelských funkcí a tiskových PDF. Rozsah jazyků, úrovně a cesta jsou v `data/cards.json`.
 2. Připravit HTML karty, napojení sdílených skriptů, ovládací prvky, zdroje důkazů a vlastní sadu vysvětlení. U každé možnosti zkontrolovat význam nápovědy. Samotné přepnutí režimu tento obsah nevytvoří.
 3. Po doplnění profilu spustit generátor s `--write`. Ověří zdroj a vytvoří registr v jádře i katalogu a odpovídající offline balíčky. Přímé úpravy generovaných částí se při příštím sestavení přepíšou.
 4. V testech doplnit očekávaný seznam schválených témat a ponechat kontrolu dosud nepřevedených karet. Porovnat rozdíly proti značce v1, prověřit bodování, obsah a izolaci odpovědí. Změny kontrolních součtů pro vydání vyžadují kontrolu skutečných rozdílů.
+5. Registr je součástí `reading-core.js`, jednoho z devíti vstupů do kontrolního součtu tiskových materiálů. Pokud se mění jen registr, ověřit původní záznamy všech 96 PDF a přepočítat `sourceSha256` podle `scripts/verify-reading-print-assets.cjs`. Ověřit shodu také s kontrolou inventáře v `lsh-pages-publication-preflight.yml`.
 
 ## Ověření
 
