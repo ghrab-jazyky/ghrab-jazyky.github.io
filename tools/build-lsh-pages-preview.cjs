@@ -103,7 +103,7 @@ for(const p of referenceRuntime){
   assert.deepEqual(pinnedBytes(referenceRuntimeCommit,src+p),pinnedBytes(historicalRA09,src+p),'RA09 runtime-era historical card');
   assert.deepEqual(read(src+p),pinnedBytes(practiceCommit,src+p),'Exact Asteroids practice revision');
  }else if(Object.hasOwn(feedbackFiles,p)){
-  assert.equal(sha(read(src+p)),feedbackFiles[p],'Practice feedback release mismatch: '+p);
+  assert.equal(sha(read(src+p)),feedbackFiles[p],(p==='self-check/reading/reading-core.js'?'RA09 reference runtime pin mismatch: ':'Practice feedback release mismatch: ')+p);
  }else{
   const live=p==='data/cards.json'?crisis.historicalCards(read(src+p)):read(src+p);
   const historical=sha(pinnedBytes(referenceRuntimeCommit,src+p));
