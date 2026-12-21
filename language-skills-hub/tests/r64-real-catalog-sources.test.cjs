@@ -22,7 +22,7 @@ test('R64: all real catalog sources load the shared vocabulary modules and no le
   if(e.skill==='konverzace')continue;
   for(const mod of ['model.js','store.js','card-vocabulary.js'])
    assert.equal(html.split('assets/lsh/v3/'+mod).length-1,1,e.id+' '+mod);
-  if(e.skill==='cteni'&&['rl-email-friend','rl-instant-messages','rl-can-mistakes','rl-plastic-ocean'].includes(e.id))
+  if(e.skill==='cteni'&&['rl-email-friend','rl-instant-messages','rl-plastic-ocean'].includes(e.id))
    assert.equal(html.split('assets/lsh/reading-return.js').length-1,1,e.id+' reading-return.js');
  }
 });

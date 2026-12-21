@@ -103,7 +103,7 @@ for(const p of referenceRuntime){
   assert.deepEqual(pinnedBytes(referenceRuntimeCommit,src+p),pinnedBytes(historicalRA09,src+p),'RA09 runtime-era historical card');
   assert.deepEqual(read(src+p),pinnedBytes(practiceCommit,src+p),'Exact Asteroids practice revision');
  }else if(Object.hasOwn(feedbackFiles,p)){
-  assert.equal(sha(read(src+p)),feedbackFiles[p],'Practice feedback release mismatch: '+p);
+  assert.equal(sha(read(src+p)),feedbackFiles[p],(p==='self-check/reading/reading-core.js'?'RA09 reference runtime pin mismatch: ':'Practice feedback release mismatch: ')+p);
  }else{
   const live=p==='data/cards.json'?crisis.historicalCards(read(src+p)):read(src+p);
   const historical=sha(pinnedBytes(referenceRuntimeCommit,src+p));
@@ -153,10 +153,10 @@ const oldManifest=pinnedBytes(historicalRA08,pdfManifestPath);
 assert.equal(sha(oldManifest),'279e8df67101815f6bea1147ada7a11f88082a1df4b1defa24a55ac6ec21091c','RA08 immutable PDF manifest');
 const priorPdf=JSON.parse(oldManifest.toString('utf8'));
 assert.equal(pdfManifest.files.length,96);
-function inputDigest(commit){
+function inputDigest(commit, useProfiledCore=false){
  const h=crypto.createHash('sha256');
  for(const filename of referenceInputs){
-  const raw=pinnedBytes(commit,src+filename);
+  const raw=useProfiledCore&&filename==='self-check/reading/reading-core.js'?read(src+filename):pinnedBytes(commit,src+filename);
   const bytes=commit===practiceCommit&&filename==='data/cards.json'?crisis.historicalCards(raw):raw;
   h.update(filename+'\0'+bytes.length+'\0');h.update(bytes);
  }
@@ -174,9 +174,13 @@ assert.equal(sha(certifiedManifest),'5d1d3914fe3787d250c2c7cb35e21534d55dc550c25
 // Only the interactive footer changed. Prove the PDF data and all 96 records are identical.
 const dataLine=b=>b.toString('utf8').match(/^const DATA=.*$/m)[0];
 assert.equal(dataLine(ast),dataLine(pinnedBytes(approvedAuditCommit,asteroids)));
-const practiceDigest=inputDigest(practiceCommit);
+const originalPractice=pinnedBytes(practiceCommit,pdfManifestPath);
+assert.equal(sha(originalPractice),'a736ef0b14b9bb794c47b6ed4d76f8ba8889c86b8fe092f969e3c85a052d7f48','Original practice manifest');
+assert.deepEqual(JSON.parse(originalPractice),{...JSON.parse(certifiedManifest),sourceSha256:inputDigest(practiceCommit)});
+// The registered reading profiles changed. All 96 certified PDF records must still match.
+const practiceDigest=inputDigest(practiceCommit,true);
 assert.deepEqual(pdfManifest,{...JSON.parse(certifiedManifest),sourceSha256:practiceDigest},'RA09 PDF provenance or certified record mismatch');
-assert.equal(sha(read(pdfManifestPath)),'a736ef0b14b9bb794c47b6ed4d76f8ba8889c86b8fe092f969e3c85a052d7f48','Practice manifest exact bytes');
+assert.equal(sha(read(pdfManifestPath)),'3bc37490907e825c9370045261b3585d510cf864b522d5d25a7b4b90deb89c74','Practice manifest exact bytes');
 const oldRecords=new Map(JSON.parse(ra09Manifest).files.map(f=>[f.path,f]));
 assert.equal(oldRecords.size,96);
 let changedPDFs=0,retainedPDFs=0;

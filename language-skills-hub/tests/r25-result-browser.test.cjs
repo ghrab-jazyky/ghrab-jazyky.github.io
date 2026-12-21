@@ -7,6 +7,7 @@ const root='http://127.0.0.1:8765/language-skills-hub/self-check/';
 const examples=[
  {skill:'reading',file:'reading/index.html',topic:'rl-asteroids',lang:'en',level:'B2',
   width:1280,height:900,tiles:4},
+ {skill:'reading',file:'reading/index.html',topic:'rl-plastic-ocean',lang:'es',level:'A1',width:390,height:844,tiles:4},
  {skill:'reading',file:'reading/index.html',topic:'rl-can-mistakes',lang:'es',level:'A1',
   width:390,height:844,tiles:4},
  {skill:'listening',file:'listening/student.html',topic:'ll-harrison-ford',level:'B1',
@@ -52,7 +53,7 @@ for(const [name,browserType] of [['chromium',chromium],['webkit',webkit]]){
     assert.match(displayed,/%/);
     assert.match(displayed,/—/,'Grade must be unassigned');
     assert.doesNotMatch(displayed,/NaN|Infinity|undefined/);
-    if(example.skill==='reading'&&example.topic==='rl-asteroids'){
+    if(example.skill==='reading'&&['rl-asteroids','rl-can-mistakes'].includes(example.topic)){
      const details=page.locator('#resultDetails');
      assert.equal(await details.getAttribute('data-sf-phase'),'SUMMARY');
      assert.equal(await details.locator('article').count(),0,'No detailed answers before student opt-in');
