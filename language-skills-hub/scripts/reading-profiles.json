@@ -10,7 +10,7 @@
     }
   },
   {"topicId": "rl-can-mistakes", "practiceTopicId": "can-mistakes-help-us-learn", "mode": "reference"},
-  {"topicId": "rl-plastic-ocean", "practiceTopicId": "plastic-ocean-and-our-choices", "mode": "legacy"},
+  {"topicId": "rl-plastic-ocean", "practiceTopicId": "plastic-ocean-and-our-choices", "mode": "reference"},
   {"topicId": "rl-email-friend", "practiceTopicId": "an-email-from-a-friend", "mode": "legacy"},
   {"topicId": "rl-instant-messages", "practiceTopicId": "instant-messages", "mode": "legacy"}
 ]

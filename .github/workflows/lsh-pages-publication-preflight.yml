@@ -71,7 +71,7 @@ jobs:
           assert.equal(report.asteroids.pdfSourceCommit,'d57dca203c0c70a5b6bbc9dfe1ffac0eda28e451');
           assert.equal(report.asteroids.auditRunId,46708097800);
           assert.equal(report.asteroids.assetSaveRunId,46708877679);
-          assert.equal(report.asteroids.pdfSourceSha256,'60a26bd8a971b2c8c29d629930288e82679523180bf455cce16342515cf85b21');
+          assert.equal(report.asteroids.pdfSourceSha256,'eb7e3bc1b5f55af3e6a17e72a3301e94103f50a7ee8184907f77fb8771238038');
           assert.equal(report.cardChecks.length,37);assert.equal(report.pdfs,96);
           assert.equal(report.files.length,report.included);
           for(const record of report.files){
