@@ -182,7 +182,9 @@
  const REFERENCE_PROFILES=Object.freeze([
   createReferenceProfile({topicId:'rl-asteroids',practiceTopicId:'asteroids-planetary-defence',languages:LANGUAGES,levels:LEVELS}),
   createReferenceProfile({topicId:'rl-can-mistakes',practiceTopicId:'can-mistakes-help-us-learn',languages:LANGUAGES,levels:LEVELS}),
-  createReferenceProfile({topicId:'rl-plastic-ocean',practiceTopicId:'plastic-ocean-and-our-choices',languages:LANGUAGES,levels:LEVELS})
+  createReferenceProfile({topicId:'rl-plastic-ocean',practiceTopicId:'plastic-ocean-and-our-choices',languages:LANGUAGES,levels:LEVELS}),
+  createReferenceProfile({topicId:'rl-email-friend',practiceTopicId:'an-email-from-a-friend',languages:LANGUAGES,levels:LEVELS}),
+  createReferenceProfile({topicId:'rl-instant-messages',practiceTopicId:'instant-messages',languages:LANGUAGES,levels:LEVELS})
  ]);
  function referenceProfile(topic){return REFERENCE_PROFILES.find(p=>p.topicId===topic)||null}
  function practiceReferenceProfile(topic){return REFERENCE_PROFILES.find(p=>p.practiceTopicId===topic)||null}

@@ -5,6 +5,10 @@ const core=require('../self-check/reading/reading-core.js');
 const release=require('../../tools/asteroids-practice-release.cjs');
 const {sha}=require('../scripts/certify-ra09-integration.cjs');
 const cards=[
+ {slug:'instant-messages',name:'Instant Messages',version:'2',pin:release.instant,wrongCount:1008,
+  sourceHash:'0a4f0714a13aebec23f3b4215aaef2edffe531bc8374cb1cd19b0db7602c73c6'},
+ {slug:'email-friend',name:'An Email from a Friend',version:'2',pin:release.email,wrongCount:969,
+  sourceHash:'4243594e4b86dbc00901705363f306e8ac831fa52183f87dc645cb6400f8e1fb'},
  {slug:'can-mistakes',name:'Can Mistakes',version:'4.3',pin:release.mistakes,wrongCount:960,
   sourceHash:'0fb6e2669eaa522a0eb28a6e0c860aa6fda5c8ebad46b46ca5448d9f92af068d'},
  {slug:'plastic-ocean',name:'Plastic in Our World',version:'2',pin:release.plastic,wrongCount:1038,
@@ -22,7 +26,7 @@ for(const {slug,name,version,pin,wrongCount,sourceHash} of cards){
   assert.equal(sha(html),pin);
   assert.equal(require('../version.json').contentHashes[topic],pin);
   assert.ok(html.includes("memoryKey='reading-lab-answers:'+TOPIC_ID+':v"+version+"'"));
-  assert.doesNotMatch(html,/open-task|openAnswer|openQuestion|openHead|openNote|asteroids/i);
+  assert.doesNotMatch(html.replace(source[1],""),/open-task|openAnswer|openQuestion|openHead|openNote|asteroids/i);
   for(const other of ['rl-asteroids',...cards.map(card=>'rl-'+card.slug)]){
    if(other!==topic)assert.throws(()=>core.parseSmartFeedback(html,core.referenceProfile(other)));
   }
@@ -55,6 +59,7 @@ for(const {slug,name,version,pin,wrongCount,sourceHash} of cards){
      if(item.correct){assert.equal(f,null);continue}
      assert.equal(f.status,'wrong');
      assert.ok(f.whyWrong&&f.tip);
+     assert.ok(!f.whyWrong.includes(f.correctWhy),item.id);
      assert.equal(core.resolveSmartFeedback({...item,prompt:'mismatch'},bank,v),null);
      wrong++;
     }

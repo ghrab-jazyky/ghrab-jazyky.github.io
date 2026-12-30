@@ -59,11 +59,12 @@ test('R44: five cards, 120 variants, 1800 unchanged questions and all 391 exact 
 test('R44: all five practice cards have exactly one return route with language labels',()=>{
  const script=read('assets/lsh/reading-return.js');
  const css=read('assets/lsh/reading-return.css');
- const enhanced=['rl-asteroids','rl-can-mistakes','rl-plastic-ocean'];
+ const enhanced=['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend','rl-instant-messages'];
+ assert.deepEqual(cards.map(x=>x.id).sort(),enhanced.slice().sort());
  for(const entry of cards.filter(x=>enhanced.includes(x.id))){
   const html=read(entry.relative);
   assert.equal(html.split('id="backToQuestion"').length-1,1,entry.id);
-  const version={'rl-asteroids':'2.3','rl-can-mistakes':'4.3','rl-plastic-ocean':'2'}[entry.id];
+  const version={'rl-asteroids':'2.3','rl-can-mistakes':'4.3','rl-plastic-ocean':'2','rl-email-friend':'2','rl-instant-messages':'2'}[entry.id];
   assert.ok(html.includes('Reading Lab navigation v'+version+' '),entry.id);
   assert.match(html,/returnMode==='locate'/);
   assert.match(html,/returnMode==='evidence'/);
@@ -71,14 +72,6 @@ test('R44: all five practice cards have exactly one return route with language l
  }
  assert.match(script,/const allowLocate=/);
  assert.match(script,/checkedEvidence/);
- for(const entry of cards.filter(x=>!enhanced.includes(x.id))){
-  const s=read(entry.relative);
-  assert.match(s,/href="\.\.\/\.\.\/assets\/lsh\/reading-return\.css"/,entry.id);
-  assert.match(s,/src="\.\.\/\.\.\/assets\/lsh\/reading-return\.js"/,entry.id);
-  assert.doesNotMatch(s,/id="backToQuestion"/,'UI must not duplicate return control');
-  assert.match(s,/function locateTarget\(/);
-  assert.match(s,/function showEvidence\(/);
- }
  for(const label of ['Back to question','Volver a la pregunta','Zurück zur Frage','Retour à la question'])
   assert.ok(script.includes(label));
  assert.match(script,/requestAnimationFrame/);

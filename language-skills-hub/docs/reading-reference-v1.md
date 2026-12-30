@@ -21,6 +21,18 @@ Při revizi českých vysvětlení porovnávat konkrétní znění otázky a cit
 
 Profil `rl-plastic-ocean` zachovává klíč `plastic-ocean-and-our-choices` a verzi odpovědí `v2`. Všech 24 variant obsahuje celkem 360 úloh a 1 038 chybných možností. Spolu s vynechanými odpověďmi jde o 1 758 stavů. Například v A1 se německý text odehrává u jezera a ostatní u moře. U vyšších úrovní se mezi jazyky liší i počet odstavců.
 
+## An Email from a Friend
+
+Profil `rl-email-friend` používá klíč `an-email-from-a-friend` a zachovává odpovědi ve verzi `v2`. Ve 24 variantách je 360 otázek a 969 chybných možností. Včetně vynechaných odpovědí se ověřuje 1 689 stavů.
+
+Přímá adresa vede na `cteni/email-friend/index.html`. Katalog používá také `r11/variant-copies/rl-email-friend.html` podle pole `lockSource`. Oba soubory musejí být totožné. Při každé další změně zkontrolovat obě cesty včetně odkazu s uzamčeným jazykem a úrovní. Sestavení Pages ověřuje shodu obou kopií u všech čtecích karet s tímto polem.
+
+## Instant Messages
+
+Profil `rl-instant-messages` zachovává klíč `instant-messages` a odpovědi ve verzi `v2`. Přímá karta a kopie v `r11/variant-copies/` musí být totožné. Kontroly pokrývají 24 variant, 360 otázek, 1 008 chybných možností a 1 728 stavů včetně vynechaných odpovědí.
+
+Všech pět karet používá společný profil pro procvičování i test. Dohromady obsahují 120 variant a 1 800 otázek. Nabídka předem připravených pracovních listů v katalogu zůstává samostatná.
+
 ## Jak připravit další téma
 
 1. Soubor `scripts/reading-profiles.json` mapuje ID katalogu na TOPIC_ID procvičování. Režim `legacy` zachovává stávající funkce. Režim `reference` zapíná profil procvičování a testu včetně navigace. Volitelné pole `catalog` řídí odděleně nabídku učitelských funkcí a tiskových PDF. Rozsah jazyků, úrovně a cesta jsou v `data/cards.json`.

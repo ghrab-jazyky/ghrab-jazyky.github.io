@@ -5,7 +5,7 @@ const {chromium} = require('playwright');
 
 // Serve the repository root on port 8765 or set LSH_ORIGIN.
 const root = (process.env.LSH_ORIGIN || 'http://127.0.0.1:8765') + '/language-skills-hub/';
-for (const slug of ['asteroids','can-mistakes','plastic-ocean']) for (const practice of [true, false]) {
+for (const slug of ['asteroids','can-mistakes','plastic-ocean','email-friend','instant-messages']) for (const practice of [true, false]) {
   test(slug + ' touch navigation in ' + (practice ? 'practice' : 'test'), async t => {
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
     t.after(() => browser.close());
@@ -50,26 +50,29 @@ for (const slug of ['asteroids','can-mistakes','plastic-ocean']) for (const prac
   });
 }
 
-test('Legacy reading cards keep their practice and result controls isolated', async t => {
+test('All five cards isolate saved answers and require feedback opt-in', async t => {
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
   t.after(() => browser.close());
   const page = await browser.newPage({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
   page.on('dialog', dialog => dialog.accept());
   const catalog = require('../data/cards.json').entries;
-  const legacy = require('../scripts/reading-profiles.json').filter(row => row.mode === 'legacy');
-  for (const {topicId} of legacy) {
+  const profiles = require('../scripts/reading-profiles.json');
+  assert.equal(profiles.length, 5);
+  for (const {topicId} of profiles) {
     const entry = catalog.find(e => e.id === topicId);
-    await page.goto(root + entry.relative + '?lang=de&level=B1');
-    await page.locator('#openAnswer').waitFor();
+    await page.goto(root + (entry.lockSource || entry.relative) + '?lang=de&level=B1');
+    await page.locator('.asteroid-navigation').waitFor();
     assert.equal(await page.locator('.choice input:checked').count(), 0, topicId);
     await page.locator('.choice').first().tap();
     await page.reload();
     await page.locator('.choice input:checked').first().waitFor({state: 'attached'});
-    assert.equal(await page.locator('.asteroid-navigation, .sf-practice').count(), 0, topicId);
+    assert.equal(await page.locator('#openAnswer').count(), 0, topicId);
     await page.goto(root + 'self-check/reading/index.html?topic=' + topicId + '&lang=de&level=B1');
     await page.locator('#submitButton').tap();
     await page.locator('.grade-number').waitFor();
+    assert.equal(await page.locator('.review').count(), 0, topicId);
+    await page.locator('#sfTextToggle').waitFor();
+    await page.locator('#sfAccept').tap();
     assert.ok(await page.locator('.review.wrong').count() > 0, topicId);
-    assert.equal(await page.locator('.asteroid-navigation, #sfAccept, #sfTextToggle').count(), 0, topicId);
   }
 });
