@@ -55,7 +55,7 @@ for(const [name,browserType] of [['chromium',chromium],['webkit',webkit]]){
     assert.match(displayed,/%/);
     assert.match(displayed,/—/,'Grade must be unassigned');
     assert.doesNotMatch(displayed,/NaN|Infinity|undefined/);
-    if(example.skill==='reading'&&['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend'].includes(example.topic)){
+    if(example.skill==='reading'&&['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend','rl-instant-messages'].includes(example.topic)){
      const details=page.locator('#resultDetails');
      assert.equal(await details.getAttribute('data-sf-phase'),'SUMMARY');
      assert.equal(await details.locator('article').count(),0,'No detailed answers before student opt-in');

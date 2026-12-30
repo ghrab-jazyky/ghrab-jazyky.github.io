@@ -13,7 +13,7 @@ const read=file=>fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
 test('Reading profiles match both offline registries and only approved topics have feedback',async()=>{
  for(const [file,expected] of Object.entries(outputs()))assert.ok(read(file)===expected,file);
  const {active}=compile();
- assert.deepEqual(active.map(p=>p.topicId),['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend']);
+ assert.deepEqual(active.map(p=>p.topicId),['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend','rl-instant-messages']);
  for(const row of config){
   const profile=core.referenceProfile(row.topicId);
   assert.equal(core.practiceReferenceProfile(row.practiceTopicId),profile);
@@ -23,13 +23,20 @@ test('Reading profiles match both offline registries and only approved topics ha
  await verifyContent();
 });
 
-test('Reject missing, duplicate, misrouted or unprepared cards before generating assets',()=>{
+test('Reject missing, duplicate, misrouted or unprepared cards before generating assets',t=>{
  const invalid=(change,re)=>{const copy=structuredClone(config);change(copy);assert.throws(()=>compile(copy),re)};
  invalid(rows=>rows.pop(),/explicit mode/);
  invalid(rows=>rows.push(rows[0]),/duplicate/);
  invalid(rows=>rows[0].practiceTopicId='wrong-topic',/mismatch/);
- invalid(rows=>rows[4].mode='reference',/Missing practice bridge/);
+ invalid(rows=>rows[4].practiceTopicId='an-email-from-a-friend',/duplicate/);
  invalid(rows=>rows[1].mode='auto',/Unsupported/);
+ const original=fs.readFileSync;
+ const target=path.resolve(__dirname,'../cteni/instant-messages/index.html');
+ t.mock.method(fs,'readFileSync',(file,...args)=>{
+  const data=original(file,...args);
+  return file===target?data.replaceAll('reading-practice-annotations.js',''):data;
+ });
+ assert.throws(()=>compile(config),/Missing practice bridge: rl-instant-messages/);
 });
 
 test('Asteroids reference v1: source, 24 variants, 360 questions, 1689 answer states and grade boundaries',()=>{

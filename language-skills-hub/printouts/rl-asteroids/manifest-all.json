@@ -1,7 +1,7 @@
 {
   "schema": "RL_PDF_PRINT_ASSET_V1",
   "topic": "rl-asteroids",
-  "sourceSha256": "abd85fc2a9b0186d865985ae7bfa84377fa8688508deba2a936521790e5d2d7f",
+  "sourceSha256": "b88be86371d716c8d56ade2254faaa40486eed5923fe4c21d2e47d4f5e1002f9",
   "generator": "playwright@1.56.1/chromium@141.0.7390.37/hyphen@1.14.1",
   "files": [
     {

@@ -187,7 +187,7 @@ assert.deepEqual(JSON.parse(originalPractice),{...JSON.parse(certifiedManifest),
 // The registered reading profiles changed. All 96 certified PDF records must still match.
 const practiceDigest=inputDigest(practiceCommit,true);
 assert.deepEqual(pdfManifest,{...JSON.parse(certifiedManifest),sourceSha256:practiceDigest},'RA09 PDF provenance or certified record mismatch');
-assert.equal(sha(read(pdfManifestPath)),'0eece9f6ee32d81e0ba7768ee0a598298d906d3ff030cc9198618bc08181a76d','Practice manifest exact bytes');
+assert.equal(sha(read(pdfManifestPath)),'7319d1c2a15badc9b3840aa3db696f9fea96ef3cf6871aaa8f991c0e02d012ef','Practice manifest exact bytes');
 const oldRecords=new Map(JSON.parse(ra09Manifest).files.map(f=>[f.path,f]));
 assert.equal(oldRecords.size,96);
 let changedPDFs=0,retainedPDFs=0;

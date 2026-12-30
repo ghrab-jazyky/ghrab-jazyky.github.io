@@ -20,13 +20,13 @@ test('RA09 registered scope, existing keys, no automatic onboarding',()=>{
  assert.equal(core.practiceReferenceProfile('asteroids-planetary-defence'),p);
  const catalog=JSON.parse(read('data/cards.json'));
  for(const entry of catalog.entries){
-  assert.equal(!!core.referenceProfileForCatalog(entry),['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend'].includes(entry.id));
+  assert.equal(!!core.referenceProfileForCatalog(entry),['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend','rl-instant-messages'].includes(entry.id));
  }
  const entry=core.readingEntry(catalog,'rl-asteroids');
  for(const patch of [{languages:['en']},{levels:['B2']},{skill:'poslech'},{languages:['en','en','de','fr']}])
   assert.equal(core.referenceProfileForCatalog({...entry,...patch}),null);
- assert.equal(core.referenceProfile('rl-instant-messages'),null);
- assert.equal(core.practiceReferenceProfile('instant-messages'),null);
+ assert.equal(core.referenceProfile('rl-unknown'),null);
+ assert.equal(core.practiceReferenceProfile('instant-messages'),core.referenceProfile('rl-instant-messages'));
  assert.equal(read('self-check/reading/reading-practice-annotations.js'),expected());
  assert.doesNotMatch(read('scripts/smart-feedback-practice-runtime.js'),/rl-asteroids|lsh-smart-feedback-asteroids/);
  assert.doesNotMatch(read('scripts/reading-practice-annotations-runtime.js'),/rl-asteroids|asteroids-planetary-defence/);

@@ -53,7 +53,7 @@ for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
     assert.notEqual(await page.evaluate(()=>document.documentElement.dataset.theme),meta.theme);
     await page.locator('#submitButton').click();
     await page.waitForSelector('#results:not([hidden])');
-    if(['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend'].includes(item.topic)){
+    if(['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend','rl-instant-messages'].includes(item.topic)){
      const details=page.locator('#resultDetails');
      assert.equal(await details.getAttribute('data-sf-phase'),'SUMMARY');
      assert.equal(await details.locator('article').count(),0,'No detailed answers before student opt-in');

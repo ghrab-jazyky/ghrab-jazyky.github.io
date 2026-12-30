@@ -94,7 +94,7 @@ for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
     }
     await page.locator('#submitButton').click();
     await page.locator('#results:not([hidden])').waitFor();
-    const smart=['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend'].includes(spec.topic);
+    const smart=['rl-asteroids','rl-can-mistakes','rl-plastic-ocean','rl-email-friend','rl-instant-messages'].includes(spec.topic);
     if(smart){
      assert.equal(await page.locator('#resultDetails').getAttribute('data-sf-phase'),'SUMMARY');
      assert.equal(await page.locator('#resultDetails article.review').count(),0);
