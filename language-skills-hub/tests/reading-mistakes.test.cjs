@@ -5,6 +5,8 @@ const core=require('../self-check/reading/reading-core.js');
 const release=require('../../tools/asteroids-practice-release.cjs');
 const {sha}=require('../scripts/certify-ra09-integration.cjs');
 const cards=[
+ {slug:'email-friend',name:'An Email from a Friend',version:'2',pin:release.email,wrongCount:969,
+  sourceHash:'4243594e4b86dbc00901705363f306e8ac831fa52183f87dc645cb6400f8e1fb'},
  {slug:'can-mistakes',name:'Can Mistakes',version:'4.3',pin:release.mistakes,wrongCount:960,
   sourceHash:'0fb6e2669eaa522a0eb28a6e0c860aa6fda5c8ebad46b46ca5448d9f92af068d'},
  {slug:'plastic-ocean',name:'Plastic in Our World',version:'2',pin:release.plastic,wrongCount:1038,

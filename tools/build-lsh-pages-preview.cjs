@@ -137,6 +137,13 @@ assert.equal(Object.keys(sfBank.variants).length,24,'Incomplete Smart Feedback b
 const cardChecks=cards.entries.map(c=>{
  const p=src+c.relative;assert.ok(allowed(p),'Catalog entry outside allowlist '+c.id);
  const actual=sha(read(p));assert.equal(actual,manifest.contentHashes[c.id],c.id+' SHA256');
+ // Reading links in the catalog may use a separate locked practice copy.
+ if(c.skill==='cteni'&&c.lockSource){
+  assert.equal(c.lockSource,'r11/variant-copies/'+c.id+'.html');
+  const mirror=src+c.lockSource;
+  assert.ok(tracked.includes(mirror)&&allowed(mirror),'Unpublished reading mirror: '+c.id);
+  assert.equal(sha(read(mirror)),actual,'Stale reading mirror: '+c.id);
+ }
  return {id:c.id,path:p,sha256:actual};
 });
 // Keep the published R9 game independently pinned while certifying the intro successor.
@@ -180,7 +187,7 @@ assert.deepEqual(JSON.parse(originalPractice),{...JSON.parse(certifiedManifest),
 // The registered reading profiles changed. All 96 certified PDF records must still match.
 const practiceDigest=inputDigest(practiceCommit,true);
 assert.deepEqual(pdfManifest,{...JSON.parse(certifiedManifest),sourceSha256:practiceDigest},'RA09 PDF provenance or certified record mismatch');
-assert.equal(sha(read(pdfManifestPath)),'73fb2e7e4cd4dddd0178d987f93f67cf025674fcb465ed9c4eeb6f86876c6f99','Practice manifest exact bytes');
+assert.equal(sha(read(pdfManifestPath)),'0eece9f6ee32d81e0ba7768ee0a598298d906d3ff030cc9198618bc08181a76d','Practice manifest exact bytes');
 const oldRecords=new Map(JSON.parse(ra09Manifest).files.map(f=>[f.path,f]));
 assert.equal(oldRecords.size,96);
 let changedPDFs=0,retainedPDFs=0;
